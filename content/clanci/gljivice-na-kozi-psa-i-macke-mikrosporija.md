@@ -8,7 +8,7 @@ seo_title: "Mikrosporija kod psa i mačke: gljivice na koži"
 seo_description: "Gljivice na koži psa i mačke: kako izgleda mikrosporija, kako se potvrđuje i liječi, kako očistiti dom i što ako prijeđe na ljude."
 needs_vet_review: true
 sources:
-  - claim: "Dermatofitoze su zoonoze; u pasa i mačaka najčešći uzročnik M. canis; izravan dodir, rjeđe okoliš; češće mlade životinje i one u skupinama, perzijske mačke; promjene 1 do 3 tjedna nakon zaraze; svrbež najčešće nije prisutan; mačke mogu biti nositelji bez znakova; Woodova svjetiljka ne otkriva sve; liječenje 4 do 8 tjedana i dulje, do negativne mikološke pretrage (Z. Štritof i sur., VEF Zagreb, 2023.)"
+  - claim: "Dermatofitoze su zoonoze, udomaćene u Hrvatskoj; u pasa i mačaka najčešći uzročnik M. canis; izravan dodir, rjeđe okoliš; češće mlade životinje i one u skupinama, perzijske mačke; promjene 1 do 3 tjedna nakon zaraze; svrbež najčešće nije prisutan; mačke mogu biti nositelji bez znakova; Woodova svjetiljka ne otkriva sve; liječenje 4 do 8 tjedana i dulje, do negativne mikološke pretrage (Z. Štritof i sur., VEF Zagreb, 2023.)"
     title: "Dermatofitoze pasa i mačaka (Hrvatski veterinarski vjesnik 31/2023., 1)"
     url: "https://hrcak.srce.hr/file/429207"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu, Zavod za mikrobiologiju i zarazne bolesti s klinikom"
@@ -121,7 +121,7 @@ Dok traje liječenje, VCA preporučuje rukavice pri rukovanju životinjom i pran
 
 ## Kako veterinar potvrđuje gljivice?
 
-S nekoliko pretraga, jer nijedna nije savršena [2]. Najčešće ovim redom [1]:
+S nekoliko pretraga, jer nijedna nije savršena [2]. Štritof i suradnici opisuju ove [1]:
 
 1. pregled Woodovom svjetiljkom u zamračenoj prostoriji,
 2. pregled dlaka i ljuskica kože pod mikroskopom,
@@ -169,7 +169,7 @@ Nazivi stavki se razlikuju, a neke kombinirane pretrage uključuju i bakterije i
 | Praksa Pilić, Split (10. 9. 2026.) [10] | 8 € | s bakteriološkom i pretragom na nametnike 68,50 € do 93,75 € |
 | Veterinarska ambulanta Otto, Koprivnica (27. 11. 2026.) [11] | nema stavke | 25 €; s bakteriološkom 33 € |
 
-Pregled se plaća posebno, a obično treba i više kontrolnih pretraga do izlječenja [1]. Cijene pregleda po ustanovama ima članak [Cjenik veterinarskih usluga u Hrvatskoj](/vodic/cjenik-veterinarskih-usluga-u-hrvatskoj-pregled-po-zahvatima).
+Pregled se plaća posebno, a do kraja liječenja obično treba ponoviti mikološku pretragu [1][5]. Cijene pregleda po ustanovama ima članak [Cjenik veterinarskih usluga u Hrvatskoj](/vodic/cjenik-veterinarskih-usluga-u-hrvatskoj-pregled-po-zahvatima).
 
 ## Kada odmah veterinaru
 
@@ -191,7 +191,7 @@ Uz intenzivno liječenje oko tri tjedna, a uz slabije mjere dulje [5]. Do kraja 
 
 ### Smijem li maziti mačku koja ima gljivice?
 
-Možeš, uz oprez. VCA preporučuje rukavice pri rukovanju i pranje ruku poslije [5]; malu djecu i osobe oslabljene imunosti drži podalje dok traje liječenje [1].
+Možeš, uz oprez. VCA preporučuje rukavice pri rukovanju i pranje ruku poslije [5]; budi posebno oprezan ako u kući žive mala djeca ili osobe oslabljene imunosti, kod kojih je rizik veći [1].
 
 ### Mogu li se gljivice vratiti?
 
@@ -199,7 +199,7 @@ Mogu, ako zaraza ostane u kući. Spore mogu mirovati na priboru do 18 mjeseci [5
 
 ### Treba li pregledati i druge životinje u kući?
 
-Da. Mačke mogu nositi gljivice bez znakova, pa ih veterinar može pretražiti četkanjem [1].
+Obično da, a koje, dogovori s veterinarom. Mačke mogu nositi gljivice bez znakova, pa ih veterinar može pretražiti četkanjem [1].
 
 ### Što ako ja imam promjenu na koži?
 
@@ -207,6 +207,6 @@ Javi se svom liječniku obiteljske medicine i reci da životinja u kući ima glj
 
 ## Sljedeći korak
 
-Ako sumnjaš na gljivice, prije pregleda ne kupaj životinju i ne mazi je bez rukavica, a dlake s ležaja usisaj. Ostale tekstove o zdravlju nađi u [Vodiču o zdravlju](/vodic/tema/zdravlje).
+Ako sumnjaš na gljivice, prije pregleda ne nanosi nikakva sredstva na kožu, jer prethodno liječenje otežava pretragu [1]. Dotad životinju diraj u rukavicama i peri ruke [5], a dlake s ležaja usisaj. Ostale tekstove o zdravlju nađi u [Vodiču o zdravlju](/vodic/tema/zdravlje).
 
 Kod sumnje na gljivice obrati se najbližoj veterinarskoj ambulanti.

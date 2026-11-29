@@ -8,12 +8,12 @@ seo_title: "Linjanje psa: što je normalno, a što nije"
 seo_description: "Kada se pas linja najjače, koliko dlake je normalno, kako četkati i kupati psa u sezoni linjanja i po čemu prepoznati da gubitak dlake nije linjanje."
 needs_vet_review: true
 sources:
-  - claim: "Uz rast nove dlake stara normalno otpada; linjanje je pretjerano ako ostavlja ćelave mrlje; bez ćelavih mrlja ili simetričnog gubitka vjerojatno je riječ o prirodnoj izmjeni dlake; privremeni gubitak dlake u graviditetu, dojenju i nekoliko tjedana nakon teške bolesti ili vrućice; manjak bjelančevina usporava rast dlake; uz gubitak dlake i jak svrbež prvo se istražuje svrbež; upala, ljuskanje, promjena boje kože (Karen A. Moriello, DVM, DACVD; svibanj 2025.)"
+  - claim: "Uz rast nove dlake stara normalno otpada; linjanje bez ćelavih mrlja ili simetričnog gubitka vjerojatno je prirodna izmjena dlake; privremeni gubitak u graviditetu, dojenju i nakon teške bolesti ili vrućice; manjak bjelančevina usporava rast dlake; uz gubitak dlake i svrbež prvo se istražuje svrbež (Karen A. Moriello, DVM, DACVD; svibanj 2025.)"
     title: "Hair Loss (Alopecia) in Dogs"
     url: "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/hair-loss-alopecia-in-dogs"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Psi s poddlakom (haski, malamut, njemački ovčar, mnogi retriveri) imaju dvije jake sezone linjanja, kasno proljeće i kasnu jesen, kad poddlaka ispada u čupercima; kratkodlaki psi linjaju se pomalo cijele godine; jorkširski terijer, lhasa apso i shih tzu ne linjaju se i trebaju šišanje; alati po vrsti dlake; kupanje u proljeće ili jesen; samo šampon za pse; alopecija nakon šišanja kod haskija i pomeranca, rast dlake kasni do dvije godine; zdrav pas ne linja se pretjerano (Courtney Barnes, DVM; Ryan Llera, DVM; Tammy Hunter, DVM; Cheryl Yuill, DVM)"
+  - claim: "Psi s poddlakom imaju dvije jake sezone linjanja, kasno proljeće i kasnu jesen; kratkodlaki se linjaju pomalo cijele godine; neke pasmine se ne linjaju i trebaju šišanje; alati po vrsti dlake; kupanje u proljeće ili jesen; samo šampon za pse; alopecija nakon šišanja, rast dlake kasni do dvije godine (Courtney Barnes, DVM; Ryan Llera, DVM; Tammy Hunter, DVM; Cheryl Yuill, DVM)"
     title: "Grooming and Coat Care for Your Dog"
     url: "https://vcahospitals.com/know-your-pet/grooming-and-coat-care-for-your-dog"
     publisher: "VCA Animal Hospitals"

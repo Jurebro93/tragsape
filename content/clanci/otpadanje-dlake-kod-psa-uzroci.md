@@ -8,22 +8,22 @@ seo_title: "Otpadanje dlake kod psa: uzroci ćelavih mrlja"
 seo_description: "Zašto psu otpada dlaka u mrljama: buhe, gljivice, demodikoza, štitnjača, Cushing i alopecija X. Što je zarazno, kako veterinar traži uzrok i kada žuriti."
 needs_vet_review: true
 sources:
-  - claim: "Gubitak dlake je znak čiji uzrok treba utvrditi za uspješno liječenje; uz jak svrbež prvo se istražuje svrbež; uzroci: infekcije, paraziti, alergije, upalne bolesti, opekline, manjak bjelančevina, hormoni (hipotireoza), graviditet, dojenje i teška bolest, trenje ogrlice, rijetko pretjerano lizanje; linjanje bez ćelavih mrlja vjerojatno je normalno; dijagnoza: povijest, pregled, strugotina, češljanje, bris i kultura, biopsija, krv i urin (Karen A. Moriello, DVM, DACVD; svibanj 2025.)"
+  - claim: "Gubitak dlake je znak čiji uzrok treba utvrditi; uz svrbež prvo se istražuje svrbež; uzroci: infekcije, paraziti, alergije, opekline, manjak bjelančevina, hormoni, graviditet i teška bolest, trenje ogrlice, rijetko lizanje; dijagnoza: povijest, pregled, strugotina, bris i kultura, biopsija, krv i urin (Karen A. Moriello, DVM, DACVD; svibanj 2025.)"
     title: "Hair Loss (Alopecia) in Dogs"
     url: "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/hair-loss-alopecia-in-dogs"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Stečena alopecija je upalna ili neupalna; raspored može biti žarišni, višežarišni, simetričan ili proširen; kod hormonskih bolesti dlaka nestaje simetrično, često najprije na mjestima trenja, svrbež je rijedak bez infekcije; gubitak dlake obično nije rani znak hormonske bolesti; dermatofitoza i demodikoza oštećuju folikule; pretrage: strugotina, češljanje, otisak kože, kultura gljivica, pregled iščupanih dlaka (Karen A. Moriello, DVM, DACVD; svibanj 2025.)"
+  - claim: "Stečena alopecija je upalna ili neupalna; raspored žarišni, višežarišni, simetričan ili proširen; kod hormonskih bolesti simetrično, često najprije na mjestima trenja, bez svrbeža osim uz infekciju; gubitak dlake nije rani znak hormonske bolesti; pretrage: strugotina, češljanje, otisak kože, kultura, pregled dlaka (Karen A. Moriello, DVM, DACVD; svibanj 2025.)"
     title: "Dermatological Problems in Animals (stručna verzija)"
     url: "https://www.merckvetmanual.com/integumentary-system/integumentary-system-introduction/dermatological-problems-in-animals"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Dermatofitoza je gljivična infekcija kože, dlake i noktiju; približno okrugle mrlje bez dlake, dlake lako pucaju, obično ne svrbi; zarazna za ljude i druge životinje, i preko predmeta; spore traju do 18 mjeseci; kultura je najtočnija, do tri tjedna; PCR brži uz lažno pozitivne nalaze; Woodova lampa ne potvrđuje ni ne isključuje; liječenje najmanje šest tjedana; izlječenje: dvije uzastopne negativne kulture (Malcolm Weir, DVM; Ryan Llera, DVM; Ernest Ward, DVM; Amy Panning, DVM)"
+  - claim: "Dermatofitoza: okrugle mrlje bez dlake, dlake lako pucaju, obično ne svrbi; zarazna za ljude i životinje, i preko predmeta; spore traju do 18 mjeseci; kultura najtočnija, do tri tjedna; PCR brži, moguće lažno pozitivan; Woodova lampa ne potvrđuje ni ne isključuje; liječenje najmanje šest tjedana; izlječenje: dvije negativne kulture (Malcolm Weir, DVM; Ryan Llera, DVM; Amy Panning, DVM)"
     title: "Ringworm in Dogs"
     url: "https://vcahospitals.com/know-your-pet/ringworm-in-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-29
-  - claim: "Grinja Demodex živi u folikulima gotovo svih pasa; bolest najčešće prije 12 do 18 mjeseci; lokalizirani oblik na licu i prednjim nogama, prošireni po tijelu, osobito šapama; obično bez jakog svrbeža osim uz infekciju; nije zarazna za druge životinje ni ljude; dijagnoza dubokom strugotinom; kod odraslih slabiji imunitet zbog dobi, bolesti, pothranjenosti ili lijekova (Malcolm Weir, DVM; Amy Panning, DVM; Ernest Ward, DVM)"
+  - claim: "Demodex živi u folikulima gotovo svih pasa; bolest najčešće prije 12 do 18 mjeseci; lokalizirano lice i prednje noge, prošireno po tijelu i šapama; obično bez jakog svrbeža; nije zarazna za životinje ni ljude; dijagnoza dubokom strugotinom; kod odraslih oslabljen imunitet (dob, bolest, pothranjenost, lijekovi) (Malcolm Weir, DVM; Amy Panning, DVM; Ernest Ward, DVM)"
     title: "Demodectic Mange in Dogs"
     url: "https://vcahospitals.com/know-your-pet/mange-demodectic-in-dogs"
     publisher: "VCA Animal Hospitals"
@@ -43,7 +43,7 @@ sources:
     url: "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/whole-body-disorders-that-affect-the-skin-in-dogs"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Alopecija X: simetričan gubitak dlake kod pudla i nordijskih pasmina plišane dlake (malamut, čau-čau, pomeranac, samojed, haski), obično u mladoj odrasloj dobi; počinje na bokovima i mjestima trenja, glava i donji dio nogu ostaju; koža tamni; ne svrbi, ne boli, nije zarazna, uglavnom estetski problem; dijagnoza isključivanjem; nijedno liječenje ne djeluje kod svih pasa; ne skraćuje život (Courtney Barnes, DVM)"
+  - claim: "Alopecija X: simetričan gubitak dlake kod pudla i nordijskih pasmina (malamut, čau-čau, pomeranac, samojed, haski), obično u mladoj odrasloj dobi; počinje na bokovima; koža tamni; ne svrbi, ne boli, nije zarazna, uglavnom estetski problem; dijagnoza isključivanjem; dlaka može narasti, ali ne mora ostati; ne skraćuje život (Courtney Barnes, DVM)"
     title: "Alopecia X in Dogs"
     url: "https://vcahospitals.com/know-your-pet/alopecia-x-in-dogs"
     publisher: "VCA Animal Hospitals"
