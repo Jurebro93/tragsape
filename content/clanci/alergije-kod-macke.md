@@ -117,7 +117,7 @@ Drukčije nego kod psa. Veterinarka Christina Gentry u Merckovu priručniku opis
 
 | Obrazac | Kako izgleda | Mogući alergijski okidači |
 | --- | --- | --- |
-| Svrbež glave i vrata | češanje lica, ušiju i vrata, često do ranica [3][12] | buhe, hrana, okoliš [1][3][12] |
+| Svrbež glave i vrata | češanje lica, ušiju i vrata, često do ranica [1][12] | buhe, hrana, okoliš [1][3][12] |
 | Ćelave mrlje od lizanja | prorijeđena ili izlizana dlaka, često simetrično na trbuhu, unutarnjoj strani stražnjih nogu i bokovima [9] | buhe, hrana, okoliš [9] |
 | Milijarni dermatitis | sitne kraste koje se lakše napipaju nego vide, na leđima, korijenu repa, licu, vratu i trbuhu [6] | najčešće buhe, zatim hrana i okoliš [6] |
 | Eozinofilne promjene | ranica na gornjoj usni, ćelave izdignute crvene plohe na trbuhu i stražnjim nogama, čvrsti čvorići [7][8] | buhe, ubodi kukaca, hrana, okoliš [7] |
@@ -183,7 +183,7 @@ Kašalj kod mačke lako je zamijeniti s pokušajem povraćanja, pa iCatCare savj
 - Lice i područje oko očiju otekli su toliko da mačka ne može otvoriti oči [2].
 - Nakon pripravka protiv buha drhti, trza se ili ima napadaje [16].
 - Mačka tijekom eliminacijske dijete ne jede [1].
-- Ranica na usni ili koži pojavila se naglo i brzo se širi ili krvari: Moriello tada preporučuje biopsiju [7][8].
+- Ranica na usni pojavila se naglo i brzo razara tkivo ili krvari: Moriello tada preporučuje biopsiju [7], a VCA navodi da neke takve promjene krvare [8].
 
 Ako se to dogodi noću ili vikendom, u članku [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate) piše kako naći dežurnu službu.
 
