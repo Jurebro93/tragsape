@@ -78,7 +78,7 @@ Ovaj tekst ne zamjenjuje veterinara. Ima li tvoja mačka gingivitis ili stomatit
 
 ## Gingivitis, upala desni kod mlade mačke i stomatitis nisu isto
 
-Razlika je u tome koliki je dio usta upaljen i koliko upala traje. Gingivitis je na rubu desni, a stomatitis zahvaća i sluznicu, jezik, usne i nepce [1].
+Razlika je u tome koliki je dio usta upaljen i koliko upala traje. Stomatitis uz desni zahvaća i sluznicu, jezik, usne i nepce [1].
 
 | | Gingivitis | Upala desni kod mlade mačke | Kronični gingivostomatitis |
 | --- | --- | --- | --- |
@@ -89,7 +89,7 @@ Razlika je u tome koliki je dio usta upaljen i koliko upala traje. Gingivitis je
 
 Kod gingivitisa desni od koraljno-ružičaste postaju crvene ili ljubičaste, rub nabrekne i krvari na dodir [2]. Ako se ne liječi, prelazi u parodontitis, koji je trajan; kako nastaje, piše u članku [Bolesti zubi i desni kod pasa i mačaka](/vodic/bolesti-zubi-i-desni-kod-pasa-i-macaka).
 
-Kod mlade mačke upala se, kad je uzrok mijenjanje zubi, obično smiri za četiri do šest tjedana, piše iCatCare [4]. Merckov priručnik navodi da se vađenje svih zubi razmatra tek ako upala potraje nakon druge godine ili se proširi na stražnji dio usta [3].
+Kod mlade mačke upala se, kad je uzrok mijenjanje zubi, obično smiri za četiri do šest tjedana [4]. Vađenje svih zubi razmatra se tek ako upala potraje nakon druge godine ili se proširi na stražnji dio usta [3].
 
 ## Što uzrokuje stomatitis
 
@@ -98,7 +98,7 @@ Točan uzrok nije poznat. Veterinarska stomatologinja Brenda L. Mulherin u Merck
 Procjene učestalosti jako se razlikuju. Jennifer Rawlinson s Cornella navodi 3 do 5 % mačaka [5], a AVDC do 26 %, ovisno o promatranoj skupini [7].
 
 > [!CINJENICA] Jeste li znali?
-> U nekim istraživanjima i do 100 % mačaka sa stomatitisom bile su kronične nositeljice kalicivirusa [3]. Ipak, tim s Cornella 2023. u tkivu 20 oboljelih mačaka nije našao aktivni virus, pa pretpostavlja da virus pokreće imunološku reakciju, a ne uzrokuje promjene izravno [8].
+> U nekim istraživanjima do 100 % mačaka sa stomatitisom nosilo je kalicivirus [3]. Ipak, tim s Cornella 2023. u tkivu 20 oboljelih mačaka nije našao aktivni virus, pa pretpostavlja da virus pokreće imunološku reakciju, a ne izravno promjene [8].
 
 ## Po čemu prepoznaješ stomatitis
 
@@ -113,19 +113,19 @@ Najčešće po tome što mačka želi jesti, a ne može. Ako primijetiš nešto 
 - [ ] mršavi [3][5]
 - [ ] radije jede mekanu hranu [6]
 
-Zubi pritom mogu izgledati normalno ili biti puni kamenca, ovisno o stadiju [5]. Bolest napreduje polako i često se prepozna kasno [3].
+Zubi pritom mogu izgledati normalno ili biti puni kamenca [5], a bolest napreduje polako i često se prepozna kasno [3].
 
 ## Kako veterinar postavlja dijagnozu
 
 Pregledom usta, ali potpun pregled često traži sedaciju ili anesteziju, jer usta jako bole [3]. Rawlinson piše da se u oko 85 % slučajeva dijagnoza može postaviti već pogledom u usta, a za sigurnu dijagnozu ponekad treba biopsija [5].
 
-Merckov priručnik biopsiju savjetuje osobito kad je upala samo s jedne strane ili na jednom mjestu, da se isključi tumor; uz to se rade testovi na viruse i pretrage na druge bolesti, primjerice bubrega [3]. VCA navodi i pretrage krvi i urina te rendgen zubi [1].
+Merckov priručnik biopsiju savjetuje osobito kad je upala samo s jedne strane ili na jednom mjestu, da se isključi tumor; uz to se rade testovi na viruse, pretrage krvi i urina i rendgen zubi [1][3].
 
-AVDC piše da je u jednom istraživanju 93 % mačaka sa stomatitisom imalo i umjerenu do tešku bolest desni, a 66 % resorpciju zuba [7]. Zato se pregledavaju cijela usta, ne samo upaljena mjesta.
+AVDC piše da je u jednom istraživanju 93 % mačaka sa stomatitisom imalo i umjerenu do tešku bolest desni, a 66 % resorpciju zuba [7], pa se pregledavaju cijela usta.
 
 ## Zašto se stomatitis liječi vađenjem zubi
 
-Zato što je to liječenje koje većini mačaka donosi trajno poboljšanje [3][7]. AVDC preporučuje da se ovisno o tome gdje je upala izvade svi pretkutnjaci i kutnjaci ili svi zubi, a lijekovi se dodaju poslije, ako zatrebaju [7].
+Zato što većini mačaka donosi trajno poboljšanje [3][7]. AVDC preporučuje da se, ovisno o tome gdje je upala, izvade svi pretkutnjaci i kutnjaci ili svi zubi, a lijekovi dodaju poslije, ako zatrebaju [7].
 
 > [!BROJKE] Vađenje zubi kod stomatitisa u brojkama
 > - **28 %** mačaka u analizi iz 2015. potpuno se oporavilo, a još 39 % znatno poboljšalo [7]
@@ -133,18 +133,18 @@ Zato što je to liječenje koje većini mačaka donosi trajno poboljšanje [3][7
 > - **60 %** mačaka nakon vađenja ne treba daljnje lijekove, prema Cornellu [5]
 > - **6 tjedana**: ako bol traje dulje nakon vađenja svih zubi, stomatitis se smatra tvrdokornim [7]
 
-Brojke se razlikuju jer su istraživanja različita. AVDC piše da se do trećine mačaka i nakon zahvata smatra tvrdokornim slučajem, a i mačke kojima je bolje često poslije trebaju neke lijekove [7].
+Brojke se razlikuju jer su istraživanja različita. Prema AVDC-u do trećine mačaka i nakon zahvata ostaje s bolom, a i one kojima je bolje često trebaju neke lijekove [7].
 
 > [!SAVJET] Pitaj za rendgen nakon vađenja
 > Zaostali komadići korijena sprječavaju poboljšanje i moraju se izvaditi, pa se rendgenom nakon zahvata provjerava da ih nema [3]. Zbog upaljenog i krhkog tkiva AVDC predlaže da se razmisli o upućivanju veterinaru specijalistu za stomatologiju [7].
 
 ## Što s lijekovima
 
-Lijekovi ublažuju bol i upalu, ali sami ne liječe stomatitis. AVDC piše da za liječenje samo lijekovima nema podataka i ne podupire dugotrajno liječenje lijekovima kod mačke koja može na vađenje, a nije ga imala [7].
+Lijekovi ublažuju bol i upalu, ali sami ne liječe stomatitis. AVDC ne podupire dugotrajno liječenje lijekovima kod mačke koja može na vađenje, a nije ga imala [7].
 
-Kortikosteroidi brzo pomognu, ali ponavljanjem djeluju sve slabije; Merckov priručnik navodi da njihova dugotrajna primjena pogoršava izglede nakon vađenja i povezuje se s bolestima poput šećerne bolesti [3]. AVDC savjetuje i izbjegavanje dugotrajnih antibiotika zbog otpornosti bakterija [7].
+Kortikosteroidi brzo pomognu, ali ponavljanjem djeluju sve slabije; Merckov priručnik navodi da njihova dugotrajna primjena pogoršava izglede nakon vađenja i povezuje se sa šećernom bolešću [3]. Za antibiotike Cornell piše da je malo dokaza da sami liječe upalu desni, a AVDC savjetuje da se dugotrajno ne daju zbog otpornosti bakterija [6][7].
 
-Za tvrdokorni stomatitis nakon vađenja svih zubi AVDC navodi da su se u istraživanjima djelotvornima pokazali ciklosporin i mačji interferon omega, a kod većine mačaka i liječenje matičnim stanicama, koje nije djelovalo prije vađenja [7]. Koji lijek i u kojoj količini, odlučuje veterinar.
+Za stomatitis koji ne prolazi ni nakon vađenja svih zubi AVDC navodi da su se djelotvornima pokazali ciklosporin, mačji interferon omega i liječenje matičnim stanicama [7]. Koji lijek i u kojoj količini, odlučuje veterinar.
 
 > [!VAZNO] Bolna usta ne četkaj
 > Cornell mački sa stomatitisom ne preporučuje četkanje zubi jer jako boli [5]. Kod teškog gingivitisa prije četkanja pitaj veterinara, a pastu i proizvode za ljude ne koristi [6].
@@ -157,7 +157,7 @@ Prema Cornellu oporavak nakon vađenja svih zubi traje pet do deset dana; usta v
 
 ## Koliko stoji vađenje zubi kod mačke u Hrvatskoj
 
-Jedinstvene cijene nema. U tablici su stavke za mačku iz tri cjenika koje smo otvorili 29. studenoga 2026.; ustanove navodimo samo kao izvore cjenika.
+U tablici su stavke za mačku iz tri cjenika otvorena 29. studenoga 2026.; ustanove navodimo samo kao izvore cjenika.
 
 | Ustanova (datum cjenika) | Svi zubi | Pretkutnjaci i kutnjaci | Očnjak | Rendgen zubi |
 | --- | --- | --- | --- | --- |
@@ -165,7 +165,7 @@ Jedinstvene cijene nema. U tablici su stavke za mačku iz tri cjenika koje smo o
 | Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [9] | 240,00 € | 170,00 € | 90,00 € | 20,00 € i 30,00 € |
 | VS Rijeka (bez datuma) [11] | 500,00 € | 90,00 € | 100,00 € | 50,00 € po snimku |
 
-To su samo stavke zahvata. Inhalacijska anestezija u istim cjenicima stoji 20 € u Osijeku, 40 € do 30 minuta ili 60 € za sat kod mačke do 15 kg na Fakultetu i 100 € po satu u Rijeci [9][10][11]. Iz naziva se ne vidi je li stavka za pretkutnjake i kutnjake po zubu ili za sve, pa zatraži ukupnu procjenu; kako se slaže račun, piše u članku [Cjenik veterinarskih usluga u Hrvatskoj](/vodic/cjenik-veterinarskih-usluga-u-hrvatskoj-pregled-po-zahvatima).
+To su samo stavke zahvata. Inhalacijska anestezija u istim cjenicima stoji 20 € u Osijeku, 40 € do 30 minuta ili 60 € za sat na Fakultetu (mačka do 15 kg) i 100 € po satu u Rijeci [9][10][11]. Iz naziva se ne vidi je li stavka za pretkutnjake i kutnjake po zubu ili za sve, pa zatraži ukupnu procjenu; ostale cijene su u članku [Cjenik veterinarskih usluga u Hrvatskoj](/vodic/cjenik-veterinarskih-usluga-u-hrvatskoj-pregled-po-zahvatima).
 
 ## Kada odmah veterinaru
 
@@ -173,7 +173,6 @@ To su samo stavke zahvata. Inhalacijska anestezija u istim cjenicima stoji 20 �
 - Slini krv ili brzo mršavi [5].
 - Glasa se ili trzne kad otvara usta, zijeva ili jede [3].
 - Upala, oteklina ili izraslina samo s jedne strane usta: tada se biopsijom isključuje tumor [3].
-- Nakon vađenja zubi ne jede ili joj je gore umjesto bolje.
 
 Ako se to dogodi noću ili vikendom, u članku [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate) piše kako unaprijed naći dežurnu službu.
 
@@ -181,7 +180,7 @@ Ako se to dogodi noću ili vikendom, u članku [Hitna veterinarska pomoć noću 
 
 ### Je li stomatitis kod mačke zarazan?
 
-Stomatitis se povezuje s virusima, osobito kalicivirusom, i češći je u kućanstvima s više mačaka [3][7]. Treba li testirati i ostale mačke, pitaj veterinara.
+Povezuje se s virusima, osobito kalicivirusom, i češći je u kućanstvima s više mačaka [3][7]. Treba li testirati ostale mačke, pitaj veterinara.
 
 ### Može li se stomatitis izliječiti bez vađenja zubi?
 
@@ -189,7 +188,7 @@ AVDC piše da za liječenje samo lijekovima nema podataka i da je vađenje zubi 
 
 ### Hoće li mačka moći jesti bez zubi?
 
-Većina može: Merckov priručnik piše da poslije jedu vlažnu, a s vremenom i krutu hranu [2]. iCatCare navodi da se mačke i bez svih zubi vrlo dobro prilagode [4].
+Većina može: poslije jedu vlažnu, a s vremenom i krutu hranu, i vrlo se dobro prilagode [2][4].
 
 ### Je li upala desni kod mlade mačke opasna?
 
@@ -199,12 +198,8 @@ Većina može: Merckov priručnik piše da poslije jedu vlažnu, a s vremenom i 
 
 Prema Cornellu pet do deset dana [5]. Ako bol traje dulje od šest tjedana, AVDC to naziva tvrdokornim stomatitisom koji traži daljnje liječenje [7].
 
-### Pomažu li antibiotici?
-
-Cornell piše da je malo ili nimalo dokaza da sami antibiotici liječe gingivitis [6]. AVDC savjetuje izbjegavanje dugotrajnih antibiotika kod stomatitisa [7].
-
 ## Sljedeći korak
 
-Ako mačka jede oklijevajući, slini ili joj zaudara iz usta, naruči pregled usta i pitaj za plan liječenja s rendgenom i procjenom ukupnog iznosa. Koliko tvoja mačka ima u ljudskim godinama, provjeri u [kalkulatoru mačjih godina](/alati/macje-godine).
+Ako mačka jede oklijevajući, slini ili joj zaudara iz usta, naruči pregled usta i pitaj za plan s rendgenom i procjenom ukupnog iznosa. Koliko tvoja mačka ima u ljudskim godinama, provjeri u [kalkulatoru mačjih godina](/alati/macje-godine).
 
 S pitanjima o ustima svoje mačke obrati se najbližoj veterinarskoj ambulanti.
