@@ -18,7 +18,7 @@ sources:
     url: "https://www.msdvetmanual.com/generalized-conditions/lyme-borreliosis/lyme-borreliosis-in-animals"
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Prenose Ixodes ricinus i I. hexagonus; prijenos nakon ≥16–24 h, sustavna zaraza i do 4 tjedna; većina pasa bez znakova; nefropatija u 2 % seropozitivnih; <5 % pasa sa sumnjom stvarno je ima; protutijela 3–5 tjedana; pozitivan zdrav pas: rizik nepotrebnog liječenja; antibiotik ne ukloni zarazu kod svih; cjepiva kontroverzna; zaštita od krpelja metoda izbora; psi nisu izvor za ljude; mačke rijetko; permetrin otrovan mačkama"
+  - claim: "Prenosi Ixodes; prijenos nakon ≥16–24 h, širenje i do 4 tjedna; većina pasa bez znakova; nefropatija u 2 % seropozitivnih; <5 % pasa sa sumnjom stvarno je ima; protutijela 3–5 tjedana; zdrav pozitivan pas: rizik nepotrebnog liječenja; antibiotik ne ukloni zarazu kod svih; cjepiva kontroverzna; zaštita od krpelja metoda izbora; psi nisu izvor za ljude; mačke rijetko; permetrin otrovan mačkama"
     title: "ESCCAP Guideline 05: Control of Vector-Borne Diseases in Dogs and Cats, 5. izdanje (prosinac 2024.)"
     url: "https://www.esccap.org/uploads/docs/32ir16g1_0775_ESCCAP_Guideline_GL5_20241203_1p.pdf"
     publisher: "European Scientific Counsel Companion Animal Parasites (ESCCAP)"
