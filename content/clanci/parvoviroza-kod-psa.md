@@ -78,7 +78,7 @@ Znakovi se obično javljaju pet do sedam dana nakon zaraze, a raspon je od dva d
 | bez poboljšanja do 3. ili 4. dana | lošija prognoza | VCA [3] |
 | oko 10 do 14 dana nakon oporavka | pas još izlučuje virus | MSD, VCA [1][3] |
 
-Neki psi imaju i jake bolove u trbuhu, što veterinar mora posebno provjeriti [1]. Proljev bez krvi ne isključuje parvovirozu [1].
+Neki psi imaju i bolove u trbuhu, što veterinar mora posebno provjeriti [1]. Proljev bez krvi ne isključuje parvovirozu [1].
 
 ## Zašto se ne čeka do sutra?
 

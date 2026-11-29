@@ -8,32 +8,32 @@ seo_title: "Kašalj kod psa: zarazni kašalj i drugi uzroci"
 seo_description: "Zarazni kašalj kod psa: uzročnici, koliko traje, je li pas zarazan i cjepivo. Drugi uzroci kašlja (srce, dušnik, bronhitis) i kada odmah veterinaru."
 needs_vet_review: true
 sources:
-  - claim: "Uzročnici: B. bronchiseptica, CPiV, CAV-2, influenca pasa, rjeđe štenećak; brzo se širi među psima u zatvorenom; kašalj 5–10 dana nakon izlaganja, kao guskino gakanje, može slijediti nagon na povraćanje; lako se izazove pritiskom na dušnik; najjači prvih 5 dana, traje 10–20 dana; bronhopneumonija kod štenadi; vrućica, gnojni iscjedak, klonulost, bez apetita i vlažan kašalj upućuju na upalu pluća; odvojiti od drugih pasa (Caroline C. Tonozzi, DVM, DACVECC; ažurirano rujan 2024.)"
+  - claim: "Uzročnici: B. bronchiseptica, CPiV, CAV-2, influenca pasa, rjeđe štenećak; kašalj 5–10 dana nakon izlaganja, kao guskino gakanje, uz nagon na povraćanje; izaziva ga pritisak na dušnik; najjači prvih 5 dana, traje 10–20 dana; upala pluća kod štenadi (vrućica, gnojan iscjedak, klonulost, vlažan kašalj); antibiotici obično ne trebaju; odvojiti od drugih pasa (C. C. Tonozzi, DVM; rujan 2024.)"
     title: "Kennel Cough (Professional Version)"
     url: "https://www.msdvetmanual.com/respiratory-system/respiratory-diseases-of-small-animals/kennel-cough"
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Zarazni kašalj: grub, suh kašalj, temperatura obično normalna; brzo se širi gdje su psi blizu, npr. u pansionima i veterinarskim bolnicama; kod štenadi može prijeći u smrtonosnu upalu pluća; kronični bronhitis: kašalj najmanje 2 mjeseca bez druge bolesti dišnog sustava, najčešće sredovječni i stariji, mali psi; napadaji kašlja nakon odmora, promjene okoline i na početku kretanja (Ned F. Kuehn, DVM, MS, DACVIM; ažurirano rujan 2024.)"
+  - claim: "Zarazni kašalj: grub, suh kašalj, temperatura obično normalna, apetit malo slabiji; kod štenadi može prijeći u smrtonosnu upalu pluća; kronični bronhitis: kašalj najmanje 2 mjeseca, najčešće sredovječni i stariji mali psi, napadaji nakon odmora i na početku kretanja (Ned F. Kuehn, DVM, DACVIM; ažurirano rujan 2024.)"
     title: "Tracheobronchitis (Bronchitis) in Dogs"
     url: "https://www.msdvetmanual.com/dog-owners/lung-and-airway-disorders-of-dogs/tracheobronchitis-bronchitis-in-dogs"
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Respiratorna bolest pasa (CIRDC) zarazna je i prije pojave znakova; znakovi: kašalj, kihanje, iscjedak iz nosa i očiju, ubrzano ili otežano disanje, klonulost, slabiji apetit, vrućica; većina prođe za 7–10 dana; veterinaru ako nije bolje za 2 tjedna ili uz otežano disanje, slabost ili vrućicu; nazvati ambulantu prije dolaska; kod izbijanja izbjegavati vrtiće za pse, pansione, parkove za pse i zajedničke zdjelice; šetnja na povodcu u redu; nema dokaza o prijenosu na ljude"
+  - claim: "Psi su zarazni prije pojave znakova; znakovi: kašalj, kihanje, iscjedak, otežano disanje, klonulost, slabiji apetit, vrućica; većina prođe za 7–10 dana; veterinaru ako nije bolje za 2 tjedna ili uz otežano disanje, slabost, vrućicu; nazvati prije dolaska; izbjegavati vrtiće, pansione, parkove za pse i zajedničke zdjelice; šetnja na povodcu u redu; nema dokaza o prijenosu na ljude"
     title: "Everything you need to know about canine respiratory illness"
     url: "https://vcahospitals.com/resources/conditions-dog/everything-you-need-to-know-about-canine-respiratory-illness"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-29
-  - claim: "Zarazni kašalj (CIRD) skup je bolesti, najčešće virusnih; širi se kapljicama kašlja i kihanja, dodirom pasa i predmetima (kvake, zdjelice za hranu i vodu); inkubacija 2–10 dana; većina se oporavi za dva tjedna; upala pluća: otežano disanje, vlažan kašalj, visoka vrućica, iscjedak iz nosa; cjepivo ne sprječava infekciju, ali ublažava bolest; cjepivo protiv B. bronchiseptica za pse u pansionu, kod šišanja i u parkovima za pse"
+  - claim: "Zarazni kašalj (CIRD), najčešće virusni; širi se kapljicama, dodirom pasa i predmetima (kvake, zdjelice); pansioni, skloništa, natjecanja, parkovi; inkubacija 2–10 dana; oporavak za dva tjedna; upala pluća: otežano disanje, vlažan kašalj, visoka vrućica; cjepivo ne sprječava infekciju, ali ublažava bolest; protiv Bordetelle za pse u pansionu, kod šišanja, u parkovima"
     title: "The risks of kennel cough"
     url: "https://www.vet.cornell.edu/departments/riney-canine-health-center/canine-health-information/risks-kennel-cough"
     publisher: "Cornell University College of Veterinary Medicine, Riney Canine Health Center"
     accessed_on: 2026-11-29
-  - claim: "Najčešće korištena dodatna (non-core) cjepiva za pse su protiv B. bronchiseptica i CPiV; cjepiva protiv uzročnika bolesti dišnog sustava ne mogu spriječiti infekciju, ali mogu ublažiti bolest; postoje oblici u injekciji, u nos i na usta; kod malog postotka pasa nakon cjepiva u nos ili na usta prolazni kašalj, kihanje, iscjedak; dodatna cjepiva uglavnom godišnje (Squires, Crawford, Marcondes, Whitley)"
+  - claim: "Najčešća dodatna cjepiva za pse su protiv B. bronchiseptica i CPiV; ne mogu spriječiti infekciju, ali mogu ublažiti bolest; injekcijom, u nos ili na usta; kod malog postotka pasa nakon cjepiva u nos ili na usta prolazni kašalj, kihanje, iscjedak; dodatna cjepiva uglavnom godišnje (WSAVA; Squires, Crawford, Marcondes, Whitley)"
     title: "2024 guidelines for the vaccination of dogs and cats (WSAVA Vaccination Guidelines Group; Journal of Small Animal Practice, 2024.)"
     url: "https://wsava.org/wp-content/uploads/2024/04/WSAVA-Vaccination-guidelines-2024.pdf"
     publisher: "World Small Animal Veterinary Association (WSAVA)"
     accessed_on: 2026-11-29
-  - claim: "Uzroci kašlja: upala donjih dišnih putova (bronhitis), infekcije (Bordetella, štenećak, gljivice), paraziti (osobito srčani crv), alergije, udahnuto strano tijelo (trava), nadražujuće tekućine i plinovi, tumori u prsima, bolest srca, kolaps dušnika; pretrage: rendgen prsa, krvne pretrage i test na srčanog crva, ispiranje dišnih putova, endoskopija, ultrazvuk srca; veterinaru ako kašalj traje više od nekoliko dana, jak je, vraća se ili je vlažan, pas je bolestan ili mršavi; otežano disanje ili plavkast ili siv jezik i desni su hitnoća (Malcolm Weir, DVM; ažurirano 30. 10. 2026.)"
+  - claim: "Uzroci kašlja: bronhitis, infekcije, paraziti (osobito srčani crv), alergije, udahnuta trava, nadražujući plinovi, tumori u prsima, bolest srca, kolaps dušnika; pretrage: rendgen, krv i test na srčanog crva, ispiranje dišnih putova, endoskopija, ultrazvuk srca; otežano disanje ili plavkast ili siv jezik i desni su hitnoća; lijek dati do kraja (Malcolm Weir, DVM; 30. 10. 2026.)"
     title: "Coughing in Dogs"
     url: "https://vcahospitals.com/know-your-pet/coughing-in-dogs"
     publisher: "VCA Animal Hospitals"

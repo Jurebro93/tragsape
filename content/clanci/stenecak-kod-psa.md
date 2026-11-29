@@ -23,7 +23,7 @@ sources:
     url: "https://vcahospitals.com/know-your-pet/distemper-in-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-29
-  - claim: "Virus štenećaka ne prenosi se na ljude; obolijevaju i divlje životinje, među njima lisice, vukovi, kune i tvorovi; širi se udisanjem i izravnim dodirom"
+  - claim: "Virus štenećaka ne prenosi se na ljude; obolijevaju i divlje životinje, među njima lisice, vukovi, vizoni i tvorovi; širi se udisanjem i izravnim dodirom"
     title: "Canine Distemper"
     url: "https://cwhl.vet.cornell.edu/resource/canine-distemper"
     publisher: "Cornell Wildlife Health Lab, Cornell University"
@@ -53,7 +53,7 @@ Ovaj tekst ne zamjenjuje veterinara. Je li riječ o štenećaku i kako ga liječ
 
 ## Što je štenećak?
 
-Štenećak (eng. distemper) uzrokuje virus srodan virusu ospica kod ljudi [1]. Osim pasa obolijevaju i druge zvijeri: lisice, vukovi, tvorovi, kune, rakuni [2][4].
+Štenećak (eng. distemper) uzrokuje virus srodan virusu ospica kod ljudi [1]. Osim pasa obolijevaju i druge zvijeri: lisice, vukovi, tvorovi, vizoni i rakuni [2][4].
 
 Prema Cornellovu laboratoriju za zdravlje divljih životinja, virus štenećaka ne prenosi se na ljude [4]. VCA-ovi veterinari pišu da je bolest zbog cijepljenja danas mnogo rjeđa nego 1970-ih, ali se održava ondje gdje je malo cijepljenih pasa, među psima lutalicama i u divljini [3].
 
@@ -68,7 +68,7 @@ Za razliku od parvoviroze, virus štenećaka izvan tijela je nestabilan i uništ
 
 ## Kako štenećak teče?
 
-Tijek je spor i dolazi u valovima, što ga čini podmuklim. Ovo je okvir iz MSD-ova veterinarskog priručnika, ne predviđanje za tvog psa [1]:
+Bolest često ide u valovima: vrućica se javi, povuče i vrati [1]. Ovo je okvir iz MSD-ova veterinarskog priručnika, ne predviđanje za tvog psa [1]:
 
 | Faza | Što se može vidjeti | Izvor |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ Tijek je spor i dolazi u valovima, što ga čini podmuklim. Ovo je okvir iz MSD-
 | nekoliko dana kasnije | vrućica se vraća, vodenast iscjedak iz nosa, gnojan iz očiju, klonulost, odbijanje hrane | MSD [1] |
 | zatim | proljev, kašalj, upala pluća, često s bakterijskom infekcijom | MSD [1] |
 | uz to, nakon toga ili tjednima i mjesecima kasnije | trzanje mišića, napadaji, kruženje, nakrivljena glava, slabost ili oduzetost nogu | MSD, VCA [1][3] |
-| kod preživjelih | zadebljani jastučići šapa i njuška, oštećena caklina zuba koji još nisu izbili | MSD [1] |
+| kod preživjelih | zadebljani jastučići šapa i njuška, oštećena caklina zuba koji tada još nisu potpuno izbili | MSD [1] |
 
 Opća faza bolesti može trajati i samo deset dana [1]. Živčani znakovi mogu se javiti i bez prethodne vidljive bolesti [1].
 
@@ -133,7 +133,7 @@ Ne čekaj ako štene, necijepljen pas ili pas nepoznate povijesti cijepljenja im
 - trzanje mišića, napadaje, teturanje ili nakrivljenu glavu
 - slabost ili oduzetost nogu
 
-Napadaj, otežano disanje i oduzetost razlozi su za hitnu ambulantu, i noću [3]. Ako je noć ili vikend, pogledaj [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate). Ambulantu nazovi prije dolaska, da zarazni pas ne čeka među drugima [2].
+Ako je noć ili vikend, pogledaj [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate). Ambulantu nazovi prije dolaska, da zarazni pas ne čeka među drugima [2].
 
 ## Česta pitanja
 
@@ -147,7 +147,7 @@ Lijeka koji uništava virus nema; liječi se potporno, dok se tijelo bori protiv
 
 ### Može li odrasli pas dobiti štenećak?
 
-Može, ako nije cijepljen ili mu se ne zna povijest cijepljenja [1]. Ime dolazi od toga što su najugroženija štenad, ali bolest ne bira dob.
+Može, ako nije cijepljen ili mu se ne zna povijest cijepljenja [1].
 
 ### Koliko dugo virus ostaje u kući?
 
