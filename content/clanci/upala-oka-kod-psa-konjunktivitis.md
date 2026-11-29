@@ -8,7 +8,7 @@ seo_title: "Upala oka kod psa (konjunktivitis): znakovi i kada hitno"
 seo_description: "Znakovi konjunktivitisa kod psa, uzroci na jednom ili oba oka, zašto je bolno oko hitnoća, što veterinar pregledava i koliko stoji pregled oka."
 needs_vet_review: true
 sources:
-  - claim: "Znakovi: crvenilo, oteklina, iscjedak, blaga nelagoda; oba oka najčešće virusi ili bakterije, česti nadražaji i alergeni; jedno oko strano tijelo, upala suzne vrećice ili suho oko; uzrok se ne vidi samo po izgledu; Schirmerov test, struganje, biopsija; sam antibiotik često nije dovoljan; krvarenje bez ozljede traži obradu; neliječeno može dovesti do sljepoće (Kirk N. Gelatt, VMD, DACVO; rujan 2024.)"
+  - claim: "Znakovi: crvenilo, oteklina, iscjedak, blaga nelagoda; oba oka najčešće virusi ili bakterije, česti nadražaji i alergeni; jedno oko strano tijelo, upala suzne vrećice ili suho oko; uzrok se ne vidi po izgledu; Schirmerov test, struganje, biopsija; sam antibiotik često nije dovoljan; krvarenje bez ozljede traži obradu; neliječeno može dovesti do sljepoće (Kirk N. Gelatt, VMD, DACVO; rujan 2024.)"
     title: "Disorders of the Conjunctiva in Dogs"
     url: "https://www.merckvetmanual.com/dog-owners/eye-disorders-of-dogs/disorders-of-the-conjunctiva-in-dogs"
     publisher: "Merck Veterinary Manual"
@@ -85,7 +85,7 @@ Ovaj tekst ne zamjenjuje veterinara. Što je tvom psu u oku i kako ga liječiti 
 
 Zdrava sluznica vjeđe kod psa blijedoružičasta je i jedva se vidi, a kod konjunktivitisa postaje crvena i natečena [2]. VCA uz to navodi mutan, žut ili zelenkast iscjedak, žmirenje ili pretjerano treptanje te crvenilo i oteklinu oko očiju [2].
 
-Upala je često na oba oka, ali može biti i na jednom [2]. Ponekad uz nju idu iscjedak iz nosa, kihanje ili kašalj [2], što upućuje na bolest koja nije samo u oku.
+Upala je često na oba oka, ali može biti i na jednom, a ponekad uz nju idu iscjedak iz nosa, kihanje ili kašalj [2].
 
 ## Je li zahvaćeno jedno oko ili oba?
 
@@ -101,7 +101,7 @@ To je jedan od prvih tragova za uzrok. Veterinarski oftalmolog Kirk N. Gelatt u 
 | Ozljeda i nadražaj | strano tijelo, dim, onečišćen zrak [2] | Češće na jednom oku [1] |
 | Druga bolest oka | čir rožnice, upala unutrašnjosti oka (uveitis), glaukom [2] | Liječi se drugačije, često s više lijekova [2] |
 
-Ako se pokaže da je uzrok alergija, o dugoročnom planu piše članak [Svrbež i kronične upale kože kod psa](/vodic/svrbez-i-kronicne-upale-koze-kod-psa). Virus štenećaka sprječava se cijepljenjem, o čemu piše [Cijepljenje psa: cijena i što je obvezno](/vodic/cijepljenje-psa-cijena-i-sto-je-obvezno).
+O alergiji piše [Svrbež i kronične upale kože kod psa](/vodic/svrbez-i-kronicne-upale-koze-kod-psa), a o cijepljenju protiv štenećaka [Cijepljenje psa: cijena i što je obvezno](/vodic/cijepljenje-psa-cijena-i-sto-je-obvezno).
 
 > [!CINJENICA] Znaš li?
 > Pas ima i treću vjeđu, koja je također prekrivena sluznicom, pa i ona kod konjunktivitisa može biti crvena i natečena [2]. Ravnolični psi poput mopsa i buldoga zbog građe glave skloniji su čiru rožnice [3].
@@ -110,9 +110,7 @@ Ako se pokaže da je uzrok alergija, o dugoročnom planu piše članak [Svrbež 
 
 Zato što iza crvenila i žmirenja može biti čir rožnice ili glaukom, a oba mogu trajno oštetiti vid. VCA piše da je čir rožnice vrlo bolan, pa pas trlja oko šapom ili o tepih i drži vjeđe čvrsto zatvorene, a čir koji napreduje može dovesti do sljepoće [3]. Ako oštećenje dođe do najdubljeg sloja rožnice i on pukne, oko može kolabirati i šteta je nepopravljiva [3].
 
-Kod glaukoma Merck uz crvenilo navodi mutnu rožnicu, tvrdo oko i proširenu zjenicu koja slabo reagira, a nagli porast tlaka donosi jaku bol i gubitak vida [4]. Pas s takvim znakovima treba veterinaru odmah, jer tlak u oku treba sniziti što prije [4].
-
-PDSA, britanska veterinarska dobrotvorna organizacija, savjetuje da se zbog pojačanog treptanja ili bolnog oka javiš veterinaru što prije, jer se neliječen problem može znatno pogoršati [6].
+Kod glaukoma Merck uz crvenilo navodi mutnu rožnicu, tvrdo oko i proširenu zjenicu koja slabo reagira, a nagli porast tlaka donosi jaku bol i gubitak vida [4]. Pas s takvim znakovima treba veterinaru odmah, jer tlak u oku treba sniziti što prije [4]. Britanska veterinarska dobrotvorna organizacija PDSA upozorava da se neliječeno bolno oko može znatno pogoršati [6].
 
 > [!VAZNO] Ne čekaj s bolnim okom
 > Ako pas žmiri, drži oko zatvoreno, trlja ga ili mu je rožnica mutna, ne čekaj nekoliko dana da vidiš hoće li proći. Isti dan nazovi najbližu veterinarsku ambulantu, a noću ili vikendom dežurnu službu [3][6].
@@ -129,15 +127,15 @@ Prvo utvrđuje je li konjunktivitis glavni problem ili posljedica druge bolesti 
 
 ## Kako se konjunktivitis liječi?
 
-Liječenje ovisi o uzroku i može uključivati kapi ili mast za oči i lijekove na usta, a lijek bira veterinar [2]. Merck navodi da sam antibiotik često nije dovoljan ako postoje drugi uzroci, pa veterinar traži strano tijelo, nadražujuće tvari, parazite i probleme s vjeđama [1].
+Lijek bira veterinar prema uzroku, a to mogu biti kapi ili mast za oči i lijekovi na usta [2]. Sam antibiotik često nije dovoljan, pa veterinar traži i strano tijelo, nadražujuće tvari, parazite i probleme s vjeđama [1].
 
 Suho oko obično traži lijekove koji potiču stvaranje suza i umjetne suze, često doživotno [2][5]. Uvrnute vjeđe i trepavice koje rastu prema oku rješavaju se operacijom, a VCA piše da je nakon nje izgled izvrstan [2].
 
-Kod čira rožnice pas nosi zaštitni ovratnik da ne trlja oko, a bojenje fluoresceinom ponavlja se na kontrolama svakih jedan do sedam dana [3]. Liječenje se ne prekida bez dogovora s veterinarom [3]. VCA piše da većina konjunktivitisa ima vrlo dobar ishod, dok je kod teških, dugotrajnih ili ponavljajućih slučajeva izgled neizvjesniji [2].
+Kod čira rožnice pas nosi zaštitni ovratnik da ne trlja oko, a bojenje fluoresceinom ponavlja se na kontrolama svakih jedan do sedam dana [3]. Liječenje se ne prekida bez dogovora s veterinarom [3]. Većina konjunktivitisa, prema VCA-u, ima vrlo dobar ishod [2].
 
 ## Smiješ li psu staviti kapi za oči za ljude?
 
-Ne bez veterinara. VCA upozorava da lijek koji je pomogao prošli put sada možda neće pomoći ili može naštetiti, zato svaki novi problem s okom treba pregledati [2]. Kortikosteroidi stavljeni u oko prerano mogu usporiti cijeljenje čira rožnice i izazvati ozbiljne komplikacije, pa veterinar prije njih ponovno boji rožnicu [3].
+Ne bez veterinara. VCA upozorava da lijek koji je pomogao prošli put sada možda neće pomoći ili može naštetiti [2]. Kortikosteroidi stavljeni u oko prerano mogu usporiti cijeljenje čira rožnice i izazvati ozbiljne komplikacije, pa veterinar prije njih ponovno boji rožnicu [3].
 
 Kapi protiv crvenila očiju i kapi za nos za ljude često sadrže imidazoline, poput tetrahidrozolina i oksimetazolina [7]. Ako ih pas proguta, mogu izazvati povraćanje, usporen rad srca, poremećaj srčanog ritma, slabost i kolaps, obično unutar pola sata do četiri sata [7]. Takve kapi drži izvan psećeg dosega.
 
@@ -145,11 +143,11 @@ Kapi protiv crvenila očiju i kapi za nos za ljude često sadrže imidazoline, p
 
 Pojačano suzenje također ima uzroke koje treba isključiti prije kozmetike: začepljen suzni kanal, otvori suznog kanala koji se kod mladih pasa nisu razvili te vjeđe i trepavice koje nadražuju oko [2][5]. Začepljena suzna vrećica može dati suzenje i konjunktivitis koji ne prolazi na liječenje, a veterinar tada obično ispire kanal [5].
 
-Prije sredstava za uklanjanje mrlja oko očiju neka veterinar pogleda oko. Ako mrlje nastaju zbog trepavice ili vjeđe, brisanje neće riješiti uzrok.
+Zato prije sredstava za uklanjanje mrlja neka veterinar pogleda oko.
 
 ## Koliko stoji pregled oka?
 
-Stavke se razlikuju po nazivu i opsegu, pa ih uspoređuj s oprezom. Iznosi su iz pet cjenika otvorenih 29. studenoga 2026.; ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
+Iznosi su iz pet cjenika otvorenih 29. studenoga 2026.; stavke se razlikuju po opsegu, a ustanove navodimo samo kao izvore cjenika.
 
 | Ustanova (datum cjenika) | Opći pregled | Pregled oka | Fluorescein | Očni tlak | Ostalo |
 | --- | --- | --- | --- | --- | --- |
@@ -174,7 +172,7 @@ Lijekovi, kontrole i eventualna sedacija plaćaju se posebno. Ostale stavke uspo
 - Uz bolno oko pas ne jede, bezvoljan je ili cvili [6].
 - Bjeloočnica je prokrvarila bez ozljede: Merck tada preporučuje potpunu obradu da se nađe uzrok krvarenja [1].
 
-Ako je to noću ili vikendom, u članku [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate) piše kako naći dežurnu službu i koliko se doplaćuje.
+Noću i vikendom pomaže članak [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
 
 ## Česta pitanja
 
@@ -194,16 +192,12 @@ Fluorescein pokazuje oštećenja rožnice: boja prianja uz čir i na njemu pozel
 
 Ovisi o uzroku. Površinski čir rožnice obično zacijeli za tri do pet dana, dok suho oko i imunološke bolesti oka često traže doživotno liječenje [2][3].
 
-### Koji su psi skloniji bolestima oka?
-
-VCA navodi ravnolične pse poput mopsa i buldoga kao sklonije čiru rožnice, njemačke ovčare plazmacitnom konjunktivitisu, a boksere i zlatne retrivere sporom cijeljenju površinskih čireva [2][3].
-
 ### Koliko stoji pregled oka kod veterinara?
 
 U četiri cjenika oftalmološki pregled stoji od 29 € do 75 €, a opći pregled u pet cjenika od 18,75 € do 40 € [10][11][12]. Mjerenje tlaka, bojenje i lijekovi obično se plaćaju posebno.
 
 ## Sljedeći korak
 
-Ako je oko crveno, ali pas ne žmiri i ponaša se normalno, svejedno dogovori pregled i pitaj hoće li se mjeriti suze i tlak te bojiti rožnica. Ako imaš i mačku, o njezinim očima piše [Suzenje i upala oka kod mačke](/vodic/suzenje-i-upala-oka-kod-macke), a ostali tekstovi o zdravlju su u [Vodiču o zdravlju](/vodic/tema/zdravlje).
+I kad pas ne žmiri, crveno oko pokaži veterinaru i pitaj hoće li se mjeriti suze i tlak te bojiti rožnica. O mačjim očima piše [Suzenje i upala oka kod mačke](/vodic/suzenje-i-upala-oka-kod-macke), a ostali tekstovi o zdravlju su u [Vodiču o zdravlju](/vodic/tema/zdravlje).
 
 Sa svakim bolnim, mutnim ili ozlijeđenim okom obrati se najbližoj veterinarskoj ambulanti.

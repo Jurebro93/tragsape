@@ -18,7 +18,7 @@ sources:
     url: "https://www.merckvetmanual.com/cat-owners/eye-disorders-of-cats/disorders-of-the-conjunctiva-in-cats"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Suzenje iz jednog ili oba oka, iscjedak, crvenilo, žmirenje, osjetljivost na svjetlo, teška oteklina može prekriti oko; pregledati odmah; uzroci: virusi, klamidija, mikoplazma, uvrnuta vjeđa (perzijske, himalajske), suho oko, glaukom, uveitis; infekcije prođu za 5-14 dana; prerani prekid vraća infekciju; prije korišten lijek može naštetiti; nositeljstvo, stres (Barnes, Hunter, Ward, DVM; 10. 5. 2023.)"
+  - claim: "Suzenje iz jednog ili oba oka, iscjedak, crvenilo, žmirenje, osjetljivost na svjetlo, teška oteklina može prekriti oko; pregledati odmah; uzroci: virusi, klamidija, mikoplazma, uvrnuta vjeđa (perzijske, himalajske), suho oko, glaukom, uveitis; infekcije prođu za 5-14 dana; prerani prekid vraća infekciju; prijašnji lijek može naštetiti; nositeljstvo, stres (Barnes, Hunter, Ward, DVM; 10. 5. 2023.)"
     title: "Conjunctivitis in Cats"
     url: "https://vcahospitals.com/know-your-pet/conjunctivitis-in-cats"
     publisher: "VCA Animal Hospitals"

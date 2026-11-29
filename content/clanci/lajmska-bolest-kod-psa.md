@@ -13,22 +13,22 @@ sources:
     url: "https://www.msdvetmanual.com/dog-owners/disorders-affecting-multiple-body-systems-of-dogs/lyme-disease-lyme-borreliosis-in-dogs"
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Većina seropozitivnih pasa nema znakova; bolest 2–5 tjedana nakon prijenosa; šepanje koje se mijenja, vrućica, bez apetita, klonulost, limfni čvorovi; nefropatija s gubitkom bjelančevina, edemi; test protutijela (C6) znači izloženost, ne nužno bolest; omjer bjelančevina i kreatinina u mokraći; misliti na druge krpeljne zaraze; prijenos nakon najmanje 24 h; pregled dlake manje pouzdan od repelenata (M. A. Labato, DVM; rujan 2026.)"
+  - claim: "Većina seropozitivnih pasa nema znakova; bolest 2–5 tjedana nakon prijenosa; šepanje koje se mijenja, vrućica, bez apetita, klonulost, limfni čvorovi; nefropatija s gubitkom bjelančevina i edemima; test protutijela znači izloženost; pretraga mokraće na bjelančevine; druge krpeljne zaraze; prijenos nakon ≥24 h; ogrlice, sprejevi, ampule; pregled dlake manje pouzdan (M. A. Labato, DVM; rujan 2026.)"
     title: "Lyme Borreliosis in Animals (Professional Version)"
     url: "https://www.msdvetmanual.com/generalized-conditions/lyme-borreliosis/lyme-borreliosis-in-animals"
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Prenose Ixodes ricinus i I. hexagonus; krpelj prihvaćen najmanje 16–24 h; sustavna zaraza i do 4 tjedna; prisutna u cijeloj Europi osim krajnjeg juga i sjevera; većina pasa bez znakova; nefropatija u 2 % seropozitivnih; manje od 5 % pasa sa sumnjom stvarno ima lajmsku bolest; protutijela 3–5 tjedana nakon zaraze; cjepiva kontroverzna; zaštita od krpelja metoda izbora; psi oko šest puta češće zaraženi od ljudi; permetrin otrovan za mačke"
+  - claim: "Prenose Ixodes ricinus i I. hexagonus; prijenos nakon ≥16–24 h, sustavna zaraza i do 4 tjedna; većina pasa bez znakova; nefropatija u 2 % seropozitivnih; <5 % pasa sa sumnjom stvarno je ima; protutijela 3–5 tjedana; pozitivan zdrav pas: rizik nepotrebnog liječenja; antibiotik ne ukloni zarazu kod svih; cjepiva kontroverzna; zaštita od krpelja metoda izbora; psi nisu izvor za ljude; mačke rijetko; permetrin otrovan mačkama"
     title: "ESCCAP Guideline 05: Control of Vector-Borne Diseases in Dogs and Cats, 5. izdanje (prosinac 2024.)"
     url: "https://www.esccap.org/uploads/docs/32ir16g1_0775_ESCCAP_Guideline_GL5_20241203_1p.pdf"
     publisher: "European Scientific Counsel Companion Animal Parasites (ESCCAP)"
     accessed_on: 2026-11-29
-  - claim: "Većina seropozitivnih pasa nema znakova; lajmski artritis: naglo šepanje, otečeni zglobovi, vrućica, često mladi, veliki i aktivni psi, odgovor na antibiotik za 1–2 dana; nefritis rjeđi, češći kod retrivera; bjelančevine u mokraći kod manje od 2 % seropozitivnih; seropozitivne pse provjeriti na bjelančevine u mokraći; većina panela ne liječi zdrave seropozitivne pse; o cjepivu nema suglasja; zaštita od krpelja tijekom cijele godine (Littman i sur.)"
+  - claim: "Većina seropozitivnih pasa bez znakova; artritis: naglo šepanje, otečeni zglobovi, vrućica, mladi veliki aktivni psi, odgovor na antibiotik za 1–2 dana; nefritis rjeđi, češći kod retrivera, <30 % ih je prije šepalo; povraćanje, edemi; pozitivne pse provjeriti na bjelančevine u mokraći; zdrave većinom ne liječiti; o cjepivu nema suglasja; zaštita od krpelja cijele godine (Littman i sur.)"
     title: "ACVIM consensus update on Lyme borreliosis in dogs and cats (Journal of Veterinary Internal Medicine, 2018.)"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5980284/"
     publisher: "American College of Veterinary Internal Medicine (ACVIM), preko PubMed Central"
     accessed_on: 2026-11-29
-  - claim: "Cjepiva protiv B. burgdorferi su dodatna i kontroverzna; zaštita od krpelja mnogo je važnija; brzo djelujući pripravci i redoviti pregled psa; nijedno cjepivo ne štiti potpuno, nije jasno štite li od nefritisa; izravnog prijenosa s psa na psa nema (Squires, Crawford, Marcondes, Whitley)"
+  - claim: "Cjepiva protiv B. burgdorferi su dodatna, za pse s visokim rizikom, i kontroverzna; zaštita od krpelja mnogo je važnija; brzo djelujući pripravci i redoviti pregled psa; nijedno cjepivo ne štiti potpuno, nije jasno štite li od nefritisa; izravnog prijenosa s psa na psa nema (Squires, Crawford, Marcondes, Whitley)"
     title: "2024 guidelines for the vaccination of dogs and cats (WSAVA Vaccination Guidelines Group; Journal of Small Animal Practice, 2024.)"
     url: "https://wsava.org/wp-content/uploads/2024/04/WSAVA-Vaccination-guidelines-2024.pdf"
     publisher: "World Small Animal Veterinary Association (WSAVA)"
@@ -99,13 +99,13 @@ Koliko je krpelja zaraženo, jako ovisi o mjestu. Na sjeveru i sjeverozapadu Hrv
 | Zagrebačko područje, 2000. [6] | 120 naizgled zdravih pasa | protutijela kod 6 pasa (5 %) |
 | 13 lokacija u Hrvatskoj, 2017. [7] | 435 naizgled zdravih pasa | protutijela kod 0,69 % pasa |
 | Kontinentalna i obalna Hrvatska, 2019. [8] | psi s brzim testom SNAP 4Dx Plus | protutijela kod 0,4 % pasa |
-| Maksimir, Jarun i Bundek, 2016.–2018. [9] | 506 krpelja iz parkova | svi su bili Ixodes ricinus |
+| Maksimir, Jarun i Bundek, 2016.–2018. [9] | 506 krpelja s gradskih rekreacijskih površina | svi su bili Ixodes ricinus |
 | Medvednica, Gorski kotar, Papuk, 2019.–2021. [10] | 2942 krpelja | 99,83 % Ixodes ricinus; borelije u 1 od 27 skupnih uzoraka |
 
 Ta se istraživanja razlikuju po vremenu, mjestu i testovima, pa ih ne treba čitati kao jedan broj za cijelu Hrvatsku. Za usporedbu, u istom istraživanju iz 2017. protutijela na Babesiju canis imalo je 20 % pasa [7]; o toj bolesti više piše u članku [Babezioza (piroplazmoza) kod psa](/vodic/babezioza-piroplazmoza-kod-psa).
 
-> [!CINJENICA] Krpelji i u gradskim parkovima
-> U zagrebačkim parkovima Maksimir, Jarun i Bundek od 2016. do 2018. skupljeno je 506 krpelja, svi vrste Ixodes ricinus, s najviše aktivnosti sredinom proljeća i sredinom ljeta [9].
+> [!CINJENICA] Krpelji i usred Zagreba
+> U Maksimiru te na Jarunu i Bundeku od 2016. do 2018. skupljeno je 506 krpelja, svi vrste Ixodes ricinus, s najviše aktivnosti sredinom proljeća i sredinom ljeta [9].
 
 ## Kako izgleda lajmska bolest kod psa
 
@@ -121,7 +121,7 @@ To je rijedak, ali najteži oblik bolesti, u kojem bubrezi gube bjelančevine [2
 
 Pozitivan test na protutijela znači da je pas bio izložen borelijama, ne da je bolestan [2][3]. ESCCAP upozorava da pozitivan nalaz kod zdravog psa može dovesti do pogrešne dijagnoze i nepotrebnog liječenja, a hrvatsko istraživanje iz 2019. našlo je pozitivne nalaze jednako često kod pasa bez znakova kao kod pasa sa sumnjom na bolest [3][8].
 
-Ako je pas pozitivan, veterinar može predložiti pretragu mokraće na bjelančevine i pretrage na druge bolesti od krpelja [2][4]. Liječenje antibiotikom traje oko mjesec dana, a lijek i trajanje određuje veterinar [1][2]. Većina stručnjaka ACVIM-a ne liječi rutinski zdrave pozitivne pse bez bjelančevina u mokraći [4].
+Ako je pas pozitivan, veterinar može predložiti pretragu mokraće na bjelančevine i pretrage na druge bolesti od krpelja [2][4]. Liječenje antibiotikom traje oko mjesec dana, a lijek i trajanje određuje veterinar [1]. Većina stručnjaka ACVIM-a ne liječi rutinski zdrave pozitivne pse bez bjelančevina u mokraći [4].
 
 > [!VAZNO] Bubrezi mogu stradati tiho
 > Lajmski nefritis može se razviti i kod psa koji nikad nije šepao [4]. Povraćanje, gubitak apetita i otekline nogu ili trbuha kod psa s pozitivnim testom traže pregled odmah [2][4].
@@ -130,9 +130,9 @@ Ako je pas pozitivan, veterinar može predložiti pretragu mokraće na bjelanče
 
 Glavna zaštita je zaštita od krpelja, a ne cjepivo [3][5]. Stručnjaci ACVIM-a jednoglasno savjetuju zaštitu tijekom cijele godine, pripravcima koji sprječavaju prihvaćanje krpelja ili ih brzo ubijaju, uz svakodnevni pregled i brzo uklanjanje krpelja [4].
 
-Postoje ogrlice, ampule, sprejevi i tablete [2]; koji odgovara tvom psu i u kojem razmaku, odlučuje veterinar. Ako u kući imaš i mačku, reci mu to: permetrin, koji se nalazi u nekim pripravcima za pse, za mačke je otrovan [3]. Usporedbu oblika zaštite pročitaj u članku [Zaštita od krpelja i buha: ampule, ogrlice, tablete](/vodic/zastita-od-krpelja-i-buha-ampule-ogrlice-tablete).
+MSD-ov priručnik navodi ogrlice, sprejeve i ampule [2]; koji odgovara tvom psu i u kojem razmaku, odlučuje veterinar. Ako u kući imaš i mačku, reci mu to: permetrin, koji se nalazi u nekim pripravcima za pse, za mačke je otrovan [3]. Usporedbu oblika zaštite pročitaj u članku [Zaštita od krpelja i buha: ampule, ogrlice, tablete](/vodic/zastita-od-krpelja-i-buha-ampule-ogrlice-tablete).
 
-MSD-ov priručnik navodi da se pregled dlake ne može osloniti sam na sebe, jer se Ixodes krpelji teško vide u gustoj dlaci [2]. Kako ukloniti krpelja koji se ipak prihvati, piše u članku [Krpelj na psu: što učiniti i kada veterinaru](/vodic/krpelj-na-psu-sto-uciniti-i-kada-veterinaru).
+Prema MSD-ovu priručniku sam pregled dlake manje je pouzdan od repelenata, jer se Ixodes krpelji teško vide u gustoj dlaci [2]. Kako ukloniti krpelja koji se ipak prihvati, piše u članku [Krpelj na psu: što učiniti i kada veterinaru](/vodic/krpelj-na-psu-sto-uciniti-i-kada-veterinaru).
 
 ### Treba li psu cjepivo protiv lajmske bolesti?
 
@@ -146,10 +146,9 @@ Odmah se javi veterinaru, a noću ili vikendom dežurnoj ambulanti, ako pas u tj
 - [ ] naglo šepanje ili šepanje koje prelazi s noge na nogu
 - [ ] otečene ili bolne zglobove
 - [ ] povraćanje uz gubitak apetita
-- [ ] otekline nogu, trbuha ili ispod kože
-- [ ] napadaje ili oduzetost lica
+- [ ] otekline nogu ili trbuha
 
-Iste znakove daju i druge bolesti od krpelja, osobito babezioza, koja može brzo postati opasna po život [2]. Gdje potražiti pomoć izvan radnog vremena, piše u članku [Hitna veterinarska pomoć noću i vikendom](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
+Slične znakove daju i druge bolesti od krpelja, poput babezioze i erlihioze, pa veterinar često traži i njih [2]. Gdje potražiti pomoć izvan radnog vremena, piše u članku [Hitna veterinarska pomoć noću i vikendom](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
 
 ## Česta pitanja
 
