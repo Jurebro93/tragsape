@@ -89,7 +89,7 @@ Upala je često na oba oka, ali može biti i na jednom, a ponekad uz nju idu isc
 
 ## Je li zahvaćeno jedno oko ili oba?
 
-To je jedan od prvih tragova za uzrok. Veterinarski oftalmolog Kirk N. Gelatt u Merckovu priručniku piše da upalu oba oka najčešće izazivaju virusi ili bakterije, a česte su i nadražujuće tvari i alergeni; kod jednog oka češći su strano tijelo, upala suzne vrećice ili suho oko [1].
+To je prvi trag za uzrok. Veterinarski oftalmolog Kirk N. Gelatt u Merckovu priručniku piše da upalu oba oka najčešće izazivaju virusi ili bakterije, a česte su i nadražujuće tvari i alergeni; kod jednog oka češći su strano tijelo, upala suzne vrećice ili suho oko [1].
 
 | Skupina uzroka | Primjeri | Što to znači |
 | --- | --- | --- |
@@ -137,7 +137,7 @@ Kod čira rožnice pas nosi zaštitni ovratnik da ne trlja oko, a bojenje fluore
 
 Ne bez veterinara. VCA upozorava da lijek koji je pomogao prošli put sada možda neće pomoći ili može naštetiti [2]. Kortikosteroidi stavljeni u oko prerano mogu usporiti cijeljenje čira rožnice i izazvati ozbiljne komplikacije, pa veterinar prije njih ponovno boji rožnicu [3].
 
-Kapi protiv crvenila očiju i kapi za nos za ljude često sadrže imidazoline, poput tetrahidrozolina i oksimetazolina [7]. Ako ih pas proguta, mogu izazvati povraćanje, usporen rad srca, poremećaj srčanog ritma, slabost i kolaps, obično unutar pola sata do četiri sata [7]. Takve kapi drži izvan psećeg dosega.
+Kapi protiv crvenila očiju i kapi za nos za ljude često sadrže imidazoline, poput tetrahidrozolina i oksimetazolina [7]. Ako ih pas proguta, mogu izazvati povraćanje, usporen rad srca, poremećaj srčanog ritma, slabost i kolaps, obično unutar pola sata do četiri sata [7]. Drži ih izvan njegova dosega.
 
 ## Što ako psu samo suze oči?
 
@@ -160,7 +160,7 @@ Iznosi su iz pet cjenika otvorenih 29. studenoga 2026.; stavke se razlikuju po o
 Lijekovi, kontrole i eventualna sedacija plaćaju se posebno. Ostale stavke usporedi u [Cjeniku veterinarskih usluga u Hrvatskoj](/vodic/cjenik-veterinarskih-usluga-u-hrvatskoj-pregled-po-zahvatima) i u članku [Veterinarski pregled, rendgen i ultrazvuk: cijene](/vodic/veterinarski-pregled-rendgen-i-ultrazvuk-cijene).
 
 > [!SAVJET] Prije pregleda
-> Ne stavljaj ništa u oko i zapiši od kada traje, je li zahvaćeno jedno oko ili oba, kakav je iscjedak i je li pas bio u visokoj travi, jer sjeme trave može zapeti u oku [1][6]. Ako koristiš neke kapi, ponesi bočicu.
+> Ne stavljaj ništa u oko i zapiši od kada traje, je li zahvaćeno jedno oko ili oba, kakav je iscjedak i je li pas bio u visokoj travi, jer sjeme trave može zapeti u oku [1][6]. Ponesi kapi koje si već koristio.
 
 ## Kada odmah veterinaru
 
@@ -194,7 +194,7 @@ Ovisi o uzroku. Površinski čir rožnice obično zacijeli za tri do pet dana, d
 
 ### Koliko stoji pregled oka kod veterinara?
 
-U četiri cjenika oftalmološki pregled stoji od 29 € do 75 €, a opći pregled u pet cjenika od 18,75 € do 40 € [10][11][12]. Mjerenje tlaka, bojenje i lijekovi obično se plaćaju posebno.
+U četiri cjenika oftalmološki pregled stoji od 29 € do 75 €, a opći pregled u pet cjenika od 18,75 € do 40 € [10][11][12].
 
 ## Sljedeći korak
 
