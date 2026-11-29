@@ -99,8 +99,6 @@ Uzroka je mnogo, a izgled mrlja često upućuje odakle krenuti. Tablica sažima 
 | Sezonska alopecija bokova | bokovi s obje strane, koža tamnija [9] | počne u jesen, dlaka naraste u proljeće [9] |
 | Trenje i pritisak | mjesto ispod ogrlice [1], žuljevi na mjestima pritiska kod artritisa [11] | loše postavljena ogrlica, bol u zglobovima [1][11] |
 
-Moriello među uzrocima navodi i manjak bjelančevina u prehrani, opekline te, rijetko, pretjerano lizanje [1]. Veterinarski dermatolog Stephen White piše da su kožni problemi zbog manjka hranjivih tvari rijetki kod pasa na uravnoteženoj prehrani [7].
-
 ## Zašto su okrugle mrlje bez dlake razlog za oprez?
 
 Zato što mogu biti dermatofitoza, koja je zarazna za ljude i druge životinje [3]. Prenosi se izravnim dodirom, ali i preko predmeta, a VCA navodi da spore na četkama, posteljini i tepisima mogu preživjeti do 18 mjeseci [3]. Neki psi nose gljivicu bez vidljivih promjena i ipak je šire [3].
@@ -120,7 +118,7 @@ Lokalizirani oblik obično zahvaća lice i prednje noge, a prošireni više dije
 
 ## Koje hormonske bolesti uzrokuju gubitak dlake?
 
-Najčešće smanjen rad štitnjače i Cushingova bolest, pojačan rad nadbubrežne žlijezde. White u Merckovu priručniku piše da hipotireoza usporava rast dlake i uzrokuje gubitak dlake, uz suhu, ljuskavu i zadebljanu kožu, a Cushingova bolest tamnjenje kože, gubitak dlake i masnu perut [7]. Kod mužjaka s tumorom testisa dlaka može otpadati po cijelom tijelu [7].
+Najčešće smanjen rad štitnjače i Cushingova bolest, pojačan rad nadbubrežne žlijezde. Veterinarski dermatolog Stephen White u Merckovu priručniku piše da hipotireoza usporava rast dlake i uzrokuje gubitak dlake, uz suhu, ljuskavu i zadebljanu kožu, a Cushingova bolest tamnjenje kože, gubitak dlake i masnu perut [7]. Kod mužjaka s tumorom testisa dlaka može otpadati po cijelom tijelu [7].
 
 VCA navodi da hipotireoza obično pogađa pse srednje dobi i da se liječi doživotnim lijekom: drži se pod kontrolom, ali se ne izliječi [5]. I Cushingova bolest se lijekovima drži pod kontrolom, uz redovite krvne pretrage [6]. Koji lijek i u kojoj dozi, određuje veterinar.
 

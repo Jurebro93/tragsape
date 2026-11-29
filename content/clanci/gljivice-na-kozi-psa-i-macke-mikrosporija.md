@@ -8,12 +8,12 @@ seo_title: "Mikrosporija kod psa i mačke: gljivice na koži"
 seo_description: "Gljivice na koži psa i mačke: kako izgleda mikrosporija, kako se potvrđuje i liječi, kako očistiti dom i što ako prijeđe na ljude."
 needs_vet_review: true
 sources:
-  - claim: "Dermatofitoze su zoonoze, udomaćene u Hrvatskoj; u pasa i mačaka najčešći uzročnik M. canis; izravan dodir, rjeđe okoliš; češće mlade životinje i one u skupinama, perzijske mačke; promjene 1 do 3 tjedna nakon zaraze; svrbež najčešće nije prisutan; mačke mogu biti nositelji bez znakova; Woodova svjetiljka ne otkriva sve; liječenje 4 do 8 tjedana i dulje, do negativne mikološke pretrage (Z. Štritof i sur., VEF Zagreb, 2023.)"
+  - claim: "Dermatofitoze su zoonoze, udomaćene u Hrvatskoj; najčešći uzročnik M. canis; izravan dodir, rjeđe okoliš; češće mlade životinje, perzijske mačke; promjene 1 do 3 tjedna nakon zaraze; svrbeža najčešće nema; mačke mogu biti nositelji bez znakova; ne svijetle svi uzročnici; liječenje 4 do 8 tjedana i dulje, do negativne mikološke pretrage (Z. Štritof i sur., VEF Zagreb, 2023.)"
     title: "Dermatofitoze pasa i mačaka (Hrvatski veterinarski vjesnik 31/2023., 1)"
     url: "https://hrcak.srce.hr/file/429207"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu, Zavod za mikrobiologiju i zarazne bolesti s klinikom"
     accessed_on: 2026-11-29
-  - claim: "Dermatofitoza je zoonoza, kod ljudi su promjene lako izlječive; kod zdravih životinja prolazi i sama, za 6 do 12 tjedana; lokalno liječenje dezinficira krzno, a lijek na usta uklanja infekciju iz folikula; čišćenje okoliša jednom do dvaput tjedno do izlječenja; posteljina u perilici; tepisi šamponom ili parom; odvojiti od drugih ljubimaca do kliničkog izlječenja (Karen A. Moriello, DVM, DACVD; veljača 2025.)"
+  - claim: "Dermatofitoza je zoonoza, kod ljudi lako izlječiva; kod zdravih životinja prolazi sama za 6 do 12 tjedana; sredstvo na krznu uklanja spore s dlake, lijek na usta infekciju iz folikula; čišćenje jednom do dvaput tjedno do izlječenja; posteljina u perilici, tepisi šamponom ili parom; odvajanje od drugih ljubimaca do izlječenja (Karen A. Moriello, DVM, DACVD; veljača 2025.)"
     title: "Dermatophytosis in Dogs and Cats (stručna verzija)"
     url: "https://www.merckvetmanual.com/integumentary-system/dermatophytosis/dermatophytosis-in-dogs-and-cats"
     publisher: "Merck Veterinary Manual"
@@ -28,7 +28,7 @@ sources:
     url: "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/ringworm-dermatophytosis-in-dogs"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Spore mogu mirovati do 18 mjeseci na češljevima, četkama i zdjelicama; kod mačaka promjene mogu biti neprimjetne; kultura je najtočnija i traje do 3 tjedna; uz intenzivno liječenje mačka je zarazna oko 3 tjedna; liječenje ne prekidati bez veterinara; dva uzastopna negativna nalaza kulture; djeca su osobito prijemljiva; rukavice i pranje ruku; liječniku čim se kod ukućana pojavi promjena na koži (Malcolm Weir, Ryan Llera, Ernest Ward, Amy Panning, DVM)"
+  - claim: "Spore mogu mirovati do 18 mjeseci na češljevima, četkama i zdjelicama; promjene kod mačaka mogu biti neprimjetne; kultura traje do 3 tjedna; uz intenzivno liječenje mačka je zarazna oko 3 tjedna; ne prekidati liječenje bez veterinara; dva uzastopna negativna nalaza; djeca su osobito prijemljiva; rukavice i pranje ruku; liječniku kad ukućanin dobije promjenu na koži (Weir, Llera, Ward, Panning, DVM)"
     title: "Ringworm in Cats"
     url: "https://vcahospitals.com/know-your-pet/ringworm-in-cats"
     publisher: "VCA Animal Hospitals"
@@ -106,7 +106,7 @@ Mačka može nositi gljivice bez ikakvih znakova [1]. Kod perzijskih mačaka mog
 
 Najčešće izravnim dodirom sa zaraženom životinjom. Štritof i suradnici navode da se zaraza širi i preko pribora i okoliša u kojem su dlake i ljuske kože bolesne životinje, ali da je dodir najuspješniji put [1]. Moriello u Merckovu priručniku dodaje da spore iz okoliša teško zaraze ako koža nije oštećena sitnim ozljedama [2].
 
-Dodir ne znači uvijek bolest: ovisi o dobi, zdravlju i imunosti životinje [3]. Kod pasa Merck navodi kao izvore i namještaj i pribor za njegu [4].
+Dodir ne znači uvijek bolest: ovisi o dobi, zdravlju i imunosti životinje [3].
 
 ## Prelazi li mikrosporija na ljude?
 
@@ -116,8 +116,6 @@ Ponekad se bolest u kući prvo primijeti na djetetu, a tek onda na životinji ko
 
 > [!VAZNO] Ako se promjena pojavi kod ukućana
 > VCA savjetuje da se odmah javiš liječniku čim netko u kući dobije promjenu na koži [5]. Javi se svom liječniku obiteljske medicine ili djetetovu pedijatru i reci da u kući imate životinju sa sumnjom na gljivice. Liječenje ljudi određuje liječnik, a ne veterinar.
-
-Dok traje liječenje, VCA preporučuje rukavice pri rukovanju životinjom i pranje ruku nakon toga [5].
 
 ## Kako veterinar potvrđuje gljivice?
 

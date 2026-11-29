@@ -82,11 +82,9 @@ Nije, ali kod naglog kihanja to je najčešći uzrok. MSD priručnik navodi da n
 
 Kod dugotrajnih tegoba slika je drukčija. Veterinarka Caroline Tonozzi u MSD priručniku za veterinare piše da kronična upala nosa i sinusa kod mačaka često ostane nakon virusne infekcije, a uzrok mogu biti i apsces korijena zuba ili gljivica Cryptococcus [2]. International Cat Care tome dodaje polipe, tumore, strana tijela, oblik lica kod ploskonosih mačaka, suženje dišnog puta iza nosa i ozljede [4].
 
-Neke mačke povremeno „obrnuto kišu”: kratko i brzo uvuku zrak kroz nos da ga pročiste [1]. I to je razlog za pregled ako se ponavlja uz druge znakove.
-
 ## Što iscjedak može značiti
 
-Boja, strana i trajanje iscjetka pomažu veterinaru suziti izbor. Tablica nije dijagnoza; ista slika može imati više uzroka.
+Boja, strana i trajanje iscjetka pomažu suziti izbor, ali tablica nije dijagnoza.
 
 | Što vidiš | Što to može biti | Što učiniti |
 | --- | --- | --- |
@@ -111,7 +109,7 @@ Najčešći oblik dugotrajnih tegoba je kronična upala nosa. Prema Internationa
 Kod nje je cilj držati tegobe pod kontrolom, a ne potpuno ih izliječiti [4]. Neki se uzroci ipak mogu potpuno riješiti, primjerice zaglavljena vlat trave [4].
 
 > [!CINJENICA] Uzrok se ne nađe uvijek
-> Prema MSD priručniku za veterinare, snimanje i biopsija mogu otkriti određeni uzrok tek kod 36 % mačaka s kroničnom bolešću nosa [2]. Zato se kronična upala često dijagnosticira tako da se isključe drugi uzroci [4].
+> Prema MSD priručniku za veterinare, snimanje i biopsija mogu otkriti određeni uzrok tek kod 36 % mačaka s kroničnom bolešću nosa [2].
 
 ## Uzroci koji traže pretrage
 
@@ -136,7 +134,7 @@ Za kratku virusnu infekciju to obično nije potrebno: VCA navodi da se dijagnoza
 
 ## Što smiješ kod kuće, a što ne
 
-Mački koja kiše i slabije jede pomaže njega, ne lijekovi s police. VCA savjetuje da joj vlažnom maramicom nježno brišeš lice i oči te da joj ponudiš ukusnu hranu iz konzerve, jer mačka koja ne osjeća miris slabije jede [3]. International Cat Care predlaže mekanu hranu jakog mirisa, lagano podgrijanu [5].
+VCA savjetuje da joj vlažnom maramicom nježno brišeš lice i oči te da joj ponudiš ukusnu hranu iz konzerve, jer mačka koja ne osjeća miris slabije jede [3]. International Cat Care predlaže mekanu hranu jakog mirisa, lagano podgrijanu [5].
 
 VCA predlaže i vlažniji zrak, primjerice da nekoliko puta na dan 10 do 15 minuta sjediš s mačkom u kupaonici punoj pare [3]. Ako mačka odbija hranu, International Cat Care savjetuje da se odmah javiš veterinaru [5]; zašto je to kod mačke hitno, opisali smo u članku [Mačka ne jede: zašto je to hitno](/vodic/macka-ne-jede-zasto-je-to-hitno).
 

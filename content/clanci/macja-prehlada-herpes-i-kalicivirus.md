@@ -60,11 +60,11 @@ Ovaj tekst ne zamjenjuje veterinara. Što mački jest i kako je liječiti, može
 
 Nema, osim imena. Uzročnici mačje prehlade uglavnom su vezani uz mačke i ne prelaze na ljude [5], a europsko savjetodavno tijelo za mačje bolesti (ABCD) navodi da nema dokaza da herpesvirus zarazi čovjeka [1].
 
-Iznimke se odnose na bakterije, ne na viruse. VCA navodi da Bordetella bronchiseptica može razboljeti ljude oslabljenog imuniteta i da su zabilježeni rijetki slučajevi upale oka od Chlamydia felis kod ukućana [5]. Ako ti uz bolesnu mačku počnu suziti oči ili kašljati, javi se liječniku [5].
+Iznimke se odnose na bakterije, ne na viruse. VCA navodi da Bordetella bronchiseptica može razboljeti ljude oslabljenog imuniteta i da su zabilježeni rijetki slučajevi upale oka od Chlamydia felis kod ukućana [5].
 
 ## Po čemu se herpesvirus i kalicivirus razlikuju
 
-Mačka se često zarazi s oba virusa odjednom, pa se znakovi miješaju [1]. International Cat Care navodi da je herpesvirus obično teži i jače zahvaća oči, a kalicivirus češće uzrokuje ranice u ustima [3].
+Mačka se često zarazi s oba virusa odjednom [1]. International Cat Care navodi da je herpesvirus obično teži i jače zahvaća oči, a kalicivirus češće uzrokuje ranice u ustima [3].
 
 | | Herpesvirus (FHV-1) | Kalicivirus (FCV) |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ Najčešće izravnim dodirom: virus je u slini i iscjetku iz nosa i očiju boles
 
 Od zaraze do prvih znakova obično prođe 2 do 10 dana, a mačka je zarazna već u tom razdoblju i do tri tjedna nakon početka znakova [5]. Kalicivirus se širi i rukama, kavezima i priborom, a ABCD navodi da ga buhe i njihov izmet mogu nositi do osam dana [2]; o buhama piše u članku [Buhe kod mačke: kako ih se riješiti](/vodic/buhe-kod-macke-kako-ih-se-rijesiti).
 
-Što je više mačaka na jednom mjestu, to je zaraza češća. Prema ABCD-u kalicivirus ima oko 2,5 % mačaka u skupinama do četiri mačke, a oko 32 % u većim skupinama [2].
+Što je više mačaka na jednom mjestu, to je zaraza češća: prema ABCD-u kalicivirus ima oko 2,5 % mačaka u skupinama do četiri mačke, a oko 32 % u većim skupinama [2].
 
 ## Zašto se bolest vraća: nositeljstvo
 
@@ -91,7 +91,7 @@ Izvori se razlikuju u brojkama. ABCD i International Cat Care pišu da gotovo sv
 Kalicivirus se ponaša drukčije. Prema International Cat Careu većina mačaka ga izlučuje tjednima ili mjesecima i očisti ga u nekoliko mjeseci [3], a ABCD dodaje da neke ostaju nositelji godinama ili doživotno [2].
 
 > [!CINJENICA] Izloženost je gotovo pravilo
-> Cornellov centar za zdravlje mačaka navodi da je do 97 % mačaka tijekom života izloženo herpesvirusu [4]. Zato je cilj cijepljenja ublažiti bolest, a ne jamčiti da se mačka nikad neće zaraziti [1].
+> Cornellov centar za zdravlje mačaka navodi da je do 97 % mačaka tijekom života izloženo herpesvirusu [4]. Cjepivo zato ublažava bolest, ali ne jamči da se mačka neće zaraziti [1].
 
 ## Kako se liječi
 
@@ -99,7 +99,7 @@ Nema lijeka koji pouzdano uništava ove viruse, pa je temelj liječenja potporna
 
 Antibiotike veterinar daje kad sumnja na bakterijsku infekciju koja se nadovezala [1][2]. Za oči kod herpesvirusa postoje antivirusni lijekovi koje propisuje veterinar, a za kalicivirus nijedan antivirusni lijek nije odobren [1][2]. Mački ne daji lijekove za ljude; paracetamol je za mačke otrovan [6].
 
-Kod kuće pomaže njega: mekana, lagano podgrijana hrana jakog mirisa, redovito čišćenje iscjetka i toplo, mirno mjesto [3]. Više o njezi i tome što iscjedak može značiti pročitaj u članku [Kihanje i curenje nosa kod mačke](/vodic/kihanje-i-curenje-nosa-kod-macke).
+Kod kuće pomaže njega: mekana, podgrijana hrana jakog mirisa i čišćenje iscjetka [3]; više u članku [Kihanje i curenje nosa kod mačke](/vodic/kihanje-i-curenje-nosa-kod-macke).
 
 > [!CINJENICA] Lizin nije dokazana pomoć
 > ABCD ne preporučuje lizin jer nema dokaza da djeluje [1]. Cornell navodi da je prijeporan i da više studija upućuje da ne pomaže, a mogao bi i pogoršati znakove [4].
@@ -120,7 +120,7 @@ Prema ABCD-u osnovno cijepljenje obično počinje oko 9. tjedna, druga doza slij
 
 ## Kako zaštititi druge mačke u kući
 
-Ako je jedna mačka bolesna, ovo smanjuje širenje:
+Ako je jedna mačka bolesna:
 
 - [ ] bolesnu mačku drži u zasebnoj prostoriji, s vlastitim zdjelicama i posudom za pijesak [3]
 - [ ] za to biraj prostoriju s površinama koje se lako čiste, bez tepiha i tapeciranog namještaja [3]
