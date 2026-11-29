@@ -8,22 +8,22 @@ seo_title: "Trešnjevo oko (cherry eye) kod psa: uzrok i liječenje"
 seo_description: "Što je trešnjevo oko kod psa, zašto se žlijezda treće vjeđe vraća, a ne uklanja, koliko se često ponovi i kada odmah veterinaru."
 needs_vet_review: true
 sources:
-  - claim: "Cherry eye je ispala žlijezda treće vjeđe; vezivo koje je drži slabije je kod nekih pasmina; izgleda kao crvena, natečena kvržica u kutu oka uz njušku; masu u oku treba odmah pokazati veterinaru; liječenje je kirurško vraćanje žlijezde, uklanjanje se ne preporučuje; žlijezda daje do 50 % vodenog dijela suza; ponovni ispad kod oko 5–20 %; često se poslije javi i na drugom oku; do operacije mast za vlaženje (M. Weir, R. Llera, E. Ward, DVM; 10. 7. 2026.)"
+  - claim: "Ispala žlijezda treće vjeđe; vezivo slabije kod nekih pasmina; crvena natečena kvržica u kutu oka; masu u oku odmah pokazati veterinaru; liječenje kirurško vraćanje, uklanjanje se ne preporučuje; žlijezda daje do 50 % vodenog dijela suza; ponovni ispad kod oko 5–20 %; često i na drugom oku; do operacije mast za vlaženje; i burmanska i perzijska mačka (M. Weir, R. Llera, E. Ward, DVM; 10. 7. 2026.)"
     title: "Cherry Eye in Dogs"
     url: "https://vcahospitals.com/know-your-pet/cherry-eye-in-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-29
-  - claim: "Znatno češće kod mladih pasa, obično mlađih od dvije godine; skloni američki i engleski koker španijel, bigl, engleski i francuski buldog, mops, bostonski terijer; jedno ili oba oka; dijagnoza pregledom, Schirmerov test suza, provjera hrskavice i rijetko tumora; kirurško vraćanje; uklanjanje vodi u doživotno suho oko; rano vraćanje daje najbolje izglede; ponavljanje češće kod dugotrajnog ispada i upale (ažurirano 2. 12. 2025.)"
+  - claim: "Češće kod pasa mlađih od dvije godine; skloni koker španijeli, bigl, buldozi, mops, bostonski terijer; jedno ili oba oka; Schirmerov test, provjera hrskavice i rijetko tumora; kirurško vraćanje; uklanjanje vodi u doživotno suho oko; kratko lijekovi nakon operacije; rano vraćanje najbolje; ponavljanje češće kod dugog ispada, upale i neispravljene hrskavice (ažurirano 2. 12. 2025.)"
     title: "Cherry eye in dogs"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/cherry-eye-dogs"
     publisher: "Cornell University College of Veterinary Medicine, Riney Canine Health Center"
     accessed_on: 2026-11-29
-  - claim: "Česta kod mladih pasa i pasmina poput bigla, bostonskog terijera, buldoga, koker španijela, lhasa apsa i pekinezera; oteklina se može nakratko povući, ali žlijezda obično ostaje vani; žlijezda se šivanjem sidri ili prekriva džepom sluznice; uklanjanje izbjegavati; potpuno uklanjanje kasnije dovodi do suhog oka kod 30–40 % pasa; i nakon operacije oko 20 % kasnije dobije suho oko; znakovi suhog oka (Ralph E. Hamor, DVM, DACVO; srpanj 2026.)"
+  - claim: "Česta kod mladih pasa i pasmina poput bigla, bostonskog terijera, buldoga, koker španijela, lhasa apsa i pekinezera; oteklina se može nakratko povući; žlijezda se sidri šavom ili prekriva džepom sluznice; uklanjanje izbjegavati; nakon potpunog uklanjanja suho oko kod 30–40 % pasa, nakon operacije kod ~20 %; praćenje suza; znakovi suhog oka (Ralph E. Hamor, DVM, DACVO; srpanj 2026.)"
     title: "Nasolacrimal and Lacrimal Apparatus in Animals (stručna verzija)"
     url: "https://www.merckvetmanual.com/eye-diseases-and-disorders/ophthalmology/nasolacrimal-and-lacrimal-apparatus-in-animals"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Često kod mladih pasa, na jednom ili oba oka; žlijezda daje oko 30–40 % vodenog dijela suza; najčešća tehnika je džep u okolnom tkivu, druga pričvršćivanje uz kost ili mišić; uspješnost operacije 85–90 %; moguće komplikacije: šav koji se olabavi ili trlja oko i izazove čir rožnice, neuspjeh i ponovna operacija, blaga asimetrija vjeđe; kod rizičnih pasa ponekad se preventivno operira i drugo oko (Kathryn Wotman, DVM; 15. 1. 2021.)"
+  - claim: "Često kod mladih pasa, na jednom ili oba oka; žlijezda daje oko 30–40 % vodenog dijela suza; džep u okolnom tkivu ili pričvršćivanje uz kost ili mišić; uspješnost 85–90 %; komplikacije: šav koji trlja oko i izazove čir rožnice, neuspjeh, blaga asimetrija vjeđe; kod rizičnih pasa ponekad preventivno i drugo oko (Kathryn Wotman, DVM; 15. 1. 2021.)"
     title: "Cherry Eye"
     url: "https://csuveterinaryhealth.org/cherry-eye/"
     publisher: "Colorado State University Veterinary Health System"
@@ -55,7 +55,7 @@ Ovaj tekst ne zamjenjuje veterinara. Je li kvržica u oku tvog psa trešnjevo ok
 
 ## Ukratko
 
-- Trešnjevo oko je ispala žlijezda treće vjeđe, a ne tumor ni upala sama po sebi [1].
+- Trešnjevo oko je ispala žlijezda treće vjeđe [1]; sličnu kvržicu rijetko daju savijena hrskavica ili tumor, pa je pregled nužan [2].
 - Najčešće se javlja kod pasa mlađih od dvije godine, na jednom ili oba oka [2].
 - Žlijezda daje velik dio suza: VCA navodi do 50 %, Sveučilište Colorado State 30 do 40 % [1][4].
 - Liječenje je kirurško vraćanje žlijezde; nakon potpunog uklanjanja 30 do 40 % pasa kasnije dobije suho oko [3].
@@ -95,7 +95,7 @@ Oftalmolog Ralph E. Hamor u Merckovu priručniku piše da djelomično ili potpun
 
 Liječenje je operacija kojom se žlijezda vraća na mjesto [1][2]. Postoji više tehnika: žlijezda se smjesti u „džep” u okolnoj sluznici ili se šavom pričvrsti uz rub očne šupljine, a ponekad se tehnike kombiniraju [3][4]. Koja je najbolja za tvog psa, odlučuje kirurg [1][2].
 
-Na pregledu veterinar obično izmjeri i količinu suza Schirmerovim testom te provjeri hrskavicu treće vjeđe, jer savijena hrskavica može izgledati slično i ponekad se ispravlja u istoj operaciji [2]. Do operacije VCA navodi da mast za vlaženje može čuvati oko od isušivanja; koju i kako često, reći će veterinar [1].
+Na pregledu veterinar obično izmjeri i količinu suza Schirmerovim testom te provjeri hrskavicu treće vjeđe, jer savijena hrskavica može izgledati slično i ponekad se ispravlja u istoj operaciji [2]. VCA navodi da do operacije mast za vlaženje može čuvati oko od isušivanja; koju i kako često, reći će veterinar [1].
 
 Nakon operacije pas obično kratko dobiva lijekove za oko protiv infekcije, boli i upale [2]. VCA piše da se žlijezda u većini slučajeva vrati u normalno stanje unutar nekoliko tjedana [1].
 
@@ -140,7 +140,7 @@ Ako je to noću ili vikendom, u članku [Hitna veterinarska pomoć noću i viken
 
 ### Boli li trešnjevo oko psa?
 
-Izvori koje smo pročitali ne opisuju samu kvržicu kao bolnu, ali izložena žlijezda i oko oko nje mogu biti crveni i upaljeni [2]. Suho oko, koje se može razviti, prema Merckovu priručniku zna biti vrlo bolno [3].
+Izvori koje smo pročitali ne opisuju samu kvržicu kao bolnu, ali oko uz nju može biti crveno i s iscjetkom, a neliječeno ostaje upaljeno [2]. Suho oko, koje se može razviti, prema Merckovu priručniku zna biti vrlo bolno [3].
 
 ### Može li trešnjevo oko proći samo?
 

@@ -8,12 +8,12 @@ seo_title: "Štenećak kod psa: znakovi, tijek i zaštita"
 seo_description: "Štenećak kod psa: kako se širi, znakovi od vrućice i iscjetka do napadaja, zašto je kod šteneta hitan, liječenje, posljedice i cijepljenje."
 needs_vet_review: true
 sources:
-  - claim: "Virus srodan virusu ospica; širi se uglavnom kapljicama, neki psi ga izlučuju mjesecima; izvan tijela je nestabilan i uništava ga većina dezinficijensa; vrućica 3–6 dana nakon zaraze, zatim iscjedak iz nosa i očiju, klonulost, proljev, upala pluća; živčani znakovi i tjednima ili mjesecima kasnije, napadaji žvakanja; zadebljani jastučići i njuška, oštećena caklina; samo potporno liječenje (K. E. Creevy, J. B. Evans, DVM; 6/2026.)"
+  - claim: "Virus srodan virusu ospica; širi se kapljicama, neki psi ga izlučuju mjesecima; izvan tijela nestabilan, uništava ga većina dezinficijensa; vrućica 3–6 dana od zaraze, pa iscjedak iz nosa i očiju, klonulost, proljev, upala pluća; živčani znakovi i tjednima ili mjesecima kasnije, napadaji žvakanja; zadebljani jastučići, oštećena caklina; potporno liječenje (K. E. Creevy, J. B. Evans, DVM; 6/2026.)"
     title: "Canine Distemper"
     url: "https://www.msdvetmanual.com/generalized-conditions/canine-distemper/canine-distemper"
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Psi i druge zvijeri (tvorovi, rakuni, lisice); kapljice kašlja, kihanja i lajanja te slina, mokraća i izmet; zarazan prije znakova; izlučuje obično oko mjesec dana (2 tjedna do 3 mjeseca), sa živčanim znakovima i 6–8 mjeseci; nema lijeka, antivirusni lijekovi se ne preporučuju; potporna skrb; trzaji ili napadaji mogu ostati; cijepljenje od 6–8 tjedana; necijepljena štenad dalje od parkova za pse (Aly Cohen, DVM)"
+  - claim: "Psi i druge zvijeri (tvorovi, rakuni, lisice); kapljice kašlja, kihanja i lajanja, slina, mokraća, izmet; zarazan prije znakova; izlučuje oko mjesec dana (2 tjedna do 3 mjeseca), sa živčanim znakovima 6–8 mjeseci; nema lijeka, antivirusni se ne preporučuju; potporna skrb; trzaji ili napadaji mogu ostati; cijepljenje od 6–8 tjedana; štenad dalje od parkova za pse (Aly Cohen, DVM)"
     title: "Canine Distemper Virus"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/canine-distemper-virus"
     publisher: "Cornell University College of Veterinary Medicine, Richard P. Riney Canine Health Center"
@@ -112,7 +112,7 @@ Ishod ovisi o tome kako se psov imunosni sustav nosi s virusom, a neki psi ne pr
 
 ## Je li cijepljenje protiv štenećaka obvezno u Hrvatskoj?
 
-Nije propisano. Naredba iz [Narodnih novina 1/2023](https://narodne-novine.nn.hr/clanci/sluzbeni/2023_01_1_10.html) u članku 7. obvezuje pse od 90 dana na cijepljenje protiv bjesnoće, a štenećak ne spominje [6].
+Propis ga ne nalaže. Naredba iz [Narodnih novina 1/2023](https://narodne-novine.nn.hr/clanci/sluzbeni/2023_01_1_10.html) u članku 7. obvezuje pse od 90 dana na cijepljenje protiv bjesnoće, a štenećak ne spominje [6].
 
 WSAVA cjepivo protiv štenećaka ubraja u osnovna, koja trebaju svi psi, i poručuje da cilj treba biti cijepiti što veći dio cijele populacije pasa [5]. Raspored je isti kao za parvovirozu, jer su obje u istom cjepivu; detalji su u člancima [Kalendar cijepljenja psa po dobi](/vodic/kalendar-cijepljenja-psa-po-dobi) i [Cijepljenje psa: cijena i što je obvezno](/vodic/cijepljenje-psa-cijena-i-sto-je-obvezno).
 
