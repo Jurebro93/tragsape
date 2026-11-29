@@ -8,7 +8,7 @@ seo_title: "Alergije kod psa: hrana, okoliš ili buhe?"
 seo_description: "Kako razlikovati alergiju psa na buhe, okoliš i hranu, zašto testovi iz krvi ne otkrivaju alergiju na hranu i kada je alergijska reakcija hitna."
 needs_vet_review: true
 sources:
-  - claim: "Atopija: genetska sklonost; početak od 6 mjeseci do 3 godine; šape, lice, uši, prednje noge i trbuh; često sezonski; oko 15 % ima i rinitis i astmu; kod nekih su ponavljane upale uha jedini znak; nema testa koji je dokazuje; imunoterapija: poboljšanje nakon oko 6 mjeseci, za procjenu i godina; alergija na hranu rjeđa, bez sezone; okidači; pokus do 3 mjeseca, povratak znakova za 1 sat do 14 dana (White, Moriello; rujan 2024.)"
+  - claim: "Atopija: genetska sklonost, početak 6 mj. do 3 g.; šape, lice, uši, prednje noge, trbuh; često sezonski; oko 15 % ima rinitis i astmu; ponekad su upale uha jedini znak; nema testa koji je dokazuje; imunoterapija: učinak nakon oko 6 mj., procjena do godine; hrana: rjeđa, bez sezone, okidači; pokus do 3 mj., znakovi se vrate za 1 sat do 14 dana (White, Moriello; rujan 2024.)"
     title: "Allergies in Dogs"
     url: "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/allergies-in-dogs"
     publisher: "Merck Veterinary Manual"

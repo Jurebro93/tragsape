@@ -8,7 +8,7 @@ seo_title: "Alergije kod mačke: znakovi, uzroci i kada veterinaru"
 seo_description: "Svrbež, kraste, ćelave mrlje i kašalj kod mačke: kako se očituju alergije na buhe, hranu i okoliš, kako veterinar traži uzrok i kada je hitno."
 needs_vet_review: true
 sources:
-  - claim: "Atopija često počne prije 5. godine, češća kod čistokrvnih mačaka, sezonska ili cijele godine, oko 15 % ima rinitis i astmu; test ne postavlja dijagnozu nego služi za izbor alergena za imunoterapiju; alergija na hranu podjednako česta, od 3 mjeseca do 11 godina, većina prije 2. godine; svrbež glave i vrata; pokus do 3 mjeseca; povratak znakova od 15 minuta, obično do 10 dana; ne gladovati: jetra (White, Moriello; rujan 2024.)"
+  - claim: "Atopija: često prije 5. g., češća kod čistokrvnih, sezonska ili cijele godine, oko 15 % ima rinitis i astmu; test služi za izbor alergena, ne za dijagnozu; hrana: podjednako česta, od 3 mj. do 11 g., većina prije 2. g.; svrbež glave i vrata, ranice; pokus do 3 mj.; znakovi se vrate od 15 min, obično do 10 dana; ne gladovati zbog jetre (White, Moriello; rujan 2024.)"
     title: "Allergies of Cats"
     url: "https://www.merckvetmanual.com/cat-owners/skin-disorders-of-cats/allergies-of-cats"
     publisher: "Merck Veterinary Manual"
@@ -18,7 +18,7 @@ sources:
     url: "https://www.merckvetmanual.com/cat-owners/immune-disorders-of-cats/disorders-involving-anaphylactic-reactions-type-i-reactions,-atopy-in-cats"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Kod mačke četiri obrasca preosjetljivosti na buhe: svrbež glave i vrata, samoizazvan gubitak dlake, eozinofilni granulomski kompleks, milijarni dermatitis; odgovor na zaštitu od buha kao dijagnostički test, osobito kod mačaka koje se pretjerano timare; kožni i krvni testovi na slinu buha više se ne preporučuju; liječiti sve životinje i okoliš, do 3 mjeseca; buhe cijele godine u domovima (Christina Gentry, DVM; svibanj 2026.)"
+  - claim: "Kod mačke četiri obrasca preosjetljivosti: svrbež glave i vrata, samoizazvan gubitak dlake, eozinofilni granulomski kompleks, milijarni dermatitis; odgovor na zaštitu od buha kao dijagnostički test; kožni i krvni testovi na slinu buha više se ne preporučuju; liječiti sve životinje i okoliš, do 3 mjeseca; buhe u domovima cijele godine (Christina Gentry, DVM; svibanj 2026.)"
     title: "Flea Allergy Dermatitis in Dogs and Cats (stručna verzija)"
     url: "https://www.merckvetmanual.com/integumentary-system/fleas-and-flea-allergy-dermatitis/flea-allergy-dermatitis-in-dogs-and-cats"
     publisher: "Merck Veterinary Manual"
