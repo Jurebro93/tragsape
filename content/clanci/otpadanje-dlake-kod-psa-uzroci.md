@@ -82,7 +82,7 @@ Po ćelavim mrljama i simetričnom gubitku dlake. Veterinarska dermatologinja Ka
 
 Moriello stečeni gubitak dlake dijeli na upalni i neupalni [2]. Upalni prate crvenilo, zadebljana ili tamnija koža, ljuskanje i svrbež [1][2]. Neupalni gubitak dlake prati, među ostalim, manjak bjelančevina i hormonske poremećaje, dok se ne razvije infekcija kože [1].
 
-Raspored je također važan: dlaka može nestati na jednom mjestu, na više mjesta, simetrično na obje strane tijela ili posvuda [2]. Veterinar zato gleda gdje dlake nema i ispadaju li dlake iz korijena ili pucaju [1].
+Raspored je također važan: dlaka može nestati na jednom mjestu, na više mjesta, simetrično na obje strane tijela ili posvuda [2].
 
 ## Koji su najčešći uzroci?
 
@@ -176,7 +176,7 @@ Ovisi o uzroku. Kod sezonske alopecije bokova dlaka obično naraste u proljeće,
 
 ### Zašto je koža na mjestu bez dlake potamnjela?
 
-Tamnija koža česta je kod alopecije X i sezonske alopecije bokova [8][9], a White je navodi i kod Cushingove bolesti [7]. Uzrok razlikuje veterinar pretragama.
+Tamnija koža česta je kod alopecije X i sezonske alopecije bokova [8][9], a White je navodi i kod Cushingove bolesti [7].
 
 ### Može li hrana izazvati gubitak dlake?
 

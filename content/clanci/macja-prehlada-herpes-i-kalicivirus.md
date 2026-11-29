@@ -58,7 +58,7 @@ Ovaj tekst ne zamjenjuje veterinara. Što mački jest i kako je liječiti, može
 
 ## Ima li mačja prehlada veze s ljudskom gripom?
 
-Nema, osim imena. Uzročnici mačje prehlade uglavnom su vezani uz mačke i ne prelaze na ljude [5], a europsko savjetodavno tijelo za mačje bolesti (ABCD) navodi da nema dokaza da herpesvirus zarazi čovjeka [1].
+Nema. Uzročnici mačje prehlade uglavnom su vezani uz mačke i ne prelaze na ljude [5], a europsko savjetodavno tijelo za mačje bolesti (ABCD) navodi da nema dokaza da herpesvirus zarazi čovjeka [1].
 
 Iznimke se odnose na bakterije, ne na viruse. VCA navodi da Bordetella bronchiseptica može razboljeti ljude oslabljenog imuniteta i da su zabilježeni rijetki slučajevi upale oka od Chlamydia felis kod ukućana [5].
 
@@ -167,10 +167,6 @@ Prema ABCD-u i International Cat Careu gotovo sve zaražene mačke nose herpesvi
 ### Treba li cijepiti mačku koja je preboljela prehladu?
 
 Da. ABCD cijepljenje preporučuje i preboljelim mačkama, jer prirodni imunitet protiv kalicivirusa nije doživotan i ne štiti od svih sojeva [1][2].
-
-### Pomaže li lizin kod mačjeg herpesa?
-
-ABCD ga ne preporučuje jer nema dokaza da djeluje [1]. Cornell navodi da ga više studija ne podupire i da bi mogao pogoršati znakove [4].
 
 ## Sljedeći korak
 

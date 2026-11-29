@@ -28,7 +28,7 @@ sources:
     url: "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/ringworm-dermatophytosis-in-dogs"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Spore mogu mirovati do 18 mjeseci na češljevima, četkama i zdjelicama; promjene kod mačaka mogu biti neprimjetne; kultura traje do 3 tjedna; uz intenzivno liječenje mačka je zarazna oko 3 tjedna; ne prekidati liječenje bez veterinara; dva uzastopna negativna nalaza; djeca su osobito prijemljiva; rukavice i pranje ruku; liječniku kad ukućanin dobije promjenu na koži (Weir, Llera, Ward, Panning, DVM)"
+  - claim: "Spore mogu mirovati do 18 mjeseci na češljevima, četkama i zdjelicama; promjene kod mačaka mogu biti neprimjetne; kultura traje do 3 tjedna; uz intenzivno liječenje mačka je zarazna oko 3 tjedna; ne prekidati liječenje bez veterinara; dva uzastopna negativna nalaza; djeca su osobito prijemljiva; rukavice i pranje ruku; liječniku kad ukućanin dobije promjene (Weir, Llera, Ward, Panning, DVM)"
     title: "Ringworm in Cats"
     url: "https://vcahospitals.com/know-your-pet/ringworm-in-cats"
     publisher: "VCA Animal Hospitals"

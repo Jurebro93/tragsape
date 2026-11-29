@@ -8,17 +8,17 @@ seo_title: "Zdrava dlaka psa: prehrana, četkanje i kupanje"
 seo_description: "Što psu daje sjajnu i zdravu dlaku: hrana, masne kiseline, četkanje i kupanje. Kada pomaže riblje ulje, zašto ne brijati dvostruku dlaku i kada veterinaru."
 needs_vet_review: true
 sources:
-  - claim: "Zdrava dlaka je sjajna i glatka, koža elastična i čista; pasmine s dvostrukom dlakom jako se linjaju dvaput godišnje, kasno u proljeće i kasno u jesen; mutna, suha dlaka ili pojačano linjanje zbog loše prehrane, stresa ili bolesti, npr. hipotireoze, nametnika, alergija; šampon za pse, ne za ljude; ako se problem brzo vrati nakon kupanja, veterinaru (Malcolm Weir, DVM; Ryan Llera, DVM; Tammy Hunter, DVM; Cheryl Yuill, DVM; ažurirano 31. 3. 2026.)"
+  - claim: "Zdrava dlaka sjajna i glatka, koža elastična i čista; dvostruka dlaka jako se linja kasno u proljeće i kasno u jesen; mutna dlaka zbog prehrane, stresa ili bolesti (hipotireoza, nametnici, alergije); šampon za pse; ako se problem brzo vrati nakon kupanja, veterinaru (Malcolm Weir, DVM; Ryan Llera, DVM; Tammy Hunter, DVM; Cheryl Yuill, DVM; 31. 3. 2026.)"
     title: "Coat and Skin Appearance in the Healthy Dog"
     url: "https://vcahospitals.com/know-your-pet/coat-and-skin-appearance-in-the-healthy-dog"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-29
-  - claim: "Premalo bjelančevina ili masti: gubitak dlake i boje, suha, mutna, lomljiva dlaka; manjak esencijalnih masnih kiselina: ljuskava koža, dlaka koja se mrsi, česte upale uha; manjak bakra i cinka; neuravnotežena domaća hrana čest je uzrok manjka; izjava o prehrambenoj potpunosti na deklaraciji; omega-3 pomažu kod svrbeža kad su buhe pod kontrolom; neprimjereni dodaci remete ravnotežu (Caitlin Grant, DVM, Dip ECVCN; Malcolm Weir, DVM; Robin Downing, DVM; 29. 8. 2025.)"
+  - claim: "Manjak bjelančevina, masti, masnih kiselina, bakra i cinka i znakovi na dlaci i koži; neuravnotežena domaća hrana čest je uzrok manjka; izjava o potpunosti na deklaraciji; veterinar procjenjuje treba li još omega-3; neprimjereni dodaci remete ravnotežu (Caitlin Grant, DVM, Dip ECVCN; Malcolm Weir, DVM; Robin Downing, DVM; 29. 8. 2025.)"
     title: "Nutrition and Your Dog's Skin and Haircoat"
     url: "https://vcahospitals.com/know-your-pet/nutrition-skin-and-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-29
-  - claim: "Psi trebaju linolnu kiselinu iz hrane; manjak daje suhu, ljuskavu dlaku bez sjaja; manjak je rijedak uz potpunu i uravnoteženu hranu; prije dodataka za suhu kožu i mutnu dlaku isključiti bolesti; manjak bjelančevina daje mutnu, zapuštenu dlaku; haskiji i malamuti mogu slabije upijati cinak; sirovi bjelanjak i biotin; višak vitamina D može biti smrtonosan (Sherry Lynn Sanderson, DVM, PhD, DACVIM; rujan 2024.)"
+  - claim: "Manjak linolne kiseline daje suhu, ljuskavu dlaku bez sjaja i rijedak je uz potpunu i uravnoteženu hranu; prije dodataka isključiti bolesti; haskiji i malamuti mogu slabije upijati cink; sirovi bjelanjak i manjak biotina; višak vitamina D može biti smrtonosan (Sherry Lynn Sanderson, DVM, PhD, DACVIM; rujan 2024.)"
     title: "Nutritional Requirements of Small Animals"
     url: "https://www.merckvetmanual.com/management-and-nutrition/nutrition-small-animals/nutritional-requirements-of-small-animals"
     publisher: "Merck Veterinary Manual"
@@ -33,7 +33,7 @@ sources:
     url: "https://sites.tufts.edu/petfoodology/2019/09/17/can-i-change-my-pets-diet-to-improve-skin-and-coat-health/"
     publisher: "Cummings School of Veterinary Medicine at Tufts University, Petfoodology"
     accessed_on: 2026-11-29
-  - claim: "Dugu, svilenkastu ili kovrčavu dlaku četkati svaki dan; četke prema vrsti dlake; kupati kad je pas prljav ili smrdi, pse koji se ne linjaju svakih 6 do 8 tjedana; ljudski šampon, i dječji, prejak je za kožu psa; čvorove samo strojićem, nikad škarama; ostaviti najmanje 2,5 cm dlake; rijetko dlaka nakon šišanja ne raste i do dvije godine, osobito kod haskija i pomeranaca (Courtney Barnes, DVM; Ryan Llera, DVM; Tammy Hunter, DVM; Cheryl Yuill, DVM; 30. 1. 2026.)"
+  - claim: "Dugu, svilenkastu ili kovrčavu dlaku četkati svaki dan; pribor prema dlaci; kupanje, kod pasa koji se ne linjaju svakih 6 do 8 tjedana; ljudski i dječji šampon prejaki su; čvorove samo strojićem; najmanje 2,5 cm dlake; dlaka nakon šišanja rijetko ne raste do dvije godine, osobito haski i pomeranac (Courtney Barnes, DVM; Ryan Llera, DVM; Tammy Hunter, DVM; Cheryl Yuill, DVM; 30. 1. 2026.)"
     title: "Grooming and Coat Care for Your Dog"
     url: "https://vcahospitals.com/know-your-pet/grooming-and-coat-care-for-your-dog"
     publisher: "VCA Animal Hospitals"
@@ -135,7 +135,9 @@ Do kože ne, osim kad to veterinar preporuči iz medicinskih razloga. VCA navodi
 
 Kad se promjena ne popravlja uz dobru hranu i njegu ili uz nju dolaze drugi znakovi. VCA među uzrocima navodi hormonske bolesti poput hipotireoze, probavne bolesti, nametnike, alergije, artrozu i pretilost [1]. Merck kao prolazan uzrok navodi i trudnoću, dojenje te tešku bolest ili vrućicu [8].
 
-Kod smanjenog rada štitnjače Cornell opisuje suhu, lomljivu, mutnu dlaku i gubitak dlake koji ne svrbi, najčešće na trupu, korijenu repa, prsima i hrptu nosa, uz umor, debljanje i nepodnošenje hladnoće [9]. Najčešće se otkrije između 4. i 10. godine [9]; koliko je to u ljudskim godinama, provjeri u [kalkulatoru pasjih godina](/alati/psece-godine). Ako pas svrbi, uzroke opisuje članak [Svrbež i kronične upale kože kod psa](/vodic/svrbez-i-kronicne-upale-koze-kod-psa), a zaštitu od nametnika [Buhe kod psa: kako ih se riješiti](/vodic/buhe-kod-psa-kako-ih-se-rijesiti).
+Kod smanjenog rada štitnjače Cornell opisuje suhu, lomljivu, mutnu dlaku i gubitak dlake koji ne svrbi, najčešće na trupu, korijenu repa, prsima i hrptu nosa, uz umor, debljanje i nepodnošenje hladnoće [9]. Najčešće se otkrije između 4. i 10. godine [9]; koliko je to u ljudskim godinama, provjeri u [kalkulatoru pasjih godina](/alati/psece-godine).
+
+Ako pas svrbi, uzroke opisuje članak [Svrbež i kronične upale kože kod psa](/vodic/svrbez-i-kronicne-upale-koze-kod-psa), a zaštitu od nametnika [Buhe kod psa: kako ih se riješiti](/vodic/buhe-kod-psa-kako-ih-se-rijesiti).
 
 ## Kada odmah veterinaru
 

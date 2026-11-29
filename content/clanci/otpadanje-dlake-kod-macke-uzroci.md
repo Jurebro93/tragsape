@@ -28,7 +28,7 @@ sources:
     url: "https://icatcare.org/articles/itchy-cat-when-it-is-not-fleas"
     publisher: "International Cat Care"
     accessed_on: 2026-11-29
-  - claim: "Psihogena alopecija dijagnoza je samo kad nema medicinskog uzroka (buhe i drugi nametnici, alergija na ugrize buha, alergije na udisane tvari i hranu, infekcije, bolesti organa ili hormona); prije toga probna dijeta od 8 tjedana ili dulje; može početi kao premještajno ponašanje zbog sukoba, frustracije ili tjeskobe; igra, poticaji, mjesta za penjanje, mirno mjesto, mjerenje promjene i vremena lizanja (Debra Horwitz, DVM, DACVB; Gary Landsberg, DVM, DACVB)"
+  - claim: "Psihogena alopecija samo kad nema medicinskog uzroka (nametnici, alergije, infekcije, bolesti organa ili hormona); prije toga probna dijeta 8 tjedana ili dulje; može početi zbog sukoba, frustracije ili tjeskobe; igra, poticaji, penjanje, mirno mjesto, mjerenje promjene i vremena lizanja (Debra Horwitz, DVM, DACVB; Gary Landsberg, DVM, DACVB)"
     title: "Cat Behavior Problems - Compulsive Disorders in Cats"
     url: "https://vcahospitals.com/know-your-pet/cat-behavior-problems-compulsive-disorders-in-cats"
     publisher: "VCA Animal Hospitals"
