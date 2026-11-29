@@ -8,22 +8,22 @@ seo_title: "Kihanje i curenje nosa kod mačke: uzroci"
 seo_description: "Zašto mačka kiše i curi joj nos: virusi, strano tijelo, zub, polip, gljivice ili tumor. Što znači iscjedak i kada s mačkom odmah veterinaru."
 needs_vet_review: true
 sources:
-  - claim: "Rinitis je upala nosne sluznice, sinusitis upala sluznice sinusa; nagle slučajeve najčešće uzrokuju virusi (rinotraheitis i kalicivirus), često uz bakterijsku infekciju; znakovi: iscjedak, kihanje, trljanje lica šapom, hrkanje, disanje otvorenih usta; obrnuto kihanje; kvrga na hrptu nosa kod gljivične upale; antibiotici ne djeluju na viruse; kroničnu upalu teško je izliječiti (Ned F. Kuehn, DVM; ažurirano rujna 2024.)"
+  - claim: "Nagle slučajeve upale nosa najčešće uzrokuju virusi (rinotraheitis, kalicivirus), često uz bakterijsku infekciju; znakovi: iscjedak, kihanje, trljanje lica šapom, hrkanje; obrnuto kihanje; kvrga na hrptu nosa kod gljivične upale; dijagnoza počinje poviješću bolesti; antibiotici ne djeluju na viruse; kronična upala rijetko se izliječi (Ned F. Kuehn, DVM; rujan 2024.)"
     title: "Rhinitis and Sinusitis in Cats"
     url: "https://www.msdvetmanual.com/cat-owners/lung-and-airway-disorders-of-cats/rhinitis-and-sinusitis-in-cats"
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Mačke: nagla upala najčešće virusna, uz dim, nadražujuće plinove, prašinu i strano tijelo; alergijska rijetka; kronična često nakon virusne, apsces korijena zuba, Cryptococcus; nagli jednostrani iscjedak upućuje na strano tijelo; kroničan koji prijeđe s jedne na obje strane ili postane krvav na tumor ili gljivicu; oko 35 % kriptokokoze s kvrgom na nosu; uzrok nađen tek u 36 % (C. C. Tonozzi, DVM; rujan 2024.)"
+  - claim: "Mačke: nagla upala najčešće virusna, i dim, plinovi, prašina, strano tijelo; alergijska rijetka; kronična često nakon virusne, apsces korijena zuba, Cryptococcus; nagli jednostrani iscjedak: strano tijelo; kroničan koji prijeđe na obje strane ili postane krvav: tumor ili gljivica; 35 % kriptokokoze s kvrgom na nosu; uzrok nađen tek u 36 % (rujan 2024.)"
     title: "Rhinitis and Sinusitis in Dogs and Cats (Caroline C. Tonozzi, DVM, DACVECC)"
     url: "https://www.msdvetmanual.com/respiratory-system/respiratory-diseases-of-small-animals/rhinitis-and-sinusitis-in-dogs-and-cats"
     publisher: "MSD Veterinary Manual (verzija za veterinare)"
     accessed_on: 2026-11-29
-  - claim: "Herpesvirus i kalicivirus zajedno uzrokuju oko 90 % slučajeva; rjeđe Bordetella i Chlamydia felis; znakovi: kihanje, začepljen nos, upala spojnice, iscjedak, ranice u ustima, slabiji tek, umor, vrućica, žmirenje; traje 7–14 dana, do 21 dan; dijagnoza obično prema znakovima; brisanje lica vlažnom maramicom, ukusna hrana, para u kupaonici 10–15 minuta; uzročnici uglavnom vezani uz vrstu (M. Weir, C. Yuill, DVM; 18. 9. 2025.)"
+  - claim: "FHV i FCV zajedno oko 90 % slučajeva; rjeđe Bordetella i Chlamydia felis; znakovi: kihanje, iscjedak, upala spojnice, ranice u ustima, slabiji tek, umor, vrućica, žmirenje; traje 7–14 dana, do 21 dan; dijagnoza obično prema znakovima; brisanje lica, ukusna hrana, para u kupaonici 10–15 minuta; uzročnici uglavnom vezani uz vrstu (18. 9. 2025.)"
     title: "Feline Upper Respiratory Infection (Malcolm Weir, DVM; Cheryl Yuill, DVM)"
     url: "https://vcahospitals.com/know-your-pet/feline-upper-respiratory-infection"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-29
-  - claim: "Kronična bolest gornjih dišnih putova: kronična upala nosa nakon virusne infekcije koja ošteti sluznicu i kosti nosa, uz ponavljane bakterijske infekcije; uzroci: Cryptococcus, polipi, limfom i adenokarcinom, strana tijela (vlati i sjemenke trave), rijetko alergija, bolest korijena zuba, oblik lica, suženje, ozljeda; pretrage; cilj je kontrola; kapi za nos za ljude mogu biti otrovne za mačke (ažurirano 26. 9. 2025.)"
+  - claim: "Kronična upala nosa nakon virusa koji ošteti sluznicu i kosti nosa, uz ponavljane bakterijske infekcije; uzroci: Cryptococcus, polipi, limfom i adenokarcinom, strana tijela (vlati trave), rijetko alergija, korijen zuba, oblik lica, suženje, ozljeda; pretrage u anesteziji; cilj je kontrola; kapi za nos za ljude mogu biti otrovne mačkama (26. 9. 2025.)"
     title: "Chronic upper respiratory tract disease"
     url: "https://icatcare.org/articles/chronic-upper-respiratory-tract-disease"
     publisher: "International Cat Care (iCatCare)"

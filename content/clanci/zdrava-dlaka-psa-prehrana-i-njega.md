@@ -88,7 +88,7 @@ Bjelančevine, masti i esencijalne masne kiseline, uz minerale poput cinka i bak
 | Bakra | mutna, suha dlaka, mjestimičan gubitak dlake, „isprana" boja [2] |
 | Cinka | gubitak dlake, ranice, zadebljana i ispucana koža, osobito iznad zglobova i na jastučićima šapa [2] |
 
-Takav manjak danas je rijedak. Veterinarski nutricionisti u Merckovu priručniku pišu da je manjak masnih kiselina rijedak kod pasa na potpunoj i uravnoteženoj hrani [3], a dermatolog Stephen White da su kožni problemi zbog prehrane rijetki kod pasa na suvremenoj uravnoteženoj hrani [4]. Iznimka su sibirski haskiji i aljaški malamuti, koji cink mogu slabije upijati; treba li im ga više, odlučuje veterinar [3][4].
+Takav manjak danas je rijedak. Veterinarska nutricionistica Sherry Lynn Sanderson u Merckovu priručniku piše da je manjak masnih kiselina rijedak kod pasa na potpunoj i uravnoteženoj hrani [3], a dermatolog Stephen White da su kožni problemi zbog prehrane rijetki kod pasa na suvremenoj uravnoteženoj hrani [4]. Iznimka su sibirski haskiji i aljaški malamuti, koji cink mogu slabije upijati; treba li im ga više, odlučuje veterinar [3][4].
 
 > [!SAVJET] Pogledaj deklaraciju
 > VCA savjetuje da na pakiranju potražiš izjavu da je hrana potpuna i uravnotežena [2]. Hrana namijenjena samo kao dodatak ili poslastica ne pokriva sve što psu treba.
@@ -113,13 +113,13 @@ Mnoge hrane već sadrže omega-3, pa VCA savjetuje da veterinar procijeni treba 
 
 ## Kako četkati i kupati psa?
 
-Prema vrsti dlake. Veterinari VCA savjetuju [6]:
+Prema vrsti dlake. Veterinari VCA savjetuju [6][7]:
 
-| Dlaka | Četkanje | Pribor |
+| Dlaka | Koliko često | Pribor |
 | --- | --- | --- |
-| Duga, svilenkasta ili kovrčava (pudl, koli) | svaki dan, da se ne mrsi | četka s tankim žicama, dugi češalj s razmaknutim zupcima |
-| Srednje duga koja se linja (retriver) | rjeđe nego duga dlaka | češalj ili četka s tvrdim čekinjama |
-| Kratka i glatka (bokser, pointer) | rjeđe | rukavica za četkanje ili četka s kratkim čekinjama |
+| Duga, svilenkasta ili kovrčava (pudl, koli) | svaki dan, da se ne mrsi [6] | četka s tankim žicama za kovrčavu, dugi češalj s razmaknutim zupcima za dugu [6] |
+| Dvostruka dlaka s gustom poddlakom (haski, retriver) | često svaki dan [7] | češalj ili četka s tvrdim čekinjama [6] |
+| Kratka i glatka (bokser, pointer) | rjeđe od duge dlake [6] | rukavica za četkanje ili četka s kratkim čekinjama [6] |
 
 Kupanje je potrebno kad je pas prljav ili smrdi; psima koji se ne linjaju i nemaju zdravstvenih problema obično svakih 6 do 8 tjedana, a psima s gustom poddlakom u proljeće i jesen, kad se linjaju [6]. Ljudski šampon, i dječji, prejak je za kožu psa, pa koristi šampon za pse bez mirisa [6]. Ako se problem s kožom vrati brzo nakon kupanja, VCA savjetuje veterinara [1].
 
@@ -135,7 +135,7 @@ Do kože ne, osim kad to veterinar preporuči iz medicinskih razloga. VCA navodi
 
 Kad se promjena ne popravlja uz dobru hranu i njegu ili uz nju dolaze drugi znakovi. VCA među uzrocima navodi hormonske bolesti poput hipotireoze, probavne bolesti, nametnike, alergije, artrozu i pretilost [1]. Merck kao prolazan uzrok navodi i trudnoću, dojenje te tešku bolest ili vrućicu [8].
 
-Kod smanjenog rada štitnjače Cornell opisuje suhu, lomljivu, mutnu dlaku i gubitak dlake koji ne svrbi, najčešće na trupu, korijenu repa, prsima i hrptu nosa, uz umor, debljanje i nepodnošenje hladnoće [9]. Ako pas svrbi, uzroke opisuje članak [Svrbež i kronične upale kože kod psa](/vodic/svrbez-i-kronicne-upale-koze-kod-psa), a zaštitu od nametnika [Buhe kod psa: kako ih se riješiti](/vodic/buhe-kod-psa-kako-ih-se-rijesiti).
+Kod smanjenog rada štitnjače Cornell opisuje suhu, lomljivu, mutnu dlaku i gubitak dlake koji ne svrbi, najčešće na trupu, korijenu repa, prsima i hrptu nosa, uz umor, debljanje i nepodnošenje hladnoće [9]. Najčešće se otkrije između 4. i 10. godine [9]; koliko je to u ljudskim godinama, provjeri u [kalkulatoru pasjih godina](/alati/psece-godine). Ako pas svrbi, uzroke opisuje članak [Svrbež i kronične upale kože kod psa](/vodic/svrbez-i-kronicne-upale-koze-kod-psa), a zaštitu od nametnika [Buhe kod psa: kako ih se riješiti](/vodic/buhe-kod-psa-kako-ih-se-rijesiti).
 
 ## Kada odmah veterinaru
 

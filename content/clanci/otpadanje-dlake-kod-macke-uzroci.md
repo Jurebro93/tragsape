@@ -85,7 +85,7 @@ Ovaj tekst ne zamjenjuje veterinara. Zašto tvojoj mački otpada dlaka može re�
 
 Razlika je u tome ostaju li ćelava mjesta. Veterinarska dermatologinja Karen Moriello u Merckovu priručniku piše da je linjanje bez ćelavih mjesta i bez simetričnog gubitka dlake vjerojatno normalna izmjena dlake [1]. Ista autorica upozorava da mačke svrbež skrivaju, pa se teško vidi svrbi li ih [1].
 
-Veterinar zato gleda i same dlake. U stručnoj verziji priručnika Moriello navodi da otkinute dlake, a ne one ispale iz korijena, upućuju na svrbež [2]. Ako mačka ima kratke, „odrezane" dlake na trbuhu ili bedrima, vjerojatno se liže više nego što misliš.
+Veterinar zato gleda i same dlake. U stručnoj verziji priručnika Moriello navodi da otkinute dlake, a ne one ispale iz korijena, upućuju na svrbež [2]. Ako su dlake na prorijeđenom mjestu kratke i polomljene, a ne ispale, mačka se vjerojatno liže više nego što misliš.
 
 > [!CINJENICA] Znaš li?
 > International Cat Care mačke naziva „tajnim njegovateljima": mnoge se ližu kad ih nitko ne gleda, pa vlasnik ne primijeti koliko [4].
@@ -166,9 +166,9 @@ Ako je to noću ili vikendom, u članku [Hitna veterinarska pomoć noću i viken
 
 Količina sama nije mjerilo. Merck navodi da je linjanje bez ćelavih mjesta i bez simetričnog gubitka dlake vjerojatno normalno [1].
 
-### Zašto mačka ima ćelav trbuh?
+### Zašto mačka ima ćelava mjesta, a ne vidim da se češe?
 
-Najčešće zato što ga liže, a otkinute dlake upućuju na svrbež [2]. Najčešći uzrok je alergija na buhe, a dolaze u obzir i druge alergije ili bol [2][4].
+Mačke svrbež skrivaju i često se ližu kad ih nitko ne gleda [1][4]. Otkinute dlake na ćelavom mjestu upućuju na svrbež, najčešće zbog alergije na buhe [2].
 
 ### Može li mačka koja ne izlazi imati alergiju na buhe?
 

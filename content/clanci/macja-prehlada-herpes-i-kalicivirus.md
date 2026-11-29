@@ -8,27 +8,27 @@ seo_title: "Mačja prehlada: herpesvirus i kalicivirus"
 seo_description: "Mačji herpesvirus i kalicivirus: znakovi, prijenos, nositeljstvo, što cjepivo može i kako zaštititi druge mačke. Kada s mačkom odmah veterinaru."
 needs_vet_review: true
 sources:
-  - claim: "FHV-1: jedan serotip; osjetljiv na većinu dezinficijensa; prijenos izlučevinama usta, nosa i očiju; gotovo sve mačke doživotno latentne (trigeminalni gangliji), latencija se ne može testirati; buđenje uz kortikosteroide, laktaciju i preseljenje, sa ili bez znakova; izlučivanje 1–3 tjedna; čir rožnice; mačići najteže, upala pluća, nagla smrt; lizin se ne preporučuje; cjepivo svima, smanjuje znakove i izlučivanje, ne sprječava zarazu; nema dokaza zaraze ljudi (14. 5. 2026.)"
+  - claim: "FHV-1: osjetljiv na većinu dezinficijensa; gotovo sve mačke doživotno latentne u živčanim čvorovima, bez testa za latenciju; buđenje uz kortikosteroide, dojenje, preseljenje; čir rožnice; mačići najteže, upala pluća; potporna skrb, sonda nakon oko 3 dana bez hrane; lizin se ne preporučuje; cjepivo svima, od oko 9. tjedna; ne sprječava zarazu; nema dokaza zaraze ljudi (14. 5. 2026.)"
     title: "Feline herpesvirus infection (ABCD guideline; Corine Boucraut-Baralon, Etienne Thiry)"
     url: "https://www.abcdcatsvets.org/guideline-for-feline-herpesvirus-infection/"
     publisher: "European Advisory Board on Cat Diseases (ABCD)"
     accessed_on: 2026-11-29
-  - claim: "FCV: velika genetska raznolikost; na suhim površinama do oko mjesec dana; prijenos dodirom i predmetima, buhe do 8 dana; većina izlučuje barem 30 dana, neke godinama; 2,5 % u skupinama do 4 mačke, 32 % u većim; ranice na jeziku, šepavost 24–48 sati, i nakon nekih živih cjepiva; teški sustavni oblik smrtnost 30–70 %; nema odobrenog antivirusnog lijeka; cjepivo sprječava bolest, ne zarazu; cijepiti i preboljele; hipoklorit (27. 3. 2025.)"
+  - claim: "FCV: brzo se mijenja; na suhim površinama do mjesec dana; prijenos dodirom, predmetima, buhama do 8 dana; većina izlučuje barem 30 dana, neke godinama; 2,5 % u skupinama do 4 mačke, 32 % u većim; ranice na jeziku, šepavost; teški sustavni oblik 30–70 % smrtnosti; nema odobrenog antivirusnog lijeka; cjepivo sprječava bolest, ne zarazu; cijepiti i preboljele (27. 3. 2025.)"
     title: "Feline calicivirus infection (ABCD guideline; Regina Hofmann-Lehmann i suradnici)"
     url: "https://www.abcdcatsvets.org/guideline-for-feline-calicivirus-infection/"
     publisher: "European Advisory Board on Cat Diseases (ABCD)"
     accessed_on: 2026-11-29
-  - claim: "Većinu slučajeva uzrokuju FCV ili FHV-1, često uz bakterije; ugroženi: velike skupine, necijepljeni, mačići, stari, FeLV/FIV; FHV teži, upala spojnice i čir rožnice; FCV ranice na jeziku i šepavost; prijenos dodirom, nositeljima i predmetima, u okolišu do 2 (FHV) i 10 (FCV) dana; gotovo sve mačke doživotno nose FHV; FCV tjednima ili mjesecima; cjepivo sprječava tešku bolest, ne uvijek zarazu; izolacija, zdjelice, posude (26. 9. 2025.)"
+  - claim: "Većinu slučajeva uzrokuju FCV ili FHV-1, često uz bakterije; ugroženi: velike skupine, mačići, stari, FeLV/FIV; FHV teži, čir rožnice; FCV ranice na jeziku; prijenos dodirom, nositeljima, predmetima, u okolišu do 2 (FHV) i 10 (FCV) dana; FHV doživotno, FCV tjednima ili mjesecima; cjepivo sprječava tešku bolest, ne uvijek zarazu; izolacija bolesne mačke (26. 9. 2025.)"
     title: "Cat Flu – Upper Respiratory Infection"
     url: "https://icatcare.org/advice/cat-flu-upper-respiratory-infection/"
     publisher: "International Cat Care (iCatCare)"
     accessed_on: 2026-11-29
-  - claim: "Herpesvirus: do 97 % mačaka izloženo tijekom života, kod do 80 % izloženih infekcija je doživotna, do 45 % njih povremeno izlučuje virus, obično pod stresom; lizin je prijeporan, studije upućuju da ne djeluje i da može pogoršati znakove; Bordetella može prijeći sa zaraženih pasa na mačke; teški oblik kalicivirusa: otekline lica i nogu, kraste, žutica, krvarenje; disanje u mirovanju najviše 35 u minuti (lipanj 2018.)"
+  - claim: "Herpesvirus: do 97 % mačaka izloženo, kod do 80 % zaraza doživotna, do 45 % povremeno izlučuje virus, obično pod stresom; lizin prijeporan, studije upućuju da ne djeluje i da može pogoršati znakove; Bordetella prelazi sa zaraženih pasa na mačke; teški oblik kalicivirusa: otekline, kraste, žutica, krvarenje; disanje u mirovanju najviše 35 u minuti (lipanj 2018.)"
     title: "Respiratory Infections"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/respiratory-infections"
     publisher: "Cornell University College of Veterinary Medicine, Cornell Feline Health Center"
     accessed_on: 2026-11-29
-  - claim: "FHV i FCV zajedno oko 90 % slučajeva; inkubacija 2–10 dana; mačka zarazna u inkubaciji i do tri tjedna nakon početka znakova; novu mačku držati odvojeno barem 1–2 tjedna i prije susreta odvesti veterinaru; pranje ruku; dehidrirane i klonule mačke mogu trebati bolničko liječenje; uzročnici uglavnom vezani uz vrstu, Bordetella i rijetko Chlamydia felis kod ljudi (M. Weir, C. Yuill, DVM; 18. 9. 2025.)"
+  - claim: "FHV i FCV zajedno oko 90 % slučajeva; inkubacija 2–10 dana; zarazna u inkubaciji i do tri tjedna nakon početka znakova; novu mačku držati odvojeno barem 1–2 tjedna i odvesti veterinaru; pranje ruku; dehidrirane i klonule mačke mogu trebati bolnicu; uzročnici uglavnom vezani uz vrstu, Bordetella i rijetko Chlamydia felis kod ljudi (18. 9. 2025.)"
     title: "Feline Upper Respiratory Infection (Malcolm Weir, DVM; Cheryl Yuill, DVM)"
     url: "https://vcahospitals.com/know-your-pet/feline-upper-respiratory-infection"
     publisher: "VCA Animal Hospitals"
