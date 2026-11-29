@@ -8,12 +8,12 @@ seo_title: "Hematom uške kod psa: uzroci, liječenje i cijena"
 seo_description: "Što je hematom uške kod psa, zašto nastaje, kako ga veterinar liječi, koliko traje oporavak i koliko stoji zahvat u cjenicima veterinarskih ambulanti."
 needs_vet_review: true
 sources:
-  - claim: "Hematom uške je oteklina ispunjena tekućinom na unutarnjoj strani uške; pukne mala krvna žila i krv se skupi između kože i hrskavice, često nakon tresenja glavom ili češanja; uška je mekana, pas osjetljiv na dodir; oteklina može djelomično zatvoriti zvukovod; liječenje obično kirurško, šavovi oko 3 tjedna; uzrok se mora liječiti; bez liječenja uška često zadebljana i naborana (Nick Roman, DVM; travanj 2026.)"
+  - claim: "Oteklina ispunjena tekućinom na unutarnjoj strani uške; pukne mala krvna žila i krv se skupi između kože i hrskavice, često nakon tresenja glavom ili češanja; uška je mekana, pas osjetljiv na dodir; oteklina može djelomično zatvoriti zvukovod; obično operacija, šavovi oko 3 tjedna; uzrok se liječi; bez liječenja uška često zadebljana i naborana (Nick Roman, DVM; travanj 2026.)"
     title: "Disorders of the Outer Ear in Dogs"
     url: "https://www.merckvetmanual.com/dog-owners/ear-disorders-of-dogs/disorders-of-the-outer-ear-in-dogs"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Uška zadebljana i spužvasta, cijela ili dio; uzroci: infekcija, alergija, ugrizna rana, strano tijelo (krpelj, travka), poremećaj zgrušavanja i bez ozljede; vrlo bolan; bez liječenja iskrivljena uška koja može zatvoriti zvukovod; operacija brza i učinkovita; pražnjenje uz steroid često ponavljati; dren i zavoj 3–14 dana, šavovi oko 2 tjedna; bez kontrole novi hematom (Weir, Williams, Llera, Ward; 10. 4. 2026.)"
+  - claim: "Uška zadebljana, spužvasta; uzroci: infekcija, alergija, ugrizna rana, strano tijelo (krpelj, travka), poremećaj zgrušavanja i bez ozljede; vrlo bolan; bez liječenja iskrivljena uška koja može zatvoriti zvukovod; operacija brza i učinkovita; pražnjenje uz steroid često ponavljati; dren i zavoj 3–14 dana, šavovi oko 2 tjedna; bez kontrole novi hematom (Weir, Williams i sur.; 10. 4. 2026.)"
     title: "Aural Hematoma in Dogs"
     url: "https://vcahospitals.com/know-your-pet/hematoma-of-the-ear-in-dogs"
     publisher: "VCA Animal Hospitals"

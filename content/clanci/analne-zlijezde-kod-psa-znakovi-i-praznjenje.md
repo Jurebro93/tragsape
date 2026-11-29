@@ -13,7 +13,7 @@ sources:
     url: "https://www.vet.cornell.edu/departments/riney-canine-health-center/canine-health-information/anal-sac-diseases"
     publisher: "Cornell University College of Veterinary Medicine, Riney Canine Health Center"
     accessed_on: 2026-11-29
-  - claim: "Vrećice na položaju 4 i 8 sati, imaju ih psi i kuje, mirisni znak; začepljenje zbog upale kanala; neliječena infekcija se brzo širi; apsces kao bolna crvena topla oteklina, pucanje s krvlju ili gnojem; bol pri dodiru repa; sedacija; pretilost, proljev, zatvor, alergije; povremeno pražnjenje kod ponavljanja; nakon operacije 1–3 tjedna mekši izmet, rijetko trajna inkontinencija (Barnes, Weir, Hunter, Ward; 26. 5. 2025.)"
+  - claim: "Vrećice na 4 i 8 sati, imaju ih psi i kuje, mirisni znak; neliječena infekcija se brzo širi; apsces kao bolna crvena topla oteklina, pucanje s krvlju ili gnojem; bol pri dodiru repa; sedacija; pretilost, proljev, zatvor, alergije; povremeno pražnjenje kod ponavljanja; nakon operacije 1–3 tjedna mekši izmet, rijetko trajna inkontinencija (Barnes, Weir i sur.; 26. 5. 2025.)"
     title: "Anal Sac Disease in Dogs"
     url: "https://vcahospitals.com/know-your-pet/anal-sac-disease-in-dogs"
     publisher: "VCA Animal Hospitals"
@@ -105,7 +105,7 @@ Uzrok potvrđuje veterinar: žlijezde pregleda i opipa kroz čmar, a ako sumnja 
 
 ## Što se događa kad se žlijezda ne prazni?
 
-Začepljena vrećica može se upaliti, zagnojiti i puknuti, a VCA upozorava da se neliječena infekcija brzo širi i može teško oštetiti područje oko čmara [2]. Rjeđe je iza otekline tumor [3].
+Začepljena vrećica može se upaliti, zagnojiti i puknuti kroz kožu [2][3], a VCA upozorava da se neliječena infekcija brzo širi i može teško oštetiti područje oko čmara [2]. Rjeđe je iza otekline tumor [3].
 
 | Stanje | Što se događa | Kako izgleda | Što veterinar obično radi |
 | --- | --- | --- | --- |
@@ -113,8 +113,6 @@ Začepljena vrećica može se upaliti, zagnojiti i puknuti, a VCA upozorava da s
 | Upala | infekcija u začepljenoj vrećici [1][2] | bol, iscjedak, ponekad krv [1] | ispire vrećicu i u nju unosi lijek [1] |
 | Apsces | gnoj se zatvori u vrećici [2] | bolna, crvena, topla oteklina uz čmar [2] | prazni apsces, često u sedaciji, i propisuje lijekove [1] |
 | Tumor (adenokarcinom) | najčešće kod starijih pasa, prosječno oko 10 godina [5] | često bez boli; oteklina, pojačana žeđ i mokrenje [4][5] | biopsija i kirurško uklanjanje [5] |
-
-Apsces može puknuti kroz kožu i ostaviti ranu iz koje curi krv ili gnoj [2][3].
 
 ## Zašto se žlijezde kod nekih pasa ne prazne same?
 
@@ -143,12 +141,7 @@ Ako pas u mirovanju ispušta smrdljivu tekućinu, VCA savjetuje da o tome razgov
 
 ## Može li se problem spriječiti?
 
-Djelomično. Cornell navodi da mogu pomoći mršavljenje i više vlakana u prehrani, a redoviti pregledi i liječenje osnovne bolesti smanjuju ponavljanje [1]. Merck objašnjava da vlakna povećavaju volumen izmeta, pa on pri izlasku bolje pritišće i prazni vrećice [3].
-
-Koliko vlakana i kakvu hranu, dogovori s veterinarom, osobito ako pas ima alergiju na hranu ili osjetljivu probavu.
-
-> [!SAVJET] Prije pregleda
-> Zapiši koliko se često pas vuče po podu, kakav mu je izmet i je li nedavno promijenio hranu. Veterinaru to pomaže odlučiti je li riječ o žlijezdama, alergiji ili probavi.
+Djelomično. Cornell navodi da mogu pomoći mršavljenje i više vlakana u prehrani, a redoviti pregledi i liječenje osnovne bolesti smanjuju ponavljanje [1]. Merck objašnjava da vlakna povećavaju volumen izmeta, pa on pri izlasku bolje prazni vrećice [3]. Vrstu hrane dogovori s veterinarom.
 
 ## Kada se analne žlijezde uklanjaju?
 
@@ -205,10 +198,6 @@ Samo ako to savjetuje veterinar. Cornell ne preporučuje rutinsko pražnjenje sv
 ### Zašto pas ponekad ispusti smrdljivu tekućinu?
 
 Pas može ispustiti sadržaj žlijezda kad se uplaši ili uzbudi [1]. Ako tekućina curi u mirovanju ili se to ponavlja, VCA savjetuje razgovor s veterinarom [2].
-
-### Pomaže li hrana s više vlakana?
-
-Može pomoći, jer vlakna povećavaju volumen izmeta koji pri izlasku bolje prazni vrećice [3]. Vrstu hrane i količinu vlakana dogovori s veterinarom.
 
 ### Je li uklanjanje analnih žlijezda opasno?
 
