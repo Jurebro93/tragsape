@@ -104,13 +104,13 @@ Pomaže psima s gustom poddlakom, u sezoni linjanja. VCA piše da takvim psima k
 
 Psa s gustom poddlakom bolje ne. VCA upozorava na rijetku komplikaciju, alopeciju nakon šišanja, osobito kod pasmina plišane dlake poput haskija i pomeranca: dlaka tada može ponovno narasti tek nakon do dvije godine [2].
 
-Psima koji ne podnose četkanje dlaka se ponekad šiša kod veterinara, obično uz sedaciju [2]. Ako dugodlakog psa ljeti skraćuješ radi udobnosti, VCA savjetuje ostaviti barem 2,5 cm dlake kao zaštitu od sunca [2].
+Ako dugodlakog psa ljeti skraćuješ radi udobnosti, VCA savjetuje ostaviti barem 2,5 cm dlake kao zaštitu od sunca [2]. Više o šišanju, kupanju i njezi dlake izvan sezone linjanja piše u članku [Zdrava dlaka psa: prehrana i njega](/vodic/zdrava-dlaka-psa-prehrana-i-njega).
 
 ## Može li hrana smanjiti linjanje?
 
-Hrana utječe na kvalitetu dlake, ali linjanje neće zaustaviti. Veterinarski fakultet Virginia-Maryland navodi da omega-6 i omega-3 masne kiseline podupiru zdravlje kože i dlake te da većina komercijalne hrane za pse ima dovoljno hranjivih tvari za zdravu dlaku [4]. Moriello dodaje da manjak bjelančevina u prehrani može usporiti rast dlake [1].
+Hrana utječe na kvalitetu dlake, ali sezonsko linjanje neće zaustaviti. Veterinarski fakultet Virginia-Maryland navodi da većina komercijalne hrane za pse ima dovoljno hranjivih tvari za zdravu dlaku [4], a Moriello da manjak bjelančevina može usporiti rast dlake [1].
 
-Diers kaže da neki veterinari preporučuju dodatke s omega masnim kiselinama, ali da se o vitaminima, dodacima i promjeni hrane treba dogovoriti s veterinarom [3]. Koji dodatak i koliko, određuje veterinar.
+O dodacima prehrani, vitaminima i promjeni hrane odlučuj s veterinarom [3]. Što o masnim kiselinama i ribljem ulju kažu veterinarski izvori, piše u članku o zdravoj dlaci.
 
 ## Kada linjanje više nije samo linjanje?
 

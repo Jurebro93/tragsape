@@ -18,7 +18,7 @@ sources:
     url: "https://www.merckvetmanual.com/integumentary-system/integumentary-system-introduction/dermatological-problems-in-animals"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Dermatofitoza: okrugle mrlje bez dlake, dlake lako pucaju, obično ne svrbi; zarazna za ljude i životinje, i preko predmeta; spore traju do 18 mjeseci; kultura najtočnija, do tri tjedna; PCR brži, moguće lažno pozitivan; Woodova lampa ne potvrđuje ni ne isključuje; liječenje najmanje šest tjedana; izlječenje: dvije negativne kulture (Malcolm Weir, DVM; Ryan Llera, DVM; Amy Panning, DVM)"
+  - claim: "Dermatofitoza je gljivična infekcija kože, dlake i noktiju; približno okrugle mrlje bez dlake, dlake lako pucaju, obično ne svrbi; zarazna za ljude i druge životinje, i preko predmeta poput četki i posteljine; kultura gljivica je najtočnija pretraga; Woodova lampa infekciju ne potvrđuje ni ne isključuje (Malcolm Weir, DVM; Ryan Llera, DVM; Ernest Ward, DVM; Amy Panning, DVM)"
     title: "Ringworm in Dogs"
     url: "https://vcahospitals.com/know-your-pet/ringworm-in-dogs"
     publisher: "VCA Animal Hospitals"
@@ -101,14 +101,9 @@ Uzroka je mnogo, a izgled mrlja često upućuje odakle krenuti. Tablica sažima 
 
 ## Zašto su okrugle mrlje bez dlake razlog za oprez?
 
-Zato što mogu biti dermatofitoza, koja je zarazna za ljude i druge životinje [3]. Prenosi se izravnim dodirom, ali i preko predmeta, a VCA navodi da spore na četkama, posteljini i tepisima mogu preživjeti do 18 mjeseci [3]. Neki psi nose gljivicu bez vidljivih promjena i ipak je šire [3].
+Zato što mogu biti dermatofitoza, gljivična infekcija koja je zarazna za ljude i druge životinje, i to i preko predmeta poput četki i posteljine [3]. Prema VCA, potvrđuje se kulturom gljivica, a Woodova lampa infekciju ne može ni potvrditi ni isključiti [3].
 
-Do dijagnoze se ne dolazi samo pogledom. Prema VCA, kultura gljivica je najtočnija pretraga, ali nalaz može čekati do tri tjedna; PCR je brži, ali može biti lažno pozitivan, a Woodova lampa infekciju ne može ni potvrditi ni isključiti [3].
-
-Liječenje obično traje najmanje šest tjedana, a pas se smatra izliječenim tek nakon dvije uzastopne negativne kulture [3]. Ne prekidaj liječenje ranije bez dogovora s veterinarom [3].
-
-> [!VAZNO] Ako i ukućani imaju promjene na koži
-> Dermatofitoza prelazi sa psa na ljude [3]. Ako se tebi ili ukućanima pojave okrugle, crvene promjene na koži, javi se svom liječniku i reci mu da pas ima ili možda ima gljivičnu infekciju.
+Kako se gljivice potvrđuju, liječe i čiste iz doma, opisuje članak [Gljivice na koži psa i mačke (mikrosporija)](/vodic/gljivice-na-kozi-psa-i-macke-mikrosporija). Ovdje je važno samo jedno: okrugle mrlje bez dlake ne liječi na svoju ruku, nego ih pokaži veterinaru.
 
 ## Što je demodikoza i je li zarazna?
 
@@ -165,10 +160,6 @@ Ako je to noću ili vikendom, u članku [Hitna veterinarska pomoć noću i viken
 ### Je li gubitak dlake kod psa zarazan za ljude?
 
 Ovisi o uzroku. Dermatofitoza je zarazna za ljude i druge životinje [3], a demodikoza nije [4].
-
-### Može li Woodova lampa potvrditi gljivice?
-
-Ne može. VCA piše da neke gljivice pod Woodovom lampom ne svijetle, pa ona infekciju ne može ni potvrditi ni isključiti; najtočnija je kultura [3].
 
 ### Hoće li dlaka ponovno narasti?
 
