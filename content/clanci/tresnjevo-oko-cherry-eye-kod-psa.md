@@ -164,6 +164,6 @@ Rjeđe, ali može. VCA navodi burmansku i perzijsku mačku [1].
 
 ## Sljedeći korak
 
-Ako se psu u kutu oka pojavila crvena kvržica, dogovori pregled što prije i pitaj koja je tehnika vraćanja žlijezde predviđena i kada su kontrole suza. O drugom problemu oka, kod starijih pasa, piše članak [Katarakta i sljepoća kod starijih pasa](/vodic/katarakta-i-sljepoca-kod-starijih-pasa), a ostale tekstove o zdravlju nađi u [Vodiču o zdravlju](/vodic/tema/zdravlje).
+Ako se psu u kutu oka pojavila crvena kvržica, dogovori pregled što prije i pitaj koja je tehnika vraćanja žlijezde predviđena i kada su kontrole suza. Ako je oko i crveno ili curi, pročitaj [Upala oka kod psa: konjunktivitis](/vodic/upala-oka-kod-psa-konjunktivitis). O drugom problemu oka, kod starijih pasa, piše članak [Katarakta i sljepoća kod starijih pasa](/vodic/katarakta-i-sljepoca-kod-starijih-pasa), a ostale tekstove o zdravlju nađi u [Vodiču o zdravlju](/vodic/tema/zdravlje).
 
 S kvržicom u oku obrati se najbližoj veterinarskoj ambulanti.

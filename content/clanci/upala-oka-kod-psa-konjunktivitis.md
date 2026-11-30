@@ -198,6 +198,6 @@ U četiri cjenika oftalmološki pregled stoji od 29 € do 75 €, a opći pregl
 
 ## Sljedeći korak
 
-I kad pas ne žmiri, crveno oko pokaži veterinaru i pitaj hoće li se mjeriti suze i tlak te bojiti rožnica. O mačjim očima piše [Suzenje i upala oka kod mačke](/vodic/suzenje-i-upala-oka-kod-macke), a ostali tekstovi o zdravlju su u [Vodiču o zdravlju](/vodic/tema/zdravlje).
+I kad pas ne žmiri, crveno oko pokaži veterinaru i pitaj hoće li se mjeriti suze i tlak te bojiti rožnica. Ako se u kutu oka pojavila crvena kvržica, pogledaj [Trešnjevo oko (cherry eye) kod psa](/vodic/tresnjevo-oko-cherry-eye-kod-psa). O mačjim očima piše [Suzenje i upala oka kod mačke](/vodic/suzenje-i-upala-oka-kod-macke), a ostali tekstovi o zdravlju su u [Vodiču o zdravlju](/vodic/tema/zdravlje).
 
 Sa svakim bolnim, mutnim ili ozlijeđenim okom obrati se najbližoj veterinarskoj ambulanti.

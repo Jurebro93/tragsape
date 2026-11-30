@@ -176,6 +176,6 @@ Cornell navodi da se koža i dlaka popravljaju mjesecima, iako se drugi znakovi 
 
 ## Sljedeći korak
 
-Ovaj tjedan pogledaj deklaraciju hrane, zapiši sve što pas dobiva uz nju i ponesi popis na sljedeći pregled. Ako imaš i mačku kojoj otpada dlaka, pročitaj [Otpadanje dlake kod mačke: uzroci](/vodic/otpadanje-dlake-kod-macke-uzroci), a popis namirnica koje psu ne daješ je u članku [Otrovne namirnice za pse i mačke](/vodic/otrovne-namirnice-za-pse-i-macke).
+Ovaj tjedan pogledaj deklaraciju hrane, zapiši sve što pas dobiva uz nju i ponesi popis na sljedeći pregled. Ako psu dlaka otpada u mrljama, pročitaj [Otpadanje dlake kod psa: uzroci](/vodic/otpadanje-dlake-kod-psa-uzroci). Ako imaš i mačku kojoj otpada dlaka, pročitaj [Otpadanje dlake kod mačke: uzroci](/vodic/otpadanje-dlake-kod-macke-uzroci), a popis namirnica koje psu ne daješ je u članku [Otrovne namirnice za pse i mačke](/vodic/otrovne-namirnice-za-pse-i-macke).
 
 S mutnom dlakom koja se ne popravlja, ćelavim mjestima ili ranama na koži obrati se najbližoj veterinarskoj ambulanti.

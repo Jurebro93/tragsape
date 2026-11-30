@@ -180,6 +180,6 @@ Najviše pomaže na vrijeme liječiti ono što uho svrbi, poput upale zvukovoda 
 
 ## Sljedeći korak
 
-Ako je uška otekla, dogovori pregled što prije i pitaj što je uzrok tresenja glavom i kada je kontrola uha. Ostale tekstove o zdravlju psa, među njima i [Analne žlijezde kod psa: znakovi i pražnjenje](/vodic/analne-zlijezde-kod-psa-znakovi-i-praznjenje), nađi u [Vodiču o zdravlju](/vodic/tema/zdravlje).
+Ako je uška otekla, dogovori pregled što prije i pitaj što je uzrok tresenja glavom i kada je kontrola uha. Kako se zdravo uho čisti, piše u članku [Kako čistiti uši psu](/vodic/kako-cistiti-usi-psu). Ostale tekstove o zdravlju psa, među njima i [Analne žlijezde kod psa: znakovi i pražnjenje](/vodic/analne-zlijezde-kod-psa-znakovi-i-praznjenje), nađi u [Vodiču o zdravlju](/vodic/tema/zdravlje).
 
 S otečenom uškom obrati se najbližoj veterinarskoj ambulanti.
