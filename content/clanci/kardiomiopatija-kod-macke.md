@@ -8,32 +8,32 @@ seo_title: "Kardiomiopatija kod mačke: znakovi, dijagnoza i hitnost"
 seo_description: "Kardiomiopatija kod mačke: tko je u riziku, znakovi, ultrazvuk srca, brojenje udaha kod kuće i zašto su slabost stražnjih nogu i otežano disanje hitni."
 needs_vet_review: true
 sources:
-  - claim: "HCM najčešća kardiomiopatija, do 15 % mačaka; zatajenje srca obično više od 35 udaha u minuti u mirovanju; ugrušak najčešće u arterijama stražnjih nogu, nagla šepavost ili oduzetost uz jaku bol; otežano disanje i nagla oduzetost su hitna stanja; prolazno zadebljanje kod mlađih mačaka nakon stresa; ehokardiografija zlatni standard; NT-proBNP ne potvrđuje dijagnozu; mnoge ne trebaju rano liječenje; uz zatajenje medijan 2-12 mjeseci (ožujak 2024.)"
+  - claim: "HCM najčešća, do 15 % mačaka; zatajenje obično više od 35 udaha u minuti u mirovanju; ugrušak najčešće u arterijama stražnjih nogu, nagla šepavost ili oduzetost uz jaku bol; otežano disanje i nagla oduzetost hitna su stanja; prolazno zadebljanje kod mlađih nakon stresa; ultrazvuk zlatni standard; NT-proBNP ne potvrđuje dijagnozu; mnoge ne trebaju rano liječenje; uz zatajenje medijan 2-12 mjeseci (ožujak 2024.)"
     title: "Cardiomyopathy"
     url: "https://www.vet.cornell.edu/departments/cornell-feline-health-center/health-information/feline-health-topics/cardiomyopathy"
     publisher: "Cornell University College of Veterinary Medicine, Cornell Feline Health Center"
     accessed_on: 2026-11-30
-  - claim: "HCM: zadebljanje stijenke lijeve klijetke; vjerojatno genetska podloga; pasmine (Maine Coon, Ragdoll, britanska kratkodlaka, sfinga, perzijska i druge); mnoge oboljele izgledaju zdravo; otežano, ubrzano disanje i disanje otvorenih usta; ugrušak u stražnjim nogama; prvo isključiti hipertenziju i hipertireozu; ciljevi liječenja: srčani ritam, zagušenje pluća, ugrušci; iznenadna smrt relativno rijetka (svibanj 2025.)"
+  - claim: "HCM: zadebljanje stijenke lijeve klijetke; vjerojatno genetska podloga; češća kod pasmina maine coon, ragdoll, britanska kratkodlaka, sfinga, bengalska, sibirska, perzijska i drugih; mnoge oboljele izgledaju zdravo; otežano i ubrzano disanje, disanje otvorenih usta; prvo isključiti tlak i hipertireozu; ciljevi: ritam, zagušenje pluća, ugrušci; iznenadna smrt relativno rijetka (svibanj 2025.)"
     title: "Hypertrophic Cardiomyopathy"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/hypertrophic-cardiomyopathy"
     publisher: "Cornell University College of Veterinary Medicine, Cornell Feline Health Center"
     accessed_on: 2026-11-30
-  - claim: "HCM oko 15 % mačaka, do 29 % starijih; češće starije, muške, s glasnim šumom, ali i mlade, ženke i bez šuma; šum kod do 80 % s HCM i 30-45 % zdravih; stadiji A, B1, B2, C, D; disanje u mirovanju ili snu ispod 30 u minuti; NT-proBNP ne razlikuje zdrave od blage HCM; ocjena srca prije anestezije ili infuzije kod rizičnih; ATE: protiv boli i lijek protiv zgrušavanja što prije (Luis Fuentes i sur., J Vet Intern Med 2020)"
+  - claim: "HCM oko 15 % mačaka, do 29 % starijih; češće starije, muške, sa šumom, ali i mlade, ženke i bez šuma; šum do 80 % s HCM i 30-45 % zdravih; stadiji A, B1, B2, C, D; disanje u snu ispod 30 u minuti; NT-proBNP ne razlikuje zdrave od blage HCM; geni i ultrazvuk za rasplodne; procjena srca prije anestezije kod rizičnih; ATE: bol i lijek protiv zgrušavanja što prije (Luis Fuentes i sur., JVIM 2020)"
     title: "ACVIM consensus statement guidelines for the classification, diagnosis, and management of cardiomyopathies in cats"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255676/"
     publisher: "American College of Veterinary Internal Medicine, Journal of Veterinary Internal Medicine"
     accessed_on: 2026-11-30
-  - claim: "HCM najčešći oblik; nasljedna mutacija kod Maine Coona, ragdolla i sfinge; kod starijih mačaka sekundarno uz hipertireozu ili povišen tlak; rana bolest bez znakova; zaduha i umor najčešći znakovi zatajenja; iznenadna smrt moguća; ultrazvuk srca za vrstu bolesti; liječenje uzroka može popraviti srce; aspirin samo nije dovoljan, a višak izaziva povraćanje i unutarnje krvarenje (M. Weir, E. Ward, DVM; 22. 4. 2025.)"
+  - claim: "HCM najčešći oblik; nasljedna mutacija kod maine coona, ragdolla i sfinge; kod starijih uz hipertireozu ili povišen tlak; rano bez znakova, mačka smanji aktivnost; zaduha i umor najčešći znakovi zatajenja; iznenadna smrt moguća; ultrazvuk za vrstu; liječenje uzroka može popraviti srce; aspirin sam nije dovoljan, višak izaziva povraćanje i unutarnje krvarenje (M. Weir, E. Ward, DVM; 22. 4. 2025.)"
     title: "Cardiomyopathy in Cats"
     url: "https://vcahospitals.com/know-your-pet/cardiomyopathy-in-cats"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-30
-  - claim: "Aortna tromboembolija: nagla oduzetost i bol, obično stražnjih nogu; slab ili odsutan puls; ubrzano ili otežano disanje; glasanje od boli; blijedi ili plavkasti jastučići i nokti; niska temperatura; najčešće uz HCM; uglavnom 8-12 godina, češće mužjaci; prognoza oprezna do loša; preživljavanje od dva mjeseca do nekoliko godina, prosječno nekoliko mjeseci; česti povratci (C. Barnes, M. Weir, R. Downing; 3. 4. 2024.)"
+  - claim: "Tromboembolija aorte: nagla oduzetost i bol, obično stražnjih nogu, ponekad prednja; slab puls; ubrzano ili otežano disanje; glasanje od boli; blijedi ili plavkasti jastučići; niska temperatura; najčešće uz HCM; bolničko liječenje; prognoza oprezna do loša; preživljavanje dva mjeseca do nekoliko godina, prosječno nekoliko mjeseci; česti povratci; eutanazija opravdana (Barnes, Weir, Downing; 3. 4. 2024.)"
     title: "Aortic Thromboembolism in Cats"
     url: "https://vcahospitals.com/know-your-pet/aortic-thromboembolism-in-cats"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-30
-  - claim: "Kardiomiopatija najčešća bolest srca mačaka; mnoge bez znakova; veterinar može čuti šum ili galopni ritam; pregled barem jednom godišnje; zatajenje: otežano ili ubrzano disanje, hladne uši i šape, blijede desni, slabost ili nesvjestica; ugrušak može biti prvi znak bolesti, nagla oduzetost jedne ili obje stražnje noge uz jaku bol; uzroci hipertireoza, tlak, taurin; ultrazvuk obično bez sedacije (26. 9. 2025.)"
+  - claim: "Najčešća bolest srca mačaka; mnoge bez znakova; šum ili galopni ritam; pregled barem jednom godišnje; zatajenje: otežano ili ubrzano disanje, hladne uši i šape, blijede desni, slabost ili nesvjestica; ugrušak može biti prvi znak, nagla oduzetost jedne ili obje stražnje noge uz jaku bol; uzroci tlak, hipertireoza, taurin, geni (maine coon, ragdoll); ultrazvuk obično bez sedacije (26. 9. 2025.)"
     title: "Cardiomyopathy (heart disease) in cats"
     url: "https://icatcare.org/articles/cardiomyopathy-heart-disease-in-cats"
     publisher: "International Cat Care (iCatCare)"

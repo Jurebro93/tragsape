@@ -8,7 +8,7 @@ seo_title: "Iščašenje patele kod malih pasa: stupnjevi i operacija"
 seo_description: "Iščašenje patele kod malih pasa: znakovi, stupnjevi od I do IV, kada na operaciju, oporavak i cijene operacije u hrvatskim cjenicima."
 needs_vet_review: true
 sources:
-  - claim: "Iver izlazi iz žlijeba bedrene kosti pri savijanju koljena; jedno od najčešćih ortopedskih stanja, dijagnosticira se kod oko 7 % štenadi; jorkširski i bostonski terijer, čivava, pomeranac, patuljasta pudla; polovica slučajeva na obje noge; preskakivanje; sklonost bolesti križnog ligamenta; operacija najčešće od 2. stupnja; tjedni mirovanja; više od 90 % vlasnika zadovoljno; povratak rijedak; ne koristiti za rasplod"
+  - claim: "Iver izlazi iz žlijeba bedrene kosti pri savijanju koljena; jedno od najčešćih ortopedskih stanja, dijagnosticira se kod oko 7 % štenadi; jorkširski terijer, čivava, pomeranac, patuljasta pudla; polovica na obje noge; preskakivanje; sklonost bolesti križnog ligamenta; operacija najčešće od 2. stupnja; tjedni mirovanja; više od 90 % vlasnika zadovoljno; povratak rijedak; ne koristiti za rasplod"
     title: "Patellar Luxations"
     url: "https://www.acvs.org/small-animal/patellar-luxations/"
     publisher: "American College of Veterinary Surgeons (ACVS)"

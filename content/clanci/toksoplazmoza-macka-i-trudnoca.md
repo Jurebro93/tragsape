@@ -13,7 +13,7 @@ sources:
     url: "https://www.esccap.org/link-document/32/#page=14"
     publisher: "European Scientific Counsel Companion Animal Parasites (ESCCAP)"
     accessed_on: 2026-11-30
-  - claim: "Mačke se zaraze plijenom ili sirovim mesom; izlučuju oko 10–14 dana; mačke u stanu koje ne love i ne jedu sirovo meso vjerojatno nisu zaražene; ljudi se češće zaraze mesom i neopranim povrćem nego izmetom; parazit obično nije na dlaci; 1/3 do 1/2 dojenčadi majki zaraženih u trudnoći; trudnice ne čiste posudu; znakovi kod mačke: vrućica, bez apetita, klonulost, disanje, žutica, oči, živčani znakovi (lipanj 2018.)"
+  - claim: "Mačke se zaraze plijenom ili sirovim mesom; izlučuju oko 10–14 dana; mačke u stanu koje ne love i ne jedu sirovo meso vjerojatno nisu zaražene; ljudi se češće zaraze mesom i neopranim povrćem nego izmetom; parazit obično nije na dlaci; 1/3 do 1/2 dojenčadi majki zaraženih u trudnoći; trudnice ne čiste posudu; znakovi: vrućica, bez apetita, klonulost, disanje, žutica, oči, živci (lipanj 2018.)"
     title: "Toxoplasmosis in Cats"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/toxoplasmosis-cats"
     publisher: "Cornell University College of Veterinary Medicine, Cornell Feline Health Center"

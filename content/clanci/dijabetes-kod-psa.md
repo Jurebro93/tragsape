@@ -8,27 +8,27 @@ seo_title: "Dijabetes kod psa: znakovi, inzulin i nizak šećer"
 seo_description: "Šećerna bolest kod psa: znakovi, inzulin i obroci, praćenje kod kuće, ketoacidoza i katarakta te što odmah učiniti kad psu padne šećer."
 needs_vet_review: true
 sources:
-  - claim: "Dijabetes kod psa obično ovisi o inzulinu, slično tipu 1 kod ljudi; lijekovi na usta nisu rješenje; inzulin svakih 12 sati uz obroke; dosljedan raspored hranjenja; više kretanja može izazvati nizak šećer; ispod 40 mg/dl opasno po život; nizak šećer najčešće 5–8 sati nakon injekcije; uzroci: prevelika doza, greška pri mjerenju, dvostruka doza; ne ulijevati tekućinu u grlo; teški pad liječi se samo glukozom u venu; ako pas ne jede, doza se preskače; tablica davanja (M. Weir, K. Williams, E. Ward, DVM; 25. 7. 2025.)"
+  - claim: "Dijabetes psa sličan tipu 1, lijekovi na usta ne pomažu; inzulin svakih 12 sati uz obroke; više kretanja može spustiti šećer; ispod 40 mg/dl opasno po život, najčešće 5–8 sati nakon injekcije; uzroci: prevelika ili dvostruka doza; ne ulijevati u grlo; teški pad samo glukozom u venu; ako ne jede, doza se preskače; tablica davanja (M. Weir, K. Williams, E. Ward, DVM; 25. 7. 2025.)"
     title: "Diabetes Mellitus: Principles of Treatment in Dogs"
     url: "https://vcahospitals.com/know-your-pet/diabetes-mellitus-principles-of-treatment-in-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-30
-  - claim: "Smjernice AAHA (2018., dopune 2022.; E. Behrend, A. Holford, P. Lathan, R. Rucinsky, R. Schulman): uzroci kod psa (imunosno razaranje, pankreatitis, tjeranje kod nesterilizirane kuje); remisija kod pasa rijetka, sterilizacija kuje je podupire; jednaki obroci uz injekciju; krivulja šećera svakih 7–14 dana do prave doze i barem svaka 3 mjeseca; dnevnik; ljudski glukometri se ne preporučuju; slatkast dah kod ketoze; znakovi niskog šećera i prva pomoć; vlasnik smije smanjiti ili preskočiti dozu, nikad povećati"
+  - claim: "AAHA smjernice 2018. s dopunama 2022. (E. Behrend, A. Holford, P. Lathan, R. Rucinsky, R. Schulman): uzroci kod psa; remisija rijetka, sterilizacija kuje je podupire; jednaki obroci uz injekciju; krivulja 7–14 dana i svaka 3 mjeseca; dnevnik; bez glukometara za ljude; slatkast dah kod ketoze; nizak šećer i prva pomoć; dozu smije smanjiti ili preskočiti, nikad povećati"
     title: "2018 AAHA Diabetes Management Guidelines for Dogs and Cats (s dopunama iz 2022.)"
     url: "https://www.aaha.org/globalassets/02-guidelines/diabetes/2018-aaha-diabetes-management-guidelines-2022-update.pdf"
     publisher: "American Animal Hospital Association (AAHA)"
     accessed_on: 2026-11-30
-  - claim: "Najčešće psi srednje dobi; kuje oko dvaput češće od mužjaka; češće minijaturne pudle, jazavčari, šnauceri, cairn terijeri i bigli, ali može svaka pasmina; uzroci i rizici: pankreatitis, Cushingova bolest, kortikosteroidi, progesteron kod nesterilizirane kuje, pretilost; preporučuje se sterilizacija; nizak šećer: slabost, nekoordiniranost, napadaji, kolaps, odmah zvati veterinara; katarakta česta kod loše reguliranog dijabetesa (D. Bruyette, DVM, DACVIM; svibanj 2026.)"
+  - claim: "Najčešće psi srednje dobi, kuje oko dvaput češće; češće pudle, jazavčari, šnauceri, cairn terijeri, bigli, ali može svaka pasmina; rizici: pankreatitis, Cushing, kortikosteroidi, progesteron, pretilost; sterilizacija; nizak šećer: slabost, nekoordiniranost, napadaji, kolaps, hitno; katarakta česta kod loše regulacije (D. Bruyette, DVM; svibanj 2026.)"
     title: "Disorders of the Pancreas in Dogs"
     url: "https://www.merckvetmanual.com/dog-owners/hormonal-disorders-of-dogs/disorders-of-the-pancreas-in-dogs"
     publisher: "Merck Veterinary Manual, Pet Owner Version"
     accessed_on: 2026-11-30
-  - claim: "Predisponirani jorkširski terijer, border terijer, kavalir King Charles španijel, bichon frise i west highland terijer, ali može svaka pasmina; kod psa bolest je obično doživotna; neki psi slabije jedu; slabija otpornost na infekcije (mjehur, koža); senzor očitava šećer oko svakih 15 minuta do 14 dana; do 25 % životinja eutanazira se na dan dijagnoze, često zbog razloga koje može riješiti razgovor s vlasnikom (F. Buishand, DVM, PhD; svibanj 2026.)"
+  - claim: "Predisponirani jorkširski i border terijer, kavalir, bichon, westie, ali može svaka pasmina; kod psa obično doživotno; neki jedu manje; slabija otpornost na infekcije; senzor do 14 dana; do 25 % eutanazira se na dan dijagnoze, često zbog razloga koje rješava edukacija vlasnika (F. Buishand, DVM, PhD; svibanj 2026.)"
     title: "Diabetes Mellitus in Dogs and Cats"
     url: "https://www.msdvetmanual.com/endocrine-system/the-pancreas/diabetes-mellitus-in-dogs-and-cats"
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-11-30
-  - claim: "Do 1 % pasa razvije dijabetes; znakovi: žeđ, mokrenje, mršavljenje uz dobar apetit, mutne oči, česte infekcije; isti obrok u isto vrijeme; prije neuobičajeno aktivnog dana pitati veterinara; bilježnica doza, hrane i aktivnosti; katarakta česta, slijepi psi se obično dobro prilagode; nizak šećer: tromost, više spavanja, drhtanje, teškoće s hodom, kolaps, koma; kukuruzni sirup ili med na desni; uz pažljivo praćenje mnogi psi žive pun, aktivan život"
+  - claim: "Do 1 % pasa; žeđ, mokrenje, mršavljenje, mutne oči, infekcije; isti obrok u isto vrijeme; pitati prije aktivnog dana; bilježnica; tanke igle, vježba na voću; katarakta česta, slijepi psi se prilagode; nizak šećer: tromost, drhtanje, kolaps; sirup ili med na desni, obrok ako je budan; lošije: >10 god., pretilost, pankreatitis, Cushing; mnogi žive pun život"
     title: "Managing canine diabetes"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/health-info/managing-canine-diabetes"
     publisher: "Cornell University College of Veterinary Medicine, Riney Canine Health Center"
