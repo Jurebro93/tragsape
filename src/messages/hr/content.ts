@@ -23,6 +23,13 @@ export const content = {
           "Ovdje su članci za vlasnike čiji je ljubimac živ i zdrav, ili tek treba pregled: cijepljenje, čipiranje, sterilizacija, životni vijek i cijene veterinarskih usluga iz objavljenih cjenika. Tekstovi o zdravlju pisani su iz veterinarskih izvora navedenih uz svaki članak. Ne zamjenjuju pregled, pa za savjet o svom ljubimcu nazovi najbližu veterinarsku ambulantu.",
         metaTitle: "Zdravlje ljubimca i cijene kod veterinara",
       },
+      prehrana: {
+        name: "Prehrana",
+        lead: "Hrana, poslastice i dodaci: kako čitati deklaraciju i što odabrati.",
+        description:
+          "Članci o hrani za pse i mačke: kako čitati deklaraciju, što znače analitički sastojci, kako odabrati hranu prema dobi i veličini i kako izgledaju pojedine hrane na tržištu. Tvrdnje o proizvodima pripisane su proizvođaču, a savjeti o odabiru dolaze iz veterinarskih izvora navedenih uz svaki članak.",
+        metaTitle: "Prehrana pasa i mačaka: hrana, deklaracija i odabir",
+      },
       "kraj-zivota": {
         name: "Kraj života",
         lead: "Kako prepoznati da se kraj bliži i kako donijeti odluku.",

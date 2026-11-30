@@ -1,6 +1,6 @@
 import type { Route } from "next";
 import Link from "next/link";
-import { ArrowRightIcon, BallIcon, CandleIcon, FlowerIcon, PawIcon, PenIcon } from "@/components/icons";
+import { ArrowRightIcon, BallIcon, CandleIcon, FlowerIcon, PawIcon, PenIcon, TreatIcon } from "@/components/icons";
 import { cn } from "@/lib/cn";
 import type { Cluster } from "@/lib/content/types";
 import { content } from "@/messages/hr/content";
@@ -11,6 +11,7 @@ export type GuideArticle = { id: string; slug: string; title: string; excerpt: s
 
 export const CLUSTER_ART: Record<Cluster, { Icon: typeof CandleIcon; tile: string }> = {
   zdravlje: { Icon: PawIcon, tile: "bg-mint text-teal-deep" },
+  prehrana: { Icon: TreatIcon, tile: "bg-butter text-plum" },
   "kraj-zivota": { Icon: PenIcon, tile: "bg-sun text-plum" },
   "nakon-smrti": { Icon: CandleIcon, tile: "bg-terracotta text-white" },
   tugovanje: { Icon: FlowerIcon, tile: "bg-teal text-white" },

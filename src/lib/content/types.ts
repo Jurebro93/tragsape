@@ -1,6 +1,6 @@
 /** Tipovi sadržaja (članci, izvori, prodajne sekcije) dijeljeni između poslužitelja i sučelja. */
 
-export const CLUSTERS = ["zdravlje", "kraj-zivota", "nakon-smrti", "tugovanje", "prigodni-datumi"] as const;
+export const CLUSTERS = ["zdravlje", "prehrana", "kraj-zivota", "nakon-smrti", "tugovanje", "prigodni-datumi"] as const;
 export type Cluster = (typeof CLUSTERS)[number];
 
 export function isCluster(value: string): value is Cluster {
