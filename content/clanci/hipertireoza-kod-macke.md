@@ -8,22 +8,22 @@ seo_title: "Hipertireoza kod mačke: znakovi, pretrage i liječenje"
 seo_description: "Mačka mršavi, a jede više? Znakovi pojačanog rada štitnjače, test T4, lijek, radioaktivni jod, operacija i dijeta te cijene pretraga u Hrvatskoj."
 needs_vet_review: true
 sources:
-  - claim: "Najčešći uzrok dobroćudni tumor koji stvara hormon, obično povećana oba režnja; srednja i starija dob; znakovi: mršavljenje, pojačan apetit, nemir, žeđ i mokrenje, povraćanje, proljev, ubrzan rad srca, šum, nedostatak zraka, zatajenje srca; rijetko slab apetit i klonulost; radioaktivni jod obično preporučen; operacija i rizik za doštitne žlijezde; kontrole lijeka svaka 2 do 4 tjedna prva 3 mjeseca, zatim svakih 3 do 6 mjeseci; dijeta kao jedina hrana doživotno (Mark E. Peterson, DVM; Janice E. Kritchevsky, VMD; rujan 2024.)"
+  - claim: "Najčešće dobroćudni tumor, obično oba režnja; srednja i starija dob; mršavljenje uz veći apetit, nemir, žeđ, mokrenje, povraćanje, proljev, ubrzano srce, nedostatak zraka, zatajenje srca; rijetko slab apetit i klonulost; jod obično preporučen; operacija i doštitne žlijezde; kontrole lijeka 2–4 tjedna prva 3 mjeseca; dijeta kao jedina hrana (M. E. Peterson, DVM; J. E. Kritchevsky, VMD; rujan 2024.)"
     title: "Disorders of the Thyroid Gland in Cats"
     url: "https://www.msdvetmanual.com/cat-owners/hormonal-disorders-of-cats/disorders-of-the-thyroid-gland-in-cats"
     publisher: "MSD Veterinary Manual, Pet Owner Version"
     accessed_on: 2026-11-30
-  - claim: "Prosječna dob oko 12 godina, 5 do 30 % mlađe od 10; zloćudno 1 do 2 %; noćno glasanje, zapuštena dlaka; visok tlak kod oko 20 %, odljepljenje mrežnice i nagla sljepoća; promjene srca povratne; ukupni T4; pretrage prije liječenja; prednosti i mane lijeka, joda (1 do 2 tjedna u ustanovi s dozvolom, uspjeh >95 %), operacije (1 do 2 noći, rizik niskog kalcija) i dijete; bubrezi se provjeravaju nakon liječenja; dob nije razlog da se ne liječi; pregled svakih 6 mjeseci (Malcolm Weir, Krista Williams, Robin Downing, Ernest Ward, DVM; 15. 2. 2024.)"
+  - claim: "Prosjek oko 12 godina, 5–30 % mlađe od 10; zloćudno 1–2 %; noćno glasanje, zapuštena dlaka; visok tlak oko 20 %, nagla sljepoća; srce se popravi; ukupni T4; prednosti i mane lijeka, joda (>95 %, 1–2 tjedna u ustanovi), operacije (pad kalcija) i dijete; bubrezi nakon liječenja; dob nije razlog za ne liječiti; pregled svakih 6 mjeseci (M. Weir, K. Williams, R. Downing, E. Ward, DVM; 15. 2. 2024.)"
     title: "Hyperthyroidism in Cats"
     url: "https://vcahospitals.com/know-your-pet/hyperthyroidism-in-cats"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-30
-  - claim: "Povećanje najčešće zbog adenoma; uzrok nepoznat; znakovi isprva blagi; mali dio mačaka ima normalan T4; srce i tlak često se poprave nakon liječenja; lijek kontrolira, ne liječi, dostupan i jeftiniji, obično dvaput dnevno, postoji gel za kožu; jod lijek izbora gdje je dostupan, 3 do 5 dana u bolnici, izliječi oko 95 % unutar tri mjeseca; do 50 % trajno smanjen rad štitnjače; operacija rijetko; dijeta kontroverzna (ažurirano 30. 4. 2026.)"
+  - claim: "Najčešće adenom; uzrok nepoznat; znakovi isprva blagi; mali dio s normalnim T4; srce i tlak se često poprave; lijek kontrolira, ne liječi, jeftiniji, dvaput dnevno, gel za kožu; jod lijek izbora gdje je dostupan, 3–5 dana u bolnici, izliječi oko 95 %; do 50 % trajno smanjen rad štitnjače, trećina njih treba hormon; operacija rijetko; dijeta kontroverzna (ažurirano 30. 4. 2026.)"
     title: "Hyperthyroidism in Cats"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/hyperthyroidism-cats"
     publisher: "Cornell Feline Health Center, Cornell University College of Veterinary Medicine"
     accessed_on: 2026-11-30
-  - claim: "1,5 do 11,4 % starijih mačaka, do 10 % mačaka starijih od 10 godina u SAD-u; liječiti sve mačke i uz druge bolesti; dijagnoza: povišen T4 i barem jedan znak; povećana žlijezda nije dokaz; tlak na svakom pregledu; izolacija nakon joda 3 dana do 4 tjedna; dijeta ne odgovara kućanstvima s više mačaka ni mačkama koje izlaze; neliječena bolest napreduje i može uzrokovati smrt; kontrola 2 do 4 tjedna nakon početka liječenja (Carney i sur., JFMS 2016.)"
+  - claim: "1,5–11,4 % starijih mačaka, do 10 % mačaka starijih od 10 godina u SAD-u; liječiti sve, i uz druge bolesti; povećana žlijezda nije dokaz; tlak na svakom pregledu; izolacija nakon joda 3 dana do 4 tjedna; dijeta ne za više mačaka ni mačke koje izlaze; neliječena bolest napreduje; kontrola 2–4 tjedna nakon početka (Carney i sur., JFMS 2016.)"
     title: "2016 AAFP Guidelines for the Management of Feline Hyperthyroidism"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11132203/"
     publisher: "American Association of Feline Practitioners, Journal of Feline Medicine and Surgery"
