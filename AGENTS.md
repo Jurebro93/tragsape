@@ -48,6 +48,7 @@ Trag šape je hrvatski servis za trajne spomen-stranice kućnih ljubimaca. Ovaj 
 - Članci i prodajne sekcije uređuju se u adminu, bez deploya. Nacrti članaka žive u `content/clanci/` i u bazu ulaze kroz `node scripts/seed-articles.mjs`, uvijek kao „na pregledu".
 - Alati su u `src/lib/tools/registry.ts`; alat o zdravlju ili propisima kreće kao `draft` (vidi ga samo admin) i objavljuje se tek nakon pregleda i vlasnikova odobrenja.
 - Izvor posjeta (članak, alat, UTM) putuje u adresi i skrivenim poljima obrasca (`src/lib/attribution.ts`), bez kolačića i bez pohrane u pregledniku.
+- Meta Pixel (odluka vlasnika 30. 11. 2026.) učitava se samo nakon izričitog „Prihvaćam” i samo na javnim informativnim stranicama (`pixelAllowedPath` u `src/lib/consent.ts`); nikad na spomenima, poveznicama „samo s linkom”, nacrtima, računu, prijavi, plaćanju ni tragovima. Bez automatskog prikupljanja podataka i bez slanja e-mailova Meti. ID je u `NEXT_PUBLIC_META_PIXEL_ID`; bez njega se ništa ne učitava.
 
 ## Tekst i ton
 

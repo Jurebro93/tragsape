@@ -238,8 +238,8 @@ const privacy = {
         {
           list: [
             "Prikupljamo samo ono što je potrebno da spomen radi.",
-            "Ne prodajemo podatke i ne prikazujemo oglase.",
-            "Ne koristimo kolačiće za praćenje.",
+            "Ne prodajemo podatke i na stranici ne prikazujemo oglase.",
+            "Meta Pixel za mjerenje naših oglasa koristimo samo uz tvoj pristanak i samo na javnim informativnim stranicama, nikad na spomenima.",
             "IP adrese ne spremamo u svoju bazu; koristimo sažetak koji se svaki dan mijenja.",
             "Podatke o kartici ne vidimo; plaćanje obrađuje Stripe.",
           ],
@@ -279,7 +279,7 @@ const privacy = {
             "Izvršenje ugovora: vođenje računa, izrada i prikaz spomena, isporuka plaćenih paketa, gesta i poklona te slanje podsjetnika koje uključiš.",
             "Legitimni interes: zaštita od neželjenih poruka i zlouporabe, moderiranje i obrada prijava, sigurnost servisa te razumijevanje gdje ljudi u izradi zapinju, bez praćenja pojedinca.",
             "Zakonska obveza: izdavanje i čuvanje računa te odgovori nadležnim tijelima.",
-            "Privola: samo ondje gdje je izričito zatražimo, primjerice za newsletter. Možeš je povući u svakom trenutku; za newsletter poveznicom za odjavu u svakom e-mailu.",
+            "Privola: samo ondje gdje je izričito zatražimo, primjerice za newsletter i za Meta Pixel. Možeš je povući u svakom trenutku; za newsletter poveznicom za odjavu u svakom e-mailu, a za Pixel u „Postavkama kolačića” u podnožju.",
           ],
         },
         "[PRAVNE OSNOVE PO SVRHAMA: potvrditi s pravnikom]",
@@ -307,6 +307,7 @@ const privacy = {
             "slanje e-mailova (prijava, obavijesti, podsjetnici, poklon, newsletter)",
             "zaštita javnih obrazaca od automatiziranih prijava, ako je uključena",
             "AI usluge za tekst i slike, samo kad pokreneš AI pomoćnika ili izradu portreta",
+            "mjerenje oglasa: Meta Platforms Ireland Ltd. (Meta Pixel), samo uz tvoj pristanak",
           ],
         },
         "[POPIS IZVRŠITELJA OBRADE S NAZIVIMA I SJEDIŠTIMA]",
@@ -381,14 +382,15 @@ const privacy = {
 
 const cookies = {
   title: "Kolačići",
-  description: "Trag šape koristi samo kolačiće nužne za prijavu i spremanje nacrta. Bez praćenja.",
+  description: "Nužni kolačići za prijavu i nacrt, a uz tvoj pristanak i Meta Pixel za mjerenje oglasa na javnim stranicama.",
   version: "Nacrt od 25. studenoga 2026.",
   sections: [
     {
       heading: "1. Ukratko",
       blocks: [
-        "Koristimo samo kolačiće bez kojih stranica ne može raditi: za prijavu i za spremanje nacrta. Ne koristimo kolačiće za praćenje, oglašavanje ni analitiku.",
-        "Zato ne prikazujemo upit za privolu, nego samo obavijest. [POTVRDITI S PRAVNIKOM: izuzeće nužnih kolačića od privole]",
+        "Kolačići bez kojih stranica ne može raditi (prijava i spremanje nacrta) rade uvijek.",
+        "Meta Pixel, koji služi za mjerenje i prikazivanje oglasa na Facebooku i Instagramu, učitava se samo ako klikneš „Prihvaćam”. Ako klikneš „Samo nužni”, ne učitava se. Izbor možeš promijeniti u svakom trenutku poveznicom „Postavke kolačića” u podnožju stranice.",
+        "[POTVRDITI S PRAVNIKOM: izuzeće nužnih kolačića od privole i tekst privole za Meta Pixel]",
       ],
     },
     {
@@ -406,7 +408,7 @@ const cookies = {
     {
       heading: "3. Lokalna pohrana",
       blocks: [
-        "U lokalnu pohranu preglednika spremamo jedan zapis („trag-sape-kolacici”) koji pamti da je obavijest o kolačićima zatvorena. Ne sadrži osobne podatke.",
+        "U lokalnu pohranu preglednika spremamo zapis („trag-sape-privola”) koji pamti tvoj izbor o kolačićima. Ne sadrži osobne podatke.",
       ],
     },
     {
@@ -428,9 +430,13 @@ const cookies = {
       ],
     },
     {
-      heading: "7. Analitika",
+      heading: "7. Oglašavanje: Meta Pixel (samo uz pristanak)",
       blocks: [
-        "Posjete ne mjerimo alatima koji koriste kolačiće. Ako to ikad uvedemo, bit će samo uz tvoju privolu, a ova će stranica biti dopunjena.",
+        "Ako pristaneš, na javnim informativnim stranicama (naslovnica, cjenik, primjer, Livada, Vodič, alati i imenik) učitavamo Meta Pixel tvrtke Meta Platforms Ireland Ltd. On Meti šalje da je stranica posjećena, kako bismo mjerili koliko oglasi pomažu i mogli ih prikazati ljudima kojima su korisni.",
+        "Pixel se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi i uređivanju spomena, na računu, prijavi, plaćanju ni na tragovima na Livadi. Ne šaljemo Meti e-mail adrese, imena ljubimaca ni sadržaj spomena, a automatsko prikupljanje podataka s gumba i obrazaca je isključeno.",
+        { list: ["_fbp: Metin kolačić koji prepoznaje preglednik između posjeta. Trajanje: 90 dana.", "_fbc: postavlja se samo ako si na stranicu došao klikom na Metin oglas. Trajanje: 90 dana."] },
+        "Meta podatke obrađuje i prema vlastitim pravilima, a dio ih može prenositi izvan Europske unije. [POTVRDITI S PRAVNIKOM: zajednička odgovornost s Metom i prijenos podataka]",
+        "Posjete ne mjerimo drugim alatima koji koriste kolačiće.",
       ],
     },
     {

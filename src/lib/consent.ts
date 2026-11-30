@@ -1,0 +1,30 @@
+/**
+ * Privola za kolačiće trećih strana (Meta Pixel). Bez izričitog „Prihvaćam” ništa se ne učitava.
+ * Čista logika; pohrana i učitavanje su u `src/components/consent/`.
+ */
+
+export const CONSENT_KEY = "trag-sape-privola";
+export const CONSENT_EVENT = "trag-sape-privola";
+export type Consent = "granted" | "denied";
+
+export function parseConsent(value: string | null): Consent | null {
+  return value === "granted" || value === "denied" ? value : null;
+}
+
+/**
+ * Stranice na kojima se Pixel smije učitati: samo javne informativne stranice. Nikad spomeni,
+ * poveznice „samo s linkom”, nacrti, račun, prijava, plaćanje, tragovi na Livadi ni admin:
+ * ondje su tuđa tuga, ključevi za dijeljenje i osobni podaci.
+ */
+const ALLOWED_EXACT = new Set(["/", "/cjenik", "/primjer", "/livada", "/donacije", "/izradi", "/alati", "/vodic", "/imenik"]);
+const ALLOWED_PREFIXES = ["/vodic/", "/alati/", "/imenik/"];
+
+export function pixelAllowedPath(path: string): boolean {
+  const clean = path.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  return ALLOWED_EXACT.has(clean) || ALLOWED_PREFIXES.some((prefix) => clean.startsWith(prefix));
+}
+
+/** ID Pixela je javan (vidi se u izvoru stranice), ali mora biti samo znamenke. */
+export function validPixelId(value: string | undefined): string | null {
+  return value && /^\d{10,20}$/.test(value.trim()) ? value.trim() : null;
+}

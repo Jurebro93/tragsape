@@ -2,6 +2,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { TopicRequest } from "@/components/requests/topic-request";
 import { AttributedLink } from "@/components/attributed-link";
+import { CookieSettingsButton } from "@/components/cookie-notice";
 import { LogoMark } from "@/components/icons";
 import { NewsletterForm } from "@/components/newsletter/newsletter-form";
 import { newsletter } from "@/messages/hr/newsletter";
@@ -111,6 +112,7 @@ export function SiteFooter() {
               {link.label}
             </Link>
           ))}
+          <CookieSettingsButton />
           <a
             href={SOCIAL_PROFILES.facebook}
             target="_blank"
