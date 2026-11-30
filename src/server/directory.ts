@@ -1,6 +1,7 @@
 import "server-only";
+import cremation from "../../content/imenik/krematoriji.json";
 import data from "../../content/imenik/veterinari.json";
-import type { VetEntry, VetKind, VetSource } from "@/lib/directory";
+import type { CremationEntry, VetEntry, VetKind, VetSource } from "@/lib/directory";
 
 /**
  * Imenik veterinara iz službenog upisnika. Podaci su u repozitoriju (`content/imenik/veterinari.json`)
@@ -30,4 +31,9 @@ export function vetSourceVersion(kinds?: VetKind[]): string {
     .filter(Boolean)
     .sort();
   return versions.at(-1) ?? "";
+}
+
+/** Krematoriji, groblja i organizatori kremacije koji su potvrđeni izvorom. */
+export function listCremation(): CremationEntry[] {
+  return (cremation as CremationEntry[]).filter((entry) => entry.published);
 }

@@ -4,12 +4,12 @@ export const directory = {
   hub: {
     title: "Imenik za vlasnike ljubimaca",
     description:
-      "Veterinarske ambulante, prakse, klinike i bolnice u Hrvatskoj na jednom mjestu, s adresom, telefonom i kartom.",
-    lead: "Kad ti hitno treba veterinar ili samo tražiš novog, ovdje su sve ustanove iz službenog upisnika, po županijama i gradovima.",
+      "Veterinari, krematoriji i groblja za kućne ljubimce u Hrvatskoj na jednom mjestu, s adresom, telefonom i kartom.",
+    lead: "Kad ti treba veterinar, krematorij ili groblje za ljubimca, ovdje su provjereni podaci, s izvorom uz svaki.",
     vets: "Veterinari",
     vetsLead: "Ambulante, prakse, klinike, bolnice i stanice iz službenog upisnika Ministarstva.",
     crematoria: "Krematoriji i groblja za ljubimce",
-    crematoriaLead: "Uskoro: popis krematorija i groblja s uslugama i cijenama iz njihovih cjenika.",
+    crematoriaLead: "Krematoriji, groblja za ljubimce i tko preuzima tijelo, s cijenama iz njihovih cjenika.",
     soon: "Uskoro",
   },
   vets: {
@@ -92,4 +92,32 @@ export const directory = {
     fix: "Podatak nije točan? Javi nam i ispravit ćemo ga:",
   },
   jumpLabel: "Skoči na županiju",
+  cremation: {
+    title: "Krematoriji i groblja za kućne ljubimce u Hrvatskoj",
+    description:
+      "Svi krematoriji i groblja za kućne ljubimce u Hrvatskoj na jednom mjestu: tko dolazi po tijelo, koje usluge nude i cijene iz njihovih cjenika.",
+    lead: "Kad ljubimac ugine, ovdje su svi krematoriji i groblja za ljubimce koje smo mogli potvrditi, s kontaktom, uslugama i cijenama iz njihovih cjenika.",
+    farTitle: "Ne vidiš svoj grad?",
+    farText:
+      "Krematorija nema u svakom gradu, ali Spomengaj, Pet Memo i Pet4Ever navode da po tijelo dolaze u cijeloj Hrvatskoj, a As-eko objavljuje cijene prijevoza iz Dalmacije. Pitaj i svoju veterinarsku ambulantu: mnoge same predaju tijelo krematoriju.",
+    sections: {
+      krematorij: "Krematoriji",
+      groblje: "Groblja za ljubimce",
+      posrednik: "Organizacija kremacije",
+    },
+    pickup: "Preuzimanje tijela",
+    services: "Usluge",
+    prices: "Iz cjenika",
+    priceLink: "Cijeli cjenik",
+    sources: "Izvori",
+    accessed: "pristupljeno {date}",
+    checked: "Podatke smo provjerili {date} na stranicama tvrtki i u upisniku objekata Ministarstva poljoprivrede. Cijene se mijenjaju; prije dogovora provjeri aktualni cjenik.",
+    guides: "Što učiniti i koliko stoji",
+    guideLinks: [
+      { slug: "uginuo-mi-je-pas-sto-sada", title: "Uginuo mi je pas: što sada" },
+      { slug: "uginula-mi-je-macka-sto-uciniti", title: "Uginula mi je mačka: što učiniti" },
+      { slug: "kremiranje-kucnih-ljubimaca-cijena", title: "Kremiranje kućnih ljubimaca: cijena" },
+      { slug: "pojedinacno-ili-skupno-kremiranje-ljubimca-razlika", title: "Pojedinačno ili skupno kremiranje" },
+    ],
+  },
 } as const;

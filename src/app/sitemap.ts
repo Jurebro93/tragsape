@@ -11,7 +11,7 @@ import { env } from "@/server/env";
 import { createAnonClient } from "@/server/supabase/anon";
 
 /** Javne stranice bez parametara. Nova javna stranica dodaje se ovdje. */
-const STATIC_PATHS = ["/", "/livada", "/primjer", "/cjenik", "/donacije", "/alati", "/imenik", "/imenik/veterinari"] as const;
+const STATIC_PATHS = ["/", "/livada", "/primjer", "/cjenik", "/donacije", "/alati", "/imenik", "/imenik/veterinari", "/imenik/krematoriji"] as const;
 /** Pravni tekstovi ulaze u sitemap tek kad prestanu biti nacrt. */
 const LEGAL_PATHS = ["/uvjeti", "/privatnost", "/kolacici"] as const;
 

@@ -122,3 +122,27 @@ export function searchKey(text: string): string {
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "");
 }
+
+/** Krematorij, groblje ili organizator kremacije; podaci iz `content/imenik/krematoriji.json`. */
+export type CremationKind = "krematorij" | "groblje" | "posrednik";
+export const CREMATION_KINDS: CremationKind[] = ["krematorij", "groblje", "posrednik"];
+
+export type CremationEntry = {
+  name: string;
+  kind: CremationKind;
+  city: string;
+  address: string | null;
+  postal_code: string | null;
+  county: string | null;
+  phone: string | null;
+  email: string | null;
+  website: string | null;
+  pickup: string | null;
+  services: string | null;
+  prices: string[] | null;
+  price_url: string | null;
+  sources: Array<{ url: string; title: string; accessed_on: string; claim: string }>;
+  note: string | null;
+  /** Unos koji nije potvrđen (npr. tvrtka koja možda još ne radi) ostaje u datoteci, ali se ne prikazuje. */
+  published: boolean;
+};

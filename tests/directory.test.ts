@@ -67,3 +67,27 @@ describe("imenik veterinara", () => {
     expect(VET_ENTRY_PAGES_INDEXED).toBe(false);
   });
 });
+
+import cremation from "../content/imenik/krematoriji.json";
+import { CREMATION_KINDS, type CremationEntry } from "@/lib/directory";
+
+describe("krematoriji i groblja", () => {
+  const entries = cremation as CremationEntry[];
+
+  it("svaki unos ima vrstu, grad i barem jedan izvor s datumom pristupa", () => {
+    for (const entry of entries) {
+      expect(CREMATION_KINDS).toContain(entry.kind);
+      expect(entry.city.length).toBeGreaterThan(1);
+      expect(entry.sources.length).toBeGreaterThan(0);
+      for (const source of entry.sources) {
+        expect(source.url).toMatch(/^https:\/\//);
+        expect(source.accessed_on).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      }
+    }
+  });
+
+  it("nepotvrđena tvrtka se ne prikazuje", () => {
+    const hidden = entries.filter((entry) => !entry.published);
+    expect(hidden.map((entry) => entry.name)).toEqual(["MEMORIAL d.o.o."]);
+  });
+});

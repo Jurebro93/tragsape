@@ -1,0 +1,433 @@
+[
+ {
+  "name": "Spomengaj – gradski krematorij za kućne ljubimce (Morski lav d.o.o.)",
+  "kind": "krematorij",
+  "city": "Zagreb (Dumovec)",
+  "address": "Franjčevićeva ulica 45, Dumovec",
+  "postal_code": "10360",
+  "county": "Grad Zagreb",
+  "phone": "+385 1 2092 136",
+  "email": "info@spomengaj.hr",
+  "website": "https://spomengaj.hr/",
+  "pickup": "Dolaze po tijelo prema dogovoru bilo gdje u Hrvatskoj; dogovor obrascem na stranici ili telefonom. Prijevoz se naplaćuje po kilometru.",
+  "services": "Pojedinačno i skupno kremiranje (pepeo skupnog kremiranja ostaje na groblju), ispraćaj u unutarnjem ili vanjskom paviljonu, čuvanje tijela u hladnjači, dostava ili slanje urne, polaganje urne i ukop na vlastitom groblju.",
+  "prices": [
+   "pojedinačno kremiranje, 7–10 kg: 112,81 € (cjenik 16. 11. 2026.)",
+   "skupno kremiranje, 5–10 kg: 78,31 € (cjenik 16. 11. 2026.)",
+   "prijevoz u krugu 20 km: 10,62 €, svaki dodatni km 0,53 € (cjenik 16. 11. 2026.)"
+  ],
+  "price_url": "https://spomengaj.hr/cjenik-2/",
+  "sources": [
+   {
+    "url": "https://spomengaj.hr/o-nama/",
+    "title": "O nama – Spomengaj",
+    "accessed_on": "2026-11-30",
+    "claim": "Spomengaj čine prijemni ured, prostor za prihvat tijela, krematorij, paviljon za ispraćaj i groblje; adresa Franjčevićeva ulica 45, Dumovec, 10360 Zagreb; telefon +38512092136; info@spomengaj.hr"
+   },
+   {
+    "url": "https://spomengaj.hr/nase-usluge/",
+    "title": "Naše usluge – Spomengaj",
+    "accessed_on": "2026-11-30",
+    "claim": "Preuzimanje tijela prema dogovoru na području cijele Hrvatske; pojedinačno i skupno kremiranje; pepeo skupnih kremacija odlaže se na groblju; organizacija ispraćaja"
+   },
+   {
+    "url": "https://spomengaj.hr/cjenik-2/",
+    "title": "Cijenik – Spomengaj",
+    "accessed_on": "2026-11-30",
+    "claim": "Cjenik s oznakom 16. 11. 2026.: pojedinačno kremiranje 46,45–331,81 €, skupno 38,49–146,00 €, prijevoz, hladnjača, dostava urne i paviljon kao zasebne stavke"
+   },
+   {
+    "url": "https://spomengaj.hr/kontakt/",
+    "title": "Kontakt – Spomengaj",
+    "accessed_on": "2026-11-30",
+    "claim": "Radno vrijeme pon–pet 8–16, sub 9–15; nedjeljom i praznicima krematorij ne radi"
+   },
+   {
+    "url": "https://www.zagreb.hr/UserDocsImages/guprostorno-normativa/Odluka%20o%20povjeravanju%20obavljanja%20komunalne%20djelatnosti%20usluge%20kremiranja%20i%20ukopa%20ku%C4%87nih%20ljubimaca.pdf",
+    "title": "Odluka o povjeravanju obavljanja komunalne djelatnosti usluge kremiranja i ukopa kućnih ljubimaca (Službeni glasnik Grada Zagreba 13/2025)",
+    "accessed_on": "2026-11-30",
+    "claim": "Grad Zagreb povjerio je komunalnu djelatnost kremiranja i ukopa kućnih ljubimaca društvu Morski lav d.o.o."
+   },
+   {
+    "url": "https://veterinarstvo.mps.hr/media/4rieocjl/all_-upisnik-odobrenih-i-registriranih-objekata-u-poslovanju-s-nusproizvodima-%C5%BEivotinjskog-podrijetla_27112026.xlsx",
+    "title": "Upisnik odobrenih i registriranih objekata u poslovanju s nusproizvodima životinjskog podrijetla (stanje 27. 11. 2026.), Ministarstvo poljoprivrede – Uprava za veterinarstvo i sigurnost hrane",
+    "accessed_on": "2026-11-30",
+    "claim": "Odobreni objekt HR03-009NP: Morski lav d.o.o., Spomengaj – krematorij za kućne ljubimce, Franjčevićeva ulica 45, Dumovec; spaljivanje lešina kućnih ljubimaca"
+   }
+  ],
+  "note": "Poštanski broj: stranica navodi 10360 Zagreb, a upisnik Ministarstva 10361 Sesvetski Kraljevec. Isto mjesto je i groblje (zaseban unos). Cjenik ima i sidrenu cijenu s datumom 10. 9. 2026.",
+  "published": true
+ },
+ {
+  "name": "Spomengaj – gradsko groblje za kućne ljubimce (Morski lav d.o.o.)",
+  "kind": "groblje",
+  "city": "Zagreb (Dumovec)",
+  "address": "Franjčevićeva ulica 45, Dumovec",
+  "postal_code": "10360",
+  "county": "Grad Zagreb",
+  "phone": "+385 1 2092 136",
+  "email": "info@spomengaj.hr",
+  "website": "https://spomengaj.hr/",
+  "pickup": "Isto kao krematorij Spomengaj: preuzimanje tijela prema dogovoru u cijeloj Hrvatskoj.",
+  "services": "Groblje od 8000 m²: polaganje urne u zid sjećanja, kasetu ili grobno mjesto te ukop tijela u grobno mjesto, na određen broj godina uz produljenje; uređenje i održavanje grobnog mjesta.",
+  "prices": [
+   "ukop urne u kolumbarij, 1 urna, 1 godina: 66,36 € (cjenik 16. 11. 2026.)",
+   "ukop urne u kazetu, 4 urne, 2 godine: 106,18 € (cjenik 16. 11. 2026.)",
+   "ukop u zemlju 1 m, 2 urne, 5–30 kg, 2 godine: 132,72 € (cjenik 16. 11. 2026.)"
+  ],
+  "price_url": "https://spomengaj.hr/cjenik-2/",
+  "sources": [
+   {
+    "url": "https://spomengaj.hr/o-nama/",
+    "title": "O nama – Spomengaj",
+    "accessed_on": "2026-11-30",
+    "claim": "Groblje od 8000 m²; polaganje urne u zid sjećanja, kasetu ili grobno mjesto; ukop tijela u grobno mjesto"
+   },
+   {
+    "url": "https://spomengaj.hr/nase-usluge/",
+    "title": "Naše usluge – Spomengaj",
+    "accessed_on": "2026-11-30",
+    "claim": "Kaseta se zakupljuje na određen broj godina uz produljenje, u nju stane do šest urni; ukop tijela na određeno razdoblje; uređenje i održavanje grobnog mjesta"
+   },
+   {
+    "url": "https://spomengaj.hr/cjenik-2/",
+    "title": "Cijenik – Spomengaj",
+    "accessed_on": "2026-11-30",
+    "claim": "Cjenik s oznakom 16. 11. 2026.: ukop urne u kazetu, kolumbarij i ukop u zemlju na 2, 5 ili 10 godina"
+   },
+   {
+    "url": "https://spomengaj.hr/kontakt/",
+    "title": "Kontakt – Spomengaj",
+    "accessed_on": "2026-11-30",
+    "claim": "Nedjeljom i praznicima vrata groblja su otvorena za posjetitelje"
+   },
+   {
+    "url": "https://www.zagreb.hr/UserDocsImages/guprostorno-normativa/Nacrt%20prijedloga%20Odluke%20o%20progla%C5%A1enju%20komunalne%20infrastrukture%20javnim%20dobrom%20u%20op%C4%87oj%20uporabi%20(groblje%20ku%C4%87nih%20ljubimaca).pdf",
+    "title": "Odluka o proglašenju komunalne infrastrukture javnim dobrom u općoj uporabi (groblje kućnih ljubimaca), Službeni glasnik Grada Zagreba 29/2025",
+    "accessed_on": "2026-11-30",
+    "claim": "Groblje kućnih ljubimaca na k.č. 8251/2 k.o. Sesvetski Kraljevec (Dumovec, Franjčevićeva ulica 45) javno je dobro u vlasništvu Grada Zagreba"
+   },
+   {
+    "url": "https://veterinarstvo.mps.hr/media/4rieocjl/all_-upisnik-odobrenih-i-registriranih-objekata-u-poslovanju-s-nusproizvodima-%C5%BEivotinjskog-podrijetla_27112026.xlsx",
+    "title": "Upisnik odobrenih i registriranih objekata u poslovanju s nusproizvodima životinjskog podrijetla (stanje 27. 11. 2026.), Ministarstvo poljoprivrede – Uprava za veterinarstvo i sigurnost hrane",
+    "accessed_on": "2026-11-30",
+    "claim": "Registrirani objekt HR13-313NP: Morski lav d.o.o., gradsko groblje za kućne ljubimce Spomengaj, zakapanje kućnih ljubimaca"
+   }
+  ],
+  "note": "Stranica s uslugama kaže da u kasetu stane do šest urni, a cjenik uz kazetu navodi četiri urne. Iz cjenika se ne vidi je li lijes uključen u ukop u zemlju.",
+  "published": true
+ },
+ {
+  "name": "Pet Memo d.o.o.",
+  "kind": "krematorij",
+  "city": "Samobor",
+  "address": "Nikole Šubića Zrinskog 16b",
+  "postal_code": "10430",
+  "county": "Zagrebačka",
+  "phone": "+385 1 5101 635",
+  "email": "info@petmemo.hr",
+  "website": "https://petmemo.hr/",
+  "pickup": "Preuzimaju tijelo kod kuće ili u veterinarskoj ambulanti u cijeloj Hrvatskoj; na širem zagrebačkom području unutar 24 sata, drugdje nešto dulje. Prijevoz je uključen u cijenu za Zagreb, Samobor, Zaprešić, Veliku Goricu i Sesvete.",
+  "services": "Individualno kremiranje s povratom pepela u osnovnoj urni i grupno kremiranje (s 2–3 druga ljubimca, bez povrata pepela); čuvanje tijela u hladnjači; izbor urni i spomenara.",
+  "prices": [
+   "individualno kremiranje, do 10 kg: 165,00 € (paket s hladnjačom i osnovnom urnom; bazna cijena 10. 9. 2026.)",
+   "grupno kremiranje, do 10 kg: 140,00 € (bazna cijena 10. 9. 2026.)",
+   "individualno kremiranje, do 50 kg: 325,00 € (bazna cijena 10. 9. 2026.)"
+  ],
+  "price_url": "https://petmemo.hr/cijene/",
+  "sources": [
+   {
+    "url": "https://petmemo.hr/",
+    "title": "Pet Memo – krematorij za kućne ljubimce",
+    "accessed_on": "2026-11-30",
+    "claim": "Krematorij za kućne ljubimce od 2013.; preuzimanje u cijeloj Hrvatskoj; ured N. Š. Zrinskog 16b, Samobor; tel. +385 1 5101 635; info@petmemo.hr; radno vrijeme ureda pon–pet 9–16, sub 9–14"
+   },
+   {
+    "url": "https://petmemo.hr/nase-usluge/",
+    "title": "Naše usluge – Pet Memo",
+    "accessed_on": "2026-11-30",
+    "claim": "Preuzimanje i prijevoz do vlastitog krematorija; na širem području Zagreba unutar 24 sata; individualno i grupno kremiranje (s 2–3 druga ljubimca, bez povrata pepela)"
+   },
+   {
+    "url": "https://petmemo.hr/cijene/",
+    "title": "Cijene i plaćanje – Pet Memo",
+    "accessed_on": "2026-11-30",
+    "claim": "Paketi s PDV-om, bazna cijena na dan 10. 9. 2026.: individualno 75–325 € do 50 kg (hladnjača, kremiranje, osnovna urna), grupno 60–185 € do 20 kg; prijevoz uključen u pet gradova"
+   },
+   {
+    "url": "https://veterinarstvo.mps.hr/media/4rieocjl/all_-upisnik-odobrenih-i-registriranih-objekata-u-poslovanju-s-nusproizvodima-%C5%BEivotinjskog-podrijetla_27112026.xlsx",
+    "title": "Upisnik odobrenih i registriranih objekata u poslovanju s nusproizvodima životinjskog podrijetla (stanje 27. 11. 2026.), Ministarstvo poljoprivrede – Uprava za veterinarstvo i sigurnost hrane",
+    "accessed_on": "2026-11-30",
+    "claim": "Odobreni objekt HR03-008NP: Pet Memo d.o.o., krematorij za kućne ljubimce, Nikole Šubića Zrinskog bb, 10430 Samobor; spaljivanje lešina kućnih ljubimaca"
+   }
+  ],
+  "note": "Adresa 16b je adresa ureda sa stranice; upisnik Ministarstva krematorij vodi na adresi Nikole Šubića Zrinskog bb, Samobor, a sjedište društva u Zagrebu. Raniji objekt na adresi Rudarska Draga 10, Samobor, u upisniku je među obrisanima.",
+  "published": true
+ },
+ {
+  "name": "Pet4Ever (PET 4EVER d.o.o.)",
+  "kind": "krematorij",
+  "city": "Varaždin",
+  "address": "Zagrebačka ulica 186 b",
+  "postal_code": "42000",
+  "county": "Varaždinska",
+  "phone": "+385 97 655 6556",
+  "email": "info@pet4ever.hr",
+  "website": "https://www.pet4ever.hr/",
+  "pickup": "Preuzimaju ljubimca kod kuće ili u veterinarskoj ustanovi u cijeloj Hrvatskoj; dogovor 0–24. Preuzimanje se naplaćuje po kilometru povratne udaljenosti od sjedišta.",
+  "services": "Individualna kremacija s povratom pepela u urni i certifikatom, grupna kremacija do 20 kg bez povrata pepela, urne, otisci šapa i memorijalni nakit; preko inozemnog partnera kremacija većih životinja na upit.",
+  "prices": [
+   "individualna kremacija, pas ili mačka 6–10 kg: 140,00 € (cjenik CSV 28. 11. 2026.)",
+   "grupna kremacija, 6–10 kg: 80,00 € (cjenik CSV 28. 11. 2026.)",
+   "preuzimanje: 0,50 € po kilometru povratne udaljenosti (cjenik CSV 28. 11. 2026.)"
+  ],
+  "price_url": "https://www.pet4ever.hr/cjenik-usluga/",
+  "sources": [
+   {
+    "url": "https://www.pet4ever.hr/",
+    "title": "Pet4Ever",
+    "accessed_on": "2026-11-30",
+    "claim": "Kremacija kućnih ljubimaca; dostupni 24 sata; preuzimanje na području cijele Hrvatske; individualna i grupna kremacija; identifikacijski broj na inox pločici"
+   },
+   {
+    "url": "https://www.pet4ever.hr/cjenik-usluga/",
+    "title": "Cjenik usluga – Pet4Ever",
+    "accessed_on": "2026-11-30",
+    "claim": "Individualna kremacija 60–275 € do 50 kg, grupna 40–100 € do 20 kg, preuzimanje 0,50 €/km povratne udaljenosti; cijene s PDV-om; PET 4EVER d.o.o., Zagrebačka ulica 186 b, 42000 Varaždin, OIB 85462510794"
+   },
+   {
+    "url": "https://www.pet4ever.hr/85462510794_ZA_SVA_PRODAJNA_MJESTA_USLUGE_0001_20261128_1646.csv",
+    "title": "Cjenik usluga Pet4Ever (CSV)",
+    "accessed_on": "2026-11-30",
+    "claim": "Strojno čitljiv cjenik s datumom u nazivu datoteke 28. 11. 2026., s maloprodajnom i baznom cijenom"
+   },
+   {
+    "url": "https://www.pet4ever.hr/kontakt/",
+    "title": "Kontakt – Pet4Ever",
+    "accessed_on": "2026-11-30",
+    "claim": "Telefon +385 (0)97 655 6556, info@pet4ever.hr, sjedište Zagrebačka ulica 186 b, Varaždin"
+   },
+   {
+    "url": "https://veterinarstvo.mps.hr/media/4rieocjl/all_-upisnik-odobrenih-i-registriranih-objekata-u-poslovanju-s-nusproizvodima-%C5%BEivotinjskog-podrijetla_27112026.xlsx",
+    "title": "Upisnik odobrenih i registriranih objekata u poslovanju s nusproizvodima životinjskog podrijetla (stanje 27. 11. 2026.), Ministarstvo poljoprivrede – Uprava za veterinarstvo i sigurnost hrane",
+    "accessed_on": "2026-11-30",
+    "claim": "Odobreni objekt HR03-013NP: PET 4EVER d.o.o., krematorij, Zagrebačka 186/B, 42000 Varaždin; spaljivanje lešina kućnih ljubimaca"
+   },
+   {
+    "url": "https://varazdinski.net.hr/vijesti/drustvo/13423206/u-varazdinu-otvoren-krematorij-za-kucne-ljubimce/",
+    "title": "U Varaždinu otvoren krematorij za kućne ljubimce (Varazdinski.hr, 17. 5. 2025.)",
+    "accessed_on": "2026-11-30",
+    "claim": "Krematorij otvoren početkom svibnja 2025.; pepeo se dostavlja u roku od sedam do deset dana"
+   }
+  ],
+  "note": "Stranica izrijekom ne kaže 'vlastiti krematorij', ali upisnik Ministarstva vodi odobreni krematorij tvrtke na istoj adresi. Rok povrata pepela (7–10 dana) poznat je samo iz novinskog članka iz 2025.",
+  "published": true
+ },
+ {
+  "name": "Krematorij za kućne ljubimce „In Loving Memory” (As-eko d.o.o.)",
+  "kind": "krematorij",
+  "city": "Šibenik",
+  "address": "Industrijska zona Podi, Dolačka 2",
+  "postal_code": "22000",
+  "county": "Šibensko-kninska",
+  "phone": "022 335 441",
+  "email": "krematorij@as-eko.hr",
+  "website": "https://as-eko.hr/usluge/krematorij-za-male-zivotinje-in-loving-memory/",
+  "pickup": "Preuzimaju tijelo u ambulanti tvog veterinara (obrazac na stranici) i vraćaju urnu; cijene prijevoza objavljene su za gradove u Šibensko-kninskoj, Zadarskoj i Splitsko-dalmatinskoj županiji. Dežurni telefoni 0–24 za Šibenik i Split.",
+  "services": "Individualno kremiranje s osnovnom urnom i identifikacijskim kamenom, grupno kremiranje bez povrata pepela, urne i spomenari.",
+  "prices": [
+   "individualno kremiranje, 5–10 kg: 165,00 € (s osnovnom urnom; aktualna cijena od 1. 10. 2026.)",
+   "grupno kremiranje, 5–10 kg: 115,00 € (aktualna cijena od 1. 10. 2026.)",
+   "prijevoz iz Splita: 97,00 € (aktualna cijena od 1. 10. 2026.)"
+  ],
+  "price_url": "https://as-eko.hr/usluge/krematorij-za-male-zivotinje-in-loving-memory/",
+  "sources": [
+   {
+    "url": "https://as-eko.hr/usluge/krematorij-za-male-zivotinje-in-loving-memory/",
+    "title": "Krematorij za kućne ljubimce „In Loving Memory” – As Eko d.o.o.",
+    "accessed_on": "2026-11-30",
+    "claim": "Preuzimanje u ambulanti veterinara i prijevoz do vlastitog krematorija, dostava urne; individualno 135–325 € i grupno 95–230 € do 50 kg; prijevoz Šibenik 30 €, Zadar 112 €, Split 97 €; sidrene cijene od 10. 9. 2026., aktualne od 1. 10. 2026.; e-mail krematorij@as-eko.hr"
+   },
+   {
+    "url": "https://as-eko.hr/",
+    "title": "As Eko d.o.o.",
+    "accessed_on": "2026-11-30",
+    "claim": "As-eko d.o.o., Industrijska zona Podi, Dolačka 2, 22000 Šibenik, OIB 10342586958; tel. 022/335-441; dežurni Šibenik 099/226-3192 i Split 091/509-1155 (0–24)"
+   },
+   {
+    "url": "https://veterinarstvo.mps.hr/media/4rieocjl/all_-upisnik-odobrenih-i-registriranih-objekata-u-poslovanju-s-nusproizvodima-%C5%BEivotinjskog-podrijetla_27112026.xlsx",
+    "title": "Upisnik odobrenih i registriranih objekata u poslovanju s nusproizvodima životinjskog podrijetla (stanje 27. 11. 2026.), Ministarstvo poljoprivrede – Uprava za veterinarstvo i sigurnost hrane",
+    "accessed_on": "2026-11-30",
+    "claim": "Odobreni objekt HR03-011NP: As-eko d.o.o., krematorij, Dolačka 2, Industrijska zona Podi, Šibenik; spaljivanje lešina kućnih ljubimaca"
+   },
+   {
+    "url": "https://total-croatia-news.com/blog/first-pet-crematorium-in-dalmatia-opens-in-sibenik/",
+    "title": "First Pet Crematorium in Dalmatia Opens in Šibenik (Total Croatia News, 20. 9. 2023.)",
+    "accessed_on": "2026-11-30",
+    "claim": "Prvi krematorij za kućne ljubimce u Dalmaciji, u Podima kraj Šibenika, otvoren 2023."
+   }
+  ],
+  "note": "Stranica as-eko.hr blokira automatski pristup (Cloudflare); sadržaj je pročitan preko posrednog dohvaćanja. E-mail je na stranici zaštićen i dekodiran iz njezina koda. U tablici individualnog kremiranja do 5 kg sidrena cijena (135,50 €) i aktualna (135,00 €) razlikuju se, a stupac popusta piše 0 %.",
+  "published": true
+ },
+ {
+  "name": "Vet Memoria – krematorij kućnih ljubimaca (Veterinarska stanica Rijeka d.o.o.)",
+  "kind": "krematorij",
+  "city": "Rijeka",
+  "address": "Lukovići (Kozala)",
+  "postal_code": "51000",
+  "county": "Primorsko-goranska",
+  "phone": "051 345 033",
+  "email": "krematorij@veterinarska.hr",
+  "website": "https://veterinarska.hr/vet-memoria/",
+  "pickup": "Tijelo se predaje u ambulantama Veterinarske stanice Rijeka (Rijeka, Opatija, Mali Lošinj, Krk, Buje), gdje se preuzima i urna. O preuzimanju s kućne adrese stranica ništa ne kaže.",
+  "services": "Kremiranje pasa, mačaka, ptica, kunića i drugih manjih ljubimaca, prema novinskom članku samo pojedinačno; urne, privjesci, otisak šape.",
+  "prices": [
+   "kremiranje životinje do 1 kg: 180,00 € (cjenik bez datuma)",
+   "kremiranje životinje 7–10 kg: 220,00 € (cjenik bez datuma)",
+   "kremiranje životinje 40–50 kg: 350,00 € (cjenik bez datuma)"
+  ],
+  "price_url": "https://veterinarska.hr/cjenik/",
+  "sources": [
+   {
+    "url": "https://veterinarska.hr/vet-memoria/",
+    "title": "Vet Memoria – Veterinarska stanica Rijeka",
+    "accessed_on": "2026-11-30",
+    "claim": "Krematorij kućnih ljubimaca u Rijeci, Kozala, Lukovići; usluga i informacije u ambulantama Veterinarske stanice Rijeka"
+   },
+   {
+    "url": "https://veterinarska.hr/kontakt/",
+    "title": "Kontakt – Veterinarska stanica Rijeka d.o.o.",
+    "accessed_on": "2026-11-30",
+    "claim": "Tel. 051/345-033, info@veterinarska.hr; Klinika Rijeka, Marka Remsa 1; ambulante Opatija, Buje, Krk, Mali Lošinj, Buzet"
+   },
+   {
+    "url": "https://veterinarska.hr/cjenik/",
+    "title": "Cjenik – Veterinarska stanica Rijeka",
+    "accessed_on": "2026-11-30",
+    "claim": "Stavke 'Kremiranje životinje' od 180,00 € (do 1 kg) do 500,00 € (preko 60 kg), bez datuma cjenika"
+   },
+   {
+    "url": "https://vetpet.com.hr/blog/dostojanstven-oprostaj-od-ljubimca-vet-memoria-krematorij-za-kucne-ljubimce/",
+    "title": "Dostojanstven oproštaj od ljubimca: Vet Memoria krematorij za kućne ljubimce (VetPet)",
+    "accessed_on": "2026-11-30",
+    "claim": "Krematorij je pokrenula Veterinarska stanica Rijeka; tijelo se predaje u ambulantama, urna se preuzima u ambulanti i može se položiti na groblju KD Kozala; e-mail krematorij@veterinarska.hr"
+   },
+   {
+    "url": "https://www.novilist.hr/rijeka-regija/rijeka/nova-usluga-u-rijeci-otvoren-krematorij-za-uginule-kucne-ljubimce-provjerili-smo-cijene/",
+    "title": "Nova usluga u Rijeci, otvoren krematorij za uginule kućne ljubimce (Novi list, 19. 4. 2024.)",
+    "accessed_on": "2026-11-30",
+    "claim": "Krematorij radi od 8. 4. 2024. nakon rješenja Ministarstva poljoprivrede; kremiranje u Rijeci, isključivo pojedinačno; primopredaja u ambulantama Rijeka, Opatija, Mali Lošinj, Krk i Buje"
+   }
+  ],
+  "note": "Kućni broj krematorija nije objavljen (stranica navodi samo Kozala, Lukovići). U upisniku Ministarstva od 27. 11. 2026. Veterinarska stanica Rijeka nema upisan objekt za spaljivanje (ima sabiralište na adresi Lukovići 11), pa odobrenje krematorija nisam mogao potvrditi iz registra. Iz cjenika se ne vidi uključuje li cijena urnu ni odnosi li se na pojedinačno kremiranje. Telefon je opći broj Veterinarske stanice Rijeka. E-mail krematorija potvrđen je samo na stranici VetPet.",
+  "published": true
+ },
+ {
+  "name": "Groblje kućnih ljubimaca Rijeka (KD Kozala d.o.o.)",
+  "kind": "groblje",
+  "city": "Rijeka",
+  "address": "Ulica Lukovići (Kozala)",
+  "postal_code": "51000",
+  "county": "Primorsko-goranska",
+  "phone": "051 208 740",
+  "email": "info@kd-kozala.hr",
+  "website": "https://kd-kozala.hr/groblja-rijeke/groblj-kucnih-ljubimaca/",
+  "pickup": "Tehnički ured na Centralnom gradskom groblju Drenova dogovara preuzimanje, prijevoz i kremaciju (vidi zaseban unos KD Kozala – organizacija kremacije); obavezna prethodna najava.",
+  "services": "Polaganje isključivo urni u pretince i kazete u novom dijelu (181 grobno mjesto); stari dio sačuvan je kao spomen-groblje. Ukop tijela nije moguć.",
+  "prices": [
+   "ukop u pretinac (otvaranje i zatvaranje): 33,18 € (cjenik od 1. 9. 2021.)",
+   "naknada za kazetu, 2 urne, 1 godina: 53,09 € (cjenik od 1. 9. 2021.)",
+   "naknada za pretinac, 4 urne, 1 godina: 79,63 € (cjenik od 1. 9. 2021.)"
+  ],
+  "price_url": "https://kd-kozala.hr/wp-content/uploads/2021/09/cjenik-usluga.pdf",
+  "sources": [
+   {
+    "url": "https://kd-kozala.hr/groblja-rijeke/groblj-kucnih-ljubimaca/",
+    "title": "Groblje kućnih ljubimaca – KD Kozala",
+    "accessed_on": "2026-11-30",
+    "claim": "Groblje od 1200 m² (stari dio 700 m², novi 500 m²); 181 novo grobno mjesto (98 pretinaca, 88 kazeta); isključivo polaganje urni; informacije i dogovor u Tehničkom uredu na CGG Drenova uz prethodnu najavu na 208-740; info@kd-kozala.hr"
+   },
+   {
+    "url": "https://www.rijeka.hr/teme-za-gradane/obitelj-i-drustvena-skrb/kucni-ljubimci/groblje-kucnih-ljubimaca/",
+    "title": "Groblje kućnih ljubimaca – Grad Rijeka",
+    "accessed_on": "2026-11-30",
+    "claim": "Groblje u Ulici Lukovići na Kozali; zatvoreno 2004., ponovno otvoreno 2021. samo za urne; stari dio je spomen-groblje; obratiti se KD Kozala"
+   },
+   {
+    "url": "https://kd-kozala.hr/wp-content/uploads/2021/09/cjenik-usluga.pdf",
+    "title": "Cjenik usluga – groblje kućnih ljubimaca Rijeka (Odluka Nadzornog odbora br. 98)",
+    "accessed_on": "2026-11-30",
+    "claim": "Cjenik s primjenom od 1. 9. 2021., iznosi u eurima iskazani 2022.: ukop u pretinac 33,18 €, u kazetu 26,54 €, godišnja naknada za pretinac 79,63 € i kazetu 53,09 €, jednokratna naknada za uređenje 13,27 €"
+   }
+  ],
+  "note": "Kućni broj groblja nije objavljen. Cjenik je iz 2021. (u eurima iskazan 2022.) i možda nije aktualan. Groblje nisam našao u upisniku Ministarstva od 27. 11. 2026.",
+  "published": true
+ },
+ {
+  "name": "KD Kozala d.o.o. – organizacija kremacije kućnih ljubimaca",
+  "kind": "posrednik",
+  "city": "Rijeka",
+  "address": "Braće Hlača 2/a",
+  "postal_code": "51000",
+  "county": "Primorsko-goranska",
+  "phone": "051 208 740",
+  "email": "info@kd-kozala.hr",
+  "website": "https://kd-kozala.hr/groblja-rijeke/groblj-kucnih-ljubimaca/",
+  "pickup": "Gradsko komunalno društvo preuzima tijelo u Rijeci i izvan nje, čuva ga u rashladnoj komori i prevozi na kremaciju; dogovor u Tehničkom uredu na CGG Drenova uz prethodnu najavu.",
+  "services": "Preuzimanje, prijevoz i organizacija kremacije; kremaciju prema cjeniku iz 2021. obavlja Spomengaj (Morski lav d.o.o.) u Zagrebu; ukop urne na riječkom groblju kućnih ljubimaca.",
+  "prices": [
+   "organizacija usluge kremacije: 6,64 € (cjenik od 1. 9. 2021.)",
+   "prijevoz Rijeka–Zagreb–Rijeka: 66,36 € (cjenik od 1. 9. 2021.)",
+   "preuzimanje u Gradu Rijeci: 5,31 €; sama kremacija prema stvarnom trošku (cjenik od 1. 9. 2021.)"
+  ],
+  "price_url": "https://kd-kozala.hr/wp-content/uploads/2021/09/cjenik-usluga.pdf",
+  "sources": [
+   {
+    "url": "https://kd-kozala.hr/groblja-rijeke/groblj-kucnih-ljubimaca/",
+    "title": "Groblje kućnih ljubimaca – KD Kozala",
+    "accessed_on": "2026-11-30",
+    "claim": "Za preuzimanje, prijevoz, organizaciju kremacije i ukop urne obratiti se Tehničkom uredu na CGG Drenova uz prethodnu najavu na 208-740; sjedište Braće Hlača 2/a, Rijeka"
+   },
+   {
+    "url": "https://kd-kozala.hr/wp-content/uploads/2021/09/cjenik-usluga.pdf",
+    "title": "Cjenik usluga – groblje kućnih ljubimaca Rijeka (Odluka Nadzornog odbora br. 98)",
+    "accessed_on": "2026-11-30",
+    "claim": "Preuzimanje u Gradu Rijeci 5,31 €, izvan grada po km, rashladna komora 2,65 €/dan, prijevoz Rijeka–Zagreb–Rijeka 66,36 €, organizacija kremacije 6,64 €; kremaciju obavlja Spomengaj u Dumovcu – Zagreb, Morski lav d.o.o."
+   }
+  ],
+  "note": "Nema vlastiti krematorij. Podatak da kremaciju obavlja Spomengaj potječe iz cjenika iz 2021., prije otvaranja krematorija Vet Memoria u Rijeci (2024.); je li se to promijenilo, stranica ne kaže.",
+  "published": true
+ },
+ {
+  "name": "MEMORIAL d.o.o.",
+  "kind": "krematorij",
+  "city": "Rijeka",
+  "address": "Vrlije 5",
+  "postal_code": "51000",
+  "county": "Primorsko-goranska",
+  "phone": "+385 51 458 379",
+  "email": "info@memorial.hr",
+  "website": "https://www.memorial.hr/",
+  "pickup": "Stranica navodi preuzimanje tijela prema dogovoru 0–24; preuzimanje u Primorsko-goranskoj županiji spominje se samo u jednom ponuđenom vaučeru.",
+  "services": "Najavljeno individualno kremiranje s certifikatom i urnom; stranica nudi samo vaučere za buduću uslugu.",
+  "prices": null,
+  "price_url": null,
+  "sources": [
+   {
+    "url": "https://www.memorial.hr/",
+    "title": "Kremacija kućnih ljubimaca s ljubavlju i poštovanjem – MEMORIAL d.o.o.",
+    "accessed_on": "2026-11-30",
+    "claim": "Najava: novi krematorij za kućne ljubimce otvara vrata početkom 2025.; prodaja vaučera; adresa Vrlije 5, Rijeka; telefoni +385 51 458 379, +385 98 409 304, +385 95 869 7290; info@memorial.hr; OIB 92387345170; copyright 2024"
+   },
+   {
+    "url": "https://veterinarstvo.mps.hr/media/4rieocjl/all_-upisnik-odobrenih-i-registriranih-objekata-u-poslovanju-s-nusproizvodima-%C5%BEivotinjskog-podrijetla_27112026.xlsx",
+    "title": "Upisnik odobrenih i registriranih objekata u poslovanju s nusproizvodima životinjskog podrijetla (stanje 27. 11. 2026.), Ministarstvo poljoprivrede – Uprava za veterinarstvo i sigurnost hrane",
+    "accessed_on": "2026-11-30",
+    "claim": "U upisniku od 27. 11. 2026. nema objekta tvrtke MEMORIAL d.o.o. (provjereni odobreni, registrirani i obrisani objekti)"
+   }
+  ],
+  "note": "Nije potvrđeno da krematorij radi: stranica (copyright 2024.) i dalje najavljuje otvaranje 'početkom 2025.' i prodaje samo vaučere (50, 100 i 150 €), a tvrtka nije u upisniku odobrenih objekata Ministarstva. Nisam našao nijedan drugi izvor o otvaranju. Prije objave u imeniku treba nazvati tvrtku ili izostaviti unos.",
+  "published": false
+ }
+]

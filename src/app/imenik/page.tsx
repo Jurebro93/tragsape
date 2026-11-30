@@ -29,10 +29,14 @@ export default function DirectoryHubPage() {
             <ArrowRightIcon size={18} />
           </span>
         </Link>
-        <div className="flex flex-col gap-2 rounded-3xl bg-white/60 p-6">
+        <Link href="/imenik/krematoriji" className="flex flex-col gap-2 rounded-3xl bg-white p-6 text-plum no-underline hover:ring-2 hover:ring-teal">
           <span className="font-display text-2xl font-extrabold">{t.hub.crematoria}</span>
           <span className="leading-relaxed text-plum-soft">{t.hub.crematoriaLead}</span>
-        </div>
+          <span className="mt-auto inline-flex items-center gap-1.5 pt-2 font-bold text-teal">
+            {t.cremation.sections.krematorij}
+            <ArrowRightIcon size={18} />
+          </span>
+        </Link>
       </main>
       <SiteFooter />
     </>
