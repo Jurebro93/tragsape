@@ -28,7 +28,7 @@ sources:
     url: "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/urinary-incontinence-in-dogs"
     publisher: "PDSA (People's Dispensary for Sick Animals)"
     accessed_on: 2026-11-30
-  - claim: "Uzroci: bolest bubrega, šećerna bolest, Cushingova bolest, kognitivna disfunkcija, bolesti kralježnice, prostata; dlaku straga skratiti; maramice bez mirisa; nepropusne podloge ispod ležaja, često provjeravati i prati posteljinu; vodu ne ograničavati bez veterinara; zatvaranje psa u kuhinju ili predsoblje izolira ga i stvara stres; veterinaru kod opeklina od mokraće, pojačane žeđi ili stalnog lizanja"
+  - claim: "Uzroci: bolest bubrega, šećerna bolest, Cushingova bolest, kognitivna disfunkcija, bolesti kralježnice, prostata; skratiti dlaku straga; maramice bez mirisa; nepropusne podloge ispod ležaja, provjeravati i prati posteljinu; vodu ne ograničavati bez veterinara; zatvaranje psa u kuhinju ili predsoblje izolira ga i stvara stres; veterinaru kod opeklina od mokraće, pojačane žeđi ili stalnog lizanja"
     title: "Urinary Incontinence"
     url: "https://www.lapoflove.com/resource-center/symptom-management/urinary-incontinence"
     publisher: "Lap of Love Veterinary Hospice"

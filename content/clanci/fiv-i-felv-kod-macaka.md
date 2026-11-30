@@ -23,7 +23,7 @@ sources:
     url: "https://www.abcdcatsvets.org/guideline-for-feline-immunodeficiency-virus/"
     publisher: "European Advisory Board on Cat Diseases (ABCD)"
     accessed_on: 2026-11-30
-  - claim: "FeLV: sjever i zapad Europe ispod 1 %, jug do 8,8 %; rizik progresivne zaraze oko 3 % uz kratku, oko 30 % uz dugotrajnu izloženost; mačići osjetljiviji; 25 % progresivnih dobije limfom; medijan 2,4 prema 6,3 godine; regresivne normalan vijek; antigen u svakoj dobi, ponoviti nakon 6 tjedana; cjepivo 8-9 i 12 tjedana, ne potpuno; pozitivne unutra i odvojeno; eutanazija ne samo zbog testa; nije rizik za ljude (27. 3. 2025.)"
+  - claim: "FeLV: sjever i zapad Europe <1 %, jug do 8,8 %; progresivna zaraza oko 3 % uz kratku, oko 30 % uz dugu izloženost; mačići osjetljiviji; 25 % progresivnih limfom; medijan 2,4 prema 6,3 godine; regresivne normalan vijek; antigen u svakoj dobi, ponoviti nakon 6 tjedana; cjepivo 8-9 i 12 tjedana, ne potpuno; pozitivne unutra, odvojeno; eutanazija ne samo zbog testa; bez rizika za ljude (27. 3. 2025.)"
     title: "Feline leukaemia virus infection (ABCD guideline; Regina Hofmann-Lehmann, Katrin Hartmann i suradnici)"
     url: "https://www.abcdcatsvets.org/guideline-for-feline-leukaemia-virus-infection/"
     publisher: "European Advisory Board on Cat Diseases (ABCD)"

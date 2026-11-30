@@ -174,7 +174,7 @@ Displazija se obično razvija polako, ali ne čekaj redovan termin ako pas [12][
 - vuče stražnje šape ili naglo oslabi u stražnjim nogama
 - šepa nakon pada, udarca ili prometne nesreće
 
-Kod nagle slabosti stražnjih nogu uzrok ne mora biti kuk, nego primjerice kralježnica, pa je pregled hitan [13]. Ako nisi siguran, najsigurnije je doći [13].
+Nagla slabost ili oduzetost nogu hitno je stanje, bez obzira na to misliš li da je uzrok u kukovima [13]. Ako nisi siguran, najsigurnije je doći [13].
 
 ## Česta pitanja
 
@@ -192,7 +192,7 @@ Ne. Prema MSD-ovu priručniku većini pasa operacija ne treba, a koristi onima s
 
 ### Može li pas s displazijom normalno živjeti?
 
-Mnogi mogu, uz vitku težinu, primjereno kretanje i liječenje boli [1][3]. ACVS navodi da pas nakon uklanjanja glave bedrene kosti treba ostati vitak i bez sportova poput agilityja [1].
+MSD-ov priručnik navodi da je ishod vrlo različit i da pas bez operacije može trebati dugotrajno liječenje boli i prilagodbu načina života [3]. ACVS navodi da pas nakon uklanjanja glave bedrene kosti treba ostati vitak i bez sportova poput agilityja [1].
 
 ### Koliko rano se može snimati kuk?
 
