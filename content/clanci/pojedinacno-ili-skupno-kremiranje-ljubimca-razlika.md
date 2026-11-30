@@ -68,7 +68,7 @@ Kod pojedinačnog kremiranja ljubimac se kremira sam i pepeo ti se vraća u urni
 
 ## U čemu je razlika između pojedinačnog i skupnog kremiranja?
 
-Razlika je u tome je li ljubimac u peći sam i dobivaš li pepeo. Oba hrvatska krematorija čije smo stranice otvorili opisuju to gotovo jednako.
+Razlika je u tome je li ljubimac u peći sam i dobivaš li pepeo. Oba hrvatska krematorija koja smo provjerili opisuju to gotovo jednako. Krematorij u svojoj blizini nađeš na [karti krematorija za ljubimce](https://www.google.com/maps/search/krematorij+za+ljubimce).
 
 Spomengaj navodi da se kod pojedinačnog kremiranja tijelo „kremira samostalno”, a urnu možeš preuzeti ili položiti na groblju [1]. Skupno kremiranje opisuje kao istodobnu kremaciju dvaju ili više ljubimaca, čime se isključuje isporuka pepela vlasniku [1].
 

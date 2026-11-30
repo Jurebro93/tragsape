@@ -95,6 +95,7 @@ Ako ti je uginuo kunić, hrčak ili papiga, danas trebaš tri stvari: provjeriti
 - Vlasnik smije sam zakopati ljubimca uz uvjete iz propisa, među kojima je najmanje 50 cm zemlje iznad tijela [7].
 - Pojedinačno kremiranje ljubimca do 1 kg u jednom objavljenom cjeniku stoji 46,45 €, a paket do 2 kg u drugom 75,00 € [8][9].
 - Ako imaš još ptica ili želiš znati uzrok, tijelo ne zamrzavaj nego ga drži u hladnjaku i nazovi veterinara [1][5].
+- Krematorij za ljubimce u svojoj blizini nađeš na [karti krematorija za ljubimce](https://www.google.com/maps/search/krematorij+za+ljubimce).
 
 > [!BROJKE] Mali ljubimac u brojkama
 > - **24 sata** može dobro ohlađeno tijelo stajati u hladnjaku [1]

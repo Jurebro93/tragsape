@@ -60,6 +60,7 @@ Pojedinačno kremiranje mačke od tri do sedam kilograma stoji od 99,54 € do 1
 - Kod skupnog kremiranja pepeo se ne vraća [3][4].
 - Pepela ostaje otprilike 4 % težine, što je za mačku od 4 kg oko 160 grama [5].
 - Kremiranje traje jedan do tri sata, a urna se vraća u prosjeku za četiri tjedna [5].
+- Krematorij za ljubimce u svojoj blizini nađeš na [karti krematorija za ljubimce](https://www.google.com/maps/search/krematorij+za+ljubimce).
 
 > [!BROJKE] Kremiranje mačke u brojkama
 > - **53,09 €** najniža cijena pojedinačnog kremiranja, mačka od 1 do 3 kg [1]

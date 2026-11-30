@@ -55,6 +55,7 @@ Kremiranje psa naplaćuje se prema težini. U dva cjenika koja hrvatski kremator
 - Prijevoz, hladnjača, urna i dostava urne negdje su u cijeni, a negdje zasebne stavke.
 - Samo kremiranje traje u prosjeku jedan do tri sata, a na urnu se može čekati i četiri tjedna ili dulje [5].
 - Pepela ostaje otprilike 4 % težine psa [5].
+- Krematorij za ljubimce u svojoj blizini nađeš na [karti krematorija za ljubimce](https://www.google.com/maps/search/krematorij+za+ljubimce).
 
 > [!BROJKE] Kremiranje psa u brojkama
 > - **46,45 €** najniža cijena pojedinačnog kremiranja u objavljenim cjenicima, pas do 1 kg [1]

@@ -145,7 +145,7 @@ Zagrebački veterinar Dragan Petrović u izjavi za 24sata kaže da postupak sa s
 
 Dolazi li veterinar na kućnu adresu, ovisi o ambulanti. U američkom vodiču koji smo citirali piše da eutanaziju kod kuće nude mnogi veterinari [9], ali to ne govori ništa o tvom mjestu.
 
-Nijedna hrvatska ambulanta čije smo stranice pregledali 27. 11. 2026. ne nudi izričito eutanaziju na adresi. Postoji novinska izjava: Dragan Petrović iz zagrebačke ambulante Nera rekao je za 24sata da je radije obavljaju u ambulanti, „ali na zahtjev vlasnika može se to obaviti i kod kuće” [12]. U cjeniku te ambulante stavke za dolazak na adresu nema [11].
+Nijedna hrvatska ambulanta koju smo provjerili 27. 11. 2026. ne nudi izričito eutanaziju na adresi. Postoji novinska izjava: Dragan Petrović iz zagrebačke ambulante Nera rekao je za 24sata da je radije obavljaju u ambulanti, „ali na zahtjev vlasnika može se to obaviti i kod kuće” [12]. U cjeniku te ambulante stavke za dolazak na adresu nema [11].
 
 Cijenu eutanazije na kućnoj adresi nismo našli ni u jednom objavljenom cjeniku. Vidljivo je samo da se izlazak naplaćuje posebno: 12,50 € u Zelini i 25 € u Osijeku „bez intervencije” [4][6], a 25 € u Vukovaru za izlazak na intervenciju [13]. Tko još piše da dolazi kući, piše u članku [Uspavljivanje ljubimca kod kuće u Hrvatskoj](/vodic/uspavljivanje-ljubimca-kod-kuce-u-hrvatskoj).
 

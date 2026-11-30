@@ -62,7 +62,7 @@ sources:
 ---
 Kremiranje je za mnoge vlasnike način da ljubimca zadrže blizu ili da mu sami odaberu mjesto. Ovdje je opisano kako postupak izgleda, u čemu je razlika između pojedinačnog i skupnog kremiranja te koliko stoji prema cjenicima koje krematoriji sami objavljuju.
 
-Cijene smo pročitali 25. studenoga 2026. Mijenjaju se, pa prije dogovora provjeri aktualni cjenik.
+Cijene smo provjerili 25. studenoga 2026. Mijenjaju se, pa prije dogovora provjeri aktualni cjenik. Krematorij za ljubimce u svojoj blizini nađeš na [karti krematorija za ljubimce](https://www.google.com/maps/search/krematorij+za+ljubimce).
 
 ## Pojedinačno ili skupno
 

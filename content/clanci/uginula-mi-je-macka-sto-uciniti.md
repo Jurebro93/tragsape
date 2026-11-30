@@ -94,6 +94,7 @@ Ako ti je mačka uginula, prvi dan trebaš tri stvari: provjeriti znakove, umota
 - Mačku je zbog veličine lako ohladiti: umotano tijelo može u hladnjak [3].
 - Pojedinačno kremiranje mačke od 4 kg stoji 99,54 ili 135 €, a skupno 59,73 ili 115 €, prema cjenicima dvaju krematorija [7][9].
 - Zbrinjavanje preko ambulante u cjenicima koje smo otvorili stoji od 25 do 37,50 € [11][12][13].
+- Krematorij za ljubimce u svojoj blizini nađeš na [karti krematorija za ljubimce](https://www.google.com/maps/search/krematorij+za+ljubimce).
 - Mačke se ne moraju čipirati, ali za čipiranu vrijedi rok prijave uginuća od sedam dana [6].
 
 ## Ako si je našao kod kuće

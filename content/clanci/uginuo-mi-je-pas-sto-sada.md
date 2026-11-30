@@ -97,7 +97,7 @@ Ako je tvoj pas upravo uginuo, danas trebaš napraviti tri stvari: provjeriti da
 
 - Tijelo se počinje hladiti i kočiti unutar jednog do dva sata, pa ga namjesti što prije [1].
 - Na hladnom može čekati do 24 sata; kad je toplo, kraće [1][2].
-- Nazovi svog veterinara ili krematorij. Krematoriji čije smo stranice čitali dolaze po tijelo [7][10].
+- Nazovi svog veterinara ili krematorij za ljubimce; najbliži nađeš na [karti krematorija za ljubimce](https://www.google.com/maps/search/krematorij+za+ljubimce). Oba krematorija koja smo provjerili, [Spomengaj](https://spomengaj.hr/nase-usluge/) i [Pet Memo](https://petmemo.hr/nase-usluge/), dolaze po tijelo [7][10].
 - U cjenicima koje smo otvorili zbrinjavanje preko ambulante stoji od 25 do 62,50 € [12][13], a pojedinačno kremiranje psa od 8 kg 112,81 ili 165 €, ovisno o krematoriju [6][8].
 - Uginuće psa prijavljuje se u roku od sedam dana [5].
 

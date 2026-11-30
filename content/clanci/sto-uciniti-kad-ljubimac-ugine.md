@@ -116,7 +116,7 @@ Ako je uginuo naglo i bez jasnog razloga, reci to veterinaru prije nego što odl
 | Groblje za kućne ljubimce | Grobno mjesto ili mjesto za urnu koje možeš posjećivati. | [Groblje za kućne ljubimce](/vodic/groblje-za-kucne-ljubimce) |
 | Ukop na vlastitom zemljištu | Mjesto blizu doma, uz uvjete iz propisa. | Sljedeće poglavlje |
 
-Krematoriji čije smo stranice pročitali dolaze po tijelo. Spomengaj u Zagrebu navodi da preuzima prema dogovoru na području cijele Hrvatske [8]. Pet Memo iz Samobora izvan radnog vremena prima zahtjeve putem obrasca na stranici [9]. To su dva primjera, ne preporuka.
+Krematorij za ljubimce u svojoj blizini najlakše nađeš na [karti krematorija za ljubimce](https://www.google.com/maps/search/krematorij+za+ljubimce). Oba krematorija koja smo provjerili dolaze po tijelo. Spomengaj u Zagrebu navodi da preuzima prema dogovoru na području cijele Hrvatske [8]. Pet Memo iz Samobora izvan radnog vremena prima zahtjeve putem obrasca na stranici [9]. To su dva primjera, ne preporuka.
 
 Dva su hrvatska groblja za ljubimce o kojima smo našli službene podatke. U Zagrebu je moguć ukop tijela ili urne [8]. U Rijeci se polažu isključivo urne [10].
 
