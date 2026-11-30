@@ -59,6 +59,7 @@ export const content = {
       howTitle: "Kako koristiti ovaj vodič",
       urgentTitle: "Kada ne čekati",
       emergencyLink: "Dežurna veterinarska pomoć noću i vikendom",
+      directoryLink: "Pronađi veterinara u svojoj županiji",
       urgentLead: "Ako vidiš nešto od ovoga, nazovi veterinara odmah. Svaka stavka vodi na članak s izvorima.",
       sourcesTitle: "Pouzdani izvori izvan Traga šape",
       sourcesLead: "Veterinarske ustanove i strukovne udruge koje naši članci najčešće navode. Otvaraju se u novoj kartici.",

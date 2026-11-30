@@ -1,0 +1,33 @@
+import "server-only";
+import data from "../../content/imenik/veterinari.json";
+import type { VetEntry, VetKind, VetSource } from "@/lib/directory";
+
+/**
+ * Imenik veterinara iz službenog upisnika. Podaci su u repozitoriju (`content/imenik/veterinari.json`)
+ * i osvježavaju se skriptom `scripts/imenik-veterinari.py`, pa su stranice statične.
+ */
+
+const entries = data.entries as VetEntry[];
+const byId = new Map(entries.map((entry) => [entry.id, entry]));
+
+export function listVets(): VetEntry[] {
+  return entries;
+}
+
+export function getVet(id: string): VetEntry | null {
+  return byId.get(id) ?? null;
+}
+
+export function vetSource(): VetSource {
+  return data.source as VetSource;
+}
+
+/** Najnovija verzija upisnika među vrstama, za rečenicu o izvoru. */
+export function vetSourceVersion(kinds?: VetKind[]): string {
+  const versions = Object.entries(vetSource().versions)
+    .filter(([kind]) => !kinds || kinds.includes(kind as VetKind))
+    .map(([, version]) => version)
+    .filter(Boolean)
+    .sort();
+  return versions.at(-1) ?? "";
+}

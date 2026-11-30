@@ -31,6 +31,7 @@ export const common = {
     cookies: "Kolačići",
     contact: "Kontakt",
     signIn: "Prijava",
+    directory: "Imenik veterinara",
   },
   actions: {
     save: "Spremi",

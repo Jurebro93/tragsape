@@ -78,6 +78,7 @@ export function SiteFooter() {
     { href: "/primjer", label: common.nav.example },
     { href: "/vodic", label: common.nav.guide },
     { href: "/alati", label: common.nav.tools },
+    { href: "/imenik/veterinari", label: common.footer.directory },
     { href: "/cjenik", label: common.nav.pricing },
     { href: "/donacije", label: common.footer.donations },
     { href: "/uvjeti", label: common.footer.terms },

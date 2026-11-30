@@ -108,6 +108,10 @@ export function HubPage({ hub, articles }: { hub: Hub; articles: ArticleSummary[
               {t.emergencyLink}
               <ArrowRightIcon size={18} />
             </Link>
+            <Link href="/imenik/veterinari" className="inline-flex min-h-11 items-center gap-1.5 font-bold text-teal">
+              {t.directoryLink}
+              <ArrowRightIcon size={18} />
+            </Link>
           </section>
 
         </div>

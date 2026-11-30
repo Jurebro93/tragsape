@@ -1,0 +1,69 @@
+import { describe, expect, it } from "vitest";
+import data from "../content/imenik/veterinari.json";
+import {
+  entriesOfGroup,
+  groupByCounty,
+  groupOfKind,
+  mapsUrl,
+  phoneNumbers,
+  searchKey,
+  VET_ENTRY_PAGES_INDEXED,
+  VET_GROUPS,
+  type VetEntry,
+} from "@/lib/directory";
+
+const entries = data.entries as VetEntry[];
+
+describe("imenik veterinara", () => {
+  it("svaka ustanova ima jedinstven id, naziv, grad i županiju", () => {
+    const ids = new Set(entries.map((entry) => entry.id));
+    expect(ids.size).toBe(entries.length);
+    for (const entry of entries) {
+      expect(entry.id).toMatch(/^[a-z0-9-]+$/);
+      expect(entry.name.length).toBeGreaterThan(2);
+      expect(entry.city.length).toBeGreaterThan(1);
+      expect(entry.countySlug).toMatch(/^[a-z-]+$/);
+    }
+  });
+
+  it("svaka ustanova je na točno jednoj stranici po vrsti", () => {
+    const total = VET_GROUPS.reduce((sum, group) => sum + entriesOfGroup(entries, group).length, 0);
+    expect(total).toBe(entries.length);
+    expect(groupOfKind("bolnica")).toBe("klinike-i-bolnice");
+  });
+
+  it("Grad Zagreb je prvi, a zbroj po županijama odgovara ukupnom", () => {
+    const groups = groupByCounty(entries);
+    expect(groups[0].county).toBe("Grad Zagreb");
+    expect(groups.reduce((sum, group) => sum + group.count, 0)).toBe(entries.length);
+    expect(groups).toHaveLength(21);
+  });
+
+  it("web adrese su https, a e-mail nije u polju za web", () => {
+    for (const entry of entries.filter((item) => item.website)) {
+      expect(entry.website).toMatch(/^https:\/\/\S+$/);
+    }
+  });
+
+  it("telefon iz upisnika daje poveznice za poziv", () => {
+    expect(phoneNumbers("044/600-130; 091/5554-063")).toEqual([
+      { label: "044/600-130", tel: "+38544600130" },
+      { label: "091/5554-063", tel: "+385915554063" },
+    ]);
+    expect(phoneNumbers("")).toEqual([]);
+  });
+
+  it("karta koristi koordinate, a bez njih adresu", () => {
+    const base = { name: "Ambulanta", street: "Ilica 1", postalCode: "10000", city: "Zagreb" };
+    expect(mapsUrl({ ...base, lat: 45.8, lng: 15.9 })).toContain("query=45.8,15.9");
+    expect(mapsUrl({ ...base, lat: null, lng: null })).toContain(encodeURIComponent("Ilica 1"));
+  });
+
+  it("pretraga ne ovisi o dijakritici", () => {
+    expect(searchKey("Čakovec Đakovo")).toBe("cakovec djakovo");
+  });
+
+  it("stranice pojedinih ustanova zasad nisu za tražilice", () => {
+    expect(VET_ENTRY_PAGES_INDEXED).toBe(false);
+  });
+});
