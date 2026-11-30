@@ -7,6 +7,7 @@ import { NewsletterForm } from "@/components/newsletter/newsletter-form";
 import { newsletter } from "@/messages/hr/newsletter";
 import { common } from "@/messages/hr/common";
 import { cn } from "@/lib/cn";
+import { SOCIAL_PROFILES } from "@/lib/social";
 
 export function Logo({ className }: { className?: string }) {
   return (
@@ -110,6 +111,15 @@ export function SiteFooter() {
               {link.label}
             </Link>
           ))}
+          <a
+            href={SOCIAL_PROFILES.facebook}
+            target="_blank"
+            rel="me noopener noreferrer"
+            aria-label={common.footer.facebookLabel}
+            className="py-2 font-semibold text-butter underline-offset-4 hover:underline"
+          >
+            {common.footer.facebook}
+          </a>
         </nav>
       </div>
     </footer>

@@ -32,6 +32,8 @@ export const common = {
     contact: "Kontakt",
     signIn: "Prijava",
     directory: "Imenik veterinara",
+    facebook: "Facebook",
+    facebookLabel: "Trag šape na Facebooku (otvara se u novoj kartici)",
   },
   actions: {
     save: "Spremi",

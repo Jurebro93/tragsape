@@ -26,6 +26,8 @@ import { marketing } from "@/messages/hr/marketing";
 import { getProducts, getSettings } from "@/server/catalog";
 import { NewsletterCard } from "@/components/newsletter/newsletter-form";
 import { TrailBackdrop } from "@/components/trail-backdrop";
+import { SOCIAL_PROFILES } from "@/lib/social";
+import { env } from "@/server/env";
 
 const t = marketing.home;
 
@@ -107,6 +109,19 @@ export default async function HomePage() {
   return (
     <>
       <SiteHeader tone="butter" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: common.brand,
+            url: env.siteUrl,
+            logo: `${env.siteUrl}/brand/trag-sape-profilna.png`,
+            sameAs: Object.values(SOCIAL_PROFILES),
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <main className="w-full flex-1">
         <section aria-labelledby="hero-title" className="relative overflow-hidden rounded-b-[40px] bg-butter">
           <TrailBackdrop />
