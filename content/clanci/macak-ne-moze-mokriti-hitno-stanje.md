@@ -8,7 +8,7 @@ seo_title: "Mačak ne može mokriti: hitno stanje, kreni odmah"
 seo_description: "Mačak se napinje, a mokraća ne izlazi? Začepljenje mokraćne cijevi opasno je po život. Znakovi, što radi veterinar, cijene i kako spriječiti ponavljanje."
 needs_vet_review: true
 sources:
-  - claim: "Začepljenje mokraćne cijevi gotovo isključivo kod mužjaka, liječi se kao hitno; uzroci: čep, kamenac, grč i otok uz idiopatski cistitis, stres; znakovi: opetovani pokušaji bez mokraće, plač, nemir, lizanje spolovila, ne jede, povraća; bez liječenja zatajenje bubrega i smrt za 2–3 dana; krv, kateter u sedaciji; dijeta, voda, manje stresa; dobra prognoza uz brzo liječenje (17. 6. 2024., izmjena 26. 9. 2025.)"
+  - claim: "Začepljenje mokraćne cijevi gotovo isključivo kod mužjaka, liječi se kao hitno; uzroci: čep, kamenac, grč i otok uz idiopatski cistitis, stres; znakovi: opetovani pokušaji bez mokraće, plač, nemir, lizanje spolovila, ne jede, povraća; bez liječenja zatajenje bubrega i smrt za 2–3 dana; krv, kateter u sedaciji; dijeta, voda, manje stresa (17. 6. 2024., izmjena 26. 9. 2025.)"
     title: "Urethral obstruction in cats"
     url: "https://icatcare.org/articles/urethral-obstruction-in-cats"
     publisher: "International Cat Care (iCatCare)"
@@ -23,7 +23,7 @@ sources:
     url: "https://www.msdvetmanual.com/urinary-system/urolithiasis-in-small-animals/urethral-obstruction-in-small-animals"
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-11-30
-  - claim: "Smjernice (S. Taylor i sur., 11. 2. 2025.): začepljenje gotovo samo kod mužjaka, FIC najčešći uzrok; visok kalij, uremija za 24–48 h; znakovi cijelog tijela nakon oko 24 h; neliječeno: bradikardija, puknuće mjehura, šok, smrt; zamjena sa zatvorom; infuzija bez čekanja, bol; kateter do 24–36 h; preživi 91–94 %, ponovi se 11–58 %; bez katetera samo bez stvarnog čepa; uretrostomija i uz ograničena sredstva"
+  - claim: "Smjernice (S. Taylor i sur., 11. 2. 2025.): začepljenje gotovo samo kod mužjaka, FIC najčešći uzrok; visok kalij, uremija za 24–48 h; znakovi cijelog tijela nakon oko 24 h; neliječeno: bradikardija, puknuće mjehura, šok, smrt; sliči zatvoru; infuzija bez čekanja, bol; kateter do 24–36 h; preživi 91–94 %, ponovi se 11–58 %; bez katetera samo bez čepa; uretrostomija i uz ograničena sredstva"
     title: "2025 iCatCare consensus guidelines on the diagnosis and management of lower urinary tract diseases in cats"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11816079/"
     publisher: "Journal of Feline Medicine and Surgery (International Cat Care)"
@@ -43,7 +43,7 @@ sources:
     url: "https://vcahospitals.com/know-your-pet/lower-urinary-tract-disease-in-cats"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-30
-  - claim: "Stranica cjenika s datumom ažuriranja 17. 11. 2026.; cijene s PDV-om"
+  - claim: "Stranica cjenika: cjenik ažuriran 17. 11. 2026.; sve cijene u eurima s PDV-om; cjelovit cjenik u CSV formatu zasebno za svaku ordinaciju, među njima VB Lanište"
     title: "Cjenik veterinarskih usluga u Zagrebu"
     url: "https://www.veterinabranimir.hr/cjenik/"
     publisher: "Veterina Branimir, Zagreb"
@@ -148,7 +148,7 @@ Nijedan od cjenika koje smo pregledali ne navodi ukupnu cijenu liječenja začep
 | Specijalistička praksa Pilić, Split (30. 11. 2026.) [11] | 20 € i 50 € (dvije stavke), materijal 7 € | „Stacionar mačke” 18 € |
 | Ambulanta Otto, Koprivnica (27. 11. 2026.) [12] | 15 € | „Stacionarno liječenje” 10 €, jedinica nije navedena |
 
-Prije prijema pitaj za procjenu troškova; Veterinarska stanica Osijek na svom cjeniku navodi da je prije složenijeg liječenja daje [10]. Ako ne možeš platiti sve, reci to otvoreno, jer smjernice kao mogućnost kod ponovljenih začepljenja navode i operaciju kad su sredstva ograničena [4].
+Prije prijema pitaj za procjenu troškova; Veterinarska stanica Osijek na svom cjeniku navodi da je prije složenijeg liječenja daje [10]. Ako ne možeš platiti sve, reci to veterinaru odmah, da zajedno vidite koje su mogućnosti. Smjernice navode da se kod ponovljenih začepljenja operacija razmatra i kad su sredstva vlasnika ograničena [4].
 
 ## Kako smanjiti rizik ponavljanja?
 
@@ -166,7 +166,7 @@ Odmah, bez čekanja jutra, ako vidiš [1][3][5][6]:
 - povraćanje, odbijanje hrane, klonulost ili kolaps uz bilo koji od ovih znakova
 - bilo koji od ovih znakova kod mačka koji je nedavno otpušten nakon začepljenja
 
-Procjenu daje samo veterinar koji je mačka pregledao. Obrati se najbližoj veterinarskoj ambulanti ili dežurnoj službi, a ako ne znaš koja radi noću, nazovi svoju ambulantu i poslušaj uputu na telefonu.
+Procjenu daje samo veterinar koji je mačka pregledao. Obrati se najbližoj veterinarskoj ambulanti ili dežurnoj službi; koje ustanove navode prijem 0–24 piše u članku [Hitna veterinarska pomoć noću i vikendom](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
 
 ## Česta pitanja
 

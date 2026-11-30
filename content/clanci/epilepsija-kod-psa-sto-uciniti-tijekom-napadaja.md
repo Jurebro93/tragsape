@@ -113,7 +113,7 @@ Kreni odmah ili nazovi hitnu veterinarsku službu ako [3][4][10]:
 - pas ima dva ili više napadaja, a između njih se ne vrati k sebi
 - ima dva ili više napadaja u 24 sata
 - je kolabirao ili teško diše
-- sumnjaš da je pojeo nešto otrovno, jer napadaje mogu izazvati i tamna čokolada, ksilitol, antifriz ili otrov za glodavce [1]
+- sumnjaš da je pojeo nešto otrovno, jer napadaje mogu izazvati i tamna čokolada, ksilitol, antifriz ili otrov za štakore [1]
 
 PDSA savjetuje da veterinara nazoveš odmah već ako napadaj traje dulje od dvije minute, a nakon svakog napadaja, pa i prvog i kratkog, da se javiš veterinaru čim se pas počne oporavljati [8]. Ako napadaj prestane dok si na putu i pas se smiri, hitnost je prošla, ali pregled je i dalje potreban [1].
 

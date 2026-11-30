@@ -80,7 +80,7 @@ iCatCare dodaje i promjene ponašanja: mačka može postati razdražljiva ili ti
 
 ## Što uzrokuje upalu mjehura kod mačke?
 
-Uzroka je više i mogu postojati istodobno [6]. Veterinari ih otkrivaju redom, isključujući jedan po jedan [5].
+Uzroka je više i mogu postojati istodobno [6]. Veterinari ih otkrivaju redom, isključujući jedan po jedan [5]. O kamencima posebno piše članak [Mokraćni kamenci kod psa i mačke](/vodic/mokracni-kamenci-kod-psa-i-macke).
 
 | Uzrok | Koliko je čest | Što još treba znati |
 | --- | --- | --- |
