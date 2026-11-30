@@ -58,7 +58,7 @@ sources:
     url: "https://vetos.hr/cjenik/"
     publisher: "Veterinarska stanica Osijek"
     accessed_on: 2026-11-30
-  - claim: "Cjenik od 14. 11. 2024.: ehokardiografska pretraga 55 €; kardiološka obrada (klinička, EKG i ECHO) 79,63 €; NT proBNP brzi kvantitativni test (pas) 26,54 €; Vcheck Canine NT-proBNP 16,25 €; Synlab pseći NT-proBNP 56,54 €"
+  - claim: "Cjenik od 14. 11. 2024.: ehokardiografska pretraga 55 €; snimanje EKG (INT) 8,09 €; kardiološka obrada (klinička, EKG i ECHO) 79,63 €; NT proBNP brzi kvantitativni test (pas) 26,54 €; Vcheck Canine NT-proBNP 16,25 €; Synlab pseći NT-proBNP 56,54 €"
     title: "Cjenik, Sveučilište u Zagrebu Veterinarski fakultet, Odjel klinika"
     url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
@@ -76,7 +76,7 @@ Ovaj tekst ne zamjenjuje veterinara. Što šum znači za tvog psa može reći sa
 ## Ukratko
 
 - Jačina šuma ocjenjuje se ljestvicom, ali ne pokazuje uvijek koliko je bolest teška [2].
-- Bezazleni šum šteneta obično nestane do četvrtog do šestog mjeseca [2][6].
+- Bezazleni šum šteneta obično nestane između četvrtog i šestog mjeseca [2][6].
 - Bolest mitralnog zaliska čini oko 75 % bolesti srca pasa; zatajenje srca razvije oko trećina pasa sa šumom zbog nje [3][4].
 - Uzrok i stadij potvrđuje ultrazvuk srca, koji u hrvatskim cjenicima stoji od 37,50 do 75 € [2][7][9][10][11][12].
 - Brojanje udaha dok pas spava najjednostavniji je kućni znak da se bolest pogoršava [1][3].
@@ -125,7 +125,7 @@ Smjernice Američkog koledža veterinarske interne medicine (ACVIM) dijele boles
 | B1 | šum, srce nije znatno povećano, nema znakova | bez liječenja, ultrazvuk ili rendgen za 6–12 mjeseci [1] |
 | B2 | šum, srce povećano, nema znakova | liječenje lijekom prije pojave znakova [1][3] |
 | C | ima ili je imao znakove zatajenja srca | liječenje zatajenja [1] |
-| D | znakovi ne prolaze uz uobičajeno liječenje | posebno liječenje [1] |
+| D | znakovi ne prolaze uz uobičajeno liječenje | dodatno, zahtjevnije liječenje [1] |
 
 Koji je stadij i koji lijek treba, određuje veterinar prema ultrazvuku i rendgenu. VCA-ovi veterinari upozoravaju da se ne počinje ni s kakvim lijekom ni biljnim pripravkom bez dogovora s veterinarom koji liječi srce [3].
 
@@ -138,14 +138,14 @@ Najkorisnija je ultrazvučna pretraga srca s doplerom; obično ne traži anestez
 | Veterina Branimir, Lanište, Zagreb (17. 11. 2026.) | 70 € [7][8] | nije naveden | 30 € [7] |
 | Praksa Pilić, Split (30. 11. 2026.) | 75 € [9] | 67 € [9] | 24 € [9] |
 | Veterinarska stanica Osijek (datum nije naveden) | 37,50 €, prošireni 62,50 € [10] | 22,95 € (brzi test) [10] | 16,59 € [10] |
-| Veterinarski fakultet, Zagreb (14. 11. 2024.) | 55 € [11] | 16,25 do 56,54 € [11] | uz kardiološku obradu 79,63 € [11] |
+| Veterinarski fakultet, Zagreb (14. 11. 2024.) | 55 € [11] | 16,25 do 56,54 € [11] | 8,09 €; kardiološka obrada s EKG-om i ultrazvukom 79,63 € [11] |
 | Veterinarska stanica Rijeka (bez datuma) | 75 € [12] | nije naveden | 40 € [12] |
 
 Konačan račun ovisi o tome koje pretrage pas treba, a to veterinar procijeni nakon pregleda [8]. Ostale cijene snimanja su u članku [Veterinarski pregled, rendgen i ultrazvuk: cijene](/vodic/veterinarski-pregled-rendgen-i-ultrazvuk-cijene).
 
 ## Kako brojati udahe dok pas spava?
 
-Smjernice ACVIM-a navode da porast broja udaha u mirovanju iznad psu uobičajenog najbolje predviđa skoro pogoršanje [1]. MSD-ov priručnik dodaje da veterinar može tražiti da brojiš udahe u minuti dok pas spava [4]. Postupak prema VCA-ovim veterinarima [3]:
+Smjernice ACVIM-a navode da porast broja udaha u mirovanju iznad psu uobičajenog najbolje predviđa nadolazeće pogoršanje zatajenja srca [1]. MSD-ov priručnik dodaje da veterinar može tražiti da brojiš udahe u minuti dok pas spava [4]. Postupak prema VCA-ovim veterinarima [3]:
 
 1. Pričekaj da pas mirno spava ili barem mirno leži.
 2. Gledaj prsa: jedno podizanje i spuštanje je jedan udah.
@@ -153,10 +153,10 @@ Smjernice ACVIM-a navode da porast broja udaha u mirovanju iznad psu uobičajeno
 4. Zapiši broj; prvi tjedan broji jednom dnevno da upoznaš psu uobičajeni broj.
 5. Ako je broj povišen, ponovi brojanje nekoliko puta kroz sljedećih par sati.
 
-VCA navodi da psi u snu i mirovanju obično dišu 15 do 30 puta u minuti, a da je stalno više od 30 povišeno [3]. Cornell opisuje brojanje kroz 15 sekundi pomnoženo s četiri i kao razlog za hitan pregled navodi više od 35 udaha u mirovanju ili snu [6]. Koja je granica za tvog psa i koliko često brojati, dogovori s veterinarom; VCA kod pasa bez znakova navodi barem jednom do dvaput tjedno, a kod pasa na liječenju zatajenja barem jednom dnevno [3].
+VCA navodi da psi u snu i mirovanju obično dišu 15 do 30 puta u minuti, a da je stalno više od 30 povišeno [3]. Kad je psu vruće, kad je uzbuđen ili nakon igre, broj je normalno puno viši, pa se tada ne broji [3]. Cornell opisuje brojanje kroz 15 sekundi pomnoženo s četiri i kao razlog za hitan pregled navodi više od 35 udaha u mirovanju ili snu [6]. Koja je granica za tvog psa i koliko često brojati, dogovori s veterinarom; VCA kod pasa bez znakova navodi barem jednom do dvaput tjedno, a kod pasa na liječenju zatajenja barem jednom dnevno [3].
 
-> [!SAVJET] Što zapisati
-> Uz broj udaha zapiši datum, sat i je li pas spavao ili samo ležao. Takav zapis veterinaru pokazuje promjenu bolje od jednog mjerenja [3].
+> [!SAVJET] Aplikacije i senzori
+> Postoje aplikacije i senzori koji broje udahe, ali VCA-ovi veterinari savjetuju da se njihov rezultat potvrdi ručnim brojanjem [3].
 
 ## Kakvi su izgledi?
 
@@ -203,7 +203,7 @@ Uglavnom smije. VCA-ovi veterinari pišu da se pas može kretati koliko želi, a
 
 ### Treba li pas sa šumom posebnu hranu?
 
-Kod pasa bez znakova jako slana ograničenja ne preporučuju se, a slane poslastice treba smanjiti, osobito kod zatajenja [3]. Promjenu hrane i dodatke dogovori s veterinarom [3].
+Hrana s vrlo malo soli ne preporučuje se psima bez znakova, a slane poslastice treba ograničiti, osobito kod zatajenja [3]. Promjenu hrane i dodatke dogovori s veterinarom [3].
 
 ### Smije li se pariti pas sa šumom?
 

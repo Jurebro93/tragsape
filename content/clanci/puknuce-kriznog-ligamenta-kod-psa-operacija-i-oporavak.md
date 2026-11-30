@@ -74,7 +74,7 @@ sources:
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-11-30
 ---
-Pas koji naglo prestane stajati na stražnju nogu ili šepa nakon svakog odmora često ima oštećen prednji križni ligament u koljenu. Kod pasa on rijetko pukne od jednog udarca: obično slabi godinama, a operacija je jedini način da se koljeno trajno stabilizira [1]. Ovdje je kako se postavlja dijagnoza, koje operacije postoje, koliko koštaju u Hrvatskoj i kako izgleda oporavak.
+Pas koji naglo prestane stajati na stražnju nogu ili šepa nakon svakog odmora često ima oštećen prednji križni ligament u koljenu. Kod pasa rijetko pukne od jednog udarca nego slabi godinama, a operacija je jedini način da se koljeno trajno stabilizira [1].
 
 Ovaj tekst ne zamjenjuje veterinara. Koje je liječenje pravo za tvog psa može reći samo veterinar koji ga je pregledao, zato se kod šepanja obrati najbližoj veterinarskoj ambulanti.
 
@@ -115,13 +115,13 @@ ACVS naglašava da pas ne mora cviliti ni držati nogu u zraku: to što šepanje
 
 ## Kako veterinar postavlja dijagnozu?
 
-Veterinar opipa koljeno i provjerava pomiče li se goljenica prema naprijed, testom ladice ili testom potiska goljenice [1][2]. Kod napetog ili bolnog psa za to često treba blaga sedacija [1][2].
+Veterinar opipa koljeno i provjerava klizi li goljenica prema naprijed (test ladice), kod napetog ili bolnog psa često uz blagu sedaciju [1][2]. Ligament se na rendgenu ne vidi, ali snimka pokazuje upalu i artritis i služi za planiranje operacije [1][2].
 
-Sam ligament se na rendgenu ne vidi, ali snimka pokazuje upalu i artritis i služi za planiranje operacije [1][2]. Prije operacije ili lijekova protiv upale veterinar obično traži i krvne pretrage [1]. Cijene pregleda i snimanja su u članku [Veterinarski pregled, rendgen i ultrazvuk: cijene](/vodic/veterinarski-pregled-rendgen-i-ultrazvuk-cijene).
+Prije operacije ili lijekova protiv upale veterinar obično traži i krvne pretrage [1]. Cijene pregleda i snimanja su u članku [Veterinarski pregled, rendgen i ultrazvuk: cijene](/vodic/veterinarski-pregled-rendgen-i-ultrazvuk-cijene).
 
 ## Koje operacije postoje?
 
-Prema ACVS-u, operacija je obično najbolje liječenje jer jedina trajno uklanja nestabilnost koljena [1]. Izbor ovisi o veličini, dobi, aktivnosti i građi psa te o tome koliko je koljeno nestabilno [1].
+Prema ACVS-u, operacija je obično najbolje liječenje jer jedina trajno uklanja nestabilnost koljena, a izbor tehnike ovisi o veličini, dobi, aktivnosti i građi psa [1].
 
 | Operacija | Što se radi | Što izvori navode |
 | --- | --- | --- |
@@ -129,7 +129,7 @@ Prema ACVS-u, operacija je obično najbolje liječenje jer jedina trajno uklanja
 | TTA | Ravni rez prednjeg dijela goljenice koji se pomakne naprijed i učvrsti klinom, pločicom i vijcima | Tjedni mirovanja kao kod TPLO-a [1] |
 | Izvanzglobni (lateralni) šav | Jaki konac izvan zgloba drži koljeno dok ga ne učvrsti ožiljno tkivo | Obično jeftiniji; česte komplikacije su popuštanje šava i artritis; možda nije najbolji za velike i mlade pse [1] |
 
-VCA-ovi veterinari pišu da su zahvati s rezom kosti posebno korisni za veće, aktivnije pse [2]. Tijekom operacije kirurg pregleda zglob, ukloni ostatke ligamenta i zbrine oštećen menisk [2].
+Tijekom operacije kirurg pregleda zglob, ukloni ostatke ligamenta i zbrine oštećen menisk [2].
 
 > [!CINJENICA] Ligament se ne zamjenjuje
 > Ljudima se puknuti križni ligament često zamijeni novim, ali kod pasa to nije moguće. Zato operacije mijenjaju oblik i mehaniku koljena ili ga drže šavom [1].
@@ -138,11 +138,11 @@ VCA-ovi veterinari pišu da su zahvati s rezom kosti posebno korisni za veće, a
 
 Kod nekih pasa može, ali s ograničenjima. VCA-ovi veterinari pišu da psi lakši od 15 kg imaju bolje izglede bez operacije, iako je dokaza malo, a da teži psi i psi s drugim problemima koljena obično prolaze bolje s operacijom [2].
 
-Neoperativno liječenje znači strogo mirovanje, lijekove koje propiše veterinar, mršavljenje i rehabilitaciju [1][2]. ACVS upozorava da lijekovi olakšaju bol, ali koljeno i dalje boli jer ostaje nestabilno [1]. Ortopedski tim Sveučilišta Missouri piše da se psi bez operacije nikad potpuno ne oporave i ostaju šepavi [5].
+Neoperativno liječenje znači strogo mirovanje, lijekove koje propiše veterinar, mršavljenje i rehabilitaciju, ali koljeno i dalje boli jer ostaje nestabilno [1][2]. Ortopedski tim Sveučilišta Missouri piše da se psi bez operacije nikad potpuno ne oporave i ostaju šepavi [5].
 
 ## Koliko košta operacija u Hrvatskoj?
 
-Javni cjenici navode cijenu samog zahvata, a račun je zbroj stavki: uz zahvat se plaćaju anestezija, materijal i lijekovi te po potrebi pretrage, implantati i stacionar [8]. Veterina Branimir piše da cijena TPLO-a ovisi o veličini psa, implantatu, trajanju anestezije i boravku u stacionaru te da nakon pregleda daje procjenu s minimalnom cijenom [8].
+Cjenici navode cijenu samog zahvata, a uz nju se plaćaju anestezija, materijal, lijekovi te po potrebi pretrage, implantati i stacionar [8]. Veterina Branimir piše da cijena TPLO-a ovisi o veličini psa, implantatu i trajanju anestezije te da nakon pregleda daje procjenu [8].
 
 | Ustanova i datum cjenika | TPLO | TTA | Lateralni šav | Ortopedski pregled |
 | --- | --- | --- | --- | --- |
@@ -153,11 +153,11 @@ Javni cjenici navode cijenu samog zahvata, a račun je zbroj stavki: uz zahvat s
 
 Na Veterinarskom fakultetu TPLO ploča se plaća posebno, od 105,09 do 199,09 € ovisno o vrsti, uz 70 € za korištenje operacijskog seta [9]. Lanište za 24 sata u stacionaru naplaćuje 80 €, a Rijeka 30 € po danu [7][10]. Lanište navodi i stavku „operacija križnog ligamenta” od 455,70 €, bez naziva metode [7].
 
-Fakultet usluge od 18 do 8 sati te nedjeljom i praznikom poslije 11 sati uvećava za 50 % [9]. Više o tome je u članku [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
+Fakultet noću, nedjeljom i praznikom naplaćuje 50 % više [9]; više u članku [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
 
 ## Kako izgleda oporavak nakon operacije?
 
-Kućna njega presudna je za ishod: kretanje se ograničava nekoliko tjedana kako ne bi popustili implantati ili šav [1]. Ovo je raspored nakon TPLO-a kakav opisuju sveučilišne bolnice; točan plan daje kirurg koji je psa operirao.
+Kretanje se ograničava nekoliko tjedana kako ne bi popustili implantati ili šav [1]. Ovo je raspored nakon TPLO-a prema sveučilišnim bolnicama; točan plan daje kirurg.
 
 | Razdoblje | Što očekivati |
 | --- | --- |
@@ -171,9 +171,9 @@ Kućna njega presudna je za ishod: kretanje se ograničava nekoliko tjedana kako
 ACVS navodi da fizikalna rehabilitacija ubrzava oporavak i poboljšava ishod kod svake tehnike te da počinje odmah nakon operacije: pasivni pokreti, vježbe ravnoteže i kontrolirane šetnje na povodcu [1].
 
 > [!SAVJET] Pripremi dom prije operacije
-> Za oporavak nakon ortopedskih zahvata ACVS savjetuje dio kuće s tepihom ili kavez, ogradicu pred stepenicama i skliskim podovima te zabranu skakanja na namještaj [12]. Lakše je to složiti dan prije nego s psom koji tek dolazi iz bolnice.
+> Za oporavak nakon ortopedskih zahvata ACVS savjetuje dio kuće s tepihom ili kavez, ogradicu pred stepenicama i skliskim podovima te zabranu skakanja na namještaj [12].
 
-Moguće komplikacije su infekcija, popuštanje šava ili pucanje ploče i vijaka, prijelom kosti, oštećenje meniska, daljnje šepanje i gubitak mišića [1]. U bolnici Sveučilišta Missouri komplikacije nakon TPLO-a ima manje od 10 % pasa, a ozbiljne manje od 5 % [5].
+Moguće komplikacije su infekcija, popuštanje šava ili pucanje implantata, prijelom kosti, oštećenje meniska i daljnje šepanje [1]. U bolnici Sveučilišta Missouri komplikacije nakon TPLO-a ima manje od 10 % pasa, a ozbiljne manje od 5 % [5].
 
 > [!BROJKE] Križni ligament u brojkama
 > - **85 do 90 %** operiranih pasa znatno se popravi [1]
@@ -183,9 +183,9 @@ Moguće komplikacije su infekcija, popuštanje šava ili pucanje ploče i vijaka
 
 ## Što nakon oporavka?
 
-Artritis u koljenu ostaje, ali operacija ga usporava [1][2]. Vitka tjelesna težina najviše pomaže dugoročnoj pokretljivosti, a o dodacima prehrani za zglobove piše u članku [Suplementi za zglobove kod starijih pasa](/vodic/suplementi-za-zglobove-kod-starijih-pasa-sto-kazu) [2][6].
+Artritis u koljenu ostaje, ali operacija ga usporava, a vitka težina najviše pomaže dugoročnoj pokretljivosti [1][2][6]. O dodacima prehrani piše u članku [Suplementi za zglobove kod starijih pasa](/vodic/suplementi-za-zglobove-kod-starijih-pasa-sto-kazu).
 
-Prema ACVS-u, do polovice pasa kasnije dobije isti problem na drugom koljenu [1]. Ako pas nakon oporavka počne šepati na drugu stražnju nogu, ne čekaj da prođe.
+Ako pas nakon oporavka počne šepati na drugu stražnju nogu, ne čekaj da prođe: do polovice pasa dobije isti problem i na drugom koljenu [1].
 
 > [!VAZNO] Bez ljudskih lijekova protiv bolova
 > Ibuprofen, aspirin, naproksen i paracetamol ne daju se psu bez upute veterinara. MSD-ov priručnik navodi da ibuprofen kod pasa može izazvati čir i proboj želuca te oštećenje bubrega [13].
@@ -204,15 +204,15 @@ Javi se veterinaru odmah, a nakon operacije kirurgu koji je psa operirao, ako [2
 
 ### Može li križni ligament zarasti sam?
 
-Ne. Prema ACVS-u, djelomično puknuće gotovo uvijek prijeđe u potpuno, a ožiljno tkivo može donekle učvrstiti koljeno, ali ono ostaje sklono novoj ozljedi [1].
+Ne. Prema ACVS-u, djelomično puknuće gotovo uvijek prijeđe u potpuno, a koljeno koje učvrsti samo ožiljno tkivo ostaje sklono novoj ozljedi [1].
 
 ### Koja je operacija najbolja?
 
-Nema jedne za sve. ACVS navodi da izbor ovisi o veličini, dobi, aktivnosti i građi psa, da mnogi kirurzi za velike aktivne pse biraju TPLO ili TTA, a da lateralni šav možda nije najbolji za velike i mlade pse [1].
+Nema jedne za sve. Prema ACVS-u, mnogi kirurzi za velike aktivne pse biraju TPLO ili TTA, a lateralni šav možda nije najbolji za velike i mlade pse [1].
 
 ### Koliko dugo pas mora mirovati nakon operacije?
 
-Sveučilište Missouri nakon TPLO-a propisuje osam tjedana kaveza i kratkih šetnji na povodcu, a VCA navodi najmanje šest do osam tjedana ograničenog kretanja [2][5]. Točan plan daje kirurg.
+Sveučilište Missouri nakon TPLO-a propisuje osam tjedana, a VCA najmanje šest do osam tjedana ograničenog kretanja [2][5]. Točan plan daje kirurg.
 
 ### Hoće li pas opet trčati?
 
@@ -222,12 +222,8 @@ Većina hoće. Prema Sveučilištu Missouri, psi nakon TPLO-a smiju trčati i ig
 
 ACVS navodi da rehabilitacija ubrzava oporavak i poboljšava ishod kod svake tehnike, a MSD-ov priručnik fizikalnu terapiju nakon operacije naziva ključnom [1][3]. Plan vježbi daje kirurg ili veterinar za rehabilitaciju.
 
-### Može li puknuti i na drugoj nozi?
-
-Može. ACVS navodi da do polovice pasa dobije isti problem na drugom koljenu, obično unutar 12 do 18 mjeseci od dijagnoze [1].
-
 ## Sljedeći korak
 
-Ako sumnjaš na križni ligament, snimi mobitelom kako pas hoda i ustaje, jer Cornellovi veterinari pišu da takav video pomaže na pregledu [4]. Dogovori ortopedski pregled i prije zahvata traži procjenu sa svim stavkama: pregledom, snimanjem, anestezijom, implantatom i stacionarom. Dob psa utječe na izbor liječenja, a u ljudskim godinama je možeš provjeriti u [kalkulatoru pasjih godina](/alati/psece-godine).
+Ako sumnjaš na križni ligament, snimi mobitelom kako pas hoda i ustaje, jer Cornellovi veterinari pišu da takav video pomaže na pregledu [4]. Prije zahvata traži procjenu sa svim stavkama, od snimanja do stacionara. Dob psa utječe na izbor liječenja, a u ljudskim godinama je možeš provjeriti u [kalkulatoru pasjih godina](/alati/psece-godine).
 
 Kod svakog naglog ili upornog šepanja obrati se najbližoj veterinarskoj ambulanti.

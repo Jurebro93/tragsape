@@ -154,7 +154,7 @@ Lijek ne smiju rukovati trudnice ni žene koje pokušavaju zatrudnjeti [5]. Sve 
 
 Prema MSD-ovu priručniku, medijan preživljenja kod hipofiznog oblika procjenjuje se na oko dvije godine, s liječenjem i bez njega [3]. Psi kojima je bolest otkrivena rano i nemaju drugih bolesti mogu živjeti znatno dulje; u jednoj studiji medijan je bio 998 dana [3].
 
-Oko 10 % pasa s Cushingovom bolešću ima i šećernu bolest [3]. Rjeđe se javljaju visok krvni tlak i ugrušak u plućima [3].
+Oko 10 % pasa s Cushingovom bolešću ima i šećernu bolest, opisanu u članku [Dijabetes kod psa](/vodic/dijabetes-kod-psa) [3]. Rjeđe se javljaju visok krvni tlak i ugrušak u plućima [3].
 
 > [!BROJKE] Cushingova bolest u brojkama
 > - **85 do 90 %** pasa ima hipofizni oblik [1][2]
