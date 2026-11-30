@@ -8,22 +8,22 @@ seo_title: "Zatajenje bubrega kod psa: akutno i kronično"
 seo_description: "Zatajenje bubrega kod psa: naglo od otrova i leptospiroze ili kronično u starosti. Znakovi, pretrage, IRIS stadiji, liječenje i kada odmah veterinaru."
 needs_vet_review: true
 sources:
-  - claim: "Akutna ozljeda bubrega: nagli prestanak filtracije, moguće preokrenuti ako se rano i intenzivno liječi; uzroci: etilen-glikol, grožđe i grožđice, otrovne biljke, teški metali, otrov za glodavce, NSAID i neki antibiotici, pijelonefritis, lajmska bolest, začepljenje, šok, toplinski udar, ugriz; znakovi; infuzija 24–96 sati; smrtnost oko 60 %; bubreg se slabo obnavlja (Malcolm Weir, DVM; 10. 4. 2026.)"
+  - claim: "Nagli prestanak filtracije, moguće preokrenuti uz rano i intenzivno liječenje; uzroci: etilen-glikol, grožđe, otrovne biljke, teški metali, otrov za glodavce, NSAID, neki antibiotici, pijelonefritis, lajmska bolest, začepljenje, šok, toplinski udar, ugriz; znakovi; infuzija 24–96 sati; pražnjenje želuca, aktivni ugljen; bubreg se slabo obnavlja (Malcolm Weir, DVM; 10. 4. 2026.)"
     title: "Acute Kidney Injury in Dogs"
     url: "https://vcahospitals.com/know-your-pet/acute-kidney-injury-in-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-30
-  - claim: "Akutna ozljeda: antifriz, otrovne biljke, lijekovi, grožđe i grožđice, slab protok krvi, leptospiroza; znakovi: gubitak apetita, slabost, dehidracija, ranice u ustima, povraćanje, proljev, malo mokraće; veterinar pita što je pas jeo i koje lijekove dobiva; infuzija, kateter, dijaliza gdje postoji; eutanazija kad se funkcija ne može vratiti; leptospiroza prelazi na ljude (Nick Roman, DVM, MPH; listopad 2026.)"
+  - claim: "Uzroci: antifriz, otrovne biljke, lijekovi, grožđe i grožđice, slab protok krvi, leptospiroza; znakovi: bez apetita, slabost, dehidracija, ranice u ustima, povraćanje, proljev, malo mokraće; veterinar pita što je pas jeo i koje lijekove dobiva; infuzija, kateter, dijaliza gdje postoji; eutanazija kad se funkcija ne može vratiti; leptospiroza prelazi na ljude (Nick Roman, DVM; listopad 2026.)"
     title: "Urinary Emergencies in Dogs"
     url: "https://www.msdvetmanual.com/dog-owners/kidney-and-urinary-tract-disorders-of-dogs/urinary-emergencies-in-dogs"
     publisher: "MSD Veterinary Manual, Pet Owner Version"
     accessed_on: 2026-11-30
-  - claim: "Kronična bolest razvija se postupno, češća kod starijih pasa; uzroci: slab protok krvi, infekcije, tumori; rani znak pojačana žeđ i mokrenje, kasnije povraćanje, umor, slab apetit, mršavljenje, dehidracija, ranice u ustima, proljev; pregled, krv, urin, tlak, rendgen, ultrazvuk; stadiji 1–4; liječenje: tlak, infekcije, bubrežna dijeta, manje fosfora, riblje ulje; dijaliza za većinu neizvediva (Nick Roman; listopad 2026.)"
+  - claim: "Razvija se postupno, češća kod starijih pasa; uzroci: slab protok krvi, infekcije, tumori; prvo pojačana žeđ i mokrenje, kasnije povraćanje, umor, slab apetit, mršavljenje, dehidracija, ranice u ustima, proljev; krv, urin, tlak, rendgen, ultrazvuk; stadiji 1–4; liječenje: tlak, infekcije, bubrežna dijeta, manje fosfora, riblje ulje; dijaliza za većinu neizvediva (Nick Roman, DVM; listopad 2026.)"
     title: "Chronic Kidney Disease in Dogs"
     url: "https://www.merckvetmanual.com/dog-owners/kidney-and-urinary-tract-disorders-of-dogs/chronic-kidney-disease-in-dogs"
     publisher: "Merck Veterinary Manual, Pet Owner Version"
     accessed_on: 2026-11-30
-  - claim: "Kronična bolest kod do 10 % starijih pasa u referentnim klinikama; teška akutna ozljeda: preživi oko 50 %, najbolji izgledi kod izlječivih infekcija, najlošiji kod otrova, bolji ako pas mokri; bubrežna dijeta od IRIS stadija 2 produljuje život i odgađa uremijsku krizu; potkožna tekućina, lijekovi za tlak, bjelančevine u urinu, mučninu i anemiju; dijaliza skupa i slabo dostupna (L. Van Vertloo; listopad 2026.)"
+  - claim: "Kronična bolest kod do 10 % starijih pasa u referentnim klinikama; teška akutna ozljeda: preživi oko 50 %, najbolje infekcije, najlošije otrovi, bolje ako pas mokri; bubrežna dijeta od IRIS stadija 2 produljuje život i odgađa uremijsku krizu; tekućina, lijekovi za tlak, bjelančevine u urinu, mučninu, anemiju; dijaliza skupa i slabo dostupna (L. Van Vertloo, DVM; listopad 2026.)"
     title: "Renal Dysfunction in Dogs and Cats"
     url: "https://www.msdvetmanual.com/urinary-system/noninfectious-diseases-of-the-urinary-system-in-small-animals/renal-dysfunction-in-dogs-and-cats"
     publisher: "MSD Veterinary Manual"

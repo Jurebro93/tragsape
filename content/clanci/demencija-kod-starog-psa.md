@@ -8,32 +8,32 @@ seo_title: "Demencija kod starog psa: znakovi i kako mu pomoći"
 seo_description: "Znakovi pseće demencije (DISHAA), što veterinar mora isključiti, prilagodbe doma i noćne rutine prema veterinarskim izvorima i kada odmah veterinaru."
 needs_vet_review: true
 sources:
-  - claim: "Sindrom kognitivne disfunkcije je degenerativna bolest mozga starijih pasa slična Alzheimerovoj bolesti; znakovi mogu početi oko devete godine; često se ne prepozna jer se promjene razvijaju polako; znakovi po skupinama DISHAAL; dijagnoza nakon isključivanja boli, artritisa, napadaja, općih bolesti te gubitka vida i sluha; treba liječiti i artritis i pretilost; bolest polako napreduje, a rano obogaćivanje okoline, prehrana i lijekovi mogu je usporiti (ažurirano 21. 10. 2025.)"
+  - claim: "Kognitivna disfunkcija je degenerativna bolest mozga slična Alzheimerovoj; znakovi oko devete godine; znakovi DISHAAL uključujući učenje; dijagnoza nakon isključivanja boli, artritisa, napadaja, općih bolesti, gubitka vida i sluha, ponekad MR; liječiti i artritis i pretilost; dodatke samo uz veterinara; rano obogaćivanje, prehrana i lijekovi mogu usporiti bolest (ažurirano 21. 10. 2025.)"
     title: "Cognitive dysfunction syndrome"
     url: "https://www.vet.cornell.edu/departments/riney-canine-health-center/canine-health-information/cognitive-dysfunction-syndrome"
     publisher: "Cornell University College of Veterinary Medicine, Richard P. Riney Canine Health Center"
     accessed_on: 2026-11-30
-  - claim: "Promjene sna (noćno hodanje, cviljenje, lajanje, buđenje ukućana) često su prvi znak koji obitelj primijeti; vestibularni sindrom je naglo nastao problem ravnoteže koji se brka s demencijom; kod nezgoda u kući najprije isključiti upalu mjehura; zapriječiti stube i procjepe iza kauča, noćna svjetla; zdjelice, ležaj, obroci i šetnje uvijek na istom mjestu i u isto vrijeme, ne premještati namještaj; dodatna šetnja prije spavanja; igre njuškanja i slagalice s hranom; pregled barem svakih šest mjeseci; ažuran čip i pločica (izjave dr. Katherine Houpt)"
+  - claim: "Promjene sna (noćno hodanje, cviljenje) često su prvi znak; vestibularni sindrom je nagli problem ravnoteže koji se brka s demencijom; kod nezgoda isključiti upalu mjehura; zapriječiti stube i procjepe, noćna svjetla; zdjelice, ležaj, obroci i šetnje uvijek isto, bez premještanja namještaja; šetnja prije spavanja, njuškanje, nova ruta; ažuran čip i pločica (dr. Katherine Houpt)"
     title: "Senior dog dementia (DogWatch)"
     url: "https://www.vet.cornell.edu/departments/riney-canine-health-center/canine-health-information/senior-dog-dementia"
     publisher: "Cornell University College of Veterinary Medicine, Richard P. Riney Canine Health Center"
     accessed_on: 2026-11-30
-  - claim: "Kognitivna disfunkcija je polagano napredujuća, nepovratna promjena; godišnja provjera preporučuje se za pse od sedme godine; dijagnoza se postavlja prema znakovima, a sigurna potvrda moguća je tek pregledom mozga nakon smrti; svakodnevno ponavljanje starih i učenje novih trikova, slagalice i igre njuškanja; prilagođena tjelovježba; staze ili tepisi na skliskim podovima, rampe; kod slabijeg vida svjetlo i mirisni znakovi; češći izlasci na nuždu (Ellen Lindell, VMD; Debra Horwitz, DVM; Gary Landsberg, DVM; ažurirano 7. 8. 2026.)"
+  - claim: "Polagano napredujuća, nepovratna bolest; godišnja provjera od sedme godine; dijagnoza prema znakovima, potvrda tek nakon smrti; stari i novi trikovi, slagalice i igre njuškanja uz praćenje uživa li pas; staze na skliskim podovima, rampe; svjetlo i mirisni znakovi kod slabijeg vida; češći izlasci na nuždu (Ellen Lindell, VMD; Debra Horwitz, DVM; Gary Landsberg, DVM; 7. 8. 2026.)"
     title: "Behavior Counseling: Senior Pet Cognitive Dysfunction"
     url: "https://www.vcahospitals.com/know-your-pet/behavior-counseling-senior-pet-cognitive-dysfunction"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-30
-  - claim: "Veći rizik imaju psi stariji od deset godina; ako postoji bol ili opća bolest, nju treba najprije liječiti; stari psi na hrani obogaćenoj antioksidansima bolje su učili i pamtili; prehrana uz obogaćivanje okoline djelovala je bolje od same prehrane; poboljšanje se obično vidi za 6 do 12 tjedana, a ako ga nema do 12. tjedna, potrebna je nova procjena (Sarah K. Abood, DVM, PhD; Ryan Llera, DVM; Robin Downing, DVM; ažurirano 3. 3. 2025.)"
+  - claim: "Veći rizik: psi stariji od deset godina; bol ili opću bolest treba najprije liječiti; stari psi na hrani s antioksidansima bolje su učili i pamtili; prehrana uz obogaćivanje okoline bolja od same prehrane; poboljšanje za 6 do 12 tjedana, bez njega nova procjena (Sarah K. Abood, DVM, PhD; Ryan Llera, DVM; Robin Downing, DVM; 3. 3. 2025.)"
     title: "Nutrition for Dogs with Cognitive Dysfunction Syndrome (CDS)"
     url: "https://vcahospitals.com/know-your-pet/nutrition-for-dogs-with-cognitive-dysfunction-syndrome-cds"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-30
-  - claim: "U jednom istraživanju znakove kognitivne disfunkcije imalo je 28 % pasa u dobi od 11 do 12 i 68 % pasa od 15 do 16 godina; u anketi je više od 85 % slučajeva bilo neprepoznato; prilagodbe: stalna rutina, manje nereda, zapreke, rampe i neskliski podovi, dodirni, zvučni i mirisni znakovi, češći izlasci, poticanje dnevnog i noćnog ritma, primjerena tjelovježba; nagrađivati mirovanje, izbjegavati kažnjavanje jer pojačava tjeskobu; rano otkrivanje daje najbolju priliku za poboljšanje (Stephanie Borns-Weil, DVM, DACVB; rujan 2025.)"
+  - claim: "Znakovi kod 28 % pasa od 11 do 12 i 68 % od 15 do 16 godina; više od 85 % slučajeva neprepoznato; neki psi bez promjena; obogaćivanje okoline prvo: rutina, zapreke, rampe, neskliski podovi, češći izlasci, ritam dana i noći, tjelovježba; kažnjavanje pojačava tjeskobu; rano otkrivanje najbolja prilika (Stephanie Borns-Weil, DVM, DACVB; rujan 2025.)"
     title: "Behavioral Problems of Dogs (Professional Version), odjeljak Cognitive Dysfunction Syndrome in Dogs"
     url: "https://www.merckvetmanual.com/behavior/normal-social-behavior-and-behavioral-problems-of-domestic-animals/behavioral-problems-of-dogs"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-30
-  - claim: "Kognitivna disfunkcija ne može se izliječiti ni preokrenuti; cilj je bolja kvaliteta života i sporije napredovanje; prije dijagnoze isključuju se infekcije i upale mozga, poremećaji krvotoka, metaboličke bolesti poput bolesti jetre, tumori mozga, bol i tjeskoba; promjene rutine pojačavaju tjeskobu; teško pogođeni psi često se uspavaju unutar dvije godine od početka znakova, a blago do umjereno pogođeni mogu doživjeti punu starost; skrbnici osjećaju predtugovanje i brigu kad psa ostave sama (Lauren Bryan; dr. Gene Pavlovsky; 2. 3. 2026.)"
+  - claim: "Ne može se izliječiti; cilj su kvaliteta života i sporije napredovanje; isključuju se upale mozga, poremećaji krvotoka, bolesti jetre, tumori, bol i tjeskoba; promjene rutine pojačavaju tjeskobu; teško pogođeni psi često se uspavaju unutar dvije godine, blago do umjereno pogođeni mogu doživjeti punu starost; skrbnici osjećaju predtugovanje i brigu kad psa ostave sama (2. 3. 2026.)"
     title: "What to Know about Cognitive Decline in Older Dogs"
     url: "https://vetmed.illinois.edu/pet-health-columns/canine-cognitive-dysfunction/"
     publisher: "University of Illinois College of Veterinary Medicine"

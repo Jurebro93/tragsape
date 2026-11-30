@@ -132,7 +132,7 @@ ACVS upozorava da je ocjenjivanje kukova s godinu ili dvije prekasno za JPS i DP
 
 Prema MSD-ovu priručniku većini pasa s displazijom ne treba operacija, a liječenje bez nje uključuje mršavljenje, prilagodbu kretanja, fizikalnu terapiju i lijekove protiv boli i upale [3]. ACVS dodaje šetnje na povodcu onoliko dugo koliko pas podnosi i što nižu tjelesnu težinu [1].
 
-VCA-ovi veterinari fizikalnu terapiju snažno preporučuju i savjetuju izbjegavanje skokova i grubog trčanja [2]. Lijek, dozu i kontrolne nalaze krvi određuje veterinar, a lijekove za ljude psu ne daj bez njegova savjeta [1][12].
+VCA-ovi veterinari fizikalnu terapiju snažno preporučuju i savjetuju izbjegavanje skokova i grubog trčanja [2]. Lijek, dozu i kontrolne nalaze krvi određuje veterinar, a lijekove za ljude psu ne daj bez njegova savjeta [1][12]. Kako izgleda život s artrozom koja iz displazije nastaje, piše u članku [Artroza kod psa](/vodic/artroza-kod-psa-znakovi-i-olaksanje).
 
 Oko dodataka za zglobove veterinari se ne slažu: ACVS piše da recenzirana literatura ne pokazuje korist dodataka za zaštitu hrskavice, a VCA ih uz omega-3 masne kiseline ipak preporučuje [1][2]. Što kažu pregledi istraživanja, piše u članku [Suplementi za zglobove kod starijih pasa](/vodic/suplementi-za-zglobove-kod-starijih-pasa-sto-kazu).
 

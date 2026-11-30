@@ -8,17 +8,17 @@ seo_title: "Epilepsija kod psa: što učiniti tijekom napadaja"
 seo_description: "Što učiniti dok pas ima napadaj, zašto ruke ne idu u usta, kada je napadaj hitan i kako veterinar postavlja dijagnozu epilepsije."
 needs_vet_review: true
 sources:
-  - claim: "Tijekom napadaja ukloni predmete koji se mogu razbiti ili pasti, na stubama stani ispod psa ako je sigurno; ruke dalje od usta, ne grli i ne maži glavu; pas nije svjestan, a nakon napadaja zbunjen može biti agresivan; mjeri trajanje, vodi dnevnik, snimaj; napadaj dulji od pet minuta opasan je jer tjelesna temperatura raste, odmah u ambulantu, a ako prestane usput, pas ipak treba pregled; uzroci: metabolički, otrovi (tamna čokolada, kofein, ksilitol, antifriz, otrov za glodavce, alkohol), strukturni, idiopatska epilepsija"
+  - claim: "Tijekom napadaja ukloni predmete koji mogu pasti, na stubama stani ispod psa ako je sigurno; ruke dalje od usta, ne grli, ne maži glavu; zbunjen nakon napadaja pas može biti agresivan; mjeri vrijeme, snimaj; dulje od pet minuta: temperatura raste, odmah u ambulantu, pregled i ako prestane usput; uzroci: metabolički, otrovi (čokolada, ksilitol, antifriz, otrov za štakore), tumori, ozljede"
     title: "Managing seizures (DogWatch; izjave dr. Petera Earlyja, neurologija)"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/managing-seizures"
     publisher: "Cornell University College of Veterinary Medicine, Richard P. Riney Canine Health Center"
     accessed_on: 2026-11-30
-  - claim: "Ne stavljaj prste ni predmete psu u usta: to ne pomaže i prijeti ozbiljan ugriz; mit da psi gutaju jezik nije istinit; pazi da pas ne padne i ne obori predmete na sebe; faze: prije napadaja (nemir, skrivanje, traženje vlasnika), napadaj (generalizirani obično jednu do dvije minute), nakon napadaja (zbunjenost, slinjenje, hodanje, privremena sljepoća); napadaj dulji od pet minuta opasan je po život, odmah veterinaru; uzastopni ili dugi napadaji mogu podići temperaturu; jedan napadaj rijetko je opasan; napadaji se često javljaju u igri, hranjenju, uspavljivanju i buđenju (ažurirano 19. 1. 2026.)"
+  - claim: "Ne stavljaj prste ni predmete u usta: ne pomaže, a prijeti ozbiljan ugriz; psi ne gutaju jezik (mit); pazi da ne padne; faze: prije (nemir, skrivanje, cviljenje), napadaj (generalizirani obično 1–2 minute), nakon (zbunjenost, hodanje, privremena sljepoća); dulji od pet minuta: odmah veterinaru; dugi ili uzastopni napadaji podižu temperaturu; jedan napadaj rijetko je opasan (ažurirano 19. 1. 2026.)"
     title: "Seizures in Dogs (Courtney Barnes, DVM; Malcolm Weir, DVM; Ernest Ward, DVM; ažurirala Rania Gollakner, DVM)"
     url: "https://www.vcahospitals.com/know-your-pet/seizures-general-for-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-30
-  - claim: "Idiopatska epilepsija: ponavljani napadaji bez utvrđenog uzroka; počinje obično između šest mjeseci i šest godina, medijan 2,5 godine; dijagnoza isključivanjem (krvne pretrage, urin, MR, likvor); napadaj dulji od pet minuta ili više napadaja u 24 sata hitno je stanje, odmah najbližem hitnom veterinaru; vodi zapis o napadajima, snimka posebno pomaže; lijekovi se obično ne uvode nakon prvog napadaja osim ako je bio ozbiljan; dobra kontrola je česta, potpuni prestanak rijedak, liječenje obično doživotno uz kontrole krvi (ažurirano travanj 2025.)"
+  - claim: "Idiopatska epilepsija počinje obično između šest mjeseci i šest godina, medijan 2,5 godine; dijagnoza isključivanjem (krv, urin, MR, likvor); napadaj dulji od pet minuta ili više napadaja u 24 sata: odmah najbližem hitnom veterinaru; nakon napadaja neki su psi gladni; lijekovi se obično ne uvode nakon prvog napadaja; potpuni prestanak rijedak, liječenje doživotno uz kontrole krvi (travanj 2025.)"
     title: "Idiopathic epilepsy in dogs"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/idiopathic-epilepsy-dogs"
     publisher: "Cornell University College of Veterinary Medicine, Richard P. Riney Canine Health Center"
@@ -33,7 +33,7 @@ sources:
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10800221/"
     publisher: "American College of Veterinary Internal Medicine (ACVIM), Journal of Veterinary Internal Medicine"
     accessed_on: 2026-11-30
-  - claim: "Epilepsija se obično definira kao dva ili više neizazvana napadaja u razmaku duljem od 24 sata; reaktivni napadaji (metabolički poremećaji, otrovi) nisu epilepsija i prolaze kad se uzrok ukloni; većina napadaja traje od nekoliko sekundi do nekoliko minuta; vlasnici ponekad fazu nakon napadaja računaju u napadaj; liječenje se razmatra nakon drugog ili trećeg napadaja (više od dva u šest mjeseci), nakon niza napadaja ili statusa epilepticusa (Marios Charalambous, DVM, PhD, Dipl. ECVN; ažurirano listopad 2025.)"
+  - claim: "Epilepsija: dva ili više neizazvana napadaja u razmaku duljem od 24 sata; reaktivni napadaji (metabolički, otrovi) nisu epilepsija i prolaze kad se uzrok ukloni; vlasnici ponekad oporavak računaju u napadaj; liječenje nakon više od dva napadaja u šest mjeseci, niza napadaja ili statusa epilepticusa (Marios Charalambous, DVM, PhD, Dipl. ECVN; listopad 2025.)"
     title: "Epilepsy in Small Animals (Professional Version)"
     url: "https://www.merckvetmanual.com/nervous-system/epilepsy-in-small-animals/epilepsy-in-small-animals"
     publisher: "Merck Veterinary Manual"
@@ -43,7 +43,7 @@ sources:
     url: "https://vcahospitals.com/know-your-pet/epilepsy-in-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-30
-  - claim: "Ne prevozi psa tijekom napadaja osim ako to kaže veterinar; mjeri trajanje i snimaj; ako napadaj traje dulje od dvije minute, odmah nazovi veterinara; kad se pas počne oporavljati, javi se veterinaru i nakon kraćeg napadaja; i nakon dobrog oporavka pas treba pregled; dnevnik: kada, koliko, kako je izgledao, je li mokrio ili imao stolicu, koliko se dugo oporavljao (napisali veterinari i veterinarski tehničari, travanj 2023.)"
+  - claim: "Ne prevozi psa tijekom napadaja osim ako kaže veterinar; mjeri i snimaj; napadaj dulji od dvije minute: odmah nazovi veterinara; kad se pas počne oporavljati, javi se veterinaru i nakon kraćeg napadaja te ga daj pregledati; zapis: kada, koliko, kako je izgledao, mokrenje ili stolica, trajanje oporavka (napisali veterinari i veterinarski tehničari, travanj 2023.)"
     title: "Seizures and Epilepsy in Dogs"
     url: "https://pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/seizures-in-dogs"
     publisher: "PDSA (People’s Dispensary for Sick Animals)"

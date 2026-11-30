@@ -8,12 +8,12 @@ seo_title: "Kronična bolest bubrega kod mačke: znakovi i stadiji"
 seo_description: "Kronična bolest bubrega kod mačke: prvi znakovi, krvne pretrage i IRIS stadiji, bubrežna dijeta, voda, kontrole i kada odmah veterinaru."
 needs_vet_review: true
 sources:
-  - claim: "Trajna bolest; liječenje usporava napredovanje; češća iznad 7 godina; 20–50 % mačaka starijih od 15; mačka izgubi velik dio funkcije prije znakova; znakovi; uzroci (policistični bubrezi, limfom, pijelonefritis, otrovi i lijekovi); krv, urin, tlak; bubrežna dijeta i mokra hrana; prijelaz 7–14 dana, hrana oko 30 °C; nikad bez hrane; neliječen tlak može izazvati sljepoću; urin s neupijajućim pijeskom (ažurirano 20. 10. 2026.)"
+  - claim: "Trajna bolest, liječenje usporava napredovanje; češća iznad 7 godina; 20–50 % mačaka iznad 15; velik gubitak funkcije prije znakova; znakovi; uzroci (policistični bubrezi, limfom, pijelonefritis, otrovi, lijekovi); krv, urin, tlak; dijeta, mokra hrana; prijelaz 7–14 dana, hrana oko 30 °C; nikad bez hrane; tlak može izazvati sljepoću; urin s neupijajućim pijeskom (20. 10. 2026.)"
     title: "Chronic kidney disease (CKD) in cats"
     url: "https://icatcare.org/advice/chronic-kidney-disease/"
     publisher: "International Cat Care"
     accessed_on: 2026-11-30
-  - claim: "Do 40 % mačaka starijih od 10 i do 80 % starijih od 15 godina; SDMA raste pri oko 40 %, kreatinin pri oko 75 % izgubljene funkcije; dva uzorka u razmaku oko dva tjedna; tlak može izazvati nagle promjene vida i neurološke tegobe; anemija: blijede desni; nema lijeka; mnogi vlasnici uz vodstvo veterinara nauče davati potkožnu tekućinu; stadij 2: prosječno 2–3 godine, stadij 4: manje od 6 mjeseci (siječanj 2025.)"
+  - claim: "Do 40 % mačaka iznad 10 i do 80 % iznad 15 godina; SDMA raste pri oko 40 %, kreatinin pri oko 75 % izgubljene funkcije; dva uzorka u razmaku oko dva tjedna; tlak: nagle promjene vida, neurološke tegobe; anemija: blijede desni; nema lijeka; vlasnici uz vodstvo veterinara nauče davati potkožnu tekućinu; stadij 2: prosječno 2–3 godine, stadij 4: manje od 6 mjeseci (siječanj 2025.)"
     title: "Chronic Kidney Disease"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/chronic-kidney-disease"
     publisher: "Cornell Feline Health Center, Cornell University College of Veterinary Medicine"
@@ -23,7 +23,7 @@ sources:
     url: "https://www.iris-kidney.com/s/IRIS_staging_guidelines-2026.pdf"
     publisher: "International Renal Interest Society (IRIS)"
     accessed_on: 2026-11-30
-  - claim: "Smjernice ISFM-a (Sparkes, Caney, Chalhoub, Elliott i dr., 2016.): ≥30–40 % mačaka starijih od 10 godina; nizak USG ispod 1,035–1,040; isključiti hipertireozu; bubrežna dijeta: medijan 633 prema 264 i 480 prema 210 dana; više izvora vode, fontana, mokra hrana; potkožna tekućina u ambulanti ili kod vlasnika, najčešće stadij 3 i 4, pratiti zbog prevelike količine; pregled svakih 6 mjeseci iznad 7 godina; kvaliteta života na prvom mjestu"
+  - claim: "A. H. Sparkes, J. Elliott i dr., 2016.: ≥30–40 % mačaka iznad 10 godina; USG ispod 1,035–1,040; provjeriti štitnjaču; bubrežna dijeta: medijan 633 prema 264 i 480 prema 210 dana; više izvora vode, fontana, mokra hrana; potkožna tekućina u ambulanti ili kod vlasnika, najčešće stadij 3–4, pratiti zbog previše tekućine; pregled svakih 6 mjeseci iznad 7 godina; kvaliteta života na prvom mjestu"
     title: "ISFM Consensus Guidelines on the Diagnosis and Management of Feline Chronic Kidney Disease"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148907/"
     publisher: "Journal of Feline Medicine and Surgery (International Society of Feline Medicine)"
