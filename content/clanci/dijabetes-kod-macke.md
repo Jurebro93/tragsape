@@ -60,7 +60,7 @@ Ovaj tekst ne zamjenjuje veterinara. Ima li mačka dijabetes, koji lijek, koju d
 
 Najčešći znakovi su veća žeđ, češće mokrenje i mršavljenje uz dobar ili pojačan apetit [1][6]. MSD-ov priručnik ipak navodi da do polovice mačaka s dijabetesom jede manje, pa slab apetit ne isključuje bolest [7].
 
-Neke mačke slabije skaču ili čudno hodaju [3]. Kod duljeg visokog šećera živci stražnjih nogu oslabe i mačka hoda spuštena na skočne zglobove [1].
+Neke mačke slabije skaču ili čudno hodaju [3]. Rijetko, kod dugo nekontroliranog šećera, oslabe živci stražnjih nogu i mačka hoda spuštena na skočne zglobove [1].
 
 > [!CINJENICA] Hod na „petama" nije bolan
 > Cornellovi veterinari pišu da mačka koja zbog dijabetesa hoda na skočnim zglobovima ne osjeća bol i da se takav hod uz liječenje često popravi [1].
@@ -71,11 +71,11 @@ Cornell kao najvažnije rizike navodi pretilost, stariju dob, malo kretanja, mu�
 
 > [!ALAT] macje-godine
 
-MSD-ov priručnik navodi da češće obolijevaju tonkineške, norveške šumske, burmanske, ruske plave i abesinske mačke te mačke teže od 4 kg [7]. Nakon kastracije mačke se lakše debljaju, o čemu piše u članku [Koliko košta sterilizacija mačke i kastracija mačka](/vodic/koliko-kosta-sterilizacija-macke-i-kastracija-macka).
+MSD-ov priručnik navodi da češće obolijevaju tonkineške, norveške šumske, burmanske, ruske plave i abesinske mačke te mačke teže od 4 kg [7]. Kako kastracija utječe na težinu i rizik dijabetesa, piše u članku [Koliko košta sterilizacija mačke i kastracija mačka](/vodic/koliko-kosta-sterilizacija-macke-i-kastracija-macka).
 
 ## Zašto jedan visok nalaz šećera nije dovoljan?
 
-Mačkama šećer u krvi naraste već od stresa, primjerice zbog vožnje i pregleda [1]. Zato veterinar traži trajno visok šećer u krvi i mokraći uz tipične znakove, a često mjeri i fruktozamin, koji pokazuje prosjek šećera u zadnja otprilike dva tjedna i ne raste od kratkog stresa [1][3].
+Mačkama šećer u krvi privremeno naraste već od stresa, primjerice u ambulanti [1][3]. Zato veterinar traži trajno visok šećer u krvi i mokraći uz tipične znakove, a često mjeri i fruktozamin, koji pokazuje prosjek šećera u zadnja otprilike dva tjedna i ne raste od kratkog stresa [1][3].
 
 Veterinar isključuje i bolesti sa sličnim znakovima, poput pojačanog rada štitnjače, bolesti bubrega i pankreatitisa [1][3]. Kod mačke starije od sedam godina koja mršavi uz veliki apetit AAHA preporučuje provjeriti štitnjaču [3].
 
@@ -83,7 +83,7 @@ Veterinar isključuje i bolesti sa sličnim znakovima, poput pojačanog rada št
 
 Osnova je inzulin u injekciji pod kožu, obično oko svakih 12 sati [1]. Uz njega ide promjena hrane i, kod pretile mačke, polagano mršavljenje [2][3].
 
-Od 2023. postoje i tablete iz skupine SGLT2 koje pojačavaju izlučivanje šećera mokraćom [1][7]. One su samo za odabrane, tek otkrivene mačke koje još same stvaraju nešto inzulina; MSD-ov priručnik navodi da nisu za mačke koje su već primale inzulin ni za one s bolešću jetre, bubrega ili gušterače [1][7]. Odgovara li to tvojoj mački, procjenjuje veterinar.
+Novija mogućnost su tablete iz skupine SGLT2, koje Cornell navodi kao odobrene 2023., a pojačavaju izlučivanje šećera mokraćom [1][7]. One su samo za odabrane, tek otkrivene mačke koje još same stvaraju nešto inzulina; MSD-ov priručnik navodi da nisu za mačke koje su već primale inzulin ni za one s bolešću jetre, bubrega ili gušterače [1][7]. Odgovara li to tvojoj mački, procjenjuje veterinar.
 
 ## Što je remisija i koliko je realna?
 
@@ -128,16 +128,16 @@ Promjenu hrane uvijek dogovori s veterinarom. AAHA navodi da nova hrana može pr
 
 ## Prenizak šećer: kako ga prepoznati i što odmah učiniti?
 
-Prenizak šećer najčešće nastaje kad mačka dobije previše inzulina, primjerice zbog krive štrcaljke ili dvostruke doze [6]. AAHA traži da štrcaljka uvijek odgovara inzulinu, U-40 uz U-40 i U-100 uz U-100, a dnevnik doza pomaže da nitko u kući ne da drugu injekciju [2][3].
+Prenizak šećer najčešće nastaje kad mačka dobije previše inzulina [6]. Da do greške ne dođe, AAHA traži da štrcaljka uvijek odgovara inzulinu, U-40 uz U-40 i U-100 uz U-100, a ISFM i AAHA preporučuju dnevnik u koji upisuješ svaku danu dozu [2][3].
 
-Znakovi su slabost, tromost, povraćanje, nesiguran hod, drhtanje, a kod teškog pada napadaji, nesvjestica i koma [1][2][4]. Prema Cornellu i ISFM-u, učini ovo [1][2]:
+Znakovi su slabost, tromost, povraćanje, nesiguran hod, drhtanje, a kod teškog pada napadaji, nesvjestica i koma [1][2][4]. Prema Cornellu, ISFM-u i Merckovu priručniku, učini ovo [1][2][6]:
 
 1. Ako je mačka pri svijesti i može jesti, odmah joj ponudi njezinu uobičajenu hranu.
 2. Ako neće jesti, utrljaj med, šećerni sirup ili gel s glukozom na desni.
 3. Ne guraj prste, hranu ni tekućinu u usta mački koja ima napadaj ili je bez svijesti.
 4. Odmah nazovi veterinara ili hitnu i kreni, i ako se mačka oporavi.
 
-ISFM savjetuje da gel s glukozom iz ljekarne držiš kod kuće [2]. Inzulini za mačke djeluju i do 24 sata, pa šećer može pasti i satima nakon injekcije [3]; ako je mačka greškom dobila previše inzulina, nazovi veterinara odmah, ne čekajući znakove [2][6].
+ISFM savjetuje da gel s glukozom iz ljekarne držiš kod kuće [2]. Inzulini za mačke djeluju i do 24 sata, pa šećer može pasti i satima nakon injekcije [3]. Ako je mačka greškom dobila previše inzulina, odmah nazovi veterinara i reci mu koji je inzulin i koliko ga je dobila: Merck predoziranje navodi kao glavni uzrok opasno niskog šećera, a ISFM nizak šećer naziva stanjem opasnim po život [2][6].
 
 Kad mačka ne pojede obrok, a nemaš mjerač šećera, VCA savjetuje da preskočiš inzulin i što prije nazoveš veterinara [5]. Mačka koja ne jede ni sljedeći obrok u opasnosti je i zbog drugih razloga, o čemu piše u članku [Mačka ne jede: zašto je to hitno](/vodic/macka-ne-jede-zasto-je-to-hitno).
 
@@ -148,10 +148,9 @@ Javi se veterinaru odmah, noću na hitnu, ako mačka [1][2][6]:
 - je slaba, tetura, drhti, ima napadaj ili je bez svijesti
 - je dobila više inzulina nego inače ili nisi siguran koliko je dobila
 - ne jede, povraća ili je klonula, što može biti ketoacidoza
-- diše otežano ili ubrzano uz žeđ i slabost
-- u remisiji naglo počne opet piti i mokriti mnogo
+- diše otežano uz žeđ i slabost
 
-Ako mačka i dalje pije i mokri mnogo i mršavi, javi se veterinaru u idućim danima, jer su to znakovi loše kontrole ili druge bolesti [2]. Koje službe rade 0–24 i koliko se doplaćuje, piše u članku [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
+Ako mačka na liječenju i dalje pije i mokri mnogo i mršavi, ili u remisiji opet počne više piti, javi se veterinaru u idućim danima, jer su to znakovi loše kontrole, povratka bolesti ili druge bolesti [2]. Koje službe rade 0–24 i koliko se doplaćuje, piše u članku [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
 
 ## Česta pitanja
 
@@ -177,7 +176,7 @@ Izvori ne daju jedan broj. Cornell navodi da dijabetes nema lijeka, ali da uz do
 
 ### Što ako mi njega postane preteška?
 
-Reci to veterinaru otvoreno. ISFM navodi da je teret njege za vlasnika čest razlog teških odluka i da je podrška vlasniku dio liječenja [2]. Kako se bolest vodi kod pasa, piše u članku [Dijabetes kod psa](/vodic/dijabetes-kod-psa).
+Reci to veterinaru otvoreno. ISFM navodi da utjecaj njege na život vlasnika ponekad dovede do odluke o uspavljivanju i da je zato podrška vlasniku bitan dio liječenja [2]. Kako se bolest vodi kod pasa, piše u članku [Dijabetes kod psa](/vodic/dijabetes-kod-psa).
 
 ## Sljedeći korak
 
