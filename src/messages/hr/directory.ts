@@ -92,6 +92,14 @@ export const directory = {
     fix: "Podatak nije točan? Javi nam i ispravit ćemo ga:",
   },
   jumpLabel: "Skoči na županiju",
+  tiles: {
+    title: "Imenik za vlasnike ljubimaca",
+    lead: "Kad ti treba veterinar u blizini ili krematorij, ovdje su provjereni podaci s adresom, telefonom i kartom.",
+    vets: "Veterinari u Hrvatskoj",
+    vetsLead: "{count} ambulanti, praksi, klinika i bolnica, po gradovima",
+    cremation: "Krematoriji i groblja",
+    cremationLead: "{count} provjerenih, s cijenama iz njihovih cjenika",
+  },
   cremation: {
     title: "Krematoriji i groblja za kućne ljubimce u Hrvatskoj",
     description:

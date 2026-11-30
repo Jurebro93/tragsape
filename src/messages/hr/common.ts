@@ -19,6 +19,7 @@ export const common = {
     pricing: "Cjenik",
     example: "Primjer",
     guide: "Vodič",
+    directory: "Imenik",
     tools: "Alati",
     home: "Početna",
     menu: "Izbornik",

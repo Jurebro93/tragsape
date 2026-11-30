@@ -26,6 +26,7 @@ import { marketing } from "@/messages/hr/marketing";
 import { getProducts, getSettings } from "@/server/catalog";
 import { NewsletterCard } from "@/components/newsletter/newsletter-form";
 import { TrailBackdrop } from "@/components/trail-backdrop";
+import { DirectoryTiles } from "@/components/directory/directory-tiles";
 import { SOCIAL_PROFILES } from "@/lib/social";
 import { env } from "@/server/env";
 
@@ -246,6 +247,8 @@ export default async function HomePage() {
               ))}
             </div>
           </section>
+
+          <DirectoryTiles withLead />
 
           <section aria-labelledby="geste-title" className="flex flex-col gap-5">
             <div className="flex flex-col gap-2">

@@ -22,6 +22,7 @@ export function Logo({ className }: { className?: string }) {
 const mainLinks = [
   { href: "/livada", label: common.nav.meadow },
   { href: "/vodic", label: common.nav.guide },
+  { href: "/imenik", label: common.nav.directory },
   { href: "/alati", label: common.nav.tools },
   { href: "/cjenik", label: common.nav.pricing },
 ] as const;
@@ -31,7 +32,6 @@ export function SiteMenu({ className }: { className?: string }) {
   const links = [
     { href: "/", label: common.nav.home },
     ...mainLinks,
-    { href: "/imenik/veterinari", label: common.footer.directory },
     { href: "/moji-ljubimci", label: common.nav.myPets },
     { href: "/primjer", label: common.nav.example },
     { href: "/izradi", label: common.nav.create },
