@@ -23,7 +23,7 @@ sources:
     url: "https://www.abcdcatsvets.org/guideline-for-feline-immunodeficiency-virus/"
     publisher: "European Advisory Board on Cat Diseases (ABCD)"
     accessed_on: 2026-11-30
-  - claim: "FeLV: sjever i zapad Europe ispod 1 %, jug do 8,8 %; kratka izloženost oko 3 % rizik progresivne zaraze, dugotrajna oko 30 %; mačići osjetljiviji; oko 25 % progresivnih dobije limfom; medijan 2,4 prema 6,3 godine; regresivne normalan vijek; antigen u svakoj dobi, ponoviti nakon 6 tjedana; cjepivo 8-9 i 12 tjedana, ne potpuno; pozitivne unutra i odvojeno; eutanazija ne samo zbog testa; nije rizik za ljude (27. 3. 2025.)"
+  - claim: "FeLV: sjever i zapad Europe ispod 1 %, jug do 8,8 %; rizik progresivne zaraze oko 3 % uz kratku, oko 30 % uz dugotrajnu izloženost; mačići osjetljiviji; 25 % progresivnih dobije limfom; medijan 2,4 prema 6,3 godine; regresivne normalan vijek; antigen u svakoj dobi, ponoviti nakon 6 tjedana; cjepivo 8-9 i 12 tjedana, ne potpuno; pozitivne unutra i odvojeno; eutanazija ne samo zbog testa; nije rizik za ljude (27. 3. 2025.)"
     title: "Feline leukaemia virus infection (ABCD guideline; Regina Hofmann-Lehmann, Katrin Hartmann i suradnici)"
     url: "https://www.abcdcatsvets.org/guideline-for-feline-leukaemia-virus-infection/"
     publisher: "European Advisory Board on Cat Diseases (ABCD)"
@@ -119,7 +119,7 @@ Kod FeLV-a znakovi su gubitak teka, mršavljenje, loša dlaka, povećani limfni 
 
 ## Koliko dugo mačka može živjeti?
 
-Prognoza se razlikuje. Za FIV ABCD navodi da zdrave pozitivne mačke mogu živjeti jednako dugo kao nezaražene i da ih ne treba uspavljivati samo zbog nalaza [3]. Kad se pojavi više teških infekcija ili rak, Cornell piše da preživljavanje obično nije dulje od nekoliko mjeseci [1].
+Za FIV ABCD navodi da zdrave pozitivne mačke mogu živjeti jednako dugo kao nezaražene i da ih ne treba uspavljivati samo zbog nalaza [3]. Kad se pojavi više teških infekcija ili rak, Cornell piše da preživljavanje obično nije dulje od nekoliko mjeseci [1].
 
 Kod progresivne zaraze FeLV-om vijek je kraći. U velikom istraživanju koje navodi ABCD medijan preživljavanja nakon dijagnoze bio je 2,4 godine, prema 6,3 godine kod nezaraženih mačaka; Cornell navodi 2,5 godine, a International Cat Care procjenu da 80 do 90 % zaraženih ugine unutar 3 do 4 godine [2][4][6]. ABCD naglašava da se o uspavljivanju ne odlučuje samo na temelju pozitivnog testa [4].
 
@@ -142,7 +142,7 @@ Cjepivo protiv FeLV-a smanjuje rizik, ali nijedno ne štiti potpuno [2][4]. ABCD
 Protiv FIV-a cjepivo u Europi nije dostupno [3]. Mačke cijepljene izvan Europe mogu zbog cjepiva imati pozitivan test na FIV, pa veterinaru reci odakle je mačka došla [3][5].
 
 > [!SAVJET] Prije nego dovedeš novu mačku
-> Neka je veterinar testira prije nego upozna mačke koje već imaš; ABCD i Cornell savjetuju u kućanstvo uvoditi samo mačke za koje se zna da nisu zaražene [1][4]. Ako je mačka nedavno bila u tučnjavi, pitaj kada test ponoviti [1].
+> Neka je veterinar testira prije nego upozna mačke koje već imaš; ABCD i Cornell savjetuju u kućanstvo uvoditi samo mačke za koje se zna da nisu zaražene [1][4].
 
 ## Kada odmah veterinaru
 

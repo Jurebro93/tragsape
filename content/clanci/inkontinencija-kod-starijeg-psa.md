@@ -117,12 +117,11 @@ Briga o psu koji curi traži strpljenje i zna biti iscrpljujuća, osobito kod ve
 
 ## Kada odmah veterinaru
 
-Odmah, i noću, ako pas [2][4]:
+Odmah, i noću, ako se pas napinje, a mokraća ne izlazi ili izlaze samo kapi: potpuno začepljenje mokraćne cijevi hitno je stanje [2][4]. Koje ustanove primaju noću i vikendom, piše u članku [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
 
-- se napinje, a mokraća ne izlazi ili izlaze samo kapi
-- uz curenje iznenada slabije hoda ili vuče stražnje noge
+Bez odgađanja javi se veterinaru i ako primijetiš [4][5]:
 
-Uskoro, u dogovoru s veterinarom, ako primijetiš [4][5]:
+- slabost stražnjih nogu ili hramanje uz curenje
 
 - crvenu, nadraženu ili ranjavu kožu oko spolovila i na stražnjim nogama
 - krv u mokraći

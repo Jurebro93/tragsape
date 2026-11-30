@@ -8,7 +8,7 @@ seo_title: "Leptospiroza kod psa: znakovi, cjepivo i rizik za ljude"
 seo_description: "Leptospiroza kod psa: kako se prenosi, prvi znakovi, bubrezi i jetra, cjepivo, podaci iz Hrvatske, kako zaštititi ukućane i kada odmah veterinaru."
 needs_vet_review: true
 sources:
-  - claim: "Bakterije Leptospira dugo prežive u stajaćoj i tekućoj vodi; pas se zarazi mokraćom ili vodom, preko rana i ugriza, jedenjem zaraženih životinja; najčešće naglo oštećenje bubrega (klonulost, bez apetita, povraćanje, bol u leđima, promjene mokrenja), jetra sa žuticom, krvarenja, kašalj i otežano disanje; liječenje u bolnici; cjepivo za četiri najčešće skupine, ne štiti od svih, obično svake godine; rukavice, pranje ruku, javi se liječniku (Nick Roman, DVM, MPH; lipanj 2026.)"
+  - claim: "Zaraza mokraćom ili vodom, ranama, ugrizima, plijenom; nositelji izlučuju mjesecima; najčešće naglo oštećenje bubrega (povraćanje, bol u leđima, promjene mokrenja), žutica, krvarenja, kašalj, drhtanje; bolničko liječenje; kronična bolest bubrega; cjepivo ne štiti od svih skupina, obično godišnje; rukavice, pranje ruku, liječnik (Nick Roman, DVM, MPH; lipanj 2026.)"
     title: "Leptospirosis in Dogs"
     url: "https://www.msdvetmanual.com/dog-owners/disorders-affecting-multiple-body-systems-of-dogs/leptospirosis-in-dogs"
     publisher: "MSD Veterinary Manual"
@@ -18,12 +18,12 @@ sources:
     url: "https://www.msdvetmanual.com/generalized-conditions/leptospirosis/leptospirosis-in-dogs"
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-11-30
-  - claim: "Izvor su uglavnom glodavci, oko 30 % štakora zaraženo; leptospire prežive tjednima do mjesecima u vlažnom tlu i vodi; svi psi u riziku bez obzira na pasminu, mjesto, način života i doba godine, i mali gradski psi; inkubacija 2–14 dana; krvarenje u plućima sa smrtnošću do 70 %; rani test može biti negativan; do 48 h liječenja izbjegavati mokraću, rukavice; rizik za ljude nizak; cijepiti sve pse, dvije početne doze, zatim godišnje (Sykes i sur.)"
+  - claim: "Glavni nositelji glodavci, oko 30 % štakora zaraženo; opstanak u tlu i vodi tjednima do mjesecima; u riziku svi psi, i mali gradski; inkubacija 2–14 dana; krvarenje u plućima, smrtnost do 70 %; jedan test ne potvrđuje ni isključuje; rizik za ljude nizak; cijepiti sve pse, dvije početne doze pa godišnje; nema odobrenog cjepiva za mačke (Sykes i sur.)"
     title: "2023 ACVIM consensus statement on leptospirosis in dogs (Journal of Veterinary Internal Medicine, 2023.)"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10658540/"
     publisher: "American College of Veterinary Internal Medicine (ACVIM), preko PubMed Central"
     accessed_on: 2026-11-30
-  - claim: "Pas se zarazi kad voda ili tlo dođu na sluznice ili rane; inkubacija obično 4–12 dana; nema veće sklonosti po dobi ili pasmini; vrućica, klonulost, bez apetita, povraćanje, žeđ i mokrenje, žutica, krvarenja; jedan pozitivan test ne potvrđuje bolest, MAT dva uzorka u razmaku od dva tjedna; liječenje antibioticima i bolnička skrb; rukavice, dezinfekcija, liječnik; cijepiti i preboljele pse (LifeLearn; ažurirano 27. 11. 2026.)"
+  - claim: "Zaraza vodom ili tlom preko sluznica i rana; inkubacija 4–12 dana; vrućica, klonulost, bez apetita, povraćanje, žutica, krvarenja, promjene disanja; pretrage krvi i mokraće, snimanje; MAT dva uzorka u razmaku od dva tjedna; antibiotici i bolnička skrb; cijepiti i preboljele pse jer trajanje prirodne zaštite nije poznato (LifeLearn; 27. 11. 2026.)"
     title: "Leptospirosis in Dogs"
     url: "https://vcahospitals.com/know-your-pet/leptospirosis-in-dogs"
     publisher: "VCA Animal Hospitals"
@@ -33,7 +33,7 @@ sources:
     url: "https://wsava.org/wp-content/uploads/2024/04/WSAVA-Vaccination-guidelines-2024.pdf"
     publisher: "World Small Animal Veterinary Association (WSAVA)"
     accessed_on: 2026-11-30
-  - claim: "Laboratorij za leptospire Veterinarskog fakulteta u Zagrebu, 2006.–2010.: 151 serum pasa, većinom s bolešću jetre i bubrega; 57 (37,7 %) pozitivnih; najčešće skupine Pomona, Grippotyphosa, Icterohaemorrhagiae, Australis; većina zaraza skupinama kojih nije bilo u tada korištenom cjepivu; 61,4 % pozitivnih pasa sa sela; slučajevi kroz cijelu godinu, nešto više u kolovozu, rujnu i listopadu (Štritof Majetić, Habuš i sur.)"
+  - claim: "Veterinarski fakultet u Zagrebu, 2006.–2010.: 151 serum pasa, većinom s bolešću jetre i bubrega, 57 (37,7 %) pozitivnih; najčešće Pomona, Grippotyphosa, Icterohaemorrhagiae, Australis; većina skupina nije bila u tadašnjem cjepivu; 61,4 % sa sela, 36,8 % iz grada; slučajevi cijele godine osim ožujka, više u kolovozu–listopadu (Štritof Majetić, Habuš i sur.)"
     title: "Serological survey of canine leptospirosis in Croatia - the changing epizootiology of the disease (Veterinarski arhiv 82(2), 2012.)"
     url: "https://hrcak.srce.hr/file/116363"
     publisher: "Hrčak, portal hrvatskih znanstvenih časopisa"
