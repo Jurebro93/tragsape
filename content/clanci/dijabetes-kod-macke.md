@@ -99,10 +99,10 @@ Izgledi su bolji kad [1][2][3][4]:
 - se šećer mjeri kod kuće i doza prilagođava prema nalazima
 - se, uz dogovor s veterinarom, prekinu lijekovi koji ometaju inzulin, poput kortikosteroida
 
-Cornell dodaje da je remisija češća kod starijih mačaka, a nakon šest mjeseci bez nje inzulin je gotovo sigurno potreban doživotno [1]. Remisija nije izlječenje: VCA-ovi veterinari pišu da povratak bolesti nije rijedak, a ISFM preporučuje da mačka i dalje jede hranu s malo ugljikohidrata i ide na redovite kontrole [2][4].
+Cornell dodaje da je remisija češća kod starijih mačaka [1]. Remisija nije izlječenje: VCA-ovi veterinari pišu da povratak bolesti nije rijedak, a ISFM preporučuje da mačka i dalje jede hranu s malo ugljikohidrata i ide na redovite kontrole [2][4].
 
 > [!VAZNO] Remisija je razdoblje najvećeg rizika od pada šećera
-> Kad se gušterača oporavlja, mački treba sve manje inzulina. VCA upozorava da bez prilagodbe doze tada lako dobije prenizak šećer, zato se u tom razdoblju šećer mjeri onako često kako veterinar kaže [4].
+> Kad mačka ide prema remisiji, treba joj sve manje inzulina. VCA upozorava da bez prilagodbe doze tada lako dobije prenizak šećer, zato se u tom razdoblju šećer mjeri onako često kako veterinar kaže [4].
 
 ## Što mačka s dijabetesom treba jesti?
 
@@ -158,7 +158,7 @@ Ako mačka na liječenju i dalje pije i mokri mnogo i mršavi, ili u remisiji op
 
 Neke mogu, ali ne mora biti zauvijek. VCA-ovi veterinari pišu da remisija može trajati mjesecima ili godinama, a povratak bolesti nije rijedak [4].
 
-### Mogu li sama smanjiti inzulin kad vidim da mački bolje ide?
+### Smijem li smanjiti inzulin kad vidim da mački bolje ide?
 
 Samo ako sumnjaš na prenizak šećer, i tada odmah zoveš veterinara. AAHA navodi da vlasnik smije preskočiti ili smanjiti dozu zbog niskog šećera, ali je nikad ne povećava bez uputa [3].
 

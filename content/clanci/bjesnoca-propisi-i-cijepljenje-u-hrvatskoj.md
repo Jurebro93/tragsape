@@ -5,10 +5,10 @@ animals: pas, macka
 title: "Bjesnoća: propisi i cijepljenje u Hrvatskoj"
 excerpt: "Hrvatska je od 2021. službeno slobodna od bjesnoće, a posljednji slučaj zabilježen je 2014. Zašto je cijepljenje psa i dalje obvezno, što se događa kad pas ili mačka nekoga ugrize, kako izgleda desetodnevno promatranje i što učiniti ako ljubimca ugrize lisica ili nepoznata životinja."
 seo_title: "Bjesnoća u Hrvatskoj: propisi, cijepljenje i ugriz"
-seo_description: "Bjesnoća u Hrvatskoj: obvezno cijepljenje pasa, desetodnevno promatranje životinje koja ugrize, što učiniti nakon ugriza i kada odmah veterinaru i liječniku."
+seo_description: "Bjesnoća u Hrvatskoj: obvezno cijepljenje pasa, desetodnevno promatranje životinje koja ugrize, što učiniti nakon ugriza i kada veterinaru i liječniku."
 needs_vet_review: true
 sources:
-  - claim: "Objavljeno 20. 10. 2026.: posljednji slučaj bjesnoće u Hrvatskoj 2014.; oralna vakcinacija lisica od 2011.; status zemlje slobodne od bjesnoće 2021.; u 2026. cijela Hrvatska osim jadranskih otoka, dvaput godišnje; psi i mačke koji dođu u dodir s mamcem ne smatraju se cijepljenima; nakon ugriza ili ogrebotine oprati ranu sapunom i vodom i javiti se liječniku ili antirabičnoj jedinici; program sufinanciran do 2027."
+  - claim: "Objava 20. 10. 2026.: posljednji slučaj bjesnoće 2014.; vakcinacija lisica od 2011.; status slobodne zemlje 2021.; 2026. cijela Hrvatska osim otoka, dvaput godišnje; psi i mačke u dodiru s mamcem nisu cijepljeni; nakon ugriza ili ogrebotine oprati ranu i javiti se liječniku ili antirabičnoj jedinici; rizik unosa iz susjednih zemalja; program do 2027."
     title: "21. listopada 2026. započinje jesenska akcija oralne vakcinacije lisica na području Republike Hrvatske"
     url: "https://poljoprivreda.gov.hr/vijesti/21-listopada-2026-zapocinje-jesenska-akcija-oralne-vakcinacije-lisica-na-podrucju-republike-hrvatske/8543"
     publisher: "Ministarstvo poljoprivrede, šumarstva i ribarstva"
@@ -18,7 +18,7 @@ sources:
     url: "https://veterinarstvo.mps.hr/hr/naslovna/zdravlje-zivotinja/bjesnoca/"
     publisher: "Ministarstvo poljoprivrede, šumarstva i ribarstva – Uprava za veterinarstvo i sigurnost hrane"
     accessed_on: 2026-11-30
-  - claim: "Verzija 02, siječanj 2024., KLASA 322-02/22-01/38: Hrvatska slobodna od bjesnoće od 15. 4. 2021. (Provedbena uredba (EU) 2021/620); sumnja i kad životinja ozlijedi osobu bez razumljivog razloga; pas, mačka ili vretica koji ozlijede ljude promatraju se 10 dana uz preglede 1., 5. i 10. dana, drže se kod kuće, u šetnji na uzici; zabrana promjene vlasnika; uginulu ili usmrćenu životinju na pretragu; troškove trokratnog pregleda snosi držatelj"
+  - claim: "Siječanj 2024.: slobodna od bjesnoće od 15. 4. 2021.; sumnja i kad životinja ozlijedi osobu bez razumljivog razloga; pas, mačka ili vretica koji ozlijede ljude promatraju se 10 dana, pregledi 1., 5. i 10. dana, kod kuće, u šetnji na uzici; zabrana promjene vlasnika; uginulu ili usmrćenu životinju na pretragu (lešina ili glava); mjere određuje inspektor; trokratni pregled plaća držatelj"
     title: "Program nadziranja infekcije virusom bjesnoće u Republici Hrvatskoj (verzija 02, siječanj 2024.), točke 1., 8., 10. i 11."
     url: "https://veterinarstvo.mps.hr/UserDocsImages/Zdravlje_zivotinja/PROGRAM%20NADZIRANJA%20INFEKCIJE%20VIRUSOM%20BJESNO%C4%86E%20U%20REPUBLICI%20HRVATSKOJ.pdf"
     publisher: "Ministarstvo poljoprivrede – Uprava za veterinarstvo i sigurnost hrane"
@@ -38,7 +38,7 @@ sources:
     url: "https://veterinarstvo.mps.hr/UserDocsImages/AHL/Odluka%20o%20visini%20i%20opsegu%20naknade%20za%20tro%C5%A1kove%20provedbe%20propisanih%20mjera%20iz%20podru%C4%8Dja%20veterinarstva%2020.02.2025.pdf"
     publisher: "Ministarstvo poljoprivrede, šumarstva i ribarstva"
     accessed_on: 2026-11-30
-  - claim: "Članak 36.: postekspozicijskoj imunizaciji obvezno podliježe osoba koju je ugrizla bijesna ili sumnjiva životinja; koju je ugrizao pas ili mačka nepoznata vlasnika koji se ne mogu podvrgnuti desetodnevnoj veterinarskoj kontroli; ili pas ili mačka koji u 10 dana pokažu znakove bjesnoće, uginu, budu ubijeni ili odlutaju. Članak 45.: seroprofilaksa na temelju procjene epidemiologa, odmah uz prvu dozu cjepiva"
+  - claim: "Članak 36.: postekspozicijska imunizacija obvezna za osobu koju je ugrizla bijesna ili sumnjiva životinja, pas ili mačka nepoznata vlasnika koji se ne mogu podvrgnuti desetodnevnoj veterinarskoj kontroli, ili pas ili mačka koji u 10 dana pokažu znakove bjesnoće, uginu, budu ubijeni ili odlutaju. Članak 45.: seroprofilaksa prema procjeni epidemiologa"
     title: "Pravilnik o načinu provođenja imunizacije, seroprofilakse, kemoprofilakse protiv zaraznih bolesti te o osobama koje se moraju podvrgnuti toj obvezi (NN 103/2013), članci 36. i 45."
     url: "https://narodne-novine.nn.hr/clanci/sluzbeni/2013_08_103_2322.html"
     publisher: "Narodne novine"
@@ -58,20 +58,20 @@ sources:
     url: "https://www.who.int/news-room/fact-sheets/detail/rabies"
     publisher: "Svjetska zdravstvena organizacija (WHO)"
     accessed_on: 2026-11-30
-  - claim: "Prijenos gotovo uvijek slinom kroz ugriz; psi, mačke i vretice mogu izlučivati virus do 10 dana prije znakova; kod pasa znakovi najčešće 21–80 dana nakon izloženosti; nagla promjena ponašanja i napredujuća paraliza, agresija, gubitak straha, slinjenje, nemogućnost gutanja; nakon pojave znakova smrtonosna; nema pouzdanog testa za života; zdrav pas ili mačka koji izloži čovjeka promatra se 10 dana; prema NASPHV-u cijepljen izloženi ljubimac odmah se docjepljuje i prati 45 dana, necijepljen se eutanazira ili izolira 4–6 mjeseci (Charles E. Rupprecht, VMD, PhD; pregled kolovoz 2023.)"
+  - claim: "Psi, mačke i vretice mogu izlučivati virus slinom do 10 dana prije znakova; znakovi: nagla promjena ponašanja, agresija, gubitak straha, paraliza, slinjenje, nemogućnost gutanja; nema testa za života; prema NASPHV-u izložen cijepljen ljubimac docjepljuje se i prati 45 dana, necijepljen eutanazija ili izolacija 4–6 mjeseci (Charles E. Rupprecht, VMD, PhD; pregled kolovoz 2023.)"
     title: "Rabies in Animals"
     url: "https://www.msdvetmanual.com/nervous-system/rabies/rabies-in-animals"
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-11-30
 ---
-Hrvatska je od 2021. službeno slobodna od bjesnoće, a posljednji slučaj zabilježen je 2014. [1]. Cijepljenje pasa ipak je i dalje obvezno, jer bolest postoji u susjedstvu i može se ponovno unijeti, a kad se jednom pojave znakovi, neizlječiva je [1][2]. Ovdje su propisi koji vrijede sada i što učiniti kad ljubimac nekoga ugrize ili kad njega ugrize nepoznata životinja.
+Hrvatska je od 2021. službeno slobodna od bjesnoće, a posljednji slučaj zabilježen je 2014. [1]. Cijepljenje pasa ipak je i dalje obvezno, jer se bolest može ponovno unijeti iz drugih zemalja, a kad se jednom pojave znakovi, neizlječiva je [1][2]. Ovdje su propisi koji vrijede sada i što učiniti kad ljubimac nekoga ugrize ili kad njega ugrize nepoznata životinja.
 
 Ovaj tekst ne zamjenjuje veterinara ni liječnika. Što tvoj ljubimac treba nakon ugriza ili izloženosti procjenjuje veterinar koji ga je pregledao, pa se obrati najbližoj veterinarskoj ambulanti; za sebe i ukućane javi se liječniku.
 
 ## Ukratko
 
 - Svaki pas od 90 dana mora biti cijepljen protiv bjesnoće, a za mačke i pitome vretice cijepljenje se preporučuje [4].
-- Pas, mačka ili vretica koji ozlijede čovjeka promatraju se 10 dana, s veterinarskim pregledima prvog, petog i desetog dana [3]. Pregled stoji 33,63 € bez PDV-a i plaća ga vlasnik [6][3].
+- Pas, mačka ili vretica koji ozlijede čovjeka promatraju se 10 dana, s veterinarskim pregledima prvog, petog i desetog dana [3]. Trokratni pregled stoji 33,63 € bez PDV-a i plaća ga vlasnik [6][3].
 - Ako netko ugrize ili ogrebe tebe, ranu odmah peri sapunom i vodom najmanje 15 minuta i javi se liječniku ili antirabičnoj ambulanti [10][1].
 - Ljubimca kojeg je ugrizla lisica, šišmiš ili nepoznata životinja odvedi veterinaru isti dan.
 
@@ -107,14 +107,14 @@ Zakon o zdravlju životinja obvezuje i vlasnike životinja da prijave svaku sumn
 
 Pas, mačka ili pitoma vretica koja ozlijedi čovjeka promatra se 10 dana [3]. Ovlašteni veterinar pregledava je prvog, petog i desetog dana od ugriza, a tih deset dana životinja ostaje kod kuće i u šetnju ide samo na uzici, pod stalnim nadzorom [3].
 
-Razlog je u tome što psi i mačke virus mogu izlučivati slinom do 10 dana prije nego što se pojave znakovi bolesti [11]. Ako je životinja na kraju razdoblja zdrava, u trenutku ugriza nije mogla prenijeti bjesnoću; tako ugrizenoj osobi i liječniku promatranje daje odgovor.
+Razlog je u tome što psi i mačke virus mogu izlučivati slinom do 10 dana prije nego što se pojave znakovi bolesti [11]. Ako u tom roku životinja pokaže znakove bjesnoće, ugine ili odluta, ugrizena osoba obvezno prima zaštitu cjepivom [7].
 
 Tijekom promatranja životinju se ne smije prodati ni pokloniti [3]. Ako se pojave znakovi bjesnoće, veterinar je usmrćuje i šalje na pretragu, kao i životinju koja tijekom promatranja ugine [3]. Pretraga se radi na mozgu, jer pouzdanog testa za života nema [11][3].
 
 Trokratni pregled plaća vlasnik [3]. Prema Odluci ministra od 20. veljače 2025. stoji 33,63 € bez PDV-a, s potvrdom [6].
 
 > [!VAZNO] Ne odvodi psa iz kuće i ne udomljavaj ga
-> Pas koji je nekoga ugrizao, a „nestane” prije desetog dana, ugrizenoj osobi znači obveznu zaštitu cjepivom [7]. Drži ga kod kuće i na sva tri pregleda.
+> Pas koji je nekoga ugrizao, a „nestane” prije desetog dana, ugrizenoj osobi znači obveznu zaštitu cjepivom [7]. Do kraja promatranja ne smije promijeniti vlasnika [3], pa ga drži kod kuće i dovedi na sva tri pregleda.
 
 ### Je li to propisano za svaki ugriz?
 
@@ -128,13 +128,13 @@ Stari Pravilnik o bjesnoći iz 2000. (NN 32/2000), koji se još nalazi na intern
 
 Prvo ranu odmah i temeljito peri vodom i sapunom najmanje 15 minuta, pa se javi liječniku [10]. Ministarstvo savjetuje isto: oprati ranu i što prije se javiti liječniku ili najbližoj antirabičnoj jedinici [1].
 
-Antirabične ambulante u Hrvatskoj su pri županijskim zavodima za javno zdravstvo [9]. Liječnik i epidemiolog procjenjuju treba li zaštita cjepivom i imunoglobulinom; o tome ne odlučuje veterinar ni vlasnik psa [7][9].
+Antirabične ambulante u Hrvatskoj su pri županijskim zavodima za javno zdravstvo [9]. Treba li zaštita cjepivom i imunoglobulinom, procjenjuju liječnik i epidemiolog [7][9].
 
 Zaštita je obvezna ako je čovjeka ugrizla bijesna ili sumnjiva životinja, pas ili mačka nepoznata vlasnika koje nije moguće promatrati, ili pas ili mačka koji u 10 dana pokažu znakove bjesnoće, uginu, budu usmrćeni ili odlutaju [7]. Zato vlasnik psa koji je ugrizao treba ostaviti kontakt i dokaz o cijepljenju.
 
 ## Što ako je tvog ljubimca ugrizla divlja životinja
 
-Odvedi ga veterinaru isti dan i reci koja ga je životinja ugrizla i gdje. Za Hrvatsku nema javno objavljenog pravila za taj slučaj: kad se sumnja na bjesnoću ili se ona potvrdi, mjere za životinje u kući određuje veterinarski inspektor [3].
+Odvedi ga veterinaru isti dan i reci koja ga je životinja ugrizla i gdje. Posebno objavljeno pravilo za taj slučaj nismo našli; Program nadziranja kaže da kod sumnje na bjesnoću ili njezine potvrde mjere za životinje u kući određuje veterinarski inspektor [3].
 
 Cijepljenom ljubimcu u takvoj je situaciji puno lakše. Prema preporuci američkog udruženja javnozdravstvenih veterinara (NASPHV), koju prenosi MSD Veterinary Manual, cijepljen pas ili mačka nakon izloženosti odmah se docjepljuje i prati 45 dana [11]. Za necijepljenu životinju ista preporuka predviđa eutanaziju ili strogu izolaciju od četiri do šest mjeseci [11].
 
@@ -144,8 +144,8 @@ Odmah nazovi veterinara ili dežurnu ambulantu ako:
 
 - [ ] je tvog ljubimca ugrizla ili ogrebla lisica, čagalj, šišmiš ili nepoznata životinja
 - [ ] je tvoj ljubimac ugrizao čovjeka, kako bi započelo promatranje [3]
-- [ ] se ljubimac naglo i neobjašnjivo promijenio: postao agresivan ili neuobičajeno pitom i bez straha [11]
-- [ ] obilno slini, ne može gutati ili mu visi donja čeljust [11]
+- [ ] se ljubimac naglo i neobjašnjivo promijenio: postao je agresivan ili je izgubio strah od ljudi [11]
+- [ ] obilno slini, ne može gutati ili mu je čeljust oduzeta [11]
 - [ ] tetura, ili mu slabe ili se oduzimaju noge [11]
 
 Bjesnoća u Hrvatskoj trenutačno nije potvrđena [1], pa iza ovih znakova češće stoje druge bolesti ili otrovanje. Upravo zato ih treba odmah pregledati. Pri pozivu reci da je bilo ugriza, da se ambulanta pripremi.
@@ -170,7 +170,7 @@ Deset dana, s pregledima prvog, petog i desetog dana [3]. Trošak snosi vlasnik,
 
 ### Što ako je životinja koja je nekoga ugrizla uginula?
 
-Lešinu ili glavu šalje se na pretragu u službeni laboratorij Hrvatskog veterinarskog instituta [3]. Ugrizenoj osobi tada liječnik određuje zaštitu cjepivom [7]. Hoće li ti se tijelo vratiti za kremiranje, pitaj ambulantu prije nego što bilo što potpišeš.
+Ako je uginula tijekom promatranja, lešina se šalje na pretragu u službeni laboratorij; na pretragu ide cijela lešina ili glava [3]. Ugrizena osoba tada obvezno prima zaštitu cjepivom [7]. Hoće li ti se tijelo vratiti za kremiranje, pitaj ambulantu prije nego što bilo što potpišeš.
 
 ### Koliko brzo se nakon ugriza treba javiti liječniku?
 
