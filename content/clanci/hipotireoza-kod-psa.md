@@ -8,17 +8,17 @@ seo_title: "Hipotireoza kod psa: znakovi, pretrage i liječenje"
 seo_description: "Pas se deblja, umoran je i gubi dlaku? Znakovi smanjenog rada štitnjače, zašto nizak T4 nije dovoljan, doživotno liječenje, kontrole i cijene pretraga."
 needs_vet_review: true
 sources:
-  - claim: "Više od 95 % slučajeva zbog razaranja same štitnjače; najčešće od 4. do 10. godine; srednje i velike pasmine, rijetko patuljaste; zlatni retriver, doberman, irski seter, minijaturni šnaucer, jazavčar, koker španijel, erdel terijer; sterilizirane kuje možda češće; znakovi: tupost, umor, slabije podnošenje kretanja, debljanje bez većeg apetita, traži toplinu, promjene kože i dlake; rijetko živčani znakovi i koma; hrtovi imaju niži T4; kortikosteroidi snižavaju T4; dlaka i težina 4 do 8 tjedana; kontrole 1 do 2 puta godišnje; liječenje doživotno (Mark E. Peterson, DVM; Janice E. Kritchevsky, VMD; rujan 2024.)"
+  - claim: ">95 % zbog razaranja štitnjače; 4.–10. godina; srednje i velike pasmine; zlatni retriver, doberman, irski seter, šnaucer, jazavčar, koker, erdel; sterilizirane kuje možda češće; umor, debljanje bez apetita, traži toplinu, koža, dlaka, lice; rijetko živčani znakovi; hrtovi niži T4; kortikosteroidi; dlaka i težina 4–8 tjedana; kontrole 1–2 puta godišnje (Peterson, Kritchevsky; rujan 2024.)"
     title: "Disorders of the Thyroid Gland in Dogs"
     url: "https://www.msdvetmanual.com/dog-owners/hormonal-disorders-of-dogs/disorders-of-the-thyroid-gland-in-dogs"
     publisher: "MSD Veterinary Manual, Pet Owner Version"
     accessed_on: 2026-11-30
-  - claim: "Jedna od najčešćih hormonskih bolesti pasa; prosječno 6 do 7 godina; limfocitni tireoiditis i atrofija štitnjače više od 90 %; znakovi: debljanje, umor, ne podnosi hladnoću, suha dlaka, ćelavost, tamnija koža, ponavljane infekcije kože i uha, spor rad srca; rjeđe nakrivljena glava, nesiguran hod, vučenje šapa; ukupni T4 za probir, slobodni T4 za potvrdu; liječi se, ne izliječi; kontrola nakon mjesec dana, zatim oko svakih šest mjeseci; znakovi predoziranja (Malcolm Weir, Krista Williams, Ernest Ward, DVM; 28. 2. 2024.)"
+  - claim: "Česta hormonska bolest; prosječno 6–7 godina; tireoiditis i atrofija >90 %; debljanje, umor, ne podnosi hladnoću, suha dlaka, ćelavost, tamnija koža, infekcije kože i uha; rjeđe nakrivljena glava, nesiguran hod, vučenje šapa; ukupni T4 probir, slobodni T4 potvrda; liječi se, ne izliječi; kontrola nakon mjesec dana; predoziranje (M. Weir, K. Williams, E. Ward, DVM; 28. 2. 2024.)"
     title: "Hypothyroidism in Dogs"
     url: "https://vcahospitals.com/know-your-pet/hypothyroidism-in-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-30
-  - claim: "Druge bolesti i lijekovi (kortikosteroidi, fenobarbital, sulfonamidi) snižavaju T4; normalan T4 govori protiv bolesti, nizak sam nije dokaz; TSH normalan kod 20 do 40 % bolesnih; protutijela kod do polovice; anemija 40 do 50 %, kolesterol oko 80 %; pretrage odgoditi dok traje druga bolest; hormon bolesnom psu sa zdravom štitnjačom nema koristi i može štetiti; psi trebaju znatno više doze od ljudi; živahnost za oko 2 tjedna, koža i težina do 3 mjeseca; koma: duboka klonulost, niska temperatura, spor rad srca (Johanna Heseltine, DVM; svibanj 2025.)"
+  - claim: "Druge bolesti i lijekovi (kortikosteroidi, fenobarbital, sulfonamidi) snižavaju T4; normalan T4 govori protiv bolesti, nizak nije dokaz; pretrage odgoditi tijekom druge bolesti; hormon psu sa zdravom štitnjačom nema koristi, može štetiti; pseće doze znatno veće od ljudskih; živahnost oko 2 tjedna, koža i težina do 3 mjeseca; koma, niska temperatura, spor rad srca (J. Heseltine, DVM; svibanj 2025.)"
     title: "Hypothyroidism in Animals"
     url: "https://www.msdvetmanual.com/endocrine-system/the-thyroid-gland/hypothyroidism-in-animals"
     publisher: "MSD Veterinary Manual"

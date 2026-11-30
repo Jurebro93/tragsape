@@ -8,7 +8,7 @@ seo_title: "Mačja kuga (panleukopenija): znakovi i zaštita"
 seo_description: "Mačja kuga: kako virus dođe do mačke koja ne izlazi, prvi znakovi, zašto je hitna, čišćenje stana i cijepljenje. Kada s mačkom odmah veterinaru."
 needs_vet_review: true
 sources:
-  - claim: "FPV, rijetko i pseći CPV-2; prijenos izmetom i predmetima (posude za pijesak, zdjelice, cipele, odjeća); ni mačke koje ne izlaze ne izbjegnu uvijek virus; u okolišu tjednima ili mjesecima; djeluju aldehidi, peroctena kiselina, hipoklorit; umire 30–50 % unatoč liječenju; serum u izbijanju; osnovno cjepivo za sve, 8–9 tj., do 16. tj., 10–16 mj.; u zagađen prostor samo cijepljene mačke; ne zarazi ljude"
+  - claim: "FPV, rijetko pseći CPV-2; prijenos izmetom i predmetima (posude za pijesak, zdjelice, cipele, odjeća); ni mačke koje ne izlaze ne izbjegnu uvijek virus; u okolišu tjednima ili mjesecima; djeluju aldehidi, peroctena kiselina, hipoklorit; umire 30–50 % unatoč liječenju; serum u izbijanju; osnovno cjepivo za sve, 8–9 tj., do 16. tj., 10–16 mj.; u zagađen prostor samo cijepljene mačke; ne zarazi ljude"
     title: "Feline panleukopenia (ABCD guideline; Uwe Truyen i suradnici, ažurirano 10. 2. 2022., pregledano 7. 11. 2024.)"
     url: "https://www.abcdcatsvets.org/guideline-for-feline-panleukopenia/"
     publisher: "European Advisory Board on Cat Diseases (ABCD)"

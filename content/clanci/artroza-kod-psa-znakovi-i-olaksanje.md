@@ -149,7 +149,7 @@ Ne čekaj redovan termin ako primijetiš nešto od ovoga [6][7][8][9]:
 - jaka bol ili uznemirenost koja ne prestaje
 - kolaps
 - pas je pojeo tvoje lijekove protiv bolova; ponesi ambalažu
-- nakon novog lijeka povraćanje, posebno s krvlju, crna stolica, žutilo desni ili očiju
+- nakon novog lijeka povraćanje, posebno s krvlju, tamnija stolica, žutilo desni ili očiju
 
 Ako nisi siguran, najsigurnije je doći [9].
 

@@ -8,17 +8,17 @@ seo_title: "Cushingova bolest kod psa: znakovi, testovi i liječenje"
 seo_description: "Cushingova bolest kod psa: znakovi poput žeđi i visećeg trbuha, ACTH test i test s deksametazonom, liječenje, kontrole i cijene pretraga u Hrvatskoj."
 needs_vet_review: true
 sources:
-  - claim: "Nadbubrežne žlijezde proizvode previše kortizola; tumor hipofize u 85–90 % slučajeva, tumor nadbubrežne žlijezde ili dugotrajni steroidi; znakovi isti bez obzira na uzrok: apetit, žeđ, mokrenje, klonulost, loša dlaka, viseći trbuh, dahtanje, tanka koža, kožne infekcije, slabo zacjeljivanje, upale mjehura; neurološki znakovi kod oko 15 % s tumorom hipofize; steroid se ukida postupno; lijek bolest ne liječi, ali je kod malog tumora drži pod kontrolom godinama; benigni tumor nadbubrežne žlijezde obično izlječiv operacijom (C. Barnes, M. Weir, E. Ward, DVM; 12. 3. 2024.)"
+  - claim: "Previše kortizola; tumor hipofize u 85–90 %, tumor nadbubrežne žlijezde ili dugotrajni steroidi; znakovi: apetit, žeđ, mokrenje, klonulost, viseći trbuh, dahtanje, tanka koža, kožne infekcije, sporo zacjeljivanje, upale mjehura; neurološki znakovi kod ~15 %; steroid se ukida postupno; lijek drži bolest pod kontrolom; benigni tumor izlječiv operacijom (Barnes, Weir, Ward, DVM; 12. 3. 2024.)"
     title: "Cushing's Disease in Dogs"
     url: "https://vcahospitals.com/know-your-pet/cushings-disease-in-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-30
-  - claim: "Psi srednje i starije dobi; češće kod patuljastih pudla, jazavčara, boksera, bostonskih terijera i beaglea; znakovi: žeđ, mokrenje, apetit, ne podnosi vrućinu, klonulost, viseći trbuh, dahtanje, slabost, tanka koža, gubitak dlake, modrice; dijagnoza je teška, lažno pozitivni nalazi česti kod drugih bolesti, ponekad ponovno testiranje za 3 do 6 mjeseci; kontrole krvi svakih 3–4 mjeseca (D. S. Greco, DACVIM; J. E. Kritchevsky, DACVIM; rujan 2024.)"
+  - claim: "Psi srednje i starije dobi; pudle, jazavčari, bokseri, bostonski terijeri, beagle; znakovi: žeđ, mokrenje, apetit, vrućina, klonulost, viseći trbuh, dahtanje, slabost, tanka koža, gubitak dlake, modrice; dijagnoza teška, lažno pozitivni nalazi česti; slikovne pretrage; krvne kontrole svakih 3–4 mjeseca (D. S. Greco, J. E. Kritchevsky, DACVIM; rujan 2024.)"
     title: "Disorders of the Pituitary Gland in Dogs"
     url: "https://www.msdvetmanual.com/dog-owners/hormonal-disorders-of-dogs/disorders-of-the-pituitary-gland-in-dogs"
     publisher: "MSD Veterinary Manual, Pet Owner Version"
     accessed_on: 2026-11-30
-  - claim: "Pretežno psi od 7 do 12 godina; oko 85 % hipofizni oblik; pudle, jazavčari, bokseri, bostonski i jorkširski terijeri, stafordi; oko 10 % ima i šećernu bolest; neuobičajeno: visok tlak, plućna tromboembolija; LDDST test izbora, više od 50 % pasa s drugim bolestima pozitivno; ACTH test osjetljivost oko 80–85 %, veća specifičnost; UCCR osjetljiv, nije specifičan, mokraća skupljena kod kuće; bez znakova bolesti ponoviti test za 3–6 mjeseci, ne liječiti; trilostan lijek izbora; medijan preživljenja oko 2 godine sa i bez liječenja, u ranoj bolesti dulje; u jednoj studiji 998 dana (Deborah S. Greco, DVM, PhD, DACVIM; rujan 2024.)"
+  - claim: "Psi od 7 do 12 godina; ~85 % hipofizni oblik; sklone pasmine; ~10 % i šećerna bolest; rijetko visok tlak, plućna tromboembolija; LDDST test izbora, >50 % pasa s drugim bolestima pozitivno; ACTH test manje osjetljiv, specifičniji; UCCR nije specifičan, mokraća kod kuće; bez znakova ponoviti za 3–6 mj.; trilostan lijek izbora; medijan ~2 godine, u studiji 998 dana (D. S. Greco, DACVIM; rujan 2024.)"
     title: "Cushing Disease (Pituitary-Dependent Hyperadrenocorticism) in Animals"
     url: "https://www.msdvetmanual.com/endocrine-system/the-pituitary-gland/cushing-disease-pituitary-dependent-hyperadrenocorticism-in-animals"
     publisher: "MSD Veterinary Manual"
@@ -28,7 +28,7 @@ sources:
     url: "https://www.msdvetmanual.com/dog-owners/hormonal-disorders-of-dogs/disorders-of-the-adrenal-glands-in-dogs"
     publisher: "MSD Veterinary Manual, Pet Owner Version"
     accessed_on: 2026-11-30
-  - claim: "Trilostan se daje s hranom; prvih dana moguće klonulost, povraćanje, proljev, slabiji apetit; Addisonova kriza može nastati bez upozorenja i rijetko je smrtonosna; kod povraćanja, proljeva, klonulosti, drhtanja, slabosti ili kolapsa prestati davati lijek i odmah nazvati veterinara; česte kontrole i ACTH test; trudnice ne smiju rukovati lijekom (L. R. Forsythe, PharmD; R. Gollakner, DVM; 10. 4. 2025.)"
+  - claim: "Daje se s hranom; prvih dana klonulost, povraćanje, proljev, slabiji apetit; Addisonova kriza bez upozorenja, rijetko smrtonosna; kod povraćanja, proljeva, klonulosti, drhtanja, slabosti ili kolapsa prestati s lijekom i odmah nazvati veterinara; česte kontrole i ACTH test; interakcije; trudnice ne rukuju lijekom (L. R. Forsythe, PharmD; R. Gollakner, DVM; 10. 4. 2025.)"
     title: "Trilostane"
     url: "https://vcahospitals.com/know-your-pet/trilostane"
     publisher: "VCA Animal Hospitals"
@@ -110,14 +110,13 @@ Dijagnoza počinje od znakova koje vlasnik primijeti i od pregleda, a tek onda s
 
 Za potvrdu se najčešće koriste tri testa, a nijedan nije savršen [2][3]:
 
-1. **Test supresije niskom dozom deksametazona (LDDST).** MSD-ov priručnik ga navodi kao test izbora, ali više od polovice pasa s drugim teškim bolestima ima lažno pozitivan nalaz [3].
+1. **Test supresije niskom dozom deksametazona (LDDST).** MSD-ov priručnik ga navodi kao test izbora, ali više od polovice pasa s drugim bolestima ima lažno pozitivan nalaz [3].
 2. **ACTH stimulacijski test.** Nešto rjeđe otkrije bolest, ali rjeđe daje lažnu uzbunu [3].
-3. **Omjer kortizola i kreatinina u mokraći (UCCR).** Negativan nalaz pomaže isključiti bolest, a pozitivan se mora potvrditi drugim testom [3].
+3. **Omjer kortizola i kreatinina u mokraći (UCCR).** Vrlo je osjetljiv, ali povišen nalaz imaju i psi s drugim bolestima, pa se mora potvrditi drugim testom [3].
 
 Ako su nalazi nejasni ili pas ima samo promijenjene nalaze bez znakova bolesti, Greco preporučuje ponoviti testiranje za 3 do 6 mjeseci umjesto liječenja [3]. Kad je bolest potvrđena, dodatni testovi, ultrazvuk, CT ili magnetska rezonancija razlikuju hipofizni od nadbubrežnog oblika [1][2].
 
-> [!SAVJET] Uzorak mokraće
-> Stres od vožnje i posjeta ambulanti može povisiti nalaz omjera kortizola i kreatinina. Zato MSD-ov priručnik savjetuje da se za taj test mokraća skupi kod kuće; kako i kada, dogovori s veterinarom [3].
+Stres od vožnje i posjeta ambulanti može povisiti omjer kortizola i kreatinina. Zato MSD-ov priručnik savjetuje da se za taj test mokraća skupi kod kuće; kako i kada, dogovori s veterinarom [3].
 
 ## Koliko koštaju testovi?
 
@@ -145,9 +144,9 @@ Lijek bolest ne liječi, nego je drži pod kontrolom, često doživotno [1]. Koj
 
 ## Na što paziti tijekom liječenja?
 
-Lijek se daje s hranom, a prvih dana pas može biti umoran, povraćati, imati proljev ili slabije jesti [5]. Pretjerano snižen kortizol može dovesti do Addisonove krize, koja nastupa bez upozorenja i rijetko je smrtonosna [5].
+Lijek se daje s hranom, a prvih dana pas može biti umoran, povraćati, imati proljev ili slabije jesti [5]. Rijetko nastane Addisonova kriza, koja može nastupiti bez upozorenja i u rijetkim slučajevima je smrtonosna [5].
 
-Lijekovi za Cushingovu bolest mogu trajno oštetiti nadbubrežne žlijezde, pa pas dobije Addisonovu bolest i doživotnu terapiju [4]. Zato veterinar prvih tjedana i mjeseci češće zove na kontrole, a kasnije obično svakih 3 do 4 mjeseca [2][5].
+Lijekovi za Cushingovu bolest mogu trajno oštetiti nadbubrežne žlijezde, pa pas dobije Addisonovu bolest i doživotnu terapiju [4]. Zato su kontrole česte, a raspored određuje veterinar; MSD-ov priručnik navodi krvne pretrage svakih 3 do 4 mjeseca tijekom liječenja [2][5].
 
 Lijek ne smiju rukovati trudnice ni žene koje pokušavaju zatrudnjeti [5]. Sve dodatke i druge lijekove koje pas dobiva prijavi veterinaru, jer neki djeluju zajedno s trilostanom [5].
 
@@ -191,11 +190,11 @@ Može. Dugotrajna primjena steroida u tabletama ili injekcijama izaziva isti obl
 
 ### Zašto pas na liječenju mora na kontrole?
 
-Premalo lijeka ne smiruje bolest, a previše može izazvati Addisonovu krizu. Veterinar to provjerava ACTH testom i drugim pretragama [1][5].
+Premalo ili previše lijeka može izazvati komplikacije. Veterinar zato djelovanje i dozu provjerava ACTH testom i drugim pretragama [1][5].
 
-### Hoće li pas manje piti nakon početka liječenja?
+### Smije li pas na liječenju dobivati druge lijekove i dodatke?
 
-To je jedan od znakova koje veterinar prati da vidi djeluje li liječenje [3]. Koliko brzo se žeđ smanji razlikuje se od psa do psa, pa promjenu zapisuj i javi na kontroli.
+Samo uz znanje veterinara. Farmaceutkinja i veterinarka VCA bolnica upozoravaju da neki lijekovi za srce, mokrenje i kalij djeluju zajedno s trilostanom, pa veterinaru treba reći za sve što pas dobiva [5].
 
 ### Je li Cushingova bolest isto što i bolest srca?
 

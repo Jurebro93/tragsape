@@ -8,22 +8,22 @@ seo_title: "Upala mokraćnog mjehura kod mačke (FLUTD): znakovi"
 seo_description: "Upala mjehura kod mačke: znakovi, uzroci, zašto je rijetko infekcija, uloga stresa, vode i mokre hrane te kada je napinjanje u pijesku hitno."
 needs_vet_review: true
 sources:
-  - claim: "LUTD je skup poremećaja mjehura i mokraćne cijevi, od blagih do ozbiljnih; znakovi: otežano ili bolno mokrenje, česti odlasci, plač, krv, mokrenje izvan posude, lizanje spolovila; idiopatski cistitis najčešća dijagnoza; struvit i kalcijev oksalat; začepljenje apsolutno hitno, smrt za manje od 24 do 48 sati; znakovi FIC često prođu za nekoliko tjedana; struvit dijetom, oksalat ne; manji obroci, ista hrana (ažurirano listopada 2016.)"
+  - claim: "LUTD: poremećaji mjehura i mokraćne cijevi, blagi do ozbiljni; znakovi: bolno mokrenje, česti odlasci, plač, krv, mokrenje izvan posude, lizanje spolovila; FIC najčešća dijagnoza; začepljenje apsolutno hitno, smrt za manje od 24 do 48 sati; FIC često prođe za nekoliko tjedana; struvit dijetom, oksalat ne; manji obroci (ažurirano listopada 2016.)"
     title: "Feline Lower Urinary Tract Disease"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-lower-urinary-tract-disease"
     publisher: "Cornell University College of Veterinary Medicine, Cornell Feline Health Center"
     accessed_on: 2026-11-30
-  - claim: "FLUTD je skup znakova, ne dijagnoza; FIC oko 60–70 %, kamenci u mjehuru oko 10–15 %; infekcija razmjerno rijetka, češća kod starijih mačaka i uz bolest bubrega ili šećernu bolest; čepovi uglavnom kod mužjaka; 1–3 % mačaka godišnje; češće srednja dob, kastrirane, debele, malo kretanja, bez izlaska, uglavnom suha hrana; većina ne treba antibiotik; cistocenteza; napinjanje bez mokraće hitno (28. 11. 2025.)"
+  - claim: "FLUTD je skup znakova; FIC oko 60–70 %, kamenci u mjehuru oko 10–15 %; infekcija rijetka, češća kod starijih i uz bolest bubrega ili šećernu bolest; čepovi uglavnom kod mužjaka; 1–3 % mačaka godišnje; češće srednja dob, kastrirane, debele, malo kretanja, bez izlaska, uglavnom suha hrana; većina ne treba antibiotik; cistocenteza; napinjanje bez mokraće hitno (28. 11. 2025.)"
     title: "Feline Lower Urinary Tract Disease"
     url: "https://icatcare.org/articles/feline-lower-urinary-tract-disease"
     publisher: "International Cat Care (iCatCare)"
     accessed_on: 2026-11-30
-  - claim: "FIC: uzrok nepoznat, upala i jaka bol, bez bakterijske infekcije, bez antibiotika; stres važan; obično počinje kod mladih odraslih mačaka; epizode se smire za 5–10 dana i vraćaju; nema lijeka odobrenog za FIC, veterinar propisuje lijek za bol; mokra hrana, hranu ne mijenjati tijekom epizode; voda u više posuda; posuda po mački i jedna više; sukob s drugom mačkom najčešći stresor; većina se znatno poboljša (28. 11. 2025.)"
+  - claim: "FIC: uzrok nepoznat, bez bakterijske infekcije i bez antibiotika; stres važan; počinje kod mladih odraslih; epizode se smire za 5–10 dana i vraćaju; nema lijeka odobrenog za FIC; lijek za bol propisuje veterinar; mokra hrana, ne mijenjati je u epizodi; voda u više posuda, fontana; posuda po mački i jedna više; sukob s drugom mačkom najčešći stresor; većina se poboljša (28. 11. 2025.)"
     title: "Feline idiopathic cystitis (FIC) in cats"
     url: "https://icatcare.org/articles/feline-idiopathic-cystitis-fic-in-cats"
     publisher: "International Cat Care (iCatCare)"
     accessed_on: 2026-11-30
-  - claim: "Smjernice iCatCarea 2025. (S. Taylor i sur., JFMS, 11. 2. 2025.): FIC kod 55–65 % mačaka s mokraćnim tegobama, kamenci 10–23 %, infekcija manje od 3 % kod inače zdravih odraslih, češća uz bolest bubrega ili iznad 10 godina; začepljenje gotovo isključivo kod mužjaka; rizici: stres, život u kući, više mačaka, pijesak koji se ne grudi, debljina, neaktivnost, česte promjene hrane; MEMO smanjuje ponavljanje; za mokru hranu dokazi nisu konačni"
+  - claim: "Smjernice iCatCarea (S. Taylor i sur., 11. 2. 2025.): FIC kod 55–65 % mačaka s mokraćnim tegobama, kamenci 10–23 %, infekcija ispod 3 % kod zdravih odraslih, češća uz bolest bubrega ili iznad 10 g.; začepljenje gotovo samo kod mužjaka; rizici: stres, život u kući, više mačaka, pijesak koji se ne grudi, česte promjene hrane; MEMO smanjuje ponavljanje; mokra hrana može pomoći, dokazi nisu konačni"
     title: "2025 iCatCare consensus guidelines on the diagnosis and management of lower urinary tract diseases in cats"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11816079/"
     publisher: "Journal of Feline Medicine and Surgery (International Cat Care)"
@@ -76,7 +76,7 @@ Cornell navodi da su to tegobe od blagih do ozbiljnih i da je to, prema anketama
 
 Najčešći znakovi su napinjanje i dugo kopanje u posudi, česti odlasci s malo mokraće i krv u mokraći [1][2]. Mačka može plakati pri mokrenju, mokriti izvan posude ili pretjerano lizati trbuh i spolovilo, katkad dok ne nestane dlaka [1][2].
 
-iCatCare dodaje i promjene ponašanja: mačka može postati razdražljiva ili tiša i manje razigrana [2]. Mokrenje izvan posude zato nije „inat”, nego često znak da mačku nešto boli.
+iCatCare dodaje i promjene ponašanja: mačka može postati razdražljiva ili tiša i manje razigrana [2]. Mokrenje izvan posude zato shvati kao mogući znak bolesti, a ne kao loše ponašanje [1][2].
 
 ## Što uzrokuje upalu mjehura kod mačke?
 
@@ -128,13 +128,13 @@ iCatCare napominje da ne postoji lijek odobren posebno za idiopatski cistitis i 
 Smjernice iz 2025. kao standard navode istodobne promjene u okolišu (MEMO), koje smanjuju ponavljanje idiopatskog cistitisa [4]. Jedna promjena sama rijetko je dovoljna [4]:
 
 - [ ] Mokra hrana umjesto suhe, uvedena postupno i uz dogovor s veterinarom, nikad usred epizode [3].
-- [ ] Svježa voda u više plitkih posuda, dalje od posuda za pijesak; mnogim mačkama odgovara i fontana [3].
+- [ ] Svježa voda u više plitkih posuda, dalje od posuda za pijesak; pijenje može potaknuti i fontana [3].
 - [ ] Posuda za pijesak po mački i još jedna, na mirnim mjestima, čišćena svaki dan [3][7].
 - [ ] Igra, skrovišta i povišena mjesta za odmor [3][7].
 - [ ] Manji obroci, ista hrana i isti raspored, a promjene polako [1][7].
 - [ ] Zdrava težina i više kretanja [2].
 
-Za mokru hranu smjernice pošteno navode da dokazi nisu konačni, iako vjerojatno pomaže [4]. Veterinari VCA objašnjavaju da mokra hrana razrjeđuje mokraću, koja tada manje nadražuje mjehur [7].
+Za mokru hranu smjernice navode da može pomoći, ali da dokazi nisu konačni [4]. Veterinari VCA objašnjavaju da mokra hrana razrjeđuje mokraću, koja tada manje nadražuje mjehur [7].
 
 > [!CINJENICA] Najčešći stres je druga mačka
 > iCatCare navodi da je sukob s drugom mačkom u kući najčešći izvor stresa kod mačaka s idiopatskim cistitisom, a često ga je teško primijetiti [3].
@@ -150,9 +150,8 @@ Povratak je čest i prema veterinarima VCA [7]. iCatCare ipak navodi da se uz vi
 Odmah, i noću i vikendom, ako vidiš nešto od ovoga [1][3][8][9]:
 
 - mačka se napinje u posudi, a mokraća ne izlazi ili izlaze samo kapi
-- mačak s mokraćnim tegobama postane nemiran, plače, skriva se ili liže spolovilo
+- mačak pri napinjanju plače, uznemiren je ili stalno liže spolovilo
 - uz mokraćne tegobe povraća, ne jede ili je klonula
-- tegobe se javljaju kod mačka koji je već imao začepljenje
 
 > [!VAZNO] Mačak koji ne mokri
 > Prema Cornellu, od potpunog začepljenja mokraćne cijevi do smrti može proći manje od 24 do 48 sati [1]. Što tada učiniti piše u članku [Mačak ne može mokriti: hitno stanje](/vodic/macak-ne-moze-mokriti-hitno-stanje).
@@ -171,7 +170,7 @@ To može biti znak upale mjehura, jer mokrenje boli [1][2]. Prije nego tražiš 
 
 ### Je li suha hrana kriva?
 
-Nije jedini uzrok, ali iCatCare navodi da su tegobe češće kod mačaka koje jedu uglavnom suhu hranu [2]. Smjernice smatraju da mokra hrana vjerojatno pomaže, uz napomenu da dokazi nisu konačni [4].
+Nije jedini uzrok, ali iCatCare navodi da su tegobe češće kod mačaka koje jedu uglavnom suhu hranu [2]. Smjernice navode da mokra hrana može pomoći, uz napomenu da dokazi nisu konačni [4].
 
 ### Može li mačka dobiti začepljenje?
 
