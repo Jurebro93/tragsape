@@ -14,7 +14,7 @@ sources:
     publisher: "American College of Veterinary Surgeons (ACVS)"
     accessed_on: 2026-11-30
   - claim: "ACVS: TPLO, TTA i izvanzglobni šav; šav jeftiniji, komplikacije popuštanje šava i artritis, možda nije za velike i mlade pse; lijekovi ne uklanjaju bol nestabilnog koljena; komplikacije; rehabilitacija odmah nakon operacije; znatno poboljšanje u 85–90 %; do 50 % pasa dobije isto na drugom koljenu, obično unutar 12–18 mjeseci"
-    title: "Cranial Cruciate Ligament Disease: Treatment, Aftercare and Outcome"
+    title: "Cranial Cruciate Ligament Disease"
     url: "https://www.acvs.org/small-animal/cranial-cruciate-ligament-disease/"
     publisher: "American College of Veterinary Surgeons (ACVS)"
     accessed_on: 2026-11-30
@@ -48,7 +48,7 @@ sources:
     url: "https://www.veterinabranimir.hr/wp-content/uploads/vb-cjenik/cjenik-laniste.csv"
     publisher: "Veterina Branimir"
     accessed_on: 2026-11-30
-  - claim: "Cjenik ažuriran 17. 11. 2026., cijene uključuju PDV; cijena TPLO operacije ovisi o veličini psa, implantatu, trajanju anestezije i oporavku u stacionaru; dijagnoza se potvrđuje ortopedskim pregledom i RTG-om, nakon pregleda procjena s minimalnom cijenom"
+  - claim: "Cjenik ažuriran 17. 11. 2026., cijene uključuju PDV; cijena TPLO-a ovisi o veličini psa, implantatu, trajanju anestezije i stacionaru; dijagnoza ortopedskim pregledom i RTG-om; uz zahvat se plaćaju anestezija, materijal, lijekovi, po potrebi pretrage, implantati i stacionar; procjena s minimalnom cijenom nakon pregleda, na računu svaka stavka posebno"
     title: "Cjenik"
     url: "https://www.veterinabranimir.hr/cjenik/"
     publisher: "Veterina Branimir"
@@ -88,7 +88,7 @@ Ovaj tekst ne zamjenjuje veterinara. Koje je liječenje pravo za tvog psa može 
 - Puknuće prednjeg križnog ligamenta jedan je od najčešćih uzroka šepanja na stražnju nogu, a kod starijih pasa prema Cornellu i najčešći [1][5].
 - Dijagnozu daje veterinar pregledom koljena, često uz blagu sedaciju; rendgen služi za planiranje operacije [1][3].
 - Najčešće operacije su TPLO, TTA i izvanzglobni (lateralni) šav; prema ACVS-u stanje se znatno popravi kod 85 do 90 % operiranih pasa [2].
-- U hrvatskim cjenicima TPLO stoji od 550 do 850 €, a lateralni šav od 312,50 do 460 €, bez pregleda, snimanja, anestezije, implantata i stacionara [8][10][11][12].
+- U hrvatskim cjenicima TPLO stoji od 550 do 850 €, a lateralni šav od 312,50 do 460 €; pregled, snimanje, anestezija, implantati i stacionar dolaze na račun posebno [8][9][10][11][12].
 - Nakon TPLO-a slijedi osam tjedana strogog mirovanja i kontrolni rendgen [6][7].
 
 ## Što je križni ligament i zašto pukne?
@@ -147,7 +147,7 @@ Neoperativno liječenje znači strogo mirovanje, lijekove koje propiše veterina
 
 ## Koliko košta operacija u Hrvatskoj?
 
-Javni cjenici navode cijenu samog zahvata; ortopedski pregled, rendgen, sedacija, anestezija, implantati, lijekovi i stacionar plaćaju se posebno [9][10]. Veterina Branimir piše da cijena TPLO-a ovisi o veličini psa, implantatu, trajanju anestezije i boravku u stacionaru te da nakon pregleda daje procjenu s minimalnom cijenom [9].
+Javni cjenici navode cijenu samog zahvata, a račun je zbroj stavki: uz zahvat se plaćaju anestezija, materijal i lijekovi te po potrebi pretrage, implantati i stacionar [9]. Veterina Branimir piše da cijena TPLO-a ovisi o veličini psa, implantatu, trajanju anestezije i boravku u stacionaru te da nakon pregleda daje procjenu s minimalnom cijenom [9].
 
 | Ustanova i datum cjenika | TPLO | TTA | Lateralni šav | Ortopedski pregled |
 | --- | --- | --- | --- | --- |

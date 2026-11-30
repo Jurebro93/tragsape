@@ -58,7 +58,7 @@ Ovaj tekst ne zamjenjuje veterinara. Ima li mačka bolest bubrega, u kojem je st
 
 ## Što se događa s bubrezima?
 
-Bubrezi čiste krv od otpadnih tvari, čuvaju ravnotežu vode i soli te pomažu u kontroli krvnog tlaka i stvaranju crvenih krvnih stanica [1]. Kod kronične bolesti bubrežno tkivo postupno ožiljkasto propada, pa se otpadne tvari nakupljaju u krvi [5].
+Bubrezi čiste krv od otpadnih tvari, čuvaju ravnotežu vode i soli te pomažu u kontroli tlaka i stvaranju crvenih krvnih stanica [1]. Kod kronične bolesti tkivo bubrega postupno ožiljkasto propada, pa se otpadne tvari nakupljaju u krvi [5].
 
 International Cat Care upozorava da mačka može izgubiti velik dio bubrežne funkcije prije nego što se pojavi ikakav znak [1]. Prema Cornellovu centru za zdravlje mačaka, SDMA u krvi raste kad je izgubljeno oko 40 % funkcije, a kreatinin tek kod oko 75 % [2].
 
@@ -167,7 +167,7 @@ Više bjelančevina u urinu, viši fosfor i slabokrvnost znače lošije izglede 
 
 Smjernice ISFM-a kvalitetu života stavljaju na prvo mjesto i navode da ponekad treba izabrati liječenje koje mački najviše koristi, umjesto da dobiva sve odjednom [4]. International Cat Care piše da se, kad se znakovi više ne mogu kontrolirati i kvaliteta života pada, eutanazija može razmotriti kao blaže rješenje [1].
 
-Ako veterinar to spomene dok se mačka još dobro osjeća, pitaj ga izravno je li to preporuka sada ili informacija za kasnije, i koje znakove da pratiš kod kuće. Kako se takva odluka donosi, piše u članku [Kako odlučiti o uspavljivanju](/vodic/kako-odluciti-o-uspavljivanju).
+Ako veterinar to spomene dok se mačka još dobro osjeća, pitaj ga je li to preporuka sada ili informacija za kasnije i koje znakove da pratiš. Kako se takva odluka donosi, piše u članku [Kako odlučiti o uspavljivanju](/vodic/kako-odluciti-o-uspavljivanju).
 
 ## Kada odmah veterinaru
 
@@ -182,7 +182,7 @@ Javi se veterinaru isti dan, a noću hitnoj službi, ako mačka [1][2][5][6][7]:
 - ima ranice u ustima, jak zadah i djeluje dehidrirano
 - je pojela bilo koji dio ljiljana, makar jedan zalogaj; ponesi i biljku
 
-Kod ljiljana povraćanje ne izazivaj sam, osim ako ti to kaže veterinar [7]. Koje su biljke opasne, piše u članku [Otrovne biljke za pse i mačke](/vodic/otrovne-biljke-za-pse-i-macke), a koje službe rade noću i vikendom u članku [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
+Kod ljiljana povraćanje ne izazivaj sam, osim ako ti to kaže veterinar [7]; ostale opasne biljke popisane su u članku [Otrovne biljke za pse i mačke](/vodic/otrovne-biljke-za-pse-i-macke). Službe koje rade noću i vikendom navedene su u članku [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
 
 ## Česta pitanja
 
@@ -193,10 +193,6 @@ Ne može. Cornell i MSD-ov priručnik navode da lijeka nema, ali liječenje mož
 ### Je li pojačana žeđ kod stare mačke znak bolesti bubrega?
 
 Pojačana žeđ i mokrenje jedan su od prvih znakova bolesti bubrega [5]. Je li uzrok bubreg ili nešto drugo, veterinar utvrđuje krvnim pretragama i pretragom urina [2].
-
-### Je li SDMA bolji od kreatinina?
-
-SDMA raste ranije, već pri oko 40 % izgubljene funkcije, a kreatinin pri oko 75 % [2]. IRIS zato preporučuje mjeriti oboje [3].
 
 ### Smije li mačka s bolešću bubrega jesti suhu hranu?
 

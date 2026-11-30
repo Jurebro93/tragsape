@@ -43,7 +43,7 @@ sources:
     url: "https://vcahospitals.com/know-your-pet/ibuprofen-poisoning-in-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-30
-  - claim: "Leptospire izlučuju glodavci i druge životinje mokraćom; dugo preživljavaju u toploj stajaćoj vodi i vlažnom tlu; znakovi 4–12 dana nakon zaraze; akutna ozljeda bubrega i jetre; vrućica, povraćanje, malo ili nimalo mokraće, žutica, krvarenje; cijepljenje svih pasa svake godine, i nakon preboljele bolesti; prelazi na ljude, rukavice pri čišćenju mokraće (C. Barnes i dr.; 27. 11. 2026.)"
+  - claim: "Leptospire izlučuju glodavci i druge životinje mokraćom; dugo preživljavaju u toploj stajaćoj vodi i vlažnom tlu; znakovi 4–12 dana nakon zaraze; akutna ozljeda bubrega i jetre; vrućica, povraćanje, malo ili nimalo mokraće, žutica, krvarenje; cijepljenje svih pasa svake godine, i nakon preboljele bolesti; prelazi na ljude (C. Barnes i dr.; 27. 11. 2026.)"
     title: "Leptospirosis in Dogs"
     url: "https://vcahospitals.com/know-your-pet/leptospirosis-in-dogs"
     publisher: "VCA Animal Hospitals"
@@ -103,11 +103,9 @@ Ibuprofen i slični lijekovi u većim količinama mogu oštetiti bubrege, poneka
 
 ## Zašto je leptospiroza važna?
 
-Leptospiroza je bakterijska bolest koja kod psa može teško oštetiti bubrege i jetru [8]. VCA-ovi veterinari pišu da je glodavci i druge životinje izlučuju mokraćom, a bakterije dugo preživljavaju u toploj stajaćoj vodi i vlažnom tlu, odakle preko sluznice ili ranice ulaze u psa [8]. Znakovi se javljaju 4 do 12 dana nakon zaraze [8].
+Leptospiroza je bakterijska bolest koja kod psa može teško oštetiti bubrege i jetru, a prelazi i na ljude [2][8]. Bakterije u okoliš dospijevaju mokraćom glodavaca i drugih životinja i dugo preživljavaju u toploj stajaćoj vodi i vlažnom tlu [8]. Znakovi se javljaju 4 do 12 dana nakon zaraze [8].
 
-VCA preporučuje cijepljenje svih pasa svake godine, i onih koji su bolest preboljeli [8]. Što je obvezno, a što preporučeno, piše u članku [Cijepljenje psa: cijena i što je obvezno](/vodic/cijepljenje-psa-cijena-i-sto-je-obvezno).
-
-Leptospiroza prelazi na ljude. Ako je pas zaražen, mokraću čisti u gumenim rukavicama i razgovaraj s liječnikom [2][8].
+VCA-ovi veterinari preporučuju cijepljenje svih pasa svake godine [8]. Kako se pas zarazi i kako zaštititi ukućane, piše u članku [Leptospiroza kod psa](/vodic/leptospiroza-kod-psa), a raspored cjepiva u članku [Cijepljenje psa: cijena i što je obvezno](/vodic/cijepljenje-psa-cijena-i-sto-je-obvezno).
 
 ## Koji su znakovi zatajenja bubrega?
 

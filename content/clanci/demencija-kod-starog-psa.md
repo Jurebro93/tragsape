@@ -129,7 +129,7 @@ Demencija se razvija polako, pa svaka nagla promjena traži pregled odmah [1][2]
 
 Ako nezgode u kući počnu naglo, javi se veterinaru u kratkom roku, jer uzrok može biti i upala mjehura [2].
 
-Kako izgleda i što učiniti tijekom napadaja, opisali smo u članku [Epilepsija kod psa: što učiniti tijekom napadaja](/vodic/epilepsija-kod-psa-sto-uciniti-tijekom-napadaja).
+Nagli gubitak ravnoteže opisan je u članku [Vestibularni sindrom kod starog psa](/vodic/vestibularni-sindrom-kod-starog-psa), a što učiniti tijekom napadaja u članku [Epilepsija kod psa: što učiniti tijekom napadaja](/vodic/epilepsija-kod-psa-sto-uciniti-tijekom-napadaja).
 
 ## Kako procijeniti kvalitetu života
 
