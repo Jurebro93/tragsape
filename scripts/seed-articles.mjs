@@ -242,6 +242,8 @@ function requireText(errors, value, name, max) {
 
 /** Javni alati koji se smiju ugraditi u članak; čitaju se iz registra da popis ne zastari. */
 const EMBEDDABLE_TOOLS = new Set(["psece-godine", "macje-godine", "posveta", "sucut", "oprostaj"]);
+/** Ugradnje samo za članke (src/components/content/article-callout.tsx, ARTICLE_WIDGETS). */
+const ARTICLE_WIDGETS = new Set(["apifood-kalkulator"]);
 function publicToolSlugs() {
   const registry = readFileSync(join(ROOT, "src", "lib", "tools", "registry.ts"), "utf8");
   return new Set([...registry.matchAll(/slug: "([a-z0-9-]+)"[^}]*status: "public"/g)].map((match) => match[1]));
@@ -257,6 +259,8 @@ function validateCallouts(body, errors) {
     const kind = match[1].toLowerCase();
     if (!CALLOUT_KINDS.includes(kind)) {
       errors.push(`okvir [!${match[1]}] ne postoji (${CALLOUT_KINDS.map((k) => k.toUpperCase()).join(", ")})`);
+    } else if (kind === "alat" && ARTICLE_WIDGETS.has(match[2].trim().split(/\s+/)[0])) {
+      // Ugradnja samo za članke; početna postavka iza naziva provjerava se u komponenti.
     } else if (kind === "alat" && !(tools.has(match[2].trim()) && EMBEDDABLE_TOOLS.has(match[2].trim()))) {
       errors.push(`okvir [!ALAT] ${match[2].trim()}: alat nije javan ili se ne može ugraditi (${[...EMBEDDABLE_TOOLS].join(", ")})`);
     }
@@ -393,9 +397,19 @@ function validateArticle(article, allSlugs) {
   });
 
   // Unutarnje poveznice vode samo na članke iz ovog skupa i na postojeće alate.
+  for (const match of text.matchAll(/!\[([^\]]*)\]\((\/[^)\s]*)\)/g)) {
+    if (!match[2].startsWith("/clanci-slike/") || !existsSync(join(ROOT, "public", match[2]))) {
+      errors.push(`slika ${match[2]} mora biti u public/clanci-slike/ i postojati`);
+    }
+    if (match[1].trim().length < 10) {
+      errors.push(`slika ${match[2]} treba opis (alt) od barem 10 znakova`);
+    }
+  }
   for (const match of text.matchAll(/\]\((\/[^)\s]*)\)/g)) {
     const path = match[1];
-    if (path.startsWith("/vodic/tema/")) {
+    if (path.startsWith("/clanci-slike/")) {
+      continue;
+    } else if (path.startsWith("/vodic/tema/")) {
       // Stranica teme postoji za svaku dopuštenu temu.
       if (!CLUSTERS.includes(path.slice("/vodic/tema/".length))) {
         errors.push(`poveznica ${path} vodi na temu koja ne postoji (${CLUSTERS.join(", ")})`);

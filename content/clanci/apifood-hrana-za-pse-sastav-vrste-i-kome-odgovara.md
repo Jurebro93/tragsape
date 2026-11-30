@@ -76,6 +76,8 @@ sources:
 ---
 Apifood je hladno prešana hrana za pse hrvatskog brenda Apipet iz Splita, prepoznatljiva po propolisu i pčelinjoj peludi u recepturi [1][2]. U ponudi je pet suhih hrana, od kojih tri imaju i MINI granule za male pse, te dvije vlažne u staklenci [1]. Ovdje je na jednom mjestu sve što proizvođač navodi o sastavu, količinama i cijenama, uz kratki vodič kako bilo koju hranu za psa procijeniti s deklaracije.
 
+![Apifood Vital Puretina, vreća od 3 kg okružena sastojcima iz recepture (fotografija: Apipet)](/clanci-slike/apifood/vital.webp)
+
 ## Ukratko
 
 - Suhe recepture su Vital Puretina, Sensitive Losos, Hypoallergic Janjetina, Prime Patka i Puppy Iberico Svinjetina; Sensitive, Hypoallergic i Puppy postoje i s MINI granulama [1].
@@ -105,6 +107,8 @@ Cijelu liniju nađeš u [Apipetovoj web trgovini](https://www.apipet.eu/collecti
 | Wet Losos | 45 % mesa i 20 % trupova lososa | štenci i odrasli psi | staklenka 400 g [8] |
 
 Apipet otvoreno piše da su neki psi do 5 kg teže jeli Vital Puretinu zbog veličine peleta [2]. Za takve pse su MINI inačice, a hranu za štence i male pse detaljno obrađujemo u članku [Apifood Puppy i MINI](/vodic/apifood-puppy-i-mini-hrana-za-stence-i-male-pse).
+
+![Apifood Prime Patka, mekše semi-moist granule s 78 % svježe patke (fotografija: Apipet)](/clanci-slike/apifood/prime.webp)
 
 ## Što piše na deklaraciji?
 
@@ -140,12 +144,16 @@ Apipetove tablice dnevne količine prema masi psa, prepisane točno [2][3][4][5]
 | 40–65 kg | 410–585 g | 405–550 g | 480–780 g |
 | više od 65 kg | 9 g po kg | 8,5 g po kg | 8,5 g po kg |
 
+> [!ALAT] apifood-kalkulator vital
+
 Za vlažnu hranu Apipet navodi oko 2–3 % tjelesne mase dnevno za pse do 15 kg i 2–2,5 % za veće; otvorena staklenka ide u hladnjak i troši se u 3–4 dana [7]. WSAVA podsjeća da su količine s deklaracije samo početna točka: psi odstupaju i do 50 %, pa se obrok prilagođava svaka dva tjedna dok pas ne drži idealnu kondiciju, 4 do 5 na ljestvici od 9 [11].
 
 Poslastice neka čine najviše oko 10 % dnevnih kalorija [11]. Što pas sa stola ne smije dobiti, pročitaj u članku [Otrovne namirnice za pse i mačke](/vodic/otrovne-namirnice-za-pse-i-macke).
 
 > [!SAVJET] Kako prijeći na novu hranu
 > WSAVA predlaže prijelaz kroz najmanje tri dana: prvo četvrtina nove hrane, zatim pola, tri četvrtine i na kraju samo nova [11]. Psu koji je bolestan prijelaz traje dulje [11].
+
+![Apifood Wet Janjetina u staklenci od 400 g (fotografija: Apipet)](/clanci-slike/apifood/wet-janjetina.webp)
 
 ## Koliko košta Apifood?
 

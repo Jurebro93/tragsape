@@ -61,6 +61,8 @@ sources:
 ---
 Za štence Apipet nudi hladno prešanu hranu Apifood Puppy s Iberico svinjetinom, u standardnim briketima od oko 12 mm i MINI briketima od oko 6 mm [1][2]. Za odrasle male pse postoje MINI inačice recepata Sensitive Losos i Hypoallergic Janjetina [3][4]. Ovdje su sastav, tablice hranjenja i cijene kako ih navodi proizvođač, uz smjernice veterinara o tome kako hraniti štene.
 
+![Apifood Puppy Iberico Svinjetina, vreća od 3 kg za štence u rastu (fotografija: Apipet)](/clanci-slike/apifood/puppy.webp)
+
 ## Ukratko
 
 - Apipet za Puppy navodi da je potpuna hrana za štence u rastu, s 28 % Iberico svinjetine kao jedinim izvorom bjelančevina te integralnom rižom i prosom [1].
@@ -113,6 +115,8 @@ Ovo je Apipetova tablica dnevne količine za Puppy i Puppy MINI, prepisana točn
 
 Tablica je izražena prema trenutnoj masi i ne navodi dob ni očekivanu masu odraslog psa [1], pa je uzmi kao polazište. WSAVA piše da psi od takvih brojki odstupaju i do 50 %, pa obrok prilagođavaj svaka dva tjedna prema kondiciji, uz pomoć veterinara [9].
 
+> [!ALAT] apifood-kalkulator puppy
+
 Dnevnu količinu podijeli na više manjih obroka i prati masu šteneta, savjetuje Apipet uz vlažnu hranu [6]. Za štence velikih pasmina VCA preporučuje najmanje četiri obroka na dan [10].
 
 ## Štene velike pasmine: na što paziti?
@@ -145,6 +149,8 @@ Za odrasle male pse Apipet objavljuje ove dnevne količine [3][4]:
 | 10–20 kg | 145–240 g | nije navedeno |
 
 Pregled cijele Apifood linije, s cijenama vreća od 12 kg i vodičem za čitanje deklaracije, je u članku [Apifood hrana za pse: sastav, vrste i kome odgovara](/vodic/apifood-hrana-za-pse-sastav-vrste-i-kome-odgovara).
+
+![Apifood Puppy MINI s granulama od oko 6 mm za štence malih pasmina (fotografija: Apipet)](/clanci-slike/apifood/puppy-mini.webp)
 
 ## Kako štene prebaciti na novu hranu?
 

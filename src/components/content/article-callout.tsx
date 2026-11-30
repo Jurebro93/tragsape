@@ -2,6 +2,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRightIcon, CheckIcon, FlagIcon, PawIcon } from "@/components/icons";
+import { ApifoodCalculator } from "@/components/tools/apifood-calculator";
 import { CatAgeCalculator } from "@/components/tools/cat-age-calculator";
 import { CondolenceHelper } from "@/components/tools/condolence-helper";
 import { DedicationHelper } from "@/components/tools/dedication-helper";
@@ -10,6 +11,7 @@ import { FarewellQuiz } from "@/components/tools/farewell-quiz";
 import { cn } from "@/lib/cn";
 import type { CalloutKind } from "@/lib/content/callouts";
 import { getTool, publicTools, toolPath, type ToolSlug } from "@/lib/tools/registry";
+import { apifood } from "@/messages/hr/apifood";
 import { content } from "@/messages/hr/content";
 
 const t = content.article.callouts;
@@ -21,6 +23,19 @@ const EMBEDDABLE: Partial<Record<ToolSlug, () => ReactNode>> = {
   posveta: () => <DedicationHelper />,
   sucut: () => <CondolenceHelper />,
   oprostaj: () => <FarewellQuiz />,
+};
+
+/**
+ * Ugradnje koje postoje samo u člancima, bez vlastite stranice alata. Pišu se kao
+ * `> [!ALAT] apifood-kalkulator puppy`: prva riječ je ugradnja, ostatak njezina početna postavka.
+ */
+const ARTICLE_WIDGETS: Record<string, { eyebrow: string; title: string; lead: string; render: (option: string) => ReactNode }> = {
+  "apifood-kalkulator": {
+    eyebrow: apifood.eyebrow,
+    title: apifood.title,
+    lead: apifood.lead,
+    render: (option) => <ApifoodCalculator initial={option || undefined} />,
+  },
 };
 
 function embeddable(slug: string): ToolSlug | null {
@@ -48,6 +63,20 @@ export function ArticleCallout({
   children: ReactNode;
 }) {
   if (kind === "alat") {
+    const [widgetKey, ...option] = title.split(/\s+/);
+    const widget = ARTICLE_WIDGETS[widgetKey];
+    if (widget) {
+      return (
+        <aside id={id} className="my-10 flex scroll-mt-28 flex-col gap-4 rounded-[32px] bg-butter p-5 sm:p-7" aria-label={widget.title}>
+          <div className="flex flex-col gap-1">
+            <span className="text-sm font-bold uppercase tracking-[0.08em] text-terracotta">{widget.eyebrow}</span>
+            <h2 className="font-display text-2xl font-extrabold leading-tight">{widget.title}</h2>
+            <p className="text-[15px] leading-relaxed text-plum-soft">{widget.lead}</p>
+          </div>
+          <div className="rounded-3xl bg-vanilla p-4 sm:p-5">{widget.render(option.join(" "))}</div>
+        </aside>
+      );
+    }
     const slug = embeddable(title);
     if (!slug) {
       return null;
