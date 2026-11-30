@@ -47,14 +47,14 @@ export function ApifoodCalculator({ initial = "vital" }: { initial?: string }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <fieldset className="flex flex-col gap-2">
+      <fieldset className="flex min-w-0 flex-col gap-2">
         <legend className="mb-2 text-[15px] font-bold">{t.chooseLabel}</legend>
         <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
           {APIFOOD.map((item) => (
             <label
               key={item.key}
               className={cn(
-                "flex min-h-11 w-28 shrink-0 cursor-pointer flex-col items-center gap-1.5 rounded-2xl border-2 bg-white p-2 text-center text-[13px] font-semibold leading-tight",
+                "relative flex min-h-11 w-28 shrink-0 cursor-pointer flex-col items-center gap-1.5 rounded-2xl border-2 bg-white p-2 text-center text-[13px] font-semibold leading-tight",
                 item.key === recipe.key ? "border-terracotta" : "border-line hover:border-plum-soft",
               )}
             >

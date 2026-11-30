@@ -8,7 +8,7 @@ import { PetPortrait } from "@/components/memorial/pet-portrait";
 import { ReportButton } from "@/components/memorial/report-button";
 import { ShareButton } from "@/components/memorial/share-button";
 import { VideoEmbed } from "@/components/memorial/video-embed";
-import { Logo } from "@/components/site-chrome";
+import { Logo, SiteMenu, SiteMiniLinks } from "@/components/site-chrome";
 import { ButtonLink, buttonClass } from "@/components/ui/button";
 import { Chip, Eyebrow } from "@/components/ui/card";
 import { formatDateTime, formatLifespan, formatPetDate, formatYears, yearsBetween } from "@/lib/format";
@@ -89,7 +89,10 @@ export function MemorialScreen({
           {mode === "preview" ? null : (
             <header className="flex items-center justify-between px-5 py-3">
               <Logo />
-              {interactive ? <ShareButton name={name} /> : null}
+              <div className="flex items-center gap-1">
+                {interactive ? <ShareButton name={name} /> : null}
+                <SiteMenu />
+              </div>
             </header>
           )}
           {ownerBar}
@@ -366,6 +369,7 @@ export function MemorialScreen({
               {messages.footer.cta}
             </ButtonLink>
             <p className="text-[13px]">{messages.footer.note}</p>
+            <SiteMiniLinks tone="dark" />
           </div>
         </footer>
       )}

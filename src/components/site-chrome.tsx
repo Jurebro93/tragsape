@@ -26,6 +26,59 @@ const mainLinks = [
   { href: "/cjenik", label: common.nav.pricing },
 ] as const;
 
+/** Izbornik s gumbom: u zaglavlju stranice samo na mobitelu, na spomen-stranici uvijek. */
+export function SiteMenu({ className }: { className?: string }) {
+  const links = [
+    { href: "/", label: common.nav.home },
+    ...mainLinks,
+    { href: "/imenik/veterinari", label: common.footer.directory },
+    { href: "/moji-ljubimci", label: common.nav.myPets },
+    { href: "/primjer", label: common.nav.example },
+    { href: "/izradi", label: common.nav.create },
+  ];
+  return (
+    <details className={cn("group relative", className)}>
+      <summary
+        aria-label={common.nav.menu}
+        className="flex size-11 cursor-pointer list-none items-center justify-center rounded-full text-plum hover:bg-white/70 [&::-webkit-details-marker]:hidden"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </summary>
+      <nav aria-label={common.nav.menu} className="absolute right-0 top-12 z-30 flex w-60 flex-col rounded-3xl border-2 border-line bg-white p-2 text-left shadow-lg">
+        {links.map((link) => (
+          <Link key={link.href} href={link.href as Route} className="flex min-h-11 items-center rounded-2xl px-3 text-[15px] font-bold text-plum no-underline hover:bg-butter">
+            {link.label}
+          </Link>
+        ))}
+      </nav>
+    </details>
+  );
+}
+
+/** Kratke poveznice za podnožje stranica s vlastitim podnožjem (spomen): put natrag i pravne stranice. */
+export function SiteMiniLinks({ tone = "light" }: { tone?: "light" | "dark" }) {
+  const links = [
+    { href: "/", label: common.nav.home },
+    { href: "/livada", label: common.nav.meadow },
+    { href: "/vodic", label: common.nav.guide },
+    { href: "/privatnost", label: common.footer.privacy },
+    { href: "/kolacici", label: common.footer.cookies },
+  ];
+  const color = tone === "dark" ? "text-white" : "text-plum";
+  return (
+    <nav aria-label="Podnožje" className={cn("flex flex-wrap justify-center gap-x-4 text-[14px]", color)}>
+      {links.map((link) => (
+        <Link key={link.href} href={link.href as Route} className={cn("py-2 underline-offset-4 hover:underline", color)}>
+          {link.label}
+        </Link>
+      ))}
+      <CookieSettingsButton />
+    </nav>
+  );
+}
+
 export function SiteHeader({ tone = "vanilla" }: { tone?: "vanilla" | "butter" }) {
   return (
     <header className={cn("w-full", tone === "butter" ? "bg-butter" : "bg-vanilla")}>
@@ -51,23 +104,7 @@ export function SiteHeader({ tone = "vanilla" }: { tone?: "vanilla" | "butter" }
             <span className="sm:hidden">{common.nav.createShort}</span>
             <span className="hidden sm:inline">{common.nav.create}</span>
           </AttributedLink>
-          <details className="group relative md:hidden">
-            <summary
-              aria-label={common.nav.menu}
-              className="flex size-11 cursor-pointer list-none items-center justify-center rounded-full text-plum hover:bg-white/70 [&::-webkit-details-marker]:hidden"
-            >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-                <path d="M4 7h16M4 12h16M4 17h16" />
-              </svg>
-            </summary>
-            <div className="absolute right-0 top-12 z-20 flex w-56 flex-col rounded-3xl border-2 border-line bg-white p-2 shadow-lg">
-              {[...mainLinks, { href: "/moji-ljubimci", label: common.nav.myPets }, { href: "/primjer", label: common.nav.example }].map((link) => (
-                <Link key={link.href} href={link.href as Route} className="flex min-h-11 items-center rounded-2xl px-3 text-[15px] text-plum no-underline hover:bg-butter">
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </details>
+          <SiteMenu className="md:hidden" />
         </nav>
       </div>
     </header>

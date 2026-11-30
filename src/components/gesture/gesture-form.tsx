@@ -81,7 +81,7 @@ export function GestureForm({
                 <label
                   key={kind.key}
                   className={cn(
-                    "flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 px-1 py-2.5 text-center text-[12px] font-semibold",
+                    "relative flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 px-1 py-2.5 text-center text-[12px] font-semibold",
                     item.kind === kind.key ? "border-teal bg-mint" : "border-line bg-white",
                   )}
                 >
