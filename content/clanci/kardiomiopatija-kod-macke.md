@@ -8,7 +8,7 @@ seo_title: "Kardiomiopatija kod mačke: znakovi, dijagnoza i hitnost"
 seo_description: "Kardiomiopatija kod mačke: tko je u riziku, znakovi, ultrazvuk srca, brojenje udaha kod kuće i zašto su slabost stražnjih nogu i otežano disanje hitni."
 needs_vet_review: true
 sources:
-  - claim: "HCM najčešća, do 15 % mačaka; zatajenje obično više od 35 udaha u minuti u mirovanju; ugrušak najčešće u arterijama stražnjih nogu, nagla šepavost ili oduzetost uz jaku bol; otežano disanje i nagla oduzetost hitna su stanja; prolazno zadebljanje kod mlađih nakon stresa; ultrazvuk zlatni standard; NT-proBNP ne potvrđuje dijagnozu; mnoge ne trebaju rano liječenje; uz zatajenje medijan 2-12 mjeseci (ožujak 2024.)"
+  - claim: "HCM najčešća, do 15 % mačaka; zatajenje obično više od 35 udaha u minuti u mirovanju; ugrušak najčešće u arterijama stražnjih nogu, nagla šepavost ili oduzetost uz jaku bol; otežano disanje i nagla oduzetost hitna su stanja; prolazno zadebljanje mlađih nakon stresa; ultrazvuk zlatni standard; NT-proBNP ne potvrđuje dijagnozu; mnoge bez ranog liječenja; uz zatajenje medijan 2-12 mj. (ožujak 2024.)"
     title: "Cardiomyopathy"
     url: "https://www.vet.cornell.edu/departments/cornell-feline-health-center/health-information/feline-health-topics/cardiomyopathy"
     publisher: "Cornell University College of Veterinary Medicine, Cornell Feline Health Center"
@@ -28,7 +28,7 @@ sources:
     url: "https://vcahospitals.com/know-your-pet/cardiomyopathy-in-cats"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-30
-  - claim: "Tromboembolija aorte: nagla oduzetost i bol, obično stražnjih nogu, ponekad prednja; slab puls; ubrzano ili otežano disanje; glasanje od boli; blijedi ili plavkasti jastučići; niska temperatura; najčešće uz HCM; bolničko liječenje; prognoza oprezna do loša; preživljavanje dva mjeseca do nekoliko godina, prosječno nekoliko mjeseci; česti povratci; eutanazija opravdana (Barnes, Weir, Downing; 3. 4. 2024.)"
+  - claim: "Tromboembolija aorte: nagla oduzetost, bol, obično stražnjih nogu, ponekad prednja; slab puls; ubrzano ili otežano disanje; glasanje od boli; blijedi ili plavkasti jastučići; niska temperatura; najčešće uz HCM; bolnica; prognoza oprezna do loša; preživljavanje dva mjeseca do nekoliko godina, prosječno nekoliko mjeseci; česti povratci; eutanazija opravdana (Barnes, Weir, Downing; 3. 4. 2024.)"
     title: "Aortic Thromboembolism in Cats"
     url: "https://vcahospitals.com/know-your-pet/aortic-thromboembolism-in-cats"
     publisher: "VCA Animal Hospitals"
