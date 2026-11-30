@@ -13,7 +13,7 @@ sources:
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-diabetes"
     publisher: "Cornell University College of Veterinary Medicine, Cornell Feline Health Center"
     accessed_on: 2026-11-30
-  - claim: "ISFM (A. H. Sparkes i sur., 2015.): bolja kontrola šećera i mršavljenje pretile mačke povećavaju izglede za remisiju; remisija vjerojatna nakon 2–4 tjedna bez inzulina, ponekad prolazna; hrana s malo ugljikohidrata (oko 12 % energije ili manje), većina suhe hrane nije prvi izbor; barem dva obroka dnevno; nizak šećer: med ili glukoza na sluznicu, gel s dekstrozom kod kuće; mjerenje kod kuće; nakon remisije kontrole"
+  - claim: "ISFM (A. H. Sparkes i sur., 2015.): bolja kontrola šećera i mršavljenje povećavaju izglede za remisiju; remisija vjerojatna nakon 2–4 tjedna bez inzulina, ponekad prolazna; malo ugljikohidrata (12 % energije ili manje), većina suhe hrane nije prvi izbor; barem dva obroka; nizak šećer: med ili glukoza na sluznicu, gel s dekstrozom kod kuće; mjerenje kod kuće; podrška vlasniku"
     title: "ISFM Consensus Guidelines on the Practical Management of Diabetes Mellitus in Cats"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148891"
     publisher: "Journal of Feline Medicine and Surgery, International Society of Feline Medicine"
@@ -77,7 +77,7 @@ MSD-ov priručnik navodi da češće obolijevaju tonkineške, norveške šumske,
 
 Mačkama šećer u krvi privremeno naraste već od stresa, primjerice u ambulanti [1][3]. Zato veterinar traži trajno visok šećer u krvi i mokraći uz tipične znakove, a često mjeri i fruktozamin, koji pokazuje prosjek šećera u zadnja otprilike dva tjedna i ne raste od kratkog stresa [1][3].
 
-Veterinar isključuje i bolesti sa sličnim znakovima, poput pojačanog rada štitnjače, bolesti bubrega i pankreatitisa [1][3]. Kod mačke starije od sedam godina koja mršavi uz veliki apetit AAHA preporučuje provjeriti štitnjaču [3].
+Veterinar isključuje i bolesti sa sličnim znakovima, poput pojačanog rada štitnjače, bolesti bubrega i pankreatitisa [1][3].
 
 ## Kako se liječi dijabetes kod mačke?
 
@@ -87,7 +87,7 @@ Novija mogućnost su tablete iz skupine SGLT2, koje Cornell navodi kao odobrene 
 
 ## Što je remisija i koliko je realna?
 
-Remisija znači da mačka dulje od četiri tjedna ima normalan šećer bez inzulina i lijekova [4]. Smjernice ISFM-a smatraju je vjerojatnom ako šećer ostane normalan dva do četiri tjedna nakon prestanka inzulina [2].
+Remisija znači da mačka više tjedana ima normalan šećer bez inzulina: VCA traži više od četiri tjedna, a ISFM dva do četiri tjedna [2][4].
 
 Objavljeni udjeli jako se razlikuju: AAHA navodi od 15 do 100 % mačaka liječenih inzulinom i hranom s puno bjelančevina i malo ugljikohidrata [3]. Merckov priručnik piše da se remisija obično dogodi u tri do četiri mjeseca od početka liječenja [6].
 
@@ -116,7 +116,7 @@ Hrana s malo ugljikohidrata i puno bjelančevina dio je liječenja. AAHA preporu
 | Koliko brzo mršavjeti? | Polako: oko 1 do 2 % tjelesne težine tjedno [3][4] |
 | Poslastice? | Samo dogovorene s veterinarom, po mogućnosti uvijek u isto vrijeme [5] |
 
-Ne postoji hrana koja odgovara svim mačkama s dijabetesom [5]. Mačka koja ima i bolest bubrega, pankreatitis ili upalu crijeva treba hranu koja uzima u obzir sve te bolesti [5].
+Ne postoji hrana koja odgovara svim mačkama s dijabetesom: mačka koja ima i bolest bubrega, pankreatitis ili upalu crijeva treba hranu koja uzima u obzir sve te bolesti [5].
 
 Promjenu hrane uvijek dogovori s veterinarom. AAHA navodi da nova hrana može promijeniti koliko mačka jede i kako djeluje inzulin, a ISFM savjetuje pažljivo praćenje šećera dok mačka mršavi [2][3].
 
@@ -161,10 +161,6 @@ Neke mogu, ali ne mora biti zauvijek. VCA-ovi veterinari pišu da remisija može
 ### Mogu li sama smanjiti inzulin kad vidim da mački bolje ide?
 
 Samo ako sumnjaš na prenizak šećer, i tada odmah zoveš veterinara. AAHA navodi da vlasnik smije preskočiti ili smanjiti dozu zbog niskog šećera, ali je nikad ne povećava bez uputa [3].
-
-### Je li suha hrana za mačku s dijabetesom zabranjena?
-
-Nije zabranjena, ali uglavnom nije prvi izbor. ISFM navodi da većina suhe hrane ima previše ugljikohidrata, dok neke veterinarske dijetne suhe hrane imaju malo [2].
 
 ### Treba li mjeriti šećer kod kuće?
 
