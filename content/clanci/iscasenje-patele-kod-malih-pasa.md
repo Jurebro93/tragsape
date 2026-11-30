@@ -99,7 +99,7 @@ Kako bolest napreduje, hromost je sve češća i na kraju stalna [1]. Prema MSD-
 
 Iščašenje najčešće nastaje zbog poremećaja rasta, a točan uzrok nije poznat i smatra se da ih je više [1]. Pridonose mu plitak žlijeb na bedrenoj kosti, iskrivljena bedrena kost ili goljenica, pomaknuto hvatište ligamenta i napeti mišići natkoljenice [1][3].
 
-Autori s Veterinarskog fakulteta u Zagrebu opisuju iščašenje prema unutra kao čest uzrok hromosti malih pasmina, koje može biti nasljedno ili nastati nakon ozljede [5]. Prema ACVS-u, maltezeri, čivave, jorkširski terijeri, pomeranci i patuljaste pudle među najčešćima su, a iščašenje prema van češće je kod velikih pasa [1][2].
+Autori s Veterinarskog fakulteta u Zagrebu opisuju iščašenje prema unutra kao čest uzrok hromosti malih pasmina, koje može biti nasljedno ili nastati nakon ozljede [5]. Prema ACVS-u i VCA-u, maltezeri, čivave, jorkširski terijeri, pomeranci i patuljaste pudle među najčešćima su, a iščašenje prema van češće je kod velikih pasa [1][2].
 
 ## Što znače stupnjevi od I do IV?
 
@@ -135,7 +135,7 @@ Kirurg kombinira zahvate prema građi koljena, a dio odluka donosi tek tijekom o
 
 Većina pasa treba nekoliko tjedana mirovanja, dulje ako su se rezale kosti, uz kontrolne snimke [1]. ACVS navodi da je više od 90 % vlasnika zadovoljno napretkom psa i da se nestabilnost rijetko vraća [1].
 
-Autori s Veterinarskog fakulteta pišu da su komplikacije rijetke: najčešće je ponovno iščašenje, a najteža lom grebena goljenice [5]. Kod velikih pasova i pasa s displazijom kukova ishod je lošiji [1]; o kukovima piše članak [Displazija kukova kod psa](/vodic/displazija-kukova-kod-psa).
+Autori s Veterinarskog fakulteta pišu da su komplikacije rijetke: najčešće je ponovno iščašenje, a najteža lom grebena goljenice [5]. Kod velikih pasa i pasa s displazijom kukova ishod je lošiji [1]; o kukovima piše članak [Displazija kukova kod psa](/vodic/displazija-kukova-kod-psa).
 
 ## Koliko stoji operacija u Hrvatskoj?
 
@@ -185,7 +185,7 @@ Ne. Prema MSD-u liječenje bez operacije dolazi u obzir za I. stupanj, dio pasa 
 
 ### U kojoj se dobi iščašenje patele pokaže?
 
-MSD-ov priručnik navodi da se znakovi obično pojave prije prve godine [3]. U engleskom istraživanju srednja dob pri dijagnozi bila je četiri godine, jer se blaga iščašenja često otkriju tek na pregledu [4].
+MSD-ov priručnik navodi da se znakovi obično pojave prije prve godine [3]. U engleskom istraživanju srednja dob pri dijagnozi bila je četiri godine [4]. Neki psi nemaju znakove dok iščašenje ne otkrije veterinar na redovnom pregledu [5].
 
 ### Koliko traje oporavak nakon operacije?
 

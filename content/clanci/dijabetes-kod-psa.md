@@ -74,17 +74,17 @@ Rizik povećavaju pretilost, ponovljeni pankreatitis, Cushingova bolest, dugotra
 
 ## Kako veterinar postavlja dijagnozu?
 
-Dijagnoza se temelji na trajno visokom šećeru u krvi i šećeru u mokraći, uz tipične znakove [2]. Veterinar uz to radi krvnu sliku, biokemiju, pregled i kulturu mokraće te mjeri tlak, jer infekcija mokraćnog sustava često ide uz dijabetes [2].
+Dijagnoza se temelji na trajno visokom šećeru u krvi i šećeru u mokraći, uz tipične znakove [2]. Veterinar uz to radi krvnu sliku, biokemiju i pregled mokraće te mjeri tlak [2]. Kulturu mokraće AAHA traži uvijek, jer je infekcija kod takvih životinja česta [2].
 
 Pregled traži i bolesti koje otežavaju liječenje, poput pankreatitisa, Cushingove bolesti ili bolesti zubi [2]. Takva bolest može biti razlog zašto inzulin isprva ne djeluje kako treba [2].
 
 ## Kako se liječi dijabetes kod psa?
 
-Liječi se inzulinom u injekciji pod kožu, obično svakih 12 sati [1][2]. VCA-ovi veterinari pišu da je dijabetes kod psa sličan tipu 1 kod ljudi, pa tablete koje pomažu nekim ljudima i mačkama psu ne pomažu [1].
+Liječi se inzulinom u injekciji pod kožu, obično svakih 12 sati [1][2]. VCA-ovi veterinari pišu da je dijabetes kod psa sličan tipu 1 kod ljudi, pa lijekovi na usta, koji pomažu kod tipa 2, psu ne pomažu [1].
 
 Inzulin i hrana idu zajedno. AAHA-ine smjernice preporučuju dva jednaka obroka u vrijeme injekcija, a Cornell isti obrok u isto vrijeme svaki dan [2][5]. Grickalice između obroka svedi na najmanju mjeru i dogovori s veterinarom koje su dopuštene [1].
 
-Nesterilizirana kuja s dijabetesom obično se sterilizira, jer hormoni tjeranja ometaju djelovanje inzulina [2][3]. AAHA navodi da je to jedini slučaj u kojem kod psa ima izgleda da bolest prestane, dok je inače rijetko [2]. Što zahvat uključuje i koliko košta, piše u članku [Koliko košta sterilizacija kuje i kastracija psa](/vodic/koliko-kosta-sterilizacija-kuje-i-kastracija-psa).
+Nesterilizirana kuja s dijabetesom obično se sterilizira, jer hormoni tjeranja ometaju djelovanje inzulina [2][3]. AAHA navodi da se bolest kod pasa rijetko povuče, a sterilizacija nesterilizirane kuje tome pomaže [2]. Što zahvat uključuje i koliko košta, piše u članku [Koliko košta sterilizacija kuje i kastracija psa](/vodic/koliko-kosta-sterilizacija-kuje-i-kastracija-psa).
 
 Pronalaženje prave doze traje. Prema AAHA-i veterinar radi krivulju šećera svakih 7 do 14 dana dok ne nađe pravu dozu, a poslije barem svaka tri mjeseca [2]. Prvi mjeseci zato znače češće kontrole [1].
 
@@ -110,7 +110,7 @@ Prenizak šećer najčešće nastaje kad pas dobije previše inzulina za ono št
 | --- | --- |
 | Umor, pospanost, čudno ponašanje, slabo reagira na poziv [1][2] | Ako je pas pri svijesti i guta, odmah mu daj obrok; zatim nazovi veterinara [2][5] |
 | Drhtanje, nesiguran hod, slabost [2][5] | Utrljaj malo meda ili kukuruznog sirupa na desni, bez ulijevanja u grlo; ako se oporavi, nahrani ga i vodi veterinaru [1][2][5] |
-| Napadaji, kolaps, nesvjestica [2][3] | Ne stavljaj ništa u usta osim namaza na desni; odmah veterinaru ili na hitnu [1][2][3] |
+| Napadaji, kolaps, nesvjestica [2][3] | Ništa ne ulijevaj u usta; odmah veterinaru ili na hitnu [1][3] |
 
 AAHA upozorava da pas koji je jedva pri svijesti može udahnuti tekućinu, zato se sirup samo utrlja u desni [2]. Teški pad šećera, prema VCA-u, može se popraviti samo glukozom u venu, pa je to uvijek put veterinaru [1].
 
@@ -135,17 +135,16 @@ Javi se veterinaru odmah, noću na hitnu, ako pas [1][2][3][5][6]:
 - drhti, tetura, ne reagira normalno, ima napadaj ili se sruši, osobito nekoliko sati nakon injekcije
 - je dobio dvostruku ili veću dozu inzulina nego inače
 - povraća, ne jede, klonuo je ili diše ubrzano
-- pije i mokri sve više, a mršavi, iako je na inzulinu
 - ima ketone u mokraći na testnoj traci
 - ima slatkast dah uz slabost ili povraćanje
 
-Koje službe rade 0–24 i koliko se doplaćuje, piše u članku [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
+Ako pas na inzulinu i dalje pije i mokri mnogo i mršavi, javi se veterinaru u idućim danima: AAHA tada traži ponovnu procjenu liječenja [2]. Koje službe rade 0–24 i koliko se doplaćuje, piše u članku [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
 
 ## Česta pitanja
 
 ### Može li dijabetes kod psa proći?
 
-Uglavnom ne. Kod psa je bolest obično doživotna; iznimka je kuja kod koje je dijabetes izazvan tjeranjem, gdje sterilizacija može pomoći da bolest prestane [2][4].
+Uglavnom ne. Kod psa je bolest obično doživotna; iznimka može biti nesterilizirana kuja, jer AAHA navodi da sterilizacija pomaže da se bolest povuče [2][4].
 
 ### Može li pas s dijabetesom dobiti tablete umjesto injekcija?
 

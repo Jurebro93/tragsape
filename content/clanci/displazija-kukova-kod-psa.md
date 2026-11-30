@@ -109,7 +109,7 @@ Dijagnoza se postavlja pregledom zgloba i rendgenskom snimkom u posebnom položa
 
 Postoji i posebna metoda snimanja (PennHIP) koja mjeri koliko je kuk labav i već kod mladog psa procjenjuje rizik od artroze [1]. Nije dostupna kod svakog veterinara, jer traži obuku i opremu [1].
 
-U Hrvatskoj se kukovi za uzgoj ocjenjuju po FCI ljestvici od A (bez displazije) do E (teška displazija), a pas za službeni nalaz mora imati najmanje 12 mjeseci [4]. Prema radu s Veterinarskog fakulteta iz 2013., od 1.676 pasa ocijenjenih 2011. i 2012. displaziju je imalo 22 % [4].
+U Hrvatskoj se kukovi za uzgoj ocjenjuju po FCI ljestvici od A (bez displazije) do E (teška displazija), a pas za službeni nalaz mora imati najmanje 12 mjeseci [4]. Prema radu s Veterinarskog fakulteta iz 2013., od 1.676 pasa ocijenjenih 2011. i 2012. displaziju je imalo 22 %, pri čemu su se zdravima računali samo psi s ocjenom A [4].
 
 ## Koje liječenje odgovara kojoj dobi?
 

@@ -114,7 +114,7 @@ Uz osnovne pretrage traže se protutijela u krvi i bakterije PCR testom u krvi i
 
 Leptospiroza se liječi antibioticima, a pas s oštećenim bubrezima ili jetrom liječi se u bolnici, uz tekućinu u venu i drugu potpornu skrb [1][4]. Koji lijek, koliko dugo i treba li hospitalizacija, odlučuje veterinar; ljudske lijekove psu ne daji.
 
-Rano liječenje pomaže oporavku [7], a najteži oblici, osobito krvarenje u plućima, mogu završiti smrću [3]. Kod dijela pasa koji prežive naglo oštećenje bubrega ostane kronična bolest bubrega, pa veterinar zakazuje kontrolne pretrage [1][2].
+Rano liječenje pomaže oporavku [7], a najteži oblici, osobito krvarenje u plućima, mogu završiti smrću [3]. Kod dijela pasa koji prežive naglo oštećenje bubrega ostane kronična bolest bubrega, pa veterinar zakazuje kontrolne pretrage [1][2][4].
 
 > [!VAZNO] Ne čekaj da prođe samo
 > Ako pas nakon kupanja u bari, rijeci ili blatu dobije vrućicu, povraća ili prestane mokriti, javi se veterinaru isti dan. Rano liječenje antibioticima može spriječiti teško oštećenje organa [7].

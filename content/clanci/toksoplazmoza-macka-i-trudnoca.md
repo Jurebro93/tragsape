@@ -92,7 +92,7 @@ Za većinu kućnih mačaka rizik je malen. Cornell i CDC navode da mačke u stan
 
 ## Zašto je trudnoća poseban slučaj
 
-Plod je u opasnosti kad se majka prvi put zarazi tijekom trudnoće ili neposredno prije nje [1][6]. Prema Cornellu zaraženo bude od trećine do polovine djece majki koje su se zarazile u trudnoći, a CDC navodi da takva djeca pri rođenju često nemaju znakova [2][6].
+Plod može biti ugrožen kad se majka prvi put zarazi tijekom trudnoće ili neposredno prije nje [1][6]. Prema Cornellu zaraženo bude od trećine do polovine djece majki koje su se zarazile u trudnoći, a CDC navodi da takva djeca pri rođenju često nemaju znakova [2][6].
 
 Zaraza u trudnoći ipak je rijetka. Cats Protection navodi britansku procjenu da se u trudnoći zarazi 0,2 do 1,6 % žena [4].
 
@@ -119,7 +119,7 @@ CDC uz to savjetuje dobro termički obrađeno meso i pranje dasaka i noževa nak
 
 Ne treba. CDC izričito piše da se mačke ne moraš odreći i da posjedovanje mačke ne znači da ćeš se zaraziti [5]. Cats Protection dodaje da je rijetko kada potrebno udomiti ljubimca drugdje radi zdravlja vlasnika [4].
 
-Ako te rodbina nagovara da mačka ode, možeš se pozvati na te izvore. O mačkama i bebi poslije poroda razgovaraj i sa svojim pedijatrom.
+Ako te rodbina nagovara da mačka ode, možeš se pozvati na te izvore. CDC savjetuje i da o riziku svoje mačke porazgovaraš s veterinarom [6].
 
 ## Ima li smisla testirati mačku
 
@@ -140,7 +140,7 @@ Mačku odvedi veterinaru isti dan, a noću ili vikendom u dežurnu ambulantu, ak
 - [ ] otežano ili ubrzano disanje
 - [ ] žute desni, kožu ili bjeloočnice
 - [ ] napadaje, tetura, kruži ili kao da ne vidi
-- [ ] crveno, mutno ili bolno oko
+- [ ] upalu oka: crveno ili mutno oko
 - [ ] vrućicu uz klonulost i odbijanje hrane
 
 Mačka koja ne jede ni jedan dan treba pregled; zašto, piše u članku [Mačka ne jede: zašto je to hitno](/vodic/macka-ne-jede-zasto-je-to-hitno). O upaljenom oku više je u članku [Suzenje i upala oka kod mačke](/vodic/suzenje-i-upala-oka-kod-macke), a o dežurstvima u članku [Hitna veterinarska pomoć noću i vikendom](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
@@ -163,7 +163,7 @@ CDC savjetuje da to radi netko drugi [5]. Ako nema tko, nosi jednokratne rukavic
 
 Krvni test pokazuje samo je li mačka bila zaražena, ne i izlučuje li parazit sada [3][4]. O testu odluči s veterinarom.
 
-### Je li mačka koja je preboljela toksoplazmu opasna?
+### Je li opasna mačka koja je već bila zaražena?
 
 Mačka koja je već izlučila oociste kasnije izlučuje malo ili nijednu, i kad se ponovno zarazi [1]. Higijena posude ipak vrijedi za svaku mačku [1][3].
 
