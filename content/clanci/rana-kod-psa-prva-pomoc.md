@@ -52,7 +52,7 @@ Ovaj tekst ne zamjenjuje veterinara. Koliko je rana duboka i treba li je šivati
 
 - Prvo zaštiti sebe: pas u boli može ugristi i kad je inače miran [1][5].
 - Ranu pritisni čistom gazom ili ručnikom najmanje tri minute bez provjeravanja; natopljeni ručnik ne skidaj, nego dodaj novi preko njega [2][5].
-- Krvarenje koje ne stane za 10 do 15 minuta, rana kroz cijelu kožu i svaki ugriz idu veterinaru odmah [7].
+- Krvarenje koje ne stane za 10 do 15 minuta i rana kroz cijelu kožu idu na pregled, a ugriz je uvijek hitan [7].
 - Ranu ispiri samo vodom ili fiziološkom otopinom; hidrogen, alkohol, sapun i ulje čajevca ne stavljaj [2][5].
 - Predmet koji strši iz rane ne vadi [1][3][5].
 

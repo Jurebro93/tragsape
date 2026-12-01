@@ -28,7 +28,7 @@ sources:
     url: "https://www.merckvetmanual.com/digestive-system/hepatic-disease-in-small-animals/feline-hepatic-lipidosis"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-12-01
-  - claim: "Višak težine 10–19 % iznad idealne; rizici: dijabetes, bolesti donjeg mokraćnog sustava, artroza, koža, dišni sustav, anestezija, lipidoza; kastracija smanjuje metabolizam oko 20 %; rizik veći kod mačaka u stanu i od 2 do 10 godina; prebrzo mršavljenje opasno; teškoj mački do godinu dana; ne smanjivati hranu bez veterinara; vagati hranu; hranilice-slagalice; igra (21. 3. 2025., izmjena 26. 9. 2025.)"
+  - claim: "Višak težine 10–19 % iznad idealne; rizici: dijabetes, bolesti donjeg mokraćnog sustava, artroza, koža, dišni sustav, anestezija, lipidoza; kastracija smanjuje metabolizam oko 20 %; veći rizik u stanu i od 2 do 10 godina; prebrzo mršavljenje opasno; teškoj mački do godinu dana; ne smanjivati hranu bez veterinara; vagati hranu; hranilice-slagalice; igra (21. 3. 2025., izmjena 26. 9. 2025.)"
     title: "Obesity in Cats"
     url: "https://icatcare.org/articles/obesity-in-cats"
     publisher: "International Cat Care (iCatCare)"

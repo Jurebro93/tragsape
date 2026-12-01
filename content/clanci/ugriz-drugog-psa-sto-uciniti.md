@@ -80,7 +80,7 @@ Ovaj tekst ne zamjenjuje veterinara ni pravni savjet. Koliko je ozljeda duboka m
 
 Zato što je ugriz gotovo uvijek gori nego što izgleda [3]. Zubi i čeljust drugog psa mogu zgnječiti mišiće, probiti prsni koš ili oštetiti organe u trbuhu, a i ugriz koji nije probio kožu nagnječi tkivo ispod nje [1].
 
-Veterinari VCA-a svaki ugriz smatraju kontaminiranim, jer s zubima ispod kože ulaze bakterije [1]. MSD-ov priručnik dodaje da ugriz može skrivati slomljena rebra i oštećene organe i kad su tragovi na koži sitni [2].
+Veterinari VCA-a svaki ugriz smatraju kontaminiranim, jer sa zubima ispod kože ulaze bakterije [1]. MSD-ov priručnik dodaje da ugriz može skrivati slomljena rebra i oštećene organe i kad su tragovi na koži sitni [2].
 
 > [!CINJENICA] Rana koja se ne vidi
 > Male rane od očnjaka brzo se zatvore i u gustoj dlaci lako ih je previdjeti [1]. Zato veterinar dlaku oko ugriza obrije i tek onda vidi koliko je ozljeda duboka [1].
@@ -100,7 +100,7 @@ Kad su psi razdvojeni, kreni ovim redom [1][2][3][5]:
 Postupak zaustavljanja krvarenja po dijelovima tijela opisan je u članku [Rana kod psa: prva pomoć](/vodic/rana-kod-psa-prva-pomoc). Psa prevezi u transporteru ili, ako je velik i ne hoda, na deki ili dasci [5].
 
 > [!SAVJET] Dok si još na mjestu
-> Uzmi ime i broj telefona vlasnika drugog psa i pitaj ga za putovnicu psa, gdje piše do kada vrijedi cijepljenje protiv bjesnoće. Fotografiraj rane prije pregleda i čuvaj račune iz ambulante.
+> Uzmi ime i broj telefona vlasnika drugog psa i pitaj ga za dokaz da je pas cijepljen protiv bjesnoće. Fotografiraj rane prije pregleda i čuvaj račune iz ambulante.
 
 ## Gdje je ugriz najopasniji?
 
@@ -112,15 +112,15 @@ Ozbiljnost ovisi o mjestu ugriza više nego o veličini rane [1]:
 | Glava i lice | ozljede oka, uha ili usta | [1] |
 | Prsa | probijen prsni koš, kolaps pluća, slomljena rebra | [1][2] |
 | Trbuh | oštećenje crijeva i drugih organa | [1][2] |
-| Noge | rijetko infekcija zgloba ili kosti | [1] |
+| Noge i zglobovi | probojni ugriz rijetko izazove infekciju zgloba ili kosti | [1] |
 
-Kod rana u blizini očiju, usta ili ušiju, i kod opsežnih rana, veterinar psa često mora uspavati da ih može sigurno očistiti [1].
+Kod rana u blizini očiju, usta ili ušiju, i kod opsežnih rana, veterinar psa ponekad mora uspavati da ih može sigurno očistiti [1].
 
 ## Što radi veterinar?
 
 Veterinar psu prvo daje lijek protiv bolova ili sedaciju, jer je ugriz bolan, a zatim brije dlaku i ispire rane [1]. Oštećeno tkivo uklanja, male ubodne rane često ostavlja otvorene da se mogu cijediti, a razderotine šiva, ponekad uz dren [1].
 
-Ako je koža probijena, veterinar može propisati antibiotik [1]. Koji lijek i u kojoj dozi, odlučuje samo on; MSD navodi da se iz ubodne rane ponekad uzima i bris da se odabere pravi antibiotik [2].
+Ako je koža probijena, veterinar može propisati antibiotik [1]. Koji lijek i u kojoj dozi, odlučuje samo on; MSD navodi da se iz ubodne rane često uzima i bris da se odabere pravi antibiotik [2].
 
 > [!VAZNO] Ne čisti ugriz hidrogenom
 > Veterinari VCA-a upozoravaju da se ugriz ne čisti hidrogenom bez izričite upute veterinara, jer to usporava zacjeljivanje i može pogoršati ranu [1]. Kod kuće koristi samo ono što ti je veterinar propisao [1].
@@ -137,19 +137,18 @@ Pas koji je ozlijedio čovjeka promatra se 10 dana, uz preglede prvog, petog i d
 
 Za ugriz među psima propisi nemaju zaseban postupak, pa vrijede opća pravila. Program nadziranja bjesnoće sumnju na bjesnoću postavlja i kad životinja ozlijedi osobu ili drugu životinju bez razumljivog razloga i protivno svom uobičajenom ponašanju; mjere tada određuje veterinarski inspektor [7]. Desetodnevno promatranje Program izričito propisuje za životinje koje su ozlijedile ljude, ne za ugriz drugog psa [7].
 
-Zakon o zaštiti životinja zabranjuje držanje i kretanje ljubimaca na način koji ugrožava ljude i životinje, a vlasnik mora osigurati da njegov pas nije opasan za okolinu [10]. Pravila o uzici i slobodnom kretanju propisuju gradovi i općine, nad njima nadzor provode komunalni redari, a inspekcijski nadzor veterinarski inspektori Državnog inspektorata [10]. Psa koji slobodno luta i napada možeš prijaviti njima.
+Zakon o zaštiti životinja zabranjuje držanje i kretanje ljubimaca na način koji ugrožava ljude i životinje, a vlasnik mora osigurati da njegov pas nije opasan za okolinu [10]. Uvjete držanja i kretanja pasa propisuju gradovi i općine svojim odlukama, nad njima nadzor provode komunalni redari, a inspekcijski nadzor veterinarski inspektori Državnog inspektorata [10]. Psa koji slobodno luta i napada možeš prijaviti njima.
 
 Troškove liječenja možeš tražiti od vlasnika psa koji je ugrizao, ali propis tu nije jednoznačan. Zakon o obveznim odnosima nema poseban članak o šteti koju učini životinja; opće pravilo je da štetu naknađuje onaj tko ju je prouzročio ako ne dokaže da nije kriv [11]. Kako se to primjenjuje na tvoj slučaj, za veći iznos provjeri s pravnikom.
 
 ## Kada odmah veterinaru
 
-Svaki ugriz ide veterinaru isti dan [3][4]. Ne čekaj ni sat, nego kreni odmah ako pas [1][4]:
+Svaki ugriz ide veterinaru isti dan [3][4]. Bez ikakva čekanja kreni ako pas [1][4]:
 
 - [ ] krvari i krvarenje ne staje za 10 do 15 minuta
-- [ ] teško diše ili ima ugriz na prsima ili vratu
+- [ ] teško diše
 - [ ] je slab, srušio se ili ima blijede ili plavkaste desni
-- [ ] cvili, šepa ili ne da da ga se dotakne
-- [ ] ima ugriz na trbuhu, oko oka ili u ustima
+- [ ] cvili ili šepa
 
 ## Česta pitanja
 

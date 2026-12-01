@@ -8,12 +8,12 @@ seo_title: "Elizabetanski ovratnik za psa i mačku: kako pomoći"
 seo_description: "Kako namjestiti zaštitni ovratnik psu i mački, olakšati jelo i piće, koje zamjene postoje i kada odmah veterinaru. Popis za provjeru i savjeti veterinara."
 needs_vet_review: true
 sources:
-  - claim: "Ovratnik sprječava lizanje, grizenje i češanje reza, rane ili zavoja; lizanje usporava cijeljenje i izaziva infekciju; većina pasa navikne se za nekoliko sati; nadzor, prostor bez predmeta, pomoć u uskim prolazima; dva prsta između ovratnika i vrata; nosi se do zacjeljenja; skidanje se ne savjetuje; plitka ili podignuta zdjelica; vani na povodcu; sedacija (C. Barnes, R. Llera, E. Ward, DVM; 20. 9. 2023.)"
+  - claim: "Ovratnik sprječava lizanje, grizenje i češanje reza, rane ili zavoja; lizanje usporava cijeljenje i izaziva infekciju; većina pasa navikne se za nekoliko sati; nadzor, prostor bez predmeta, pomoć u prolazima; dva prsta između ovratnika i vrata; nosi se do zacjeljenja; skidanje se ne savjetuje; plitka ili podignuta zdjelica; vani na povodcu (C. Barnes, R. Llera, E. Ward, DVM; 20. 9. 2023.)"
     title: "Elizabethan Collars in Dogs"
     url: "https://vcahospitals.com/know-your-pet/elizabethan-collars-in-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-12-01
-  - claim: "Mačke prirodno ližu rane; dva prsta između ovratnika i vrata; pristajanje provjeriti barem jednom dnevno; nosi se do zacjeljenja, od nekoliko dana do nekoliko tjedana; ne skidati bez veterinara; tanjurić ili podignuta zdjelica, neke isprva ne jedu; ne mogu se timariti, češljati; nervoznije bez perifernog vida; unutra ili na povodcu; sedacija ili druga vrsta (C. Barnes, R. Llera, E. Ward, DVM; 20. 9. 2023.)"
+  - claim: "Mačke prirodno ližu rane; dva prsta između ovratnika i vrata; pristajanje provjeriti barem jednom dnevno; nosi se do zacjeljenja, od nekoliko dana do nekoliko tjedana; ne skidati bez veterinara; tanjurić ili podignuta zdjelica, neke isprva ne jedu; ne mogu se timariti; nervoznije bez perifernog vida; unutra ili na povodcu; sedacija (C. Barnes, R. Llera, E. Ward, DVM; 20. 9. 2023.)"
     title: "Elizabethan Collars in Cats"
     url: "https://vcahospitals.com/know-your-pet/elizabethan-collars-in-cats"
     publisher: "VCA Animal Hospitals"

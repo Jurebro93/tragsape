@@ -150,7 +150,7 @@ Vađenje šavova u cjenicima je zasebna stavka, pa pri otpustu pitaj je li uklju
 | Veterina Branimir, Lanište, Zagreb (17. 11. 2026.) | 10,56 € [9][10] |
 | Veterinarska stanica Rijeka (bez datuma) | 15,00 € [11] |
 
-Lanište za kontrolni pregled naplaćuje 24,80 € [9]. Cijene samih zahvata su u članku [Koliko košta sterilizacija kuje i kastracija psa](/vodic/koliko-kosta-sterilizacija-kuje-i-kastracija-psa).
+Lanište za kontrolni pregled naplaćuje 24,80 €, uz baznu cijenu od 19,80 € [9]. Cijene samih zahvata su u članku [Koliko košta sterilizacija kuje i kastracija psa](/vodic/koliko-kosta-sterilizacija-kuje-i-kastracija-psa).
 
 ## Kada odmah veterinaru
 

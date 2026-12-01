@@ -90,10 +90,10 @@ Ne mora biti jako vruće. Royal Veterinary College navodi da je dovoljna pretjer
 | Okidač | Udio slučajeva | Tko je najviše izložen |
 | --- | --- | --- |
 | Tjelesna aktivnost: šetnja, trčanje, igra | 74,2 % | mlađi mužjaci [4] |
-| Vrućina u okolini: dvorište, stan, staklenik | 12,9 % | stariji psi i psi s bolestima dišnih putova [4] |
+| Vrućina u okolini, npr. boravak vani na vrućini | 12,9 % | stariji psi i psi s bolestima dišnih putova [4] |
 | Zatvaranje u autu | 5,2 % | svaki pas, osobito spljoštene njuške [4] |
 
-Podaci su iz evidencije 905.543 psa u britanskim ambulantama [4]. Smrt nakon udara u autu bila je podjednako vjerojatna kao nakon udara u šetnji [4].
+Podaci su iz evidencije 905.543 psa u britanskim ambulantama 2016. godine [4]. Smrt nakon udara u autu bila je podjednako vjerojatna kao nakon udara u šetnji [4].
 
 ## Koji su psi najugroženiji?
 
@@ -144,7 +144,7 @@ Izvori se slažu u glavnom: hladiti odmah, vodom na tijelu i strujanjem zraka, i
 
 Britanski istraživači preporučuju hladnu vodu i potapanje zdravih pasa; u njihovoj studiji potapanje u hladnu vodu hladilo je najbrže i nije imalo štetnih učinaka [2]. Američki izvori su oprezniji: VCA savjetuje svježu, ali ne hladnu vodu, a AVMA u letku iz 2025. ručnike namočene vodom sobne temperature oko vrata, u pazusima i preponama te ne preporučuje kadu s hladnom vodom [9][10].
 
-Ni britanski izvori ne savjetuju led: Royal Veterinary College kod polijevanja upozorava na ledenu vodu [3], a VCA navodi da se vrećice leda i alkohol više ne preporučuju [9]. Ako nisi siguran, ne gubi vrijeme: polijevaj psa vodom i hladi ga strujanjem zraka dok telefonom razgovaraš s veterinarom.
+Ledenu vodu ne savjetuju ni jedni ni drugi: Royal Veterinary College kod polijevanja upozorava da ledena voda smanjuje protok krvi kroz kožu i može izazvati drhtanje [3], a VCA navodi da se vrećice leda i alkohol više ne preporučuju [9]. Ako nisi siguran, ne gubi vrijeme: polijevaj psa vodom i hladi ga strujanjem zraka dok telefonom razgovaraš s veterinarom.
 
 ## Kada prestati hladiti i što radi veterinar?
 
@@ -190,7 +190,7 @@ Koliko stoji dolazak izvan radnog vremena, piše u članku [Hitna veterinarska p
 
 ### Smijem li psa hladiti hladnom vodom?
 
-Prema Royal Veterinary Collegeu i RSPCA-u, smiješ: voda samo treba biti hladnija od psa, a zdravog psa pri svijesti može se i potopiti [1][7]. Američki izvori savjetuju svježu ili vodu sobne temperature, a led ne preporučuje nitko od navedenih [3][9][10].
+Prema Royal Veterinary Collegeu i RSPCA-u, smiješ: voda samo treba biti hladnija od psa, a zdravog psa pri svijesti može se i potopiti [1][7]. Američki izvori savjetuju svježu vodu ili vodu sobne temperature, a ledenu vodu ne savjetuju ni Royal Veterinary College ni VCA [3][9][10].
 
 ### Je li mokri ručnik na leđima dobar način hlađenja?
 
@@ -214,6 +214,6 @@ Može. VCA i Cornell navode da pas koji je preživio toplinski udar ima veći ri
 
 ## Sljedeći korak
 
-Prije ljeta spremi broj najbliže ambulante koja radi 0–24 i složi kućni pribor prve pomoći s toplomjerom, prema popisu u članku [Prva pomoć za psa: što imati kod kuće](/vodic/prva-pomoc-za-psa-sto-imati-kod-kuce). Stariji psi teže podnose vrućinu, a u kojoj je životnoj dobi tvoj pas, provjeri u [kalkulatoru pasjih godina](/alati/psece-godine).
+Prije ljeta spremi broj najbliže ambulante koja radi 0–24 i složi kućni pribor prve pomoći s toplomjerom, prema popisu u članku [Prva pomoć za psa: što imati kod kuće](/vodic/prva-pomoc-za-psa-sto-imati-kod-kuce). Stari psi su osjetljiviji na vrućinu [3], a u kojoj je životnoj dobi tvoj pas, provjeri u [kalkulatoru pasjih godina](/alati/psece-godine).
 
 Kod svake sumnje na toplinski udar ohladi psa i obrati se najbližoj veterinarskoj ambulanti.

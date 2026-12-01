@@ -62,16 +62,16 @@ Psi se otruju češće od drugih životinja jer jedu što nađu, a čokolada im 
 
 ## Koliko je teobromina u kojoj čokoladi?
 
-Što je čokolada tamnija i gorča, to je opasnija. U tablici je sadržaj teobromina i kofeina prema MSD Veterinary Manualu [1] i, samo radi usporedbe, količina koja bi psu od 10 kg mogla izazvati blage znakove (20 mg/kg, izračun prema [1]).
+Što je čokolada tamnija i gorča, to je opasnija. U tablici je sadržaj teobromina i kofeina prema MSD Veterinary Manualu [1]. Koliko je to za tvog psa, procjenjuje veterinar prema masi psa, vrsti i količini čokolade, pa ga nazovi i kad ti se čini da je pojeo malo.
 
-| Vrsta | Teobromin i kofein u 1 g | Blagi znakovi kod psa od 10 kg |
-| --- | --- | --- |
-| Kakao prah | 28,5 mg | oko 7 g |
-| Nezaslađena čokolada za kuhanje | 15,5 mg | oko 13 g |
-| Ljuske kakaovca (malč za vrt) | 9 mg | oko 22 g |
-| Tamna i poluslatka čokolada | 5,3–5,6 mg | oko 36–38 g |
-| Mliječna čokolada | 2,3 mg | oko 87 g |
-| Bijela čokolada | 0,04 mg | zanemarivo |
+| Vrsta | Teobromin i kofein u 1 g |
+| --- | --- |
+| Kakao prah | 28,5 mg |
+| Nezaslađena čokolada za kuhanje | 15,5 mg |
+| Ljuske kakaovca (malč za vrt) | 9 mg |
+| Tamna i poluslatka čokolada | 5,3–5,6 mg |
+| Mliječna čokolada | 2,3 mg |
+| Bijela čokolada | 0,04 mg |
 
 MSD navodi da se učinci na srce javljaju od 40 do 50 mg/kg, a napadaji od 60 mg/kg, i upozorava da teški znakovi i smrt mogu nastupiti i kod manjih količina [1]. Za mliječnu čokoladu moguće smrtonosnom smatra se oko 62 g po kilogramu psa [1], a Cornell za nezaslađenu čokoladu za kuhanje navodi desetinu te količine (0,1 unce po funti, oko 6 g po kilogramu) [2].
 
