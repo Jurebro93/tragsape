@@ -8,7 +8,7 @@ seo_title: "Ugriz drugog psa: što učiniti i kada veterinaru"
 seo_description: "Psa je ugrizao drugi pas: prva pomoć, zašto i mali ugriz ide veterinaru, što ako je ugrizen i čovjek te što kažu propisi o bjesnoći i prijavi."
 needs_vet_review: true
 sources:
-  - claim: "Ugrizi su jedan od najčešćih razloga hitnih pregleda; mogu zgnječiti mišiće, probiti prsni koš i izazvati kolaps pluća ili oštetiti trbušne organe; i ugriz koji ne probije kožu nagnječi tkivo; najčešće vrat, glava i noge; svaki ugriz je kontaminiran; male rane od očnjaka brzo se zatvore; znakovi za hitnu; rane zbrinute unutar šest sati najbolje zacjeljuju; bez hidrogena bez upute; cjepivo protiv bjesnoće uvijek važeće (C. Barnes, K. Williams, R. Llera, C. Yuill, DVM; svibanj 2026.)"
+  - claim: "Ugrizi su čest razlog hitnih pregleda; mogu zgnječiti mišiće, probiti prsni koš i izazvati kolaps pluća ili oštetiti trbušne organe; najčešće vrat, glava i noge; svaki ugriz je kontaminiran; rane od očnjaka brzo se zatvore; znakovi za hitnu; rane zbrinute unutar šest sati najbolje zacjeljuju; bez hidrogena; važeće cjepivo protiv bjesnoće (C. Barnes, K. Williams, R. Llera, C. Yuill, DVM; 5/2026)"
     title: "Bite Wounds in Dogs"
     url: "https://vcahospitals.com/know-your-pet/bite-wounds-in-dogs"
     publisher: "VCA Animal Hospitals"
@@ -53,7 +53,7 @@ sources:
     url: "https://www.who.int/news-room/fact-sheets/detail/rabies"
     publisher: "Svjetska zdravstvena organizacija (WHO)"
     accessed_on: 2026-12-01
-  - claim: "Pročišćeni tekst NN 102/17, 32/19, 78/24. Čl. 51.: zabranjeno je držanje i kretanje kućnih ljubimaca na način koji ugrožava zdravlje i sigurnost ljudi i životinja; uvjete propisuju jedinice lokalne samouprave općim aktima. Čl. 53.: vlasnik mora osigurati da životinja nije opasna za okolinu. Čl. 75.: inspekcijski nadzor provode veterinarski inspektori Državnog inspektorata, nadzor općih akata komunalni redari"
+  - claim: "Pročišćeni tekst NN 102/17, 32/19, 78/24. Čl. 51.: zabranjeno držanje i kretanje ljubimaca koje ugrožava ljude i životinje; uvjete propisuju jedinice lokalne samouprave općim aktima. Čl. 53.: vlasnik osigurava da životinja nije opasna za okolinu. Čl. 75.: inspekcijski nadzor veterinarski inspektori Državnog inspektorata, nadzor općih akata komunalni redari"
     title: "Zakon o zaštiti životinja (NN 102/17, 32/19, 78/24), članci 51., 53. i 75."
     url: "https://www.zakon.hr/z/257/zakon-o-zastiti-zivotinja"
     publisher: "Zakon.hr (prijepis iz Narodnih novina)"

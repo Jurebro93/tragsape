@@ -8,22 +8,22 @@ seo_title: "Rana kod psa: prva pomoć i kada odmah veterinaru"
 seo_description: "Rana kod psa: kako zaustaviti krvarenje pritiskom, čime ranu isprati, a čime ne, kako psa prevesti veterinaru i kada je rana hitna."
 needs_vet_review: true
 sources:
-  - claim: "Gubitak krvi može izazvati šok: ubrzan rad srca, blijede ili bijele desni, ubrzano disanje; ozlijeđen pas može ugristi, pa brnjica ili pomoćnik; šapa: pritisak 5–10 minuta, slomljen nokat hemostatski prah, brašno ili škrob; duboko strano tijelo vadi veterinar; krvarenje koje ne stane za 10–15 minuta hitno; noga: čvrst pritisak, nogu iznad srca, natopljeni ručnik ne skidati nego dodati novi; prsa i trbuh: traka ne previše čvrsto, zvuk usisavanja i predmet koji strši; uho: preklopiti preko glave, dva prsta ispod zavoja; unutarnje krvarenje (M. Weir, R. Llera, L. Buzhardt, DVM; srpanj 2025.)"
+  - claim: "Šok: ubrzan rad srca, blijede desni, ubrzano disanje; ozlijeđen pas može ugristi, brnjica; šapa: pritisak 5–10 min; nokat: hemostatski prah, brašno, škrob; duboko strano tijelo vadi veterinar; krvarenje dulje od 10–15 min hitno; noga: pritisak, iznad srca, natopljeni ručnik ne skidati; prsa: traka, zvuk usisavanja, predmet ne vaditi; uho: dva prsta ispod zavoja (M. Weir, R. Llera, L. Buzhardt, DVM; 7/2025)"
     title: "First Aid for Bleeding in Dogs"
     url: "https://vcahospitals.com/know-your-pet/first-aid-for-bleeding-in-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-12-01
-  - claim: "Prije zbrinjavanja brnjica ili druga zaštita od ugriza; rukavice; pritisak gazom ili čistim ručnikom pune tri minute bez provjeravanja; ne dopustiti lizanje, zaštitni ovratnik ili majica; rana se ispire samo fiziološkom otopinom ili vodom; bez sapuna, šampona, alkohola, hidrogena, biljnih pripravaka i ulja čajevca osim po uputi veterinara; zavoj samo ako si osposobljen ili si daleko od pomoći, labavo i s neljepljivom gazom"
+  - claim: "Brnjica prije zbrinjavanja; rukavice; pritisak gazom ili ručnikom tri minute bez provjere; bez lizanja, zaštitni ovratnik ili majica; ispiranje samo fiziološkom otopinom ili vodom; bez sapuna, šampona, alkohola, hidrogena, biljnih pripravaka i ulja čajevca bez upute veterinara; zavoj samo ako znaš ili si daleko od pomoći, labavo, neljepljiva gaza"
     title: "Wound care dos and don'ts"
     url: "https://vcahospitals.com/resources/conditions-dog/emergency/wound-care-dos-and-don-ts"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-12-01
-  - claim: "Provjeri ima li drugih ozljeda; kod jakog krvarenja pritisak suhim čistim povojem i odmah nazvati veterinara; kod nedostatka kože pokriti čistim suhim povojem; predmet u rani ne vaditi i ne pritiskati ga; malu ranu koja ne krvari jako isprati mlakom vodom; velika, jako bolna, jako krvareća rana ili rana s predmetom ide veterinaru; znakovi infekcije: toplina, svrbež, oteklina, iscjedak, crvenilo; rana koja ne zacijeli za nekoliko dana ide veterinaru (veterinari i veterinarski tehničari PDSA-e)"
+  - claim: "Provjeri druge ozljede; jako krvarenje: pritisak suhim povojem i nazvati veterinara; nedostaje koža: čist suh povoj; predmet u rani ne vaditi ni pritiskati; malu ranu isprati mlakom vodom; velika, bolna ili jako krvareća rana ide veterinaru; infekcija: toplina, svrbež, oteklina, iscjedak, crvenilo; ne zacjeljuje za nekoliko dana: veterinar (veterinari PDSA-e)"
     title: "First aid for wounds, cuts and grazes"
     url: "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/medications/first-aid-for-cuts-and-grazes"
     publisher: "PDSA"
     accessed_on: 2026-12-01
-  - claim: "Velik gubitak krvi može izazvati šok, kolaps i smrt; pregledaj polako, i najmirniji ljubimac u boli može ugristi, po potrebi brnjica ili ručnik; povoj se ne skida radi provjere jer se razbijaju ugrušci; pri pomicanju ne diraj ozljede; znakovi unutarnjeg krvarenja: slabost ili kolaps, hladne šape, rep i uši, modrice, blijede desni, otežano disanje, natečen trbuh (veterinari i veterinarski tehničari PDSA-e)"
+  - claim: "Gubitak krvi može izazvati šok, kolaps i smrt; pregledaj polako, ljubimac u boli može ugristi, brnjica ili ručnik; povoj se ne skida radi provjere jer razbija ugrušak; pri pomicanju ne diraj ozljede; unutarnje krvarenje: slabost ili kolaps, hladne šape, rep i uši, modrice, blijede desni, otežano disanje, natečen trbuh (veterinari PDSA-e)"
     title: "First aid for bleeding wounds"
     url: "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/medications/first-aid-for-bleeding"
     publisher: "PDSA"

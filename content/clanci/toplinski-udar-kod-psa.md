@@ -8,7 +8,7 @@ seo_title: "Toplinski udar kod psa: znakovi i kako ga ohladiti"
 seo_description: "Toplinski udar kod psa: rani znakovi, kako psa ohladiti prije vožnje veterinaru, koji su psi najugroženiji i kako spriječiti pregrijavanje."
 needs_vet_review: true
 sources:
-  - claim: "Studija 945.543 psa, 856 s toplinskim udarom (2016.-2018.): prije vožnje ohlađeno 21,7 %, preporučenom metodom 24 % njih, mokrim ručnicima 51,3 %; preporuka: prvo ohladi, onda vozi; hladna voda za mlade zdrave pse, polijevanje vodom hladnijom od psa uz strujanje zraka za starije i bolesne; mlaka voda je zastarjeli savjet; preživjelo 97 % blagih i 43 % teških (E. Hall, A. Carter, D. O'Neill; 20. 7. 2023.)"
+  - claim: "Studija 945.543 psa, 856 s toplinskim udarom (2016.-2018.): prije vožnje ohlađeno 21,7 %, preporučenom metodom 24 % njih, mokrim ručnicima 51,3 %; prvo ohladi, onda vozi; hladna voda za mlade zdrave pse, polijevanje vodom hladnijom od psa uz strujanje zraka za starije i bolesne; mlaka voda zastarjeli savjet; preživjelo 97 % blagih i 43 % teških (Hall, Carter, O'Neill; 20. 7. 2023.)"
     title: "The RVC urges owners of hot dogs to “cool first, transport second”"
     url: "https://www.rvc.ac.uk/vetcompass/news/the-rvc-urges-owners-of-hot-dogs-to-cool-first-transport-second"
     publisher: "Royal Veterinary College, VetCompass"
@@ -48,7 +48,7 @@ sources:
     url: "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/dogsinhotcars"
     publisher: "RSPCA"
     accessed_on: 2026-12-01
-  - claim: "Iznad 39,4 °C povišena temperatura; iznad oko 41 °C toplinski udar; 41,2-42,7 °C zatajenje organa; brnjica ograničava dahtanje; svježa, ne hladna voda na glavu, trbuh, pazuhe i šape; ne prekrivati mokrim krpama; prskanje i ventilator; led i alkohol se više ne preporučuju; u bolnici infuzija i kisik, hlađenje se prekida na 39,4 °C zbog pothlađivanja; veći rizik ponovnog udara (M. Weir, K. Williams, E. Ward; 10. 7. 2025.)"
+  - claim: "Iznad 39,4 °C povišena temperatura; 41,2-42,7 °C zatajenje organa; brnjica ograničava dahtanje; svježa, ne hladna voda; ne prekrivati mokrim krpama; prskanje i ventilator; led i alkohol se više ne preporučuju; u bolnici infuzija i kisik, hlađenje se prekida na 39,4 °C zbog pothlađivanja; veći rizik ponovnog udara (M. Weir, K. Williams, E. Ward; 10. 7. 2025.)"
     title: "Heat Stroke in Dogs"
     url: "https://vcahospitals.com/know-your-pet/heat-stroke-in-dogs"
     publisher: "VCA Animal Hospitals"
@@ -69,7 +69,7 @@ sources:
     publisher: "PDSA"
     accessed_on: 2026-12-01
 ---
-Toplinski udar kod psa nastaje kad mu temperatura tijela naraste toliko da je tijelo više ne može spustiti, a bez brze pomoći može završiti zatajenjem organa i smrću [3][11]. Najviše možeš učiniti ako ga odmah počneš hladiti vodom i tek onda kreneš veterinaru; veterinari Royal Veterinary Collegea to sažimaju u pravilo „prvo ohladi, onda vozi” [1][2]. Ovdje je kako prepoznati udar, kako hladiti i kako ga spriječiti.
+Toplinski udar kod psa nastaje kad mu temperatura tijela naraste toliko da je tijelo više ne može spustiti, a bez brze pomoći može završiti zatajenjem organa i smrću [3][11]. Najviše možeš učiniti ako ga odmah počneš hladiti vodom i tek onda kreneš veterinaru; veterinari Royal Veterinary Collegea to sažimaju u pravilo „prvo ohladi, onda vozi” [1][2].
 
 Ovaj tekst ne zamjenjuje veterinara. Koliko je pas ugrožen može procijeniti samo veterinar koji ga je pregledao, zato kod sumnje hladi psa i odmah nazovi najbližu veterinarsku ambulantu.
 
@@ -93,7 +93,7 @@ Ne mora biti jako vruće. Royal Veterinary College navodi da je dovoljna pretjer
 | Vrućina u okolini, npr. boravak vani na vrućini | 12,9 % | stariji psi i psi s bolestima dišnih putova [4] |
 | Zatvaranje u autu | 5,2 % | svaki pas, osobito spljoštene njuške [4] |
 
-Podaci su iz evidencije 905.543 psa u britanskim ambulantama 2016. godine [4]. Smrt nakon udara u autu bila je podjednako vjerojatna kao nakon udara u šetnji [4].
+Podaci su iz evidencije 905.543 psa u britanskim ambulantama 2016. godine; smrt nakon udara u autu bila je podjednako vjerojatna kao nakon udara u šetnji [4].
 
 ## Koji su psi najugroženiji?
 
@@ -133,7 +133,7 @@ Hladiti treba odmah, tamo gdje je pas, jer šteta raste svake minute dok je temp
 6. Nazovi veterinara i reci da dolaziš s pregrijanim psom [7].
 7. Vozi u prethodno rashlađenom autu, s klimom ili otvorenim prozorima, a ako možeš, neka ga netko i dalje hladi [2][12].
 
-Mokri ručnik ne stavljaj preko psa: RSPCA, PDSA i VCA upozoravaju da tako zadržava toplinu ili sprječava hlađenje [7][9][12]. RSPCA dopušta mokar ručnik ispod psa [7].
+Mokri ručnik ne stavljaj preko psa, jer zadržava toplinu; RSPCA dopušta mokar ručnik samo ispod psa [7][9][12].
 
 > [!CINJENICA] Savjet koji je zastario
 > U britanskoj studiji samo 21,7 % pasa s toplinskim udarom bilo je ohlađeno prije vožnje veterinaru, a više od polovice njih samo mokrim ručnicima [1]. Savjet da se pas hladi „polako, mlakom vodom” Royal Veterinary College naziva mitom bez dokaza [1][2].
@@ -144,7 +144,7 @@ Izvori se slažu u glavnom: hladiti odmah, vodom na tijelu i strujanjem zraka, i
 
 Britanski istraživači preporučuju hladnu vodu i potapanje zdravih pasa; u njihovoj studiji potapanje u hladnu vodu hladilo je najbrže i nije imalo štetnih učinaka [2]. Američki izvori su oprezniji: VCA savjetuje svježu, ali ne hladnu vodu, a AVMA u letku iz 2025. ručnike namočene vodom sobne temperature oko vrata, u pazusima i preponama te ne preporučuje kadu s hladnom vodom [9][10].
 
-Ledenu vodu ne savjetuju ni jedni ni drugi: Royal Veterinary College kod polijevanja upozorava da ledena voda smanjuje protok krvi kroz kožu i može izazvati drhtanje [3], a VCA navodi da se vrećice leda i alkohol više ne preporučuju [9]. Ako nisi siguran, ne gubi vrijeme: polijevaj psa vodom i hladi ga strujanjem zraka dok telefonom razgovaraš s veterinarom.
+Ledenu vodu ne savjetuju ni jedni ni drugi: Royal Veterinary College kod polijevanja upozorava da ledena voda smanjuje protok krvi kroz kožu i može izazvati drhtanje [3], a VCA navodi da se vrećice leda i alkohol više ne preporučuju [9]. Ako nisi siguran, ne gubi vrijeme: polijevaj psa vodom uz strujanje zraka i nazovi veterinara.
 
 ## Kada prestati hladiti i što radi veterinar?
 
@@ -152,7 +152,7 @@ Ako imaš toplomjer, izmjeri temperaturu i javi je veterinaru. VCA navodi da vet
 
 Psa odvedi na pregled i kad se čini da se oporavio, jer se teže posljedice ne vide odmah [3]. Cornell navodi da toplinski udar često uzrokuje akutno oštećenje bubrega, poremećaje zgrušavanja krvi i šok, pa veterinar radi krvne pretrage, a po potrebi mjeri tlak i snima EKG [11]. O bubrezima više piše u članku [Zatajenje bubrega kod psa](/vodic/zatajenje-bubrega-kod-psa).
 
-U bolnici pas obično dobiva infuziju i kisik [9]. Koje lijekove dobiva, određuje veterinar koji ga liječi. Ishod ovisi o tome koliko je temperatura bila visoka i koliko je dugo trajala, a pas koji je preživio toplinski udar ima veći rizik da ga ponovno dobije [9][11].
+U bolnici pas obično dobiva infuziju i kisik, a o lijekovima odlučuje veterinar koji ga liječi [9]. Ishod ovisi o tome koliko je temperatura bila visoka i koliko je dugo trajala, a pas koji je preživio toplinski udar ima veći rizik da ga ponovno dobije [9][11].
 
 ## Kako spriječiti toplinski udar?
 
@@ -198,7 +198,7 @@ Nije. RSPCA, PDSA i VCA upozoravaju da mokra tkanina preko psa zadržava toplinu
 
 ### Zašto ne staviti psa odmah u auto i voziti veterinaru?
 
-Jer je u studiji Royal Veterinary Collegea vožnja u autu usporila hlađenje, a šteta raste dok je temperatura visoka [2]. Zato ga prvo ohladi, pa vozi u rashlađenom autu [2][7].
+U studiji Royal Veterinary Collegea vožnja u autu usporila je hlađenje, a šteta raste dok je temperatura visoka [2]. Zato ga prvo ohladi, pa vozi u rashlađenom autu [2][7].
 
 ### Može li pas dobiti toplinski udar kad nije jako vruće?
 
