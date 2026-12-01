@@ -84,7 +84,7 @@ Za pse postoje i vazektomija, koja sprječava oplodnju ali ostavlja hormone, te 
 
 ## Prednosti kastracije
 
-VCA navodi da kastracija uklanja rizik raka testisa, drugog najčešćeg raka kod nekastriranih pasaa, i smanjuje bolesti prostate i perianalne tumore [5]. Kastrirani pas manje luta, a time je manje izložen prometu i ozljedama [5].
+VCA navodi da kastracija uklanja rizik raka testisa, drugog najčešćeg raka kod nekastriranih pasa, i smanjuje bolesti prostate i perianalne tumore [5]. Kastrirani pas manje luta, a time je manje izložen prometu i ozljedama [5].
 
 Benigno povećanje prostate najčešća je bolest prostate nekastriranih pasa i može početi već oko druge i pol godine [7]. Mnogi psi nemaju znakova, a kod drugih se javlja krv u mokraći ili krvav iscjedak; MSD-ov priručnik kastraciju navodi kao liječenje izbora, nakon kojeg se prostata smanjuje kroz nekoliko tjedana do mjeseci [7].
 
@@ -108,7 +108,7 @@ Kod nekih velikih pasmina rani zahvat povezan je s puknućem križnog ligamenta 
 
 VCA piše da kastracija ne mijenja osobnost, inteligenciju ni privrženost, ali da se rani zahvat može povezati sa strahom, primjerice od buke [5]. WSAVA je opreznija: kod nekih pasa agresivnost se nakon zahvata povećala, a promjena ponašanja teško se može predvidjeti [1].
 
-Ponašanje vezano uz testosteron, poput označavanja i agresije prema drugim mužjacima, može se popraviti, ali nije svaka agresivnost hormonska [1]. Zato WSAVA traži da probleme ponašanja prije trajnog zahvata procijeni stručnjak.
+Ponašanje vezano uz testosteron, poput agresije prema drugim mužjacima, može se popraviti, ali nije svaka agresivnost hormonska [1]. Zato je prije odluke dobro da ponašanje procijeni veterinar, a WSAVA predlaže i spomenuti pokus kastracije [1].
 
 ## U kojoj dobi: preporuke se razlikuju
 
@@ -160,7 +160,7 @@ Ako pas sa zadržanim testisom naglo dobije jaku bol u trbuhu, vodi ga veterinar
 
 ### Hoće li kastracija smiriti mog psa?
 
-Može smanjiti ponašanje vezano uz testosteron, poput označavanja i lutanja, ali nije svaka agresivnost hormonska [1][5]. WSAVA navodi da je promjene teško predvidjeti [1].
+Može smanjiti ponašanje vezano uz testosteron, poput lutanja i agresije prema drugim mužjacima, ali nije svaka agresivnost hormonska [1][5]. WSAVA navodi da je promjene teško predvidjeti [1].
 
 ### Kada pas može ponovno trčati?
 

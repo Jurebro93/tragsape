@@ -196,7 +196,7 @@ Prvu noć pospanost je normalna, a sutradan bi kuja trebala biti živahna [15]. 
 
 ### Mora li kuja prije sterilizacije imati jedno leglo?
 
-Nijedan izvor koji smo pregledali ne navodi korist od legla prije zahvata. Smjernice govore o broju tjeranja, a ne o skotnosti [1][2].
+Smjernice WSAVA-e i AAHA-e govore o dobi i broju tjeranja, a leglo prije zahvata ne navode ni kao uvjet ni kao korist [1][2].
 
 ### Smije li se kuja sterilizirati dok se tjera?
 
