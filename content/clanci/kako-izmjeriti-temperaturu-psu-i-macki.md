@@ -8,7 +8,7 @@ seo_title: "Kako izmjeriti temperaturu psu i mački"
 seo_description: "Normalna temperatura psa i mačke, mjerenje digitalnim toplomjerom korak po korak, zašto nos nije pouzdan i pri kojoj temperaturi odmah veterinaru."
 needs_vet_review: true
 sources:
-  - claim: "Normalna temperatura pasa i mačaka 37,7–39,2 °C; iznad 40 °C ili ispod 37,2 °C hitno, veterinaru; digitalni toplomjer za čmar ili uho, stakleni se ne preporučuje jer se lako razbije, a živa je opasna; vrh namazati vazelinom, ljubimca položiti na bok, uvesti dok metalni vrh nije sasvim unutra; uz stolicu, ne kroz nju; ne gurati na silu; često posao za dvoje; uzbuđenje lažno povisi temperaturu, neobičnu vrijednost ponoviti nakon 10 minuta odmora; toplomjer za uho razmjerno točan, ali ne uvijek precizan (Ryan Llera, DVM; Malcolm Weir, DVM; Lynn Buzhardt, DVM; 26. 2. 2026.)"
+  - claim: "Normalno za pse i mačke 37,7–39,2 °C; iznad 40 °C ili ispod 37,2 °C hitno; digitalni toplomjer za čmar ili uho, stakleni ne (lomi se, živa); vrh namazati vazelinom, ljubimca položiti na bok, uvesti do metalnog vrha, uz stolicu, ne na silu; često posao za dvoje; uzbuđenje lažno povisi vrijednost, ponoviti nakon 10 minuta; uho: razmjerno točno, ne uvijek precizno (Llera, Weir, Buzhardt, DVM; 2026.)"
     title: "Taking Your Pet's Temperature"
     url: "https://vcahospitals.com/know-your-pet/taking-your-pets-temperature"
     publisher: "VCA Animal Hospitals"
@@ -28,8 +28,8 @@ sources:
     url: "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:26486981%20AND%20SRC:MED&resultType=core&format=json"
     publisher: "Journal of Feline Medicine and Surgery (Europe PMC)"
     accessed_on: 2026-12-01
-  - claim: "Temperatura psa trebala bi biti 38–39,2 °C; vrućica od 39,5 °C; iznad 41,1 °C može biti smrtonosna; topao i suh nos nije pouzdan znak, bolje su promjene u jelu, piću, energiji, mokrenju i znakovi boli; uzroci: infekcije, imunosne bolesti, upale, otrovi, ponekad nepoznat uzrok; nikad ne davati paracetamol bez upute veterinara; kod vrućice javiti se veterinaru ili dežurnoj službi (Orla Marron, veterinarka; ažurirano 19. 8. 2026.)"
-    title: "Dog temperature: how to tell if your dog has a fever"
+  - claim: "Temperatura psa 38–39,2 °C; vrućica od 39,5 °C; iznad 41,1 °C može biti smrtonosna; topao i suh nos nije pouzdan znak, bolje su promjene u jelu, piću, energiji, mokrenju i znakovi boli; uzroci: infekcije, imunosne bolesti, upale, otrovi; ne davati paracetamol bez upute veterinara; kod vrućice javiti se veterinaru ili dežurnoj službi (Orla Marron, veterinarka; 19. 8. 2026.)"
+    title: "Dog temperature"
     url: "https://www.vets-now.com/pet-care-advice/dogs/dog-temperature-fever"
     publisher: "Vets Now"
     accessed_on: 2026-12-01
