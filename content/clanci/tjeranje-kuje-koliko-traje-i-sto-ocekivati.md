@@ -8,12 +8,12 @@ seo_title: "Tjeranje kuje: koliko traje, faze i kada veterinaru"
 seo_description: "Koliko traje tjeranje kuje, koliko dugo krvari, kada je plodna, kako se brinuti o njoj i koji znakovi nakon tjeranja traže veterinara odmah."
 needs_vet_review: true
 sources:
-  - claim: "Pubertet prosječno oko šestog mjeseca; male pasmine ranije, velike i divovske možda tek s 18 mjeseci do dvije godine; većina se tjera dvaput godišnje, male pasmine i triput, divovske jednom; redoviti ciklusi i do dvije godine; prvi znak oteklina stidnice, zatim krvav iscjedak koji postaje vodenast i ružičast; tjeranje oko 9 dana (2–24); skotnost moguća u cijelom estrusu i u prvom tjeranju; neželjeno parenje: veterinaru što prije (M. Weir, R. Llera, C. Yuill, DVM)"
+  - claim: "Pubertet oko 6. mjeseca; velike i divovske pasmine možda tek s 18 mjeseci do 2 godine; većinom dvaput godišnje, male i triput, divovske jednom; ustaljeni ciklusi i do 2 godine; oteklina stidnice, krvav pa vodenast i ružičast iscjedak; spermiji žive oko tjedan; skotnost u cijelom estrusu i u prvom tjeranju; neželjeno parenje: veterinaru (M. Weir, R. Llera, C. Yuill, DVM)"
     title: "Estrous Cycles in Dogs"
     url: "https://vcahospitals.com/know-your-pet/estrus-cycles-in-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-12-01
-  - claim: "Razmak između tjeranja 4–13 mjeseci, prosječno 7; proestrus oko 9 dana (2 dana do 3 tjedna), krvav iscjedak, stidnica otiče; estrus oko 9 dana (3 dana do 3 tjedna), iscjedak slamnate boje, prihvaća mužjaka; kuje ovuliraju i bez parenja; diestrus kod neskotne oko 2 mjeseca; anestrus 1–6 mjeseci; lijekovi za odgodu tjeranja mogu izazvati upalu rodnice, promjene na koži i jetri te urođene mane ženske štenadi (Autumn P. Davidson, DVM, DACVIM; izmjena lipnja 2026.)"
+  - claim: "Razmak 4–13 mjeseci, prosječno 7; proestrus oko 9 dana (2 dana–3 tjedna); estrus oko 9 dana (3 dana–3 tjedna), iscjedak slamnast; ovulacija i bez parenja; diestrus oko 2 mjeseca; anestrus 1–6 mjeseci; lijekovi za odgodu tjeranja: upala rodnice, promjene kože i jetre, urođene mane ženske štenadi (A. P. Davidson, DVM, DACVIM; izmjena lipnja 2026.)"
     title: "Management of Reproduction in Dogs"
     url: "https://www.merckvetmanual.com/dog-owners/reproductive-disorders-of-dogs/management-of-reproduction-in-dogs"
     publisher: "MSD/Merck Veterinary Manual"
@@ -23,7 +23,7 @@ sources:
     url: "https://www.vet.cornell.edu/dog-estrous-cycles"
     publisher: "Cornell University College of Veterinary Medicine, Riney Canine Health Center"
     accessed_on: 2026-12-01
-  - claim: "Prvo tjeranje većinom oko šestog mjeseca, neke tek s 2,5 godine; zatim otprilike svakih 6–7 mjeseci; tjeranje 2–4 tjedna, krvarenje oko tjedan do 10 dana; znakovi i promjene ponašanja; nije bolno, ali može biti neugodno; povodac, nadzor, odvojeno od nekastriranih mužjaka; gaćice za pse; veterinaru zbog jakog krvarenja, bolne otekline, neredovitih tjeranja i bijelog iscjetka (PDSA, veterinari i veterinarski tehničari, listopad 2020.)"
+  - claim: "Prvo tjeranje oko 6. mjeseca, neke tek s 2,5 godine; tjeranje 2–4 tjedna, krvarenje oko tjedan do 10 dana; znakovi i ponašanje; nije bolno, ali je neugodno; povodac, nadzor, odvojeno od nekastriranih mužjaka; gaćice za pse; veterinaru zbog jakog krvarenja, bolne otekline, neredovitih tjeranja i bijelog iscjetka (napisali veterinari, listopad 2020.)"
     title: "Dogs in heat/coming into season"
     url: "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/seasons-in-dogs"
     publisher: "PDSA (People's Dispensary for Sick Animals)"

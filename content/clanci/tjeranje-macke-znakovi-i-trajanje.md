@@ -8,7 +8,7 @@ seo_title: "Tjeranje mačke: znakovi, trajanje i kada veterinaru"
 seo_description: "Kako izgleda tjeranje mačke, koliko traje i zašto se ponavlja svakih nekoliko tjedana, po čemu se razlikuje od kuje i kada odmah veterinaru."
 needs_vet_review: true
 sources:
-  - claim: "Pubertet prosječno oko šestog mjeseca; na sjevernoj polutci tjeranje od siječnja do kasne jeseni, u kući i cijele godine; tjeranje prosječno 7 dana (1–21); bez parenja izvan tjeranja oko 7 dana (2–19), cijeli ciklus 1–6 tjedana; znakovi: umiljavanje, trljanje, valjanje, glasanje, podiže stražnji dio i gazi; može češće mokriti ili markirati; vlasnici to katkad smatraju bolešću; ovulacija na parenje, obično 3–4 parenja u 24 sata; skotnost oko 65 dana (M. Weir, R. Llera, C. Yuill, DVM)"
+  - claim: "Pubertet oko 6. mjeseca; sjeverna polutka: od siječnja do kasne jeseni, u kući i cijelu godinu; tjeranje prosječno 7 dana (1–21), pauza oko 7 dana (2–19), ciklus 1–6 tjedana; umiljavanje, valjanje, glasanje, gaženje; markiranje; vlasnici to katkad smatraju bolešću; ovulacija na 3–4 parenja u 24 h; skotnost oko 65 dana; nema razloga za leglo prije zahvata (M. Weir, R. Llera, C. Yuill, DVM)"
     title: "Estrous Cycles in Cats"
     url: "https://vcahospitals.com/know-your-pet/estrus-cycles-in-cats"
     publisher: "VCA Animal Hospitals"
@@ -18,7 +18,7 @@ sources:
     url: "https://www.merckvetmanual.com/cat-owners/reproductive-disorders-of-cats/management-of-reproduction-of-cats"
     publisher: "MSD/Merck Veterinary Manual"
     accessed_on: 2026-12-01
-  - claim: "Prvo tjeranje obično s 4–12 mjeseci, u prvo proljeće; kratkodlake ranije od dugodlakih; nesterilizirana mačka tjera se otprilike od veljače do listopada, više puta; glasanje može zvučati kao da je boli; vrlo je neobično da mačka u tjeranju krvari; tjeranje nije bolno, ali može biti nemirna; držati je u kući i odvojeno od nekastriranih mačaka; igra; veterinaru ako misliš da se glasa iz drugog razloga (PDSA, listopad 2020.)"
+  - claim: "Prvo tjeranje s 4–12 mjeseci, kratkodlake ranije; tjeranje otprilike od veljače do listopada, više puta; glasanje može zvučati kao bol; krvarenje u tjeranju vrlo neobično; nije bolno, ali može biti nemirna; u kući i odvojeno od nekastriranih mačaka; igra; veterinaru ako se glasa iz drugog razloga (napisali veterinari, listopad 2020.)"
     title: "Cats in heat/coming into season"
     url: "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/seasons-in-cats"
     publisher: "PDSA (People's Dispensary for Sick Animals)"
@@ -33,7 +33,7 @@ sources:
     url: "https://vcahospitals.com/know-your-pet/spaying-in-cats"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-12-01
-  - claim: "Piometra je ozbiljna infekcija maternice opasna po život; obično unutar četiri tjedna od tjeranja, moguća 2–16 tjedana poslije; najčešća kod starijih mačaka; gnojni iscjedak mačka često poliže; zatvorena: napuhnut trbuh, brzo teško oboli; pije i mokri više, ne jede, mlitava, povraćanje ili proljev; lijekovi na bazi progesterona mijenjaju maternicu, pa mačku koja prima hormone treba pratiti (C. Barnes, M. Weir, E. Ward, DVM)"
+  - claim: "Piometra je infekcija maternice opasna po život; obično unutar 4 tjedna od tjeranja, moguća 2–16 tjedana poslije; češća kod starijih mačaka; gnojni iscjedak mačka često poliže; zatvorena: napuhnut trbuh, brzo teško oboli; pije i mokri više, ne jede, mlitava, povraća ili ima proljev; mačku koja prima hormone (progesteron) treba pratiti (C. Barnes, M. Weir, E. Ward, DVM)"
     title: "Pyometra in Cats"
     url: "https://vcahospitals.com/know-your-pet/pyometra-in-cats"
     publisher: "VCA Animal Hospitals"
