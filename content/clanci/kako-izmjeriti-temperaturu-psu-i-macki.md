@@ -75,7 +75,7 @@ Odrasli pas i mačka normalno imaju između otprilike 37,5 i 39,2 °C, a izvori 
 | Štenad i mačići, 2.–3. tjedan | 36,1–37,8 °C | 36,1–37,8 °C | [3] |
 | Štenad i mačići, 4. tjedan | 37,2–38,3 °C | 37,2–38,3 °C | [3] |
 
-PDSA za mačke navodi raspon od 38 do 39 °C i savjetuje da se javiš veterinaru kad god misliš da mačka ima povišenu temperaturu [6].
+PDSA za mačke navodi raspon od 38 do 39 °C i savjetuje da se javiš veterinaru kad god misliš da mačka ima povišenu temperaturu [6]. Normalan puls i disanje uz temperaturu opisani su u članku [Normalne vrijednosti: puls, disanje i temperatura psa i mačke](/vodic/normalne-vrijednosti-puls-disanje-i-temperatura-psa-i).
 
 > [!CINJENICA] Mačke su možda hladnije nego što piše u udžbenicima
 > Julie Levy i suradnici izmjerili su 200 zdravih odraslih mačaka u zatvorenom i predložili raspon od 36,7 do 38,9 °C, niži od uobičajenog [4]. Upozoravaju da se sa starim rasponom blaga vrućica može propustiti [4].
@@ -120,7 +120,7 @@ Kod mačke s vrućicom PDSA opisuje toplinu na dodir, osobito šapa, ušiju i li
 
 Povišena temperatura je znak, a ne dijagnoza. Vets Now kao moguće uzroke kod psa navodi infekcije, imunosne bolesti, upale i otrove, a ponekad se uzrok ne nađe [5]. PDSA kod mačaka dodaje apscese od ugriza, bol i stres [6].
 
-Toplinski udar je drugo stanje od vrućice. Cornell navodi da kod psa nastaje pri 40,6 °C ili više, da je hitan i da su ugroženije kratkonosne pasmine, stariji i pretili psi [7]. Vets Now upozorava da temperatura iznad 41,1 °C može biti smrtonosna [5].
+Toplinski udar je drugo stanje od vrućice. Cornell navodi da kod psa nastaje pri 40,6 °C ili više, da je hitan i da su ugroženije kratkonosne pasmine, stariji i pretili psi [7]. Vets Now upozorava da temperatura iznad 41,1 °C može biti smrtonosna [5]. Kako ga prepoznati, piše u članku [Toplinski udar kod psa](/vodic/toplinski-udar-kod-psa).
 
 Niska temperatura također je razlog za veterinara: VCA kao granicu navodi 37,2 °C [1]. Prema MSD Veterinary Manualu mačka otrovana paracetamolom među ostalim znakovima može imati nisku temperaturu [8]. Više o tome piše u članku [Trovanje kod psa i mačke: znakovi i prva pomoć](/vodic/trovanje-kod-psa-i-macke-znakovi-i-prva).
 
