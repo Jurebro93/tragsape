@@ -53,7 +53,7 @@ sources:
     url: "https://www.veterinabranimir.hr/wp-content/uploads/vb-cjenik/cjenik-laniste.csv"
     publisher: "Veterina Branimir"
     accessed_on: 2026-12-01
-  - claim: "Ordinacija Lanište, Jaruščica 9e, Zagreb; cijene u eurima s PDV-om, cjenik ažuriran 17. 11. 2026.; konačna cijena ovisi o pregledu, težini, stanju i nalazima; procjena s minimalnom cijenom prije zahvata; na računu svaka stavka posebno"
+  - claim: "Ordinacija Lanište, Jaruščica 9e, Zagreb; cijene u eurima s PDV-om, cjenik ažuriran 17. 11. 2026.; konačna cijena ovisi o pregledu, težini, stanju i nalazima; procjena s minimalnom cijenom prije zahvata; uz zahvat se obično obračunavaju anestezija, potrošni materijal, lijekovi, po potrebi pretrage i stacionar, na računu svaka stavka posebno"
     title: "Cjenik"
     url: "https://www.veterinabranimir.hr/cjenik/"
     publisher: "Veterina Branimir"
@@ -74,7 +74,7 @@ sources:
     publisher: "Specijalistička veterinarska praksa Pilić, Split"
     accessed_on: 2026-12-01
 ---
-Ako je pas progutao čarapu, igračku, kost, kamen, konac ili bateriju, odmah nazovi veterinara, čak i ako se čini dobro. Neki mali i glatki predmeti prođu sami, ali MSD Veterinary Manual začepljenje probavnog sustava svrstava u hitna stanja, a konac i baterije mogu oštetiti crijevo ili jednjak i prije nego što se pojave znakovi [1][5]. Ne izazivaj povraćanje sam i ne povlači ništa što psu viri iz usta [1][7].
+Ako je pas progutao čarapu, igračku, kost, kamen, konac ili bateriju, odmah nazovi veterinara, čak i ako se čini dobro. Neki mali i glatki predmeti prođu sami, ali MSD Veterinary Manual začepljenje probavnog sustava svrstava u hitna stanja, a konac može probiti crijevo, dok baterija može opeći jednjak već za sat ili dva [1][5]. Ne izazivaj povraćanje sam i ne povlači ništa što psu viri iz usta [1][7].
 
 Ovaj tekst ne zamjenjuje veterinara. Hoće li predmet proći sam ili ga treba vaditi može procijeniti samo veterinar koji je psa pregledao i snimio, zato se obrati najbližoj veterinarskoj ambulanti.
 
@@ -102,14 +102,14 @@ Najopasniji su veliki okrugli predmeti, konci i vrpce, oštri predmeti i baterij
 MSD Veterinary Manual navodi da strano tijelo i začepljenje češće dobivaju psi nego mačke, osobito mladi psi velikih pasmina [1]. Kosti su najčešće strano tijelo u jednjaku [2].
 
 > [!CINJENICA] Jeste li znali?
-> Konac, vrpca ili uzica obično ne začepe crijevo potpuno, ali je kod njih veći rizik da probiju stijenku crijeva [1]. Zato je i takav „mali” progutani predmet razlog za poziv veterinaru.
+> Konac, vrpca ili uzica češće začepe crijevo samo djelomično, ali je kod njih veći rizik da probiju stijenku crijeva [1]. Zato je i takav „mali” progutani predmet razlog za poziv veterinaru.
 
 ## Što učiniti odmah?
 
 Odmah nazovi veterinara, a ako se tvoja ambulanta ne javlja, najbližu dežurnu službu. Kako je naći noću i vikendom, piše u članku [Hitna veterinarska pomoć noću i vikendom](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
 
 1. Makni od psa ostatak predmeta i sve slično što bi mogao progutati.
-2. Pogledaj što nedostaje: veličinu, materijal, ima li oštrih rubova ili je riječ o bateriji ili magnetu.
+2. Pogledaj što nedostaje: veličinu, materijal, ima li oštrih rubova i je li riječ o bateriji.
 3. Nazovi veterinara i reci što je pas progutao, kada i kako se sada ponaša.
 4. Ne izazivaj povraćanje, ne daj hranu ni ništa drugo na usta bez upute [7][8].
 5. Ako mu iz usta viri konac ili vrpca, ne povlači je [1].
@@ -124,7 +124,7 @@ Zato što predmet na putu natrag može napraviti novu ozljedu. MSD-ov priručnik
 
 Ni vodikov peroksid nije rješenje: Pet Poison Helpline upozorava da nadražuje probavni sustav i da povraćanje može izazvati upalu pluća od udahnutog sadržaja, pa ga dopušta samo pod vodstvom veterinara [7]. Odluku o povraćanju donosi i provodi veterinar.
 
-Konac koji viri iz usta često je drugim krajem zapeo dublje. Kevin Winkler u MSD-ovu priručniku piše da se takav predmet nikad ne povlači, jer se tako može probiti crijevo; veterinar ga presijeca na mjestu gdje je zapeo [1].
+Konac koji viri iz usta može drugim krajem biti zapeo dublje u probavnom sustavu. Kevin Winkler u MSD-ovu priručniku piše da se takav predmet nikad ne povlači, jer se tako može probiti crijevo; veterinar ga presijeca na mjestu gdje je zapeo [1].
 
 ## Kako veterinar otkriva i vadi strano tijelo?
 
@@ -136,7 +136,7 @@ Mali predmet koji ne začepi crijevo potpuno ponekad se prati: pas ostaje u ambu
 
 ## Koliko košta vađenje stranog tijela u Hrvatskoj?
 
-U četiri objavljena cjenika endoskopsko vađenje stoji od 175 do 250 €, a operacija na želucu ili crijevu od 156,25 do 500 € [9][11][12][13]. To je cijena samog zahvata: anestezija, pretrage, lijekovi i stacionar na računu su posebne stavke [10][11].
+U četiri objavljena cjenika endoskopsko vađenje stoji od 175 do 250 €, a operacija na želucu ili crijevu od 156,25 do 500 € [9][11][12][13]. U tablici je cijena stavke samog zahvata; anestezija, lijekovi, pretrage i stacionar obračunavaju se uz nju [10][11].
 
 | Ustanova, cjenik | Endoskopsko vađenje | Operacija na želucu ili crijevu | Odstranjenje dijela crijeva |
 | --- | --- | --- | --- |
@@ -145,14 +145,14 @@ U četiri objavljena cjenika endoskopsko vađenje stoji od 175 do 250 €, a ope
 | Veterinarska stanica Osijek (bez datuma) [12] | nije zasebno navedeno; gastroskopija 125 € | gastrotomija 156,25 €, enterotomija 156,25 € | 200–275 € |
 | Praksa Pilić, Split (1. 12. 2026.) [13] | nije navedeno | vađenje iz želuca ili crijeva 500 €, enterotomija 400 € | nije navedeno |
 
-Raspon ovisi o stupnju zahvata, a stupanj o veličini psa i nalazu [9][10]. Veterina Branimir za endoskopski zahvat izvan radnog vremena naplaćuje i dodatak od 200 € [9].
+Konačna cijena ovisi o težini i stanju psa te o nalazu, a procjenu dobiješ nakon pregleda [10]. Veterina Branimir za endoskopski zahvat izvan radnog vremena naplaćuje i dodatak od 200 € [9].
 
 ## Kada odmah veterinaru
 
-Odmah, čim znaš ili sumnjaš da je pas progutao bateriju, magnet, konac, vrpcu, kost ili oštar predmet, i prije bilo kakvih znakova [1][2][5]. Bez odgađanja kreni i ako primijetiš:
+Odmah, čim znaš ili sumnjaš da je pas progutao bateriju, konac, vrpcu, kost ili oštar predmet, i prije bilo kakvih znakova [1][2][5]. Bez odgađanja kreni i ako primijetiš:
 
-- ponovljeno povraćanje ili vraćanje hrane odmah nakon jela [2][3]
-- slinjenje, nagon na povraćanje bez sadržaja, otežano gutanje [2]
+- ponovljeno povraćanje ili vraćanje neprobavljene hrane [2][3]
+- slinjenje, nagon na povraćanje, otežano ili ponovljeno gutanje [2]
 - bolan ili napet trbuh, režanje kad ga podigneš ili dodirneš trbuh [3][4]
 - napinjanje uz malo stolice ili izostanak stolice [3]
 - odbijanje hrane, klonulost, slabost [3][4]

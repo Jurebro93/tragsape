@@ -8,12 +8,12 @@ seo_title: "Lipom kod psa: masna kvržica, punkcija i kada operirati"
 seo_description: "Lipom je dobroćudna masna kvržica kod psa, ali pipanjem se ne razlikuje od mastocitoma. Kako se potvrđuje, kada se operira i kako ga pratiti kod kuće."
 needs_vet_review: true
 sources:
-  - claim: "Lipom je čest dobroćudni tumor masnog tkiva kod pasa srednje i starije dobi, ne širi se; neki godinama iste veličine, drugi jako narastu; često ih ima više; infiltrativni rastu između mišića; liposarkom je zloćudni oblik; punkcija, pa biopsija ako nalaz nije jasan, CT kod sumnje; odstranjivanje uglavnom kozmetičko osim kad smeta, najbolje dok je malen; rijetko se vraća (Barnes, Weir, Pinard; 26. 5. 2025.)"
+  - claim: "Lipom je čest dobroćudni masni tumor pasa srednje i starije dobi, ne širi se; neki godinama iste veličine, drugi jako narastu; često ih ima više; infiltrativni rastu između mišića; liposarkom je zloćudni oblik; punkcija, biopsija ako nalaz nije jasan, CT kod sumnje; odstranjivanje uglavnom kozmetičko osim kad smeta, najbolje dok je malen; rijetko se vraća (Barnes, Weir, Pinard; 26. 5. 2025.)"
     title: "Lipomas and Liposarcomas (Adipose Tumors)"
     url: "https://vcahospitals.com/know-your-pet/lipoma-tumors"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-12-01
-  - claim: "Lipom je jedan od najčešćih dobroćudnih tumora pasa; obično mekana, pomična kvržica koja sporo raste, na trupu i nogama; skloniji stariji psi, psi s viškom kilograma i neke pasmine, npr. labrador; infiltrativni urasta u mišić i češće se vraća; liposarkom rijedak; punkcija jer lipom može nalikovati drugim tumorima; ne treba svaki liječenje; pratiti veličinu, čvrstoću i nelagodu (ažurirano ožujak 2025.)"
+  - claim: "Lipom je jedan od najčešćih dobroćudnih tumora pasa; mekana, pomična kvržica koja sporo raste, na trupu i nogama; skloniji stariji psi, psi s viškom kilograma i neke pasmine, npr. labrador; infiltrativni urasta u mišić i češće se vraća; liposarkom rijedak; punkcija jer lipom može nalikovati drugim tumorima; ne treba svaki liječenje; pratiti veličinu, čvrstoću i nelagodu (ažurirano ožujak 2025.)"
     title: "Lipomas in Dogs"
     url: "https://vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/lipomas-dogs"
     publisher: "Cornell University College of Veterinary Medicine, Riney Canine Health Center"
@@ -23,7 +23,7 @@ sources:
     url: "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/tumors-of-the-skin-in-dogs"
     publisher: "Merck Veterinary Manual (verzija za vlasnike)"
     accessed_on: 2026-12-01
-  - claim: "384.284 psa u 215 britanskih ambulanti (2013.): lipom kod 1,94 %; najviše weimaraner 7,84 %, dobermann 6,96 %, njemački ptičar 5,23 %, springer španijel 5,19 %, labrador 5,15 %; psi od 9 do 12 godina imali su 17,52 puta veće izglede od pasa od 3 do 6 godina; psi teški kao prosjek pasmine i spola ili teži 1,96 puta (O'Neill i sur., Royal Veterinary College; Canine Genetics and Epidemiology, 27. 9. 2018.)"
+  - claim: "384.284 psa u 215 britanskih ambulanti (2013.): lipom kod 1,94 %; najviše weimaraner 7,84 %, dobermann 6,96 %, njemački ptičar 5,23 %, springer španijel 5,19 %, labrador 5,15 %; psi od 9 do 12 godina imali su 17,52 puta veće izglede od pasa od 3 do 6; teži od prosjeka pasmine i spola 1,96 puta (O'Neill i sur., Royal Veterinary College; Canine Genetics and Epidemiology, 27. 9. 2018.)"
     title: "Lipoma in dogs under primary veterinary care in the UK: prevalence and breed associations"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6161450/"
     publisher: "Canine Genetics and Epidemiology (Royal Veterinary College)"
