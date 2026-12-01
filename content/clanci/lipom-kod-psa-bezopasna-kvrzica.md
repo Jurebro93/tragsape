@@ -65,7 +65,7 @@ Ovaj tekst ne zamjenjuje veterinara. Je li kvržica na tvom psu lipom i treba li
 
 Obično kao mekana, pomična kvržica ispod kože koja sporo raste [2]. Cornell navodi da se najčešće nalazi na trupu i nogama, a rjeđe između mišića ili na unutarnjim organima [2]. Lipom koji uraste u mišić može postati čvršći i manje pomičan [6].
 
-Psi srednje i starije dobi često imaju više lipoma odjednom [1]. Neki godinama ostanu iste veličine, a drugi jako narastu [1]. Merckov priručnik (Alice Villalobos, DVM) dodaje da se lipom često stapa s okolnim masnim tkivom, pa mu se rubovi teško napipaju [3].
+Psi srednje i starije dobi često imaju više lipoma odjednom [1]. Neki godinama ostanu iste veličine, a drugi jako narastu [1]. Merckov priručnik (Alice Villalobos, DVM) dodaje da se lipom često stapa s okolnim masnim tkivom [3].
 
 ## Koji psi najčešće dobivaju lipom?
 
@@ -95,7 +95,7 @@ Cornell zato savjetuje da veterinar pregleda svaku novu kvržicu, i kad pas već
 
 ## Kako se potvrđuje da je kvržica lipom?
 
-Punkcijom tankom iglom: veterinar uzme stanice iz kvržice i pregleda ih pod mikroskopom ili ih pošalje patologu [1]. PDSA navodi da se to obično radi tijekom pregleda, bez anestezije [6]. Kod lipoma se u uzorku vide masne stanice, pa ga citologija razlikuje od tumora i upale [7].
+Punkcijom tankom iglom: veterinar iglom uzme stanice iz kvržice, a VCA navodi da ih pod mikroskopom pregledava patolog [1]. PDSA navodi da se to obično radi tijekom pregleda, bez anestezije [6]. Ettinger navodi da citologija razlikuje tumor od upale i od dobroćudnih tvorbi poput lipoma [7].
 
 Ako nalaz punkcije nije jasan, slijedi biopsija, komadić tkiva za patohistologiju, koja daje konačnu dijagnozu [1]. Kod sumnje na infiltrativni lipom ili liposarkom VCA navodi i CT [1]. Što stoje punkcija i citologija u nekoliko hrvatskih ambulanti, piše u članku [Tumori kod pasa: kvržice koje treba pregledati](/vodic/tumori-kod-pasa-kvrzice-koje-treba-pregledati), a cijene snimanja u članku [Veterinarski pregled, rendgen i ultrazvuk: cijene](/vodic/veterinarski-pregled-rendgen-i-ultrazvuk-cijene).
 
@@ -109,7 +109,7 @@ Ako se operira, bolje dok je malen. VCA navodi da je tada zahvat manji, a rez kr
 | --- | --- | --- | --- |
 | jednostavni lipom | dobroćudan, sporo raste, ne širi se | praćenje ili operacija; nakon odstranjivanja rijetko se vraća | [1][2] |
 | infiltrativni lipom | dobroćudan, ali urasta u mišić, kost ili živac i češće se vraća | široka operacija, ponekad CT prije zahvata i zračenje | [1][2] |
-| liposarkom | rijedak zloćudni tumor masnog tkiva, rijetko se širi u daljinu | šira operacija, često specijalist kirurg; češće se vraća | [1][2][3] |
+| liposarkom | rijedak zloćudni tumor masnog tkiva, rijetko se širi u daljinu | šira operacija, po mogućnosti kod specijalista kirurga; češće se vraća | [1][2][3] |
 
 Nakon operacije lipoma u britanskoj studiji serom je imalo 7,8 % pasa, raspad rane 2,7 %, a infekciju rane 2,1 % [5]. Odstranjeni lipom rijetko se vraća, ali novi se mogu pojaviti na drugom mjestu [1][2]. Merckov priručnik navodi da dijeta za mršavljenje nekoliko tjedana prije zahvata može olakšati operaciju [3].
 

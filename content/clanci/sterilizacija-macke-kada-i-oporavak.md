@@ -83,7 +83,7 @@ Za vrlo velike pasmine, poput maine coona, dob dogovori s veterinarom [1]. Veter
 
 ## Zašto veterinari preporučuju sterilizaciju?
 
-Sterilizacija uklanja rizik od gnojne upale maternice (piometre), koja može biti smrtonosna, i od bolesti jajnika i maternice [2][3][5]. Veterinari VCA pišu da je tumor mliječne žlijezde najčešći rak nesterilizirane mačke i da ga mačke sterilizirane prije prvog tjeranja razviju s vjerojatnošću manjom od 0,5 % [3].
+Sterilizacija uklanja rizik od gnojne upale maternice (piometre), koja može biti smrtonosna, i od bolesti jajnika i maternice [2][3][5]. Veterinari VCA pišu da je tumor mliječne žlijezde najčešći rak nesterilizirane mačke i da ga mačke sterilizirane prije prvog tjeranja razviju s vjerojatnošću manjom od 0,5 % [3]. Više o tome piše u članku [Tumor mliječne žlijezde kod kuje i mačke](/vodic/tumor-mlijecne-zlijezde-kod-kuje-i-macke).
 
 Druga je strana tjeranje. Prema VCA, ciklus traje u prosjeku oko tri tjedna, tjeranje oko tjedan dana, a mačka je tada glasna, trlja se, valja po podu i može markirati mokraćom [4]. Nesterilizirana mačka može imati do tri legla godišnje [1].
 
@@ -97,7 +97,7 @@ Zahvat ima i cijenu. Nakon sterilizacije mačka troši manje energije i lakše s
 
 ## Može li se sterilizirati mačka u tjeranju ili skotna mačka?
 
-Može. VCA navodi da se mačka može sterilizirati i dok se tjera, uz tek nešto veći rizik krvarenja [3]. MSD veterinarski priručnik navodi da se sterilizacijom skotnost može spriječiti ili prekinuti [10]; je li to za tvoju mačku pravi izbor, procjenjuje veterinar nakon pregleda.
+Može. VCA navodi da se mačka može sterilizirati i dok se tjera, uz tek nešto veći rizik krvarenja [3]. MSD veterinarski priručnik navodi da se sterilizacijom skotnost može spriječiti ili prekinuti [10]; je li to za tvoju mačku pravi izbor, procjenjuje veterinar nakon pregleda. Kako izgleda skotnost, piše u članku [Trudnoća mačke: što očekivati](/vodic/trudnoca-macke-sto-ocekivati).
 
 ## Kako izgleda zahvat?
 

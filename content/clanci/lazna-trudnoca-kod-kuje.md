@@ -94,7 +94,7 @@ Izvana se to ne može pouzdano razlikovati. Ako je postojala ikakva mogućnost p
 | Ultrazvuk | od oko tri tjedna nakon parenja | najpouzdanija pretraga, pokazuje i jesu li štenci živi [4] |
 | Rendgen | 43 do 45 dana nakon parenja | najbolji za brojanje štenaca [4] |
 
-Ultrazvuk skotnosti u objavljenim cjenicima koje smo otvorili 1. prosinca 2026. stoji 18,75 € u Veterinarskoj stanici Osijek (datum cjenika nije naveden) [8], 25,00 € u Veterinarskoj stanici Đakovo (25. 11. 2026.) [6] i 70,00 € u Veterini Branimir u Zagrebu (17. 11. 2026.) [7]. Pregled se obično plaća posebno. Kako teče prava skotnost, piše u članku [Trudnoća kuje: tjedan po tjedan](/vodic/trudnoca-kuje-tjedan-po-tjedan).
+Ultrazvuk skotnosti u objavljenim cjenicima koje smo otvorili 1. prosinca 2026. stoji 18,75 € u Veterinarskoj stanici Osijek (datum cjenika nije naveden) [8], 25,00 € u Veterinarskoj stanici Đakovo (25. 11. 2026.) [6] i 70,00 € u Veterini Branimir u Zagrebu (17. 11. 2026.) [7]. Kako teče prava skotnost, piše u članku [Trudnoća kuje: tjedan po tjedan](/vodic/trudnoca-kuje-tjedan-po-tjedan).
 
 ## Lažna trudnoća ili piometra
 
@@ -176,6 +176,6 @@ Uglavnom nije i prolazi sama [1][2]. PDSA upozorava da kuju treba pratiti jer se
 
 ## Sljedeći korak
 
-Zapiši datum početka tjeranja i kada su se pojavili prvi znakovi; ako odeš veterinaru, to je prvo što će te pitati. Koliko je tvoja kuja stara u ljudskim godinama, izračunaj [kalkulatorom psećih godina](/alati/psece-godine).
+Zapiši datum početka tjeranja i kada su se pojavili prvi znakovi; ako zatreba pregled, veterinaru će to pomoći. Koliko je tvoja kuja stara u ljudskim godinama, izračunaj [kalkulatorom psećih godina](/alati/psece-godine).
 
 Ako se kuja ne oporavlja ili te nešto brine, obrati se najbližoj veterinarskoj ambulanti.
