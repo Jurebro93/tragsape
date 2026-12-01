@@ -8,7 +8,7 @@ seo_title: "Pas je progutao strano tijelo: znakovi i što učiniti"
 seo_description: "Pas je progutao čarapu, kost ili bateriju? Znakovi začepljenja, što ne činiti, endoskopija ili operacija i cijene u hrvatskim veterinarskim cjenicima."
 needs_vet_review: true
 sources:
-  - claim: "Začepljenje probavnog sustava je hitno stanje; češće kod pasa nego mačaka, osobito mladih velikih pasa; veliki okrugli predmeti često potpuno začepe, linearni veći rizik probijanja crijeva; linearni predmet u ustima nikad se ne povlači; mali glatki mogu proći sami, praćenje snimkama samo kod stabilne životinje; ne prođe li za 36–48 h, operacija; endoskopija uglavnom za želudac (Kevin P. Winkler, DVM, DACVS; kolovoz 2025.)"
+  - claim: "Začepljenje je hitno stanje; češće kod pasa, osobito mladih velikih; veliki okrugli predmeti često potpuno začepe, linearni češće djelomično, uz veći rizik probijanja; linearni predmet u ustima nikad se ne povlači; mali glatki mogu proći, praćenje snimkama samo kod stabilne životinje; ne prođe li za 36–48 h, operacija; endoskopija uglavnom za želudac (Kevin P. Winkler, DVM, DACVS; kolovoz 2025.)"
     title: "Gastrointestinal Obstruction in Small Animals"
     url: "https://www.msdvetmanual.com/digestive-system/diseases-of-the-stomach-and-intestines-in-small-animals/gastrointestinal-obstruction-in-small-animals"
     publisher: "MSD Veterinary Manual"
@@ -18,7 +18,7 @@ sources:
     url: "https://www.msdvetmanual.com/digestive-system/diseases-of-the-esophagus-in-small-animals/esophageal-foreign-bodies-in-small-animals"
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-12-01
-  - claim: "Psi gutaju papir, maramice, odjeću, štapove, pruće, kosti, kamenje; neki predmeti prođu sami; znakovi: povraćanje, proljev, bolan trbuh, slabiji apetit, napinjanje uz malo stolice, klonulost, reži ili grize kad ga se dira oko trbuha; rendgen, krv i mokraća; operacija kod sumnje, vrijeme je ključno zbog opskrbe krvlju; ishod ovisi o mjestu, trajanju, veličini i obliku (Ryan Llera, DVM; Tammy Hunter, DVM; Ernest Ward, DVM; 14. 8. 2024.)"
+  - claim: "Papir, maramice, odjeća, štapovi, pruće, kosti, kamenje; neki prođu sami; znakovi: povraćanje, proljev, bolan trbuh, slabiji apetit, napinjanje uz malo stolice, klonulost, reži kad ga se dira oko trbuha; rendgen, krv i mokraća; operacija kod sumnje; ishod ovisi o mjestu, trajanju, veličini i obliku (Ryan Llera, DVM; Tammy Hunter, DVM; Ernest Ward, DVM; 14. 8. 2024.)"
     title: "Ingestion of Foreign Bodies in Dogs"
     url: "https://vcahospitals.com/know-your-pet/ingestion-of-foreign-bodies-in-dogs"
     publisher: "VCA Animal Hospitals"

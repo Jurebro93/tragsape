@@ -8,7 +8,7 @@ seo_title: "Pas je pojeo čokoladu: što učiniti odmah"
 seo_description: "Pas je pojeo čokoladu: koliko je teobromina u kojoj čokoladi, kada počinju znakovi, što reći veterinaru i zašto ne izazivati povraćanje kod kuće."
 needs_vet_review: true
 sources:
-  - claim: "Teobromin i kofein u mg/g: kakao prah 28,5; nezaslađena čokolada za kuhanje 15,5; tamna i poluslatka 5,3–5,6; mliječna 2,3; ljuske kakaovca 9; bijela 0,04; teobromina 3–10 puta više od kofeina; psi: blagi znakovi oko 20 mg/kg, srce 40–50 mg/kg, napadaji od 60 mg/kg, teški znakovi i kod manjih; mliječna oko 62 g/kg moguće smrtonosno; znakovi 6–12 h, do 72 h (Cristine Hayes, DVM; ažurirano veljača 2026.)"
+  - claim: "Teobromin i kofein u mg/g: kakao prah 28,5; nezaslađena čokolada za kuhanje 15,5; tamna i poluslatka 5,3–5,6; mliječna 2,3; ljuske kakaovca 9; bijela 0,04; teobromina 3–10 puta više od kofeina; blagi znakovi oko 20 mg/kg, srce 40–50 mg/kg, napadaji od 60 mg/kg, teški znakovi i kod manjih; mliječna oko 62 g/kg moguće smrtonosno; znakovi 6–12 h, do 72 h (Cristine Hayes, DVM; veljača 2026.)"
     title: "Chocolate Toxicosis in Animals"
     url: "https://www.msdvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals"
     publisher: "MSD Veterinary Manual"
