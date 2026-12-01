@@ -105,7 +105,7 @@ U istraživanju VetCompass veći rizik imali su čau-čau, buldog i francuski bu
 
 Rani znakovi su jako dahtanje koje prelazi u bučno ili otežano disanje, nemir, traženje hlada ili vode, slinjenje, crvene desni ili jezik, ubrzan rad srca te povraćanje ili proljev [3]. AVMA navodi i suhe ili ljepljive desni neobične boje [10].
 
-Kasniji znakovi su tromost, smetenost, slabost ili pad i napadaji [3]. Prema RSPCA-u, krvav proljev znači da se stanje pogoršalo [7]. Što učiniti tijekom napadaja opisano je u članku [Epilepsija kod psa: što učiniti tijekom napadaja](/vodic/epilepsija-kod-psa-sto-uciniti-tijekom-napadaja).
+Kasniji znakovi su tromost, smetenost, slabost ili pad i napadaji [3]. Što učiniti tijekom napadaja opisano je u članku [Epilepsija kod psa: što učiniti tijekom napadaja](/vodic/epilepsija-kod-psa-sto-uciniti-tijekom-napadaja).
 
 | Temperatura psa | Što znači |
 | --- | --- |
@@ -126,12 +126,12 @@ Kasniji znakovi su tromost, smetenost, slabost ili pad i napadaji [3]. Prema RSP
 Hladi odmah, tamo gdje je pas, jer šteta raste dok je temperatura visoka [1][2]. Redoslijed prema Royal Veterinary Collegeu i RSPCA-u [1][2][7]:
 
 1. Zaustavi kretanje i makni psa sa sunca, iz auta ili zagrijane prostorije u hlad ili prozračnu prostoriju.
-2. Polij ga vodom koja je hladnija od njega, kakvu god imaš; PDSA-ovi veterinari pišu da je voda iz slavine dobra [1][12]. RSPCA savjetuje vrat, trbuh i bedra, a ne glavu, jer pas već teško diše [7].
+2. Polij ga vodom koja je hladnija od njega, kakvu god imaš, i iz slavine [1][12]. RSPCA savjetuje vrat, trbuh i bedra, a ne glavu, jer pas već teško diše [7].
 3. Stvori strujanje zraka ventilatorom, klimom ili propuhom, da voda isparava [1][2].
 4. Mladog, zdravog psa koji je pri svijesti možeš potopiti u hladnu vodu, na primjer u dječji bazen ili potok [1][2][7]. Starog ili bolesnog psa i psa bez svijesti ne potapaj, nego ga polijevaj ili prskaj i hladi strujanjem zraka [1][7].
 5. Ponudi mu malo vode, ali ga ne tjeraj da pije [3][12].
 6. Nazovi veterinara i reci da dolaziš s pregrijanim psom [7].
-7. Vozi u prethodno rashlađenom autu, s klimom ili otvorenim prozorima, a ako možeš, neka ga netko i dalje hladi [2][12].
+7. Vozi u rashlađenom autu, s klimom ili otvorenim prozorima, a neka ga netko i dalje hladi [2][12].
 
 Mokri ručnik ne stavljaj preko psa, jer zadržava toplinu; RSPCA dopušta mokar ručnik samo ispod psa [7][9][12].
 
