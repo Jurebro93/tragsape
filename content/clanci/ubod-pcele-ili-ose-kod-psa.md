@@ -8,12 +8,12 @@ seo_title: "Ubod pčele ili ose kod psa: što učiniti i kada veterinaru"
 seo_description: "Kako izvaditi žalac, kada je oteklina nakon uboda pčele ili ose opasna, znakovi alergijske reakcije kod psa i zašto mnogo uboda traži hitan pregled."
 needs_vet_review: true
 sources:
-  - claim: "Žalac pčele je nazubljen pa pčela ugiba nakon uboda; ose i stršljeni nemaju nazubljen žalac i mogu ubosti više puta te su agresivniji; kod malih životinja ubodi su najčešće na licu i u ustima; lokalna reakcija brzo prolazi ako nema teške reakcije; mnogo uboda: klonulost, napadaji, krvavi proljev ili povraćanje, vrućica, anemija, zatajenje bubrega i jetre (Andras Laszlo Nagy, DVM, PhD; travanj 2026.)"
+  - claim: "Pčela ima nazubljen žalac i ugiba nakon uboda; ose i stršljeni ubadaju više puta i agresivniji su; kod malih životinja ubodi najčešće na licu i u ustima; lokalna reakcija brzo prolazi; mnogo uboda: klonulost, napadaji, krvavi proljev ili povraćanje, vrućica, hemoliza, zatajenje bubrega i jetre (Andras Laszlo Nagy, DVM, PhD; travanj 2026.)"
     title: "Wasp, Bee, and Ant Stings to Animals"
     url: "https://www.msdvetmanual.com/toxicology/bites-and-stings-from-spiders-scorpions-and-insects/wasp-bee-and-ant-stings-to-animals"
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-12-01
-  - claim: "Česta mjesta uboda: nos, oči, uši, šape; žalac ostavlja samo pčela; sastrugati ga karticom, ne pincetom; led do 10 minuta; lijek samo nakon savjeta veterinara; alergijska reakcija obično unutar 20 minuta, ali može kasniti satima; hitno: jaka oteklina glave ili vrata, koprivnjača, otežano disanje, slinjenje, povraćanje, proljev, teturanje, napadaji; pretrage krvi i mokraće, boravak u bolnici jedan do dva dana (Weir, Williams, Buzhardt; srpanj 2024.)"
+  - claim: "Česta mjesta: nos, oči, uši, šape; žalac ostavlja samo pčela, sastrugati ga karticom, ne pincetom; led do 10 minuta; lijek samo uz savjet veterinara; alergijska reakcija obično unutar 20 minuta, može kasniti satima; hitno: oteklina glave ili vrata, koprivnjača, otežano disanje, slinjenje, povraćanje, teturanje, napadaji; bolnica 1–2 dana (VCA, srpanj 2024.)"
     title: "First Aid for Insect Stings in Dogs"
     url: "https://vcahospitals.com/know-your-pet/first-aid-for-insect-stings-in-dogs"
     publisher: "VCA Animal Hospitals"
@@ -23,7 +23,7 @@ sources:
     url: "https://vcahospitals.com/know-your-pet/anaphylaxis-in-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-12-01
-  - claim: "Pčela često ostavi žalac, osa ne i može ubosti više puta; žalac sastrugati rubom kartice, ne pincetom ni prstima, ne stiskati otrovnu vrećicu; hladna vlažna krpa; odmah veterinaru kod alergijske reakcije, otekline lica, vrata ili grla i kod više uboda; ne davati lijekove bez savjeta veterinara; ocat i soda bikarbona ne štete, ali pomažu manje nego se misli (napisali veterinari i veterinarski tehničari; kolovoz 2023.)"
+  - claim: "Pčela često ostavi žalac, osa ne i ubada više puta; žalac sastrugati rubom kartice, ne pincetom ni prstima; hladna vlažna krpa; odmah veterinaru kod alergijske reakcije, otekline lica, vrata ili grla i više uboda; lijekove ne davati bez savjeta veterinara; ocat i soda bikarbona pomažu manje nego se misli (veterinari i tehničari PDSA; kolovoz 2023.)"
     title: "Insect bites and stings in dogs"
     url: "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/insect-bites-and-stings-in-dogs"
     publisher: "PDSA (People's Dispensary for Sick Animals)"

@@ -8,17 +8,17 @@ seo_title: "Sterilizacija mačke: kada i kako teče oporavak"
 seo_description: "Kada sterilizirati mačku, zašto se zahvat preporučuje, kako teče oporavak kod kuće dan po dan i koji znakovi nakon zahvata traže veterinara odmah."
 needs_vet_review: true
 sources:
-  - claim: "Zahvat rutinski oko četvrtog mjeseca, prije spolne zrelosti; prvo tjeranje obično oko šestog mjeseca, može i ranije; za vrlo velike pasmine (maine coon) dob dogovoriti s veterinarom; do tri legla godišnje; uklanjanje jajnika i ponekad maternice u općoj anesteziji, rez na trbuhu ili boku, obrije se dlaka; gladovanje prema uputi veterinara; kući isti dan; šavovi se vade nakon 7–10 dana; sutradan obično opet normalna; ograničiti kretanje jer unutarnji rezovi zarastaju; javiti se ako je neobično tiha, liže rez ili je rez crven ili otečen; sklonost debljanju; dlaka kod sijamskih mačaka privremeno tamnija (ažurirano 26. 9. 2025.)"
+  - claim: "Zahvat rutinski oko 4. mjeseca; prvo tjeranje obično oko 6. mjeseca, može i ranije; za velike pasmine (maine coon) dob s veterinarom; do tri legla godišnje; jajnici i ponekad maternica u općoj anesteziji, rez na trbuhu ili boku; gladovanje po uputi; kući isti dan; šavovi 7–10 dana; sutradan obično normalna; ograničiti kretanje; debljanje; tamnija dlaka kod sijamskih (ažurirano 26. 9. 2025.)"
     title: "Neutering your cat"
     url: "https://icatcare.org/articles/neutering-your-cat"
     publisher: "International Cat Care"
     accessed_on: 2026-12-01
-  - claim: "Andrea Looney, DVM: sterilizirati prije prvog tjeranja, s tri do šest mjeseci; time se gotovo uklanja rizik od raka mliječne žlijezde; uklanjanje maternice isključuje piometru, koja može biti smrtonosna; zahvat traje 15–20 minuta; kući navečer ili nakon noći na klinici; oko tjedan dana mira zbog rizika kile na rezu; za oko dva tjedna mačka je ista kao prije; aspirin, ibuprofen, Tylenol i drugi lijekovi bez recepta mogu biti otrovni za mačke"
+  - claim: "Andrea Looney, DVM: sterilizirati prije prvog tjeranja, s 3–6 mjeseci, što gotovo uklanja rizik raka mliječne žlijezde; sprječava piometru, koja može biti smrtonosna; zahvat 15–20 minuta; oko tjedan dana mira; za oko dva tjedna ista kao prije; aspirin, ibuprofen, Tylenol i drugi lijekovi bez recepta mogu biti otrovni za mačke"
     title: "Spaying and Neutering"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/spaying-and-neutering"
     publisher: "Cornell Feline Health Center, Cornell University College of Veterinary Medicine"
     accessed_on: 2026-12-01
-  - claim: "Krista Williams, DVM, Ernest Ward, DVM (ažurirano 26. 11. 2024.): ovariohisterektomija ili ovariektomija; uklanja rizik od raka jajnika i maternice i sprječava piometru; rak mliječne žlijezde najčešći je rak nesterilizirane mačke, a sterilizirane prije prvog tjeranja imaju manje od 0,5 % vjerojatnosti; nema razloga za leglo prije sterilizacije; najbolja dob ovisi o zdravlju, ponašanju i okolini; može se sterilizirati u tjeranju uz nešto veći rizik krvarenja; kući unutar 12–24 sata; šavovi 7–10 dana; usporava metabolizam; dlaka kod sijamskih mačaka tamnija do idućeg linjanja"
+  - claim: "K. Williams, DVM, E. Ward, DVM (26. 11. 2024.): ovariohisterektomija ili ovariektomija; sprječava piometru i rak jajnika i maternice; rak mliječne žlijezde ispod 0,5 % ako prije prvog tjeranja; nema razloga za leglo prije; dob ovisi o mački; moguće u tjeranju uz nešto veći rizik krvarenja; kući unutar 12–24 h; šavovi 7–10 dana; sporiji metabolizam; tamnija dlaka kod sijamskih"
     title: "Spaying in Cats"
     url: "https://vcahospitals.com/know-your-pet/spaying-in-cats"
     publisher: "VCA Animal Hospitals (LifeLearn)"
@@ -28,17 +28,17 @@ sources:
     url: "https://vcahospitals.com/know-your-pet/estrus-cycles-in-cats"
     publisher: "VCA Animal Hospitals (LifeLearn)"
     accessed_on: 2026-12-01
-  - claim: "Kod ženki sterilizacija sprječava bolesti jajnika i maternice i lažnu skotnost, a zbog manjeg rizika tumora mliječne žlijezde preporučuje se prije spolne zrelosti; europske kratkodlake mačke mogu se sterilizirati s 3–4 mjeseca bez štete za zdravlje, životni vijek i ponašanje, uz dobru kondiciju i cijepljenje; veći rizik od debljine i dijabetesa tipa 2, što ublažuju kretanje i manje kalorija; istražuje se veći rizik nekih drugih tumora"
+  - claim: "Sterilizacija sprječava bolesti jajnika i maternice i preporučuje se prije spolne zrelosti zbog tumora mliječne žlijezde; s 3–4 mjeseca bez štete za zdravlje, životni vijek i ponašanje, uz dobru kondiciju i cijepljenje; veći rizik debljine i dijabetesa tipa 2, što ublažuju kretanje i manje kalorija; istražuje se veći rizik nekih drugih tumora"
     title: "WSAVA Guidelines for the Control of Reproduction in Dogs and Cats – Executive Summary"
     url: "https://wsava.org/wp-content/uploads/2024/06/Executive-Summary.pdf"
     publisher: "World Small Animal Veterinary Association"
     accessed_on: 2026-12-01
-  - claim: "Mačku nakon operacije držati u maloj mirnoj prostoriji; posuda s niskim rubom i privremeno pijesak koji se ne grudva; neke životinje prva 24 sata preskoče obrok; rez provjeravati svaki dan: blago crvenilo, modrica i mala oteklina prvih dana su očekivani, kao i malo bistre ili krvave tekućine odmah nakon zahvata, a trajni ili gusti iscjedak, gnoj i miris nisu; bez krema osim po uputi; fotografije pomažu pratiti zarastanje; javiti se zbog slabosti koja ne prolazi, crvenila, otekline, iscjetka ili otvaranja reza, lizanja koje se ne može spriječiti, povraćanja i otežanog mokrenja"
+  - claim: "Mala mirna prostorija; posuda niskog ruba i pijesak koji se ne grudva; neke životinje prva 24 h ne jedu; rez provjeravati svaki dan: blago crvenilo, modrica, mala oteklina i malo bistre ili krvave tekućine odmah nakon zahvata su očekivani, gnoj i miris nisu; bez krema osim po uputi; fotografije pomažu; javiti se zbog iscjetka, otvaranja reza, lizanja, povraćanja i otežanog mokrenja"
     title: "Postoperative Care After Surgery: What Animal Owners Should Expect"
     url: "https://www.acvs.org/small-animal/postoperative-care/"
     publisher: "American College of Veterinary Surgeons"
     accessed_on: 2026-12-01
-  - claim: "Napisali veterinari i veterinarski tehničari (siječanj 2023.): mačka u kući dok veterinar ne dopusti izlazak; posuda s niskim rubom i pijesak koji se ne grudva, npr. papirnate ili drvene pelete; ovratnik 7–14 dana; ne čistiti rez i ne mazati kreme bez upute; druga mačka može se nekoliko dana bojati zbog promijenjenog mirisa; ne dopustiti drugoj mački da liže rez; stolica može kasniti nekoliko dana; odmah se javiti zbog iscrpljenosti ili nemogućnosti stajanja, problema s mokrenjem, crvenila, otekline, krvarenja ili iscjetka, povraćanja, proljeva i odbijanja hrane dulje od 24 sata"
+  - claim: "Veterinari i tehničari (siječanj 2023.): u kući dok veterinar ne dopusti; pijesak koji se ne grudva, npr. papirnate ili drvene pelete; ovratnik 7–14 dana; bez krema; druga mačka može se nekoliko dana bojati zbog mirisa; stolica može kasniti; odmah se javiti zbog nemogućnosti stajanja, problema s mokrenjem, krvarenja ili iscjetka, povraćanja, proljeva i odbijanja hrane dulje od 24 h"
     title: "How To Care For Your Cat After Surgery"
     url: "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/how-to-care-for-your-cat-after-surgery"
     publisher: "PDSA"

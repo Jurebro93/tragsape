@@ -8,27 +8,27 @@ seo_title: "Ugriz zmije kod psa: što učiniti i kada veterinaru"
 seo_description: "Koje otrovnice žive u Hrvatskoj, znakovi ugriza zmije kod psa, prva pomoć prema veterinarskim izvorima, što ne raditi i zašto je potreban pregled odmah."
 needs_vet_review: true
 sources:
-  - claim: "U Hrvatskoj živi 15 vrsta zmija, od toga tri otrovnice: poskok (Vipera ammodytes), riđovka (Vipera berus) i planinski žutokrug (Vipera ursinii macrops); poskok je najopasnija i najvažnija otrovnica, riđovka ugrize mnogo rjeđe; domaći protuotrov Imunološkog zavoda neutralizirao je otrov sve tri vrste, posljednja serija istekla je 30. 11. 2019., otad se protuotrov za ljude uvozi (Tunjić Pejak, Nesek Adam, Srzić; KB Sveti Duh)"
+  - claim: "U Hrvatskoj 15 vrsta zmija, tri otrovnice: poskok, riđovka i planinski žutokrug (V. ursinii macrops); poskok najopasniji, riđovka ugrize mnogo rjeđe; riđovka i žutokrug strogo zaštićeni, poskok zaštićen; posljednja serija domaćeg protuotrova istekla 30. 11. 2019., otad se za ljude uvozi (Tunjić Pejak i sur., KB Sveti Duh)"
     title: "Venomous Snakebites in Croatia, Clinical Presentation, Diagnosis and Treatment (Acta Clinica Croatica 61, Suppl. 1, 2022.)"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9536165/"
     publisher: "Acta Clinica Croatica, preko PubMed Central"
     accessed_on: 2026-12-01
-  - claim: "Poskok: najotrovnija i najraširenija otrovnica u Hrvatskoj, unutrašnjost i obala, osunčana kamenita područja od mora do najviših planina, nije zabilježen u nizinama kontinentalne Hrvatske; riđovka: Gorski kotar, poplavne livade uz Savu, Dravu i Dunav, Troglav i Dinara; žutokrug: travnate južne padine Velebita i Dinare iznad 1000 m; ne podvezivati, ne isisavati, ne rezati ni paliti ranu (Maretić, Cizelj, Čivljak; Klinika za infektivne bolesti i Zoološki vrt Zagreb)"
+  - claim: "Poskok: najotrovniji i najrašireniji, unutrašnjost i obala, kamenita osunčana mjesta, nije zabilježen u nizinama kontinentalne Hrvatske; riđovka: Gorski kotar, livade uz Savu, Dravu i Dunav, Troglav, Dinara; žutokrug: Velebit i Dinara iznad 1000 m; ne podvezivati, ne isisavati, ne rezati ni paliti ranu (Maretić, Cizelj, Čivljak)"
     title: "Ofidizam i liječenje – povodom nazočnosti novih vrsta otrovnih zmija u Zoološkom vrtu grada Zagreba i privatnim herpetarijima (Infektološki glasnik 33:1, 2013.)"
     url: "https://hrcak.srce.hr/file/156942"
     publisher: "Hrčak, portal hrvatskih znanstvenih časopisa"
     accessed_on: 2026-12-01
-  - claim: "Najčešće su ugrizeni mladi psi, u glavu ili udove; znakovi obično unutar dva sata, ali i nekoliko sati kasnije; stanje se može pogoršati unutar 24 sata, preporučuje se bolničko praćenje najmanje 24 sata; psa smiriti i nositi; ne isisavati otrov i ne previjati ranu; znakovi nakon ugriza riđovke u 97 % pasa; smrtnost 3,5–4,6 %; protuotrov za teške slučajeve; većina ugriza od ožujka do listopada (Petra Jelovčan, 26. 5. 2019.)"
+  - claim: "Najčešće mladi psi, ugriz u glavu ili udove; znakovi obično unutar dva sata, mogu i kasnije; pogoršanje do 24 sata, bolničko praćenje najmanje 24 sata; psa smiriti i nositi; ne isisavati i ne previjati; znakovi nakon ugriza riđovke u 97 % pasa; smrtnost 3,5–4,6 %; protuotrov za teške slučajeve; ugrizi od ožujka do listopada (Petra Jelovčan, 2019.)"
     title: "Kačji ugrizi pri psih"
     url: "https://www.vf.uni-lj.si/novice/kacji-ugrizi-pri-psih"
     publisher: "Veterinarska fakulteta Univerze v Ljubljani"
     accessed_on: 2026-12-01
-  - claim: "Mnogi ugrizi ljutica su suhi, bez znatne količine otrova; vlasnik ne treba gubiti vrijeme na prvu pomoć osim da životinju smiri i ograniči kretanje; led, hladni oblozi, rezanje i isisavanje, podvezivanje, strujni udar, topli oblozi i čekanje da se pojave znakovi su neučinkoviti i mogu naštetiti; praćenje najmanje 24 sata; protuotrov najučinkovitiji u prvih 6 sati; NSAID se ne preporučuju (Sharon M. Gwaltney-Brant, DVM, PhD; ažurirano rujan 2024.)"
+  - claim: "Mnogi ugrizi ljutica su suhi; prva pomoć samo smiriti životinju i ograničiti kretanje; led, hladni oblozi, rezanje i isisavanje, podvezivanje, strujni udar, topli oblozi i čekanje na znakove ne pomažu i mogu naštetiti; praćenje najmanje 24 sata; protuotrov najučinkovitiji u prvih 6 sati; NSAID se ne preporučuju (Sharon M. Gwaltney-Brant, DVM, PhD; rujan 2024.)"
     title: "Snakebites in Animals"
     url: "https://www.msdvetmanual.com/toxicology/snakebite/snakebites-in-animals"
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-12-01
-  - claim: "Ugriz zmije uvijek je hitno stanje; najčešće lice, vrat ili donji dio noge; oteklina lica i vrata može otežati disanje; znakovi za nekoliko minuta do sat vremena; teži znakovi: povraćanje, proljev, blijede desni, dahtanje, slinjenje, slabost, teturanje, modrice ili krvarenje, napadaji, kolaps; psa držati mirnim, ugriz ne previjati ni podvezivati, nazvati veterinara, malog psa nositi; zmiju ne loviti; protuotrov ponekad potreban i teško dostupan (veterinari i tehničari; srpanj 2020.)"
+  - claim: "Ugriz zmije uvijek je hitan; najčešće lice, vrat ili donji dio noge; oteklina lica i vrata otežava disanje; teži znakovi: povraćanje, proljev, blijede desni, dahtanje, slinjenje, slabost, teturanje, krvarenje, drhtanje, napadaji, kolaps; psa smiriti, ugriz ne previjati ni podvezivati, nazvati veterinara, psa nositi; zmiju ne dirati; protuotrov teško dostupan (PDSA, 2020.)"
     title: "Snake bites in dogs"
     url: "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/snake-bites-in-dogs"
     publisher: "PDSA (People's Dispensary for Sick Animals)"

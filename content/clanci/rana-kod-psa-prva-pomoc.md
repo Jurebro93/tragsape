@@ -155,7 +155,7 @@ Ne svaka, ali velika, duboka, jako bolna ili jako krvareća rana treba, kao i ra
 
 ### Smijem li izvaditi staklo ili trn iz šape?
 
-Ono što je plitko i lako se uhvati pincetom smiješ pažljivo izvaditi [1]. Što je duboko zabodeno ili veće ostavi i ne pritišći; to vadi veterinar, po potrebi uz sedaciju [1][3].
+VCA dopušta da se iz jastučića pažljivo izvadi samo ono što je plitko i lako se uhvati pincetom, a duboko zabodeno vadi veterinar, po potrebi uz sedaciju [1]. PDSA i AVMA savjetuju da se predmet u rani ne vadi [3][5], pa ako nisi siguran, ostavi ga i kreni.
 
 ### Zašto ne smijem skinuti krvavi ručnik s rane?
 
