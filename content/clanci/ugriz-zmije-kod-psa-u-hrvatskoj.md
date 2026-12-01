@@ -49,7 +49,7 @@ Ovaj tekst ne zamjenjuje veterinara. Je li ugriz bio otrovan i kakvo liječenje 
 - Znakovi se obično pojave unutar dva sata, ali i kasnije, a stanje se može pogoršavati 24 sata [3].
 - Prva pomoć je samo mir i što manje kretanja; sve ostalo radi veterinar [4][5].
 - Protuotrov je najučinkovitiji u prvih šest sati, pa čekanje da se pojave znakovi šteti [4].
-- Većina psa preživi uz liječenje; u istraživanjima koje navodi Veterinarski fakultet u Ljubljani uginulo je 3,5 do 4,6 % pasa [3].
+- Većina pasa preživi uz liječenje; u istraživanjima koje navodi Veterinarski fakultet u Ljubljani uginulo je 3,5 do 4,6 % pasa [3].
 
 ## Koje otrovnice žive u Hrvatskoj?
 
@@ -90,7 +90,7 @@ MSD-ov veterinarski priručnik kaže da vlasnik ne treba gubiti vrijeme na prvu 
 4. Nazovi ambulantu i reci da dolaziš sa psom kojeg je možda ugrizla zmija [5].
 5. Na putu ga drži mirnim i toplim [6].
 
-Javni podatak o tome koje veterinarske ambulante u Hrvatskoj imaju protuotrov za životinje nismo našli. Zato je poziv unaprijed važan: ambulanta ti može reći da odmah ideš drugamo.
+Javni podatak o tome koje veterinarske ambulante u Hrvatskoj imaju protuotrov za životinje nismo našli. Zato je poziv unaprijed važan: pitaj mogu li te primiti odmah ili kamo da ideš.
 
 > [!VAZNO] Ne čekaj da se pojave znakovi
 > Čekanje da se vidi hoće li pas razviti znakove MSD-ov priručnik ubraja u postupke koji štete [4]. Stanje se može pogoršavati 24 sata, pa i pas koji izgleda dobro treba pregled [3].
@@ -113,7 +113,7 @@ Domaći protuotrov Imunološkog zavoda bio je djelotvoran za sve tri hrvatske ot
 
 Kod ugriza zmije uvijek odmah, i kad pas izgleda dobro [3][5]. Bez odgađanja kreni u najbližu ambulantu, a noću ili vikendom u dežurnu, ako primijetiš [3][5][6]:
 
-- [ ] dva sitna uboda, nagli bol ili oteklinu na glavi, vratu ili nozi nakon boravka u kamenjaru, travi ili šumi
+- [ ] sitne tragove ugriza, nagli bol ili oteklinu na glavi, vratu ili nozi nakon boravka u kamenjaru, travi ili šumi
 - [ ] oteklinu njuške, lica ili vrata
 - [ ] modricu ili krvarenje na mjestu ugriza
 - [ ] otežano, ubrzano disanje ili dahtanje
@@ -132,7 +132,7 @@ Ne. Veterinarski izvori izričito savjetuju da se otrov ne isisava, a rana ne re
 
 ### Smijem li staviti led na ugriz?
 
-Ne. MSD-ov veterinarski priručnik led i hladne obloge kod ugriza zmije ubraja u postupke koji ne pomažu i mogu naštetiti [4]. To je razlika u odnosu na ubod pčele, kod kojeg hladan oblog pomaže.
+Ne. MSD-ov veterinarski priručnik led i hladne obloge kod ugriza zmije ubraja u postupke koji ne pomažu i mogu naštetiti [4]. Kod uboda pčele ili ose hladan oblog se savjetuje, pa te dvije situacije nemoj miješati.
 
 ### Što ako pas nakon ugriza izgleda dobro?
 

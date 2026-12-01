@@ -60,7 +60,7 @@ Ovaj tekst ne zamjenjuje veterinara. Koliko pas treba smršavjeti, koju hranu i 
 
 Najpouzdanije je procijeniti tjelesnu kondiciju, ne samo pogledati broj na vagi. WSAVA, svjetska udruga veterinara za male životinje, koristi ljestvicu od 1 do 9, a AAHA preporučuje da se kondicija ocjenjuje na svakom pregledu [1][2].
 
-Kod kuće možeš napraviti brzu provjeru rukom. VCA-ovi veterinari savjetuju da opipaš rebra odmah iza prednjih nogu: ako su na dodir kao nadlanica, kondicija je dobra; ako su kao jastučić dlana ispod palca, pas vjerojatno nosi previše masti [3].
+Kod kuće možeš napraviti brzu provjeru rukom. VCA-ovi veterinari savjetuju da opipaš rebra odmah iza prednjih nogu: ako su na dodir kao nadlanica, kondicija je dobra; ako su kao mesnati dio dlana, pas vjerojatno nosi previše masti [3].
 
 | Ocjena | Skupina | Što vidiš i napipaš (WSAVA) |
 | --- | --- | --- |
@@ -127,7 +127,7 @@ AAHA piše da su prvi dani dijete vlasnicima najteži, jer hranu doživljavaju k
 Pomažu i igračke-slagalice iz kojih pas sam vadi obrok te automatske hranilice [2]. Ako je u kući više životinja, pazi da pas ne jede iz tuđe zdjelice [2].
 
 > [!SAVJET] Poslastice iz dnevnog obroka
-> Odvoji dio dnevnog obroka u posudicu i iz nje daji nagrade kroz dan. Tako poslastice ostaju unutar dopuštenih kalorija, što AAHA i VCA traže [2][3].
+> Odvoji dio dnevnog obroka u posudicu i iz nje dijeli nagrade kroz dan. Tako poslastice ostaju unutar dopuštenih kalorija, što AAHA i VCA traže [2][3].
 
 Kad pas dosegne idealnu težinu, veterinar određuje novi dnevni obrok za održavanje [3]. VCA-ovi veterinari pišu da jo-jo mršavljenje i ponovno debljanje psu nije ništa zdravije nego čovjeku [3].
 
@@ -136,7 +136,7 @@ Kad pas dosegne idealnu težinu, veterinar određuje novi dnevni obrok za održa
 Javi se veterinaru odmah, noću na hitnu, ako pas [5][6][7]:
 
 - nakon napora ili na vrućini teško i ubrzano diše, tetura, dezorijentiran je, ima napadaj ili kolabira: pregrijavanje je hitno stanje, a pretili psi slabije podnose napor i vrućinu
-- ima neobične desni, suhe, ljepljive ili promijenjene boje
+- na vrućini ima suhe i ljepljive desni ili desni neobične boje
 - uz veliku žeđ i mokrenje povraća, odbija hranu i klonuo je, što može biti opasna komplikacija šećerne bolesti
 
 Ako pas više pije i mokri, a jede više i ipak mršavi, javi se veterinaru u idućim danima: to su znakovi šećerne bolesti, kojoj pretilost pogoduje [6]. Više u članku [Dijabetes kod psa](/vodic/dijabetes-kod-psa).
