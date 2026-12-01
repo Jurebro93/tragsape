@@ -43,7 +43,7 @@ sources:
     url: "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/how-to-care-for-your-cat-after-surgery"
     publisher: "PDSA"
     accessed_on: 2026-12-01
-  - claim: "Veterinarska klinika ASPCA Spay/Neuter Alliance: rez pregledati barem dvaput dnevno; kod mačke unutarnji šavovi koji se razgrade i ljepilo za kožu; malo krvi u mokraći prva 24 sata očekivano, kasnije ne; kod skotnosti ili upale maternice rez je veći; steriliziranu mačku 7 dana držati odvojeno od nekastriranih mačaka; bez kupanja 10 dana; bez lijekova za ljude; odmah zvati zbog blijedih desni, teturanja, otežanog disanja, povraćanja, proljeva, krvarenja ili iscjetka iz reza i bezvoljnosti dulje od 24 sata"
+  - claim: "Klinika ASPCA: rez gledati dvaput dnevno; unutarnji šavovi koji se razgrade i ljepilo; malo krvi u mokraći prva 24 h očekivano, kasnije ne; kod skotnosti ili upale maternice veći rez; 7 dana odvojeno od nekastriranih mačaka; bez kupanja 10 dana; bez lijekova za ljude; odmah zvati zbog blijedih desni, teturanja, teškog disanja, povraćanja, proljeva, krvarenja ili iscjetka i bezvoljnosti >24 h"
     title: "After Surgery: How to Care for Your Pet"
     url: "https://www.aspca.org/aspca-spay-neuter-alliance/after-surgery-instructions"
     publisher: "ASPCA Spay/Neuter Alliance"

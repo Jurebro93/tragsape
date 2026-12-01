@@ -8,7 +8,7 @@ seo_title: "Kastracija mačka: u kojoj dobi i kako teče oporavak"
 seo_description: "Kada kastrirati mačka, što kastracija mijenja, kako izgleda zahvat i oporavak kod kuće, što ako testis nije spušten i koji znakovi traže veterinara odmah."
 needs_vet_review: true
 sources:
-  - claim: "Mačke spolno sazrijevaju od oko četvrtog mjeseca, kastracija rutinski oko te dobi; nema nedostataka za razvoj, ponašanje ni zdravlje; nekastrirani mačak luta, markira jako mirisnom mokraćom i u kući, češće se tuče, ima apscese od ugriza, lakše širi FIV i FeLV i češće strada u prometu; kastracija može spriječiti spolno markiranje; testisi se uklanjaju kroz mali rez na mošnji u općoj anesteziji, šavovi obično nisu potrebni; kući isti dan; sutradan obično normalan; sklonost debljanju (ažurirano 26. 9. 2025.)"
+  - claim: "Spolna zrelost od oko 4. mjeseca, kastracija rutinski u toj dobi, bez nedostataka za razvoj, ponašanje i zdravlje; nekastrirani mačak luta, markira i u kući, češće se tuče, ima apscese, lakše širi FIV i FeLV i strada u prometu; testisi kroz mali rez na mošnji u općoj anesteziji, obično bez šavova; kući isti dan; sutradan normalan; debljanje (26. 9. 2025.)"
     title: "Neutering your cat"
     url: "https://icatcare.org/articles/neutering-your-cat"
     publisher: "International Cat Care"
@@ -18,7 +18,7 @@ sources:
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/spaying-and-neutering"
     publisher: "Cornell Feline Health Center, Cornell University College of Veterinary Medicine"
     accessed_on: 2026-12-01
-  - claim: "Courtney Barnes, DVM, Krista Williams, DVM, Ernest Ward, DVM (ažurirano 12. 6. 2024.): spolna zrelost između 4. i 12. mjeseca, zahvat obično prije toga, dob dogovoriti s veterinarom; smanjuje markiranje, lutanje i tučnjave; FIV i FeLV češći kod nekastriranih; što dulje markira i tuče se, manje je vjerojatno da će to prestati; pregled i pretrage krvi prije zahvata, gladovanje prema uputi uz vodu; rezovi na mošnji rijetko se šivaju; usporen metabolizam i debljanje; dlaka kod sijamskih mačaka tamnija do idućeg linjanja"
+  - claim: "C. Barnes, K. Williams, E. Ward, DVM (12. 6. 2024.): spolna zrelost s 4–12 mjeseci, zahvat obično prije, dob s veterinarom; manje markiranja, lutanja i tučnjava; FIV i FeLV češći kod nekastriranih; što dulje markira i tuče se, manje je vjerojatno da prestane; pretrage krvi, gladovanje po uputi uz vodu; rezovi se rijetko šivaju; debljanje; tamnija dlaka kod sijamskih"
     title: "Neutering in Cats"
     url: "https://vcahospitals.com/know-your-pet/neutering-in-cats"
     publisher: "VCA Animal Hospitals (LifeLearn)"
@@ -28,7 +28,7 @@ sources:
     url: "https://vcahospitals.com/know-your-pet/cryptorchidism-in-cats"
     publisher: "VCA Animal Hospitals (LifeLearn)"
     accessed_on: 2026-12-01
-  - claim: "Kastracija mačka sprječava bolesti testisa, ali ne i adenokarcinom prostate; smanjuje agresivnost prema drugim mačkama, a markiranje ne prestaje u svim slučajevima; europski kratkodlaki mačak može se kastrirati s 3–4 mjeseca bez štete za zdravlje, životni vijek i ponašanje, uz dobru kondiciju i cijepljenje; veći rizik od debljine i dijabetesa tipa 2, osobito kod mužjaka, što ublažuju kretanje i manje kalorija; moguć veći rizik bolesti donjeg mokraćnog sustava uz debljinu i pasminu"
+  - claim: "Kastracija mačka sprječava bolesti testisa; smanjuje agresivnost prema drugim mačkama, a markiranje ne prestaje uvijek; s 3–4 mjeseca bez štete za zdravlje, životni vijek i ponašanje, uz dobru kondiciju i cijepljenje; veći rizik debljine i dijabetesa tipa 2, osobito kod mužjaka, što ublažuju kretanje i manje kalorija; moguće više bolesti donjeg mokraćnog sustava"
     title: "WSAVA Guidelines for the Control of Reproduction in Dogs and Cats – Executive Summary"
     url: "https://wsava.org/wp-content/uploads/2024/06/Executive-Summary.pdf"
     publisher: "World Small Animal Veterinary Association"
@@ -38,12 +38,12 @@ sources:
     url: "https://www.acvs.org/small-animal/postoperative-care/"
     publisher: "American College of Veterinary Surgeons"
     accessed_on: 2026-12-01
-  - claim: "Napisali veterinari i veterinarski tehničari (siječanj 2023.): mačka u kući dok veterinar ne dopusti izlazak; pijesak koji se ne grudva, npr. papirnate ili drvene pelete; druga mačka može se nekoliko dana bojati zbog promijenjenog mirisa; odmah se javiti zbog iscrpljenosti ili nemogućnosti stajanja, problema s mokrenjem, krvarenja ili iscjetka iz reza, povraćanja, proljeva i odbijanja hrane dulje od 24 sata"
+  - claim: "Veterinari i tehničari (siječanj 2023.): u kući dok veterinar ne dopusti; pijesak koji se ne grudva, npr. papirnate ili drvene pelete; druga mačka može se nekoliko dana bojati zbog mirisa; odmah se javiti zbog nemogućnosti stajanja, problema s mokrenjem, krvarenja ili iscjetka, povraćanja, proljeva i odbijanja hrane dulje od 24 sata"
     title: "How To Care For Your Cat After Surgery"
     url: "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/how-to-care-for-your-cat-after-surgery"
     publisher: "PDSA"
     accessed_on: 2026-12-01
-  - claim: "Veterinarska klinika ASPCA Spay/Neuter Alliance: oporavak mačke 7–10 dana; mali obrok po dolasku kući, apetit se vraća unutar 24 sata, bez promjene hrane i ostataka sa stola; kod mačka dva reza na mošnji, bez šavova, koža zatvorena ljepilom; mošnja može izgledati kao da su testisi još tu, oteklina se postupno smanjuje; kod nespuštenih testisa rezovi veći ili ih je više; rez pregledati barem dvaput dnevno; ovratnik; bez kupanja i krema 10 dana; kastrirani mačak može oploditi mačku do 30 dana nakon zahvata; životinje nekoliko dana odvojiti zbog mirisa; odmah zvati zbog blijedih desni, teturanja, otežanog disanja, povraćanja, proljeva, krvarenja ili iscjetka, bezvoljnosti dulje od 24 sata i crvenila ili otekline koje traju dulje od nekoliko dana"
+  - claim: "Klinika ASPCA: oporavak 7–10 dana; mali obrok, apetit unutar 24 h, bez nove hrane; dva reza na mošnji, ljepilo, bez šavova; oteklina mošnje postupno nestaje; kod nespuštenih testisa veći rezovi; rez gledati dvaput dnevno; ovratnik; bez kupanja i krema 10 dana; plodan do 30 dana; odvojiti zbog mirisa; zvati zbog blijedih desni, teturanja, teškog disanja, povraćanja, krvarenja, bezvoljnosti >24 h"
     title: "After Surgery: How to Care for Your Pet"
     url: "https://www.aspca.org/aspca-spay-neuter-alliance/after-surgery-instructions"
     publisher: "ASPCA Spay/Neuter Alliance"

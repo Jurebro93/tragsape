@@ -54,7 +54,7 @@ sources:
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-12-01
 ---
-Kod zdravog psa ili mačke opća anestezija rijetko završi smrću: u velikoj britanskoj studiji to se dogodilo kod oko jednog od 1849 zdravih pasa i jednog od 895 zdravih mačaka [3]. Rizik raste s bolešću, a najopasnije razdoblje nije sam zahvat nego prva tri sata buđenja [1][3].
+Kod zdravog psa ili mačke opća anestezija rijetko završi smrću: u velikoj britanskoj studiji to se dogodilo kod oko jednog od 1849 zdravih pasa i jednog od 895 zdravih mačaka [3]. Rizik raste s bolešću, a velik dio smrti nastupi tek nakon zahvata, najčešće u prva tri sata buđenja [1][3].
 
 Ovaj tekst ne zamjenjuje veterinara. Je li anestezija za tvog psa ili mačku sigurna i kako se pripremiti, procjenjuje veterinar koji ih je pregledao; za to se obrati najbližoj veterinarskoj ambulanti.
 
@@ -81,7 +81,7 @@ Studija je stara više od dvadeset godina i iz druge zemlje, pa brojke uzmi kao 
 
 > [!BROJKE] Anestezija u brojkama
 > - **1 na 1849** zdravih pasa umrlo je zbog anestezije u studiji CEPSAF [3]
-> - **1 na 71** bolesnih mačaka [3]
+> - **1,40 %** bolesnih mačaka umrlo je zbog anestezije u istoj studiji [3]
 > - **3 sata** nakon kraja anestezije najrizičnije je razdoblje [1][4]
 > - **5 do 35 puta** veći su izgledi smrti kad se anestezija ne nadzire [1]
 
@@ -132,7 +132,8 @@ Pitaj tko i kako nadzire anesteziju. AAHA preporučuje osobu koja je zadužena s
 
 - [ ] Tko prati anesteziju dok veterinar radi zahvat?
 - [ ] Koji se uređaji koriste za praćenje disanja, srca, tlaka i temperature?
-- [ ] Hoće li dobiti venski kateter i kako ga grijete?
+- [ ] Hoće li dobiti venski kateter?
+- [ ] Kako ga grijete za vrijeme i nakon zahvata?
 - [ ] Tko je uz njega dok se budi i koliko dugo?
 - [ ] Je li osoblje obučeno za oživljavanje i što radite ako dođe do zastoja?
 - [ ] Koje pretrage radite prije i jesu li moji stari nalazi još valjani?
