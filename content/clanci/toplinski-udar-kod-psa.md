@@ -99,7 +99,7 @@ Podaci su iz evidencije 905.543 psa u britanskim ambulantama 2016. godine; smrt 
 
 Royal Veterinary College ističe pse s viškom kilograma, pasmine spljoštene njuške poput mopsa i francuskog buldoga, pse guste dlake, vrlo mlade i stare životinje te pse s bolestima dišnih putova, pluća ili srca [3]. VCA-ovi veterinari dodaju pse s brnjicom, jer im ona ograničava dahtanje [9].
 
-U istraživanju VetCompass veći rizik imali su čau-čau, buldog i francuski buldog, psi teži od prosjeka svoje pasmine, psi stariji od dvije godine i psi teži od 50 kg [5]. Kad udar nastane, stariji psi i psi spljoštene njuške imaju veći rizik da ga ne prežive [6].
+U istraživanju VetCompass veći rizik imali su čau-čau, buldog i francuski buldog, psi teži od prosjeka svoje pasmine, psi stariji od dvije godine i psi teži od 50 kg [5]. Stariji psi i psi spljoštene njuške češće ga ne prežive [6].
 
 ## Kako prepoznati toplinski udar?
 
@@ -123,7 +123,7 @@ Kasniji znakovi su tromost, smetenost, slabost ili pad i napadaji [3]. Prema RSP
 
 ## Kako ohladiti psa: prvo hladi, onda vozi
 
-Hladiti treba odmah, tamo gdje je pas, jer šteta raste svake minute dok je temperatura visoka [1][2]. Royal Veterinary College i RSPCA savjetuju ovaj redoslijed [1][2][7]:
+Hladi odmah, tamo gdje je pas, jer šteta raste dok je temperatura visoka [1][2]. Redoslijed prema Royal Veterinary Collegeu i RSPCA-u [1][2][7]:
 
 1. Zaustavi kretanje i makni psa sa sunca, iz auta ili zagrijane prostorije u hlad ili prozračnu prostoriju.
 2. Polij ga vodom koja je hladnija od njega, kakvu god imaš; PDSA-ovi veterinari pišu da je voda iz slavine dobra [1][12]. RSPCA savjetuje vrat, trbuh i bedra, a ne glavu, jer pas već teško diše [7].
@@ -144,13 +144,13 @@ Izvori se slažu u glavnom: hladiti odmah, vodom na tijelu i strujanjem zraka, i
 
 Britanski istraživači preporučuju hladnu vodu i potapanje zdravih pasa; u njihovoj studiji potapanje u hladnu vodu hladilo je najbrže i nije imalo štetnih učinaka [2]. Američki izvori su oprezniji: VCA savjetuje svježu, ali ne hladnu vodu, a AVMA u letku iz 2025. ručnike namočene vodom sobne temperature oko vrata, u pazusima i preponama te ne preporučuje kadu s hladnom vodom [9][10].
 
-Ledenu vodu ne savjetuju ni jedni ni drugi: Royal Veterinary College kod polijevanja upozorava da ledena voda smanjuje protok krvi kroz kožu i može izazvati drhtanje [3], a VCA navodi da se vrećice leda i alkohol više ne preporučuju [9]. Ako nisi siguran, ne gubi vrijeme: polijevaj psa vodom uz strujanje zraka i nazovi veterinara.
+Ledenu vodu ne savjetuju ni jedni ni drugi: Royal Veterinary College kod polijevanja upozorava da smanjuje protok krvi kroz kožu [3], a VCA više ne preporučuje vrećice leda ni alkohol [9]. Ako nisi siguran, ne gubi vrijeme: polijevaj psa vodom uz strujanje zraka i nazovi veterinara.
 
 ## Kada prestati hladiti i što radi veterinar?
 
 Ako imaš toplomjer, izmjeri temperaturu i javi je veterinaru. VCA navodi da veterinari aktivno hlađenje prekidaju kad temperatura padne na 39,4 °C, jer bi se inače pas mogao pothladiti [9].
 
-Psa odvedi na pregled i kad se čini da se oporavio, jer se teže posljedice ne vide odmah [3]. Cornell navodi da toplinski udar često uzrokuje akutno oštećenje bubrega, poremećaje zgrušavanja krvi i šok, pa veterinar radi krvne pretrage, a po potrebi mjeri tlak i snima EKG [11]. O bubrezima više piše u članku [Zatajenje bubrega kod psa](/vodic/zatajenje-bubrega-kod-psa).
+Psa odvedi na pregled i kad se čini da se oporavio, jer se posljedice ne vide odmah [3]. Cornell navodi da toplinski udar često uzrokuje akutno oštećenje bubrega, poremećaje zgrušavanja krvi i šok, pa veterinar radi krvne pretrage, a po potrebi mjeri tlak i snima EKG [11]. O bubrezima više piše u članku [Zatajenje bubrega kod psa](/vodic/zatajenje-bubrega-kod-psa).
 
 U bolnici pas obično dobiva infuziju i kisik, a o lijekovima odlučuje veterinar koji ga liječi [9]. Ishod ovisi o tome koliko je temperatura bila visoka i koliko je dugo trajala, a pas koji je preživio toplinski udar ima veći rizik da ga ponovno dobije [9][11].
 
@@ -167,7 +167,7 @@ Royal Veterinary College i RSPCA savjetuju [3][8]:
 - [ ] ni u stakleniku, kamp-prikolici, šupi ili šatoru po toplom danu
 - [ ] redovito četkanje ili šišanje ako ga pasmina traži
 
-Zdrava težina također smanjuje rizik [5]. Dugodlakog psa ne brij do kože bez savjeta veterinara; zašto, piše u članku [Zdrava dlaka psa: prehrana i njega](/vodic/zdrava-dlaka-psa-prehrana-i-njega).
+Rizik smanjuje i zdrava težina [5]. Dugodlakog psa ne brij do kože bez savjeta veterinara; zašto, piše u članku [Zdrava dlaka psa: prehrana i njega](/vodic/zdrava-dlaka-psa-prehrana-i-njega).
 
 > [!SAVJET] U šetnji
 > Dan O'Neill s Royal Veterinary Collegea savjetuje: ako pas po toplom vremenu pretjerano dahće, teško diše ili ne želi ili ne može dalje, prekini šetnju, nađi hlad, ohladi ga vodom i javi se veterinaru [1].
@@ -207,10 +207,6 @@ Može. U britanskoj studiji srednja temperatura zraka na dane toplinskog udara b
 ### Je li dovoljno ostaviti prozor otvoren i parkirati u hladu?
 
 Nije. RSPCA navodi da auto na 22 °C vani za sat vremena može doseći 47 °C i da ni otvoreni prozori ni hlad ne štite psa [8].
-
-### Može li se toplinski udar ponoviti?
-
-Može. VCA i Cornell navode da pas koji je preživio toplinski udar ima veći rizik da ga ponovno dobije [9][11].
 
 ## Sljedeći korak
 
