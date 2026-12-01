@@ -78,7 +78,7 @@ Ovaj tekst ne zamjenjuje veterinara. Koliko mačka treba smršavjeti, koju hranu
 
 ## Kako znati je li mačka predebela?
 
-Najpouzdanije je procijeniti tjelesnu kondiciju, a ne samo težinu. WSAVA, svjetska udruga veterinara za male životinje, koristi ljestvicu od 1 do 9 na kojoj je kod mačke idealna samo ocjena 5, dok je kod psa idealno 4 ili 5 [1].
+Najpouzdanije je procijeniti tjelesnu kondiciju, a ne samo težinu. WSAVA, svjetska udruga veterinara za male životinje, koristi ljestvicu od 1 do 9 na kojoj je kod mačke idealna ocjena 5 [1].
 
 Kod kuće možeš opipati rebra odmah iza prednjih nogu. VCA-ovi veterinari pišu da su kod mačke dobre kondicije na dodir kao nadlanica, a ako su kao mesnati dio dlana, mačka vjerojatno nosi previše masti [6].
 
@@ -153,11 +153,11 @@ Starija mačka može imati bolne zglobove, pa iCatCare savjetuje da prije više 
 
 ## Kada odmah veterinaru
 
-Javi se veterinaru odmah, noću na hitnu, ako mačka [3][4][10][11]:
+Javi se veterinaru odmah, noću na hitnu, ako mačka [3][4][6][10][11]:
 
 - ne jede ili jede tek ponešto, osobito ako je pretila ili na dijeti
 - se skriva, izbjegava zdjelicu ili sline kad vidi hranu
-- ima žućkastu kožu ušiju, desni ili bjeloočnice, povraća ili je klonula
+- ima žućkastu kožu ušiju ili žućkaste desni, povraća ili je klonula
 - se napinje u pijesku, često pokušava mokriti, a izlazi malo ili nimalo mokraće; mačka s viškom kilograma i malo kretanja tome je sklonija
 - uz veliku žeđ i mokrenje povraća i odbija hranu
 
@@ -179,7 +179,7 @@ Najveći problem je zdjelica suhe hrane dostupna cijeli dan, ističe Cornellova 
 
 ### Kako izvagati mačku kod kuće?
 
-Cornell i iCatCare predlažu vagu za bebe [2][5]. Važi je u isto doba dana i bilježi rezultate.
+Cornell i iCatCare predlažu vagu za bebe [2][5]. Rezultate zapisuj, jer se postupne promjene iz dana u dan ne primijete.
 
 ### Hoće li se mačka udebljati nakon kastracije?
 
@@ -187,7 +187,7 @@ Ne mora, ali iCatCare navodi da joj metabolizam uspori za oko 20 %, pa joj treba
 
 ### Vrijede li za mačku ista pravila kao za psa?
 
-Ne posve: kod mačke je idealna ocjena samo 5 i ona je osjetljivija na gladovanje [1][3]. Kako mršavi pas, piše u članku [Pretilost kod psa: kako smršavjeti](/vodic/pretilost-kod-psa-kako-smrsavjeti), a kako se vodi šećerna bolest kod psa u članku [Dijabetes kod psa](/vodic/dijabetes-kod-psa).
+Ne posve: pretila mačka koja mršavi ima povećan rizik od masne jetre, pa joj se hrana nikad ne smije naglo uskratiti [3][8]. Kako mršavi pas, piše u članku [Pretilost kod psa: kako smršavjeti](/vodic/pretilost-kod-psa-kako-smrsavjeti), a kako se vodi šećerna bolest kod psa u članku [Dijabetes kod psa](/vodic/dijabetes-kod-psa).
 
 ## Sljedeći korak
 
