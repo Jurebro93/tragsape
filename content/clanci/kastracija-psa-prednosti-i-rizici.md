@@ -8,7 +8,7 @@ seo_title: "Kastracija psa: prednosti, rizici i u kojoj dobi"
 seo_description: "Kastracija psa: prednosti i rizici prema WSAVA-i, AAHA-i i UC Davisu, dob po pasminama, ponašanje, zamjene za zahvat i znakovi za hitni pregled."
 needs_vet_review: true
 sources:
-  - claim: "Kastracija sprječava bolesti spolnih organa, obvezna kod zadržanog testisa s tumorom; preporučuje se kod ponavljane hiperplazije prostate i adenoma perianalnih žlijezda; ponašanje vezano uz testosteron može se popraviti, ali ne sva agresivnost; preporučen pokus s dugodjelujućim GnRH agonistom; veći rizik nekih tumora; rak prostate češći, ali rizik ispod 1 %; promjene ponašanja teško predvidjeti; za odgovorne vlasnike ostaviti psa neoperiranog ili vazektomija"
+  - claim: "Kastracija sprječava bolesti spolnih organa; preporučuje se kod ponavljane hiperplazije prostate; ponašanje vezano uz testosteron može se popraviti, ali ne sva agresivnost; preporučen pokus s GnRH agonistom; veći rizik nekih tumora; rak prostate češći, ali rizik ispod 1 %; promjene ponašanja teško predvidjeti; odgovornim vlasnicima neoperiran pas ili vazektomija"
     title: "WSAVA Guidelines for the Control of Reproduction in Dogs and Cats – Executive Summary"
     url: "https://wsava.org/wp-content/uploads/2024/06/Executive-Summary.pdf"
     publisher: "World Small Animal Veterinary Association"
@@ -28,7 +28,7 @@ sources:
     url: "https://www.ucdavis.edu/health/news/when-should-you-neuter-or-spay-your-dog"
     publisher: "University of California, Davis"
     accessed_on: 2026-12-01
-  - claim: "Kastracija je uklanjanje oba testisa; uklanja rizik raka testisa, drugog najčešćeg raka kod nekastriranih pasa; smanjuje bolesti prostate i perianalne tumore; manje lutanja; ne mijenja osobnost; rani zahvat kod velikih pasmina povezan s puknućem križnog ligamenta; komplikacije rijetke; 5–10 dana mirovanja; zamjene: vazektomija i implantat koji privremeno izaziva neplodnost (Barnes, Williams, Ward, DVM)"
+  - claim: "Kastracija uklanja rizik raka testisa, drugog najčešćeg raka nekastriranih pasa; smanjuje bolesti prostate i perianalne tumore; manje lutanja; ne mijenja osobnost; rani zahvat kod velikih pasmina povezan s puknućem križnog ligamenta; komplikacije rijetke; 5–10 dana mirovanja; vazektomija i implantat za privremenu neplodnost (Barnes, Williams, Ward, DVM)"
     title: "Neutering in Dogs"
     url: "https://vcahospitals.com/know-your-pet/neutering-in-dogs"
     publisher: "VCA Animal Hospitals"

@@ -8,7 +8,7 @@ seo_title: "Sterilizacija kuje: kada i zašto, prednosti i rizici"
 seo_description: "Kada sterilizirati kuju: što kažu WSAVA, AAHA i UC Davis, piometra i tumori mliječne žlijezde, rizici zahvata i znakovi za hitni pregled."
 needs_vet_review: true
 sources:
-  - claim: "Kod vlasničkih kuja zahvat idealno nakon prvog ili drugog tjeranja; bez bolesti maternice preporučena je ovariektomija; laparoskopija manje boli; zdrava kuja smije ostati nesterilizirana uz praćenje; sprječavanje bolesti ne smije biti jedini razlog; tumori mliječne žlijezde imaju više uzroka; inkontinencija u 5–20 % kuja, više kod pretpubertetskog zahvata i težine >25 kg; histerektomija bez dovoljno dokaza; zahvat kod štenadi se ne preporučuje"
+  - claim: "Kuje idealno nakon prvog ili drugog tjeranja; bez bolesti maternice preporučena ovariektomija; laparoskopija manje boli; zdrava kuja smije ostati neoperirana uz praćenje; tumori mliječne žlijezde imaju više uzroka; inkontinencija u 5–20 % kuja, više kod ranog zahvata i težine >25 kg; za zahvat koji čuva jajnike nema dovoljno dokaza; zahvat kod štenadi se ne preporučuje"
     title: "WSAVA Guidelines for the Control of Reproduction in Dogs and Cats – Executive Summary"
     url: "https://wsava.org/wp-content/uploads/2024/06/Executive-Summary.pdf"
     publisher: "World Small Animal Veterinary Association"
@@ -18,7 +18,7 @@ sources:
     url: "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/canine-life-stage-2019/2019-aaha-canine-life-stage-guidelines-final.pdf"
     publisher: "American Animal Hospital Association"
     accessed_on: 2026-12-01
-  - claim: "Hart i sur. 2020., 35 pasmina, podaci bolnice UC Davis: kod malih pasmina bolesti zglobova blizu nule; labradorke nakon 1. godine, ženke njemačkog ovčara nakon 2. godine (20 % i 15 % prema 5 % bolesti zglobova), rotvajlerice nakon 6 mjeseci, dobermanke nakon 2. godine; zlatne retriverke povišen rizik raka u svakoj dobi; piometra 4–15 % ovisno o pasmini; inkontinencija do 25 % kod dobermanki; prosječna dob praćenja oko 5 godina"
+  - claim: "Hart i sur. 2020., 35 pasmina, bolnica UC Davis: male pasmine bolesti zglobova blizu nule; labradorke nakon 1. godine, ženke njemačkog ovčara nakon 2. (20 % i 15 % prema 5 % bolesti zglobova), rotvajlerice nakon 6 mjeseci, dobermanke nakon 2. godine; zlatne retriverke povišen rizik raka u svakoj dobi; piometra 4–15 % po pasmini; prosječna dob praćenja oko 5 godina"
     title: "Assisting Decision-Making on Age of Neutering for 35 Breeds of Dogs"
     url: "https://www.frontiersin.org/articles/10.3389/fvets.2020.00388/full"
     publisher: "Frontiers in Veterinary Science (UC Davis)"
