@@ -8,7 +8,7 @@ seo_title: "Anestezija kod psa i mačke: rizik, priprema i oporavak"
 seo_description: "Koliki je rizik anestezije za psa i mačku, što se provjerava prije zahvata, koliko dugo natašte, što pitati ambulantu i kada se poslije javiti veterinaru."
 needs_vet_review: true
 sources:
-  - claim: "Rizik je svojstven anesteziji; zdravi psi 0,05 %, mačke 0,11 %; smrti najčešće u prva 3 h nakon zahvata, 47 % (psi) i 60 % (mačke) u oporavku; pregled 12–24 h prije; dob nije bolest; brahicefalni, vrlo mali psi i sve mačke rizičniji; nalazi krvi do 3–6 mj.; posebna osoba za anesteziju; bez nadzora izgledi smrti 5–35 puta veći; uvečer veći rizik; otpust: pospanost i manji apetit 12–24 h, blagi kašalj 1–2 dana"
+  - claim: "Zdravi psi 0,05 %, mačke 0,11 %; smrti najčešće u prva 3 h nakon zahvata, 47 % (psi) i 60 % (mačke) u oporavku; pregled 12–24 h prije; dob nije bolest; kratkonosni, vrlo mali psi i sve mačke rizičniji; nalazi krvi do 3–6 mj.; posebna osoba za anesteziju; bez nadzora izgledi smrti 5–35 puta veći; uvečer veći rizik; otpust: pospanost i manji apetit 12–24 h, blagi kašalj 1–2 dana"
     title: "2020 AAHA Anesthesia and Monitoring Guidelines for Dogs and Cats (Grubb, Sager i sur., JAAHA 56:2)"
     url: "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2020-anesthesia/anesthesia_and_monitoring_guidelines_final.pdf"
     publisher: "American Animal Hospital Association"
@@ -77,7 +77,7 @@ Malen kod zdravih životinja, osjetno veći kod bolesnih. Najpoznatija procjena 
 | Bolesni | 1,33 % (1 na 75) | 1,40 % (1 na 71) |
 | Udio smrti nastupilih nakon zahvata | 47 % | 61 % |
 
-Studija je stara više od dvadeset godina i iz druge zemlje, pa brojke uzmi kao red veličine, a ne kao rizik tvoje ambulante. Na njih se pozivaju i smjernice Američkog udruženja bolnica za životinje (AAHA) iz 2020. [1].
+Studija je stara više od dvadeset godina i iz druge zemlje, pa brojke uzmi kao red veličine. Na njih se pozivaju i smjernice Američkog udruženja bolnica za životinje (AAHA) iz 2020. [1].
 
 > [!BROJKE] Anestezija u brojkama
 > - **1 na 1849** zdravih pasa umrlo je zbog anestezije u studiji CEPSAF [3]
@@ -128,7 +128,7 @@ AAHA upozorava da se neki lijekovi za srce i krvni tlak na dan anestezije ne daj
 
 ## Što pitati ambulantu prije zahvata?
 
-Pitaj tko i kako nadzire anesteziju. AAHA preporučuje osobu koja je zadužena samo za anesteziju, praćenje disanja, zasićenosti kisikom, ugljičnog dioksida u izdahu, pulsa, tlaka, EKG-a i temperature te nadzor dok se životinja ne probudi, ne ugrije i ne ustane [1]. Hrvatski pravilnik traži da te ambulanta izvijesti o koristi, rizicima i cijeni i da daš pristanak prije usluge [8].
+Pitaj tko i kako nadzire anesteziju. AAHA preporučuje osobu zaduženu samo za anesteziju, praćenje disanja, zasićenosti kisikom, ugljičnog dioksida u izdahu, pulsa, tlaka, EKG-a i temperature te nadzor dok se životinja ne probudi, ne ugrije i ne ustane [1]. Hrvatski pravilnik traži da te ambulanta izvijesti o koristi, rizicima i cijeni i da daš pristanak prije usluge [8].
 
 - [ ] Tko prati anesteziju dok veterinar radi zahvat?
 - [ ] Koji se uređaji koriste za praćenje disanja, srca, tlaka i temperature?
@@ -139,13 +139,13 @@ Pitaj tko i kako nadzire anesteziju. AAHA preporučuje osobu koja je zadužena s
 - [ ] Koje pretrage radite prije i jesu li moji stari nalazi još valjani?
 - [ ] Kada zadnji put smije jesti i piti i koje lijekove da ujutro?
 
-AAHA piše da sve kliničko osoblje treba biti obučeno za oživljavanje [1]. Ako se zahvat radi zbog zubi, što on obuhvaća i koliko stoji piše u člancima [Čišćenje zubnog kamenca kod psa: cijena](/vodic/ciscenje-zubnog-kamenca-kod-psa-cijena) i [Vađenje zuba kod psa i mačke](/vodic/vadenje-zuba-kod-psa-i-macke-sto-ocekivati).
+Ako se zahvat radi zbog zubi, što on obuhvaća i koliko stoji piše u člancima [Čišćenje zubnog kamenca kod psa: cijena](/vodic/ciscenje-zubnog-kamenca-kod-psa-cijena) i [Vađenje zuba kod psa i mačke](/vodic/vadenje-zuba-kod-psa-i-macke-sto-ocekivati).
 
 ## Što je normalno nakon buđenja?
 
 Pospanost i slabiji apetit prvi dan. Primjer upute pri otpustu iz smjernica AAHA-e kaže da životinja 12 do 24 sata smije biti sanjiva, ali se mora lako probuditi i obavljati osnovne radnje, a apetit joj može biti slabiji isto toliko ili dulje, ovisno o zahvatu [1].
 
-Blagi kašalj jedan do dva dana može nastati od cijevi za disanje [1]. Sveučilišna bolnica u Missouriju piše da životinju prate i u ranom razdoblju nakon anestezije, a neke premještaju na intenzivnu njegu [7].
+Blagi kašalj jedan do dva dana može nastati od cijevi za disanje [1]. Sveučilišna bolnica u Missouriju životinju prati i nakon anestezije, a neke premješta na intenzivnu njegu [7].
 
 ## Kada odmah veterinaru
 
@@ -173,15 +173,11 @@ VCA piše da se pretrage krvi preporučuju većini životinja prije anestezije, 
 
 ### Smije li pas ili mačka piti vodu prije zahvata?
 
-Prema tablici AAHA-e zdrava životinja smije piti vodu, a AAFP za mačke piše da voda treba biti dostupna do premedikacije [2][4]. Ako ti je ambulanta dala drukčiju uputu, slijedi nju i pitaj zašto.
+Prema AAHA-i zdrava životinja smije piti vodu, a AAFP za mačke piše da voda treba biti dostupna do premedikacije [2][4]. Ako ti je ambulanta rekla drukčije, slijedi njezinu uputu.
 
 ### Je li sedacija sigurnija od opće anestezije?
 
 Ne uvijek. AAHA piše da sedacija može biti dovoljna za kratke zahvate kod zdravih životinja, ali da duboka sedacija nije za svakoga i da je kod starijih i bolesnih kratka opća anestezija često bolji izbor [1].
-
-### Zašto kašlje nakon anestezije?
-
-Blagi kašalj jedan do dva dana može nastati od cijevi za disanje [1]. Ako je vlažan ili se pojačava, javi se veterinaru [1].
 
 ## Sljedeći korak
 

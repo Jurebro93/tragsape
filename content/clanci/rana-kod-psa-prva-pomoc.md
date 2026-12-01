@@ -8,7 +8,7 @@ seo_title: "Rana kod psa: prva pomoć i kada odmah veterinaru"
 seo_description: "Rana kod psa: kako zaustaviti krvarenje pritiskom, čime ranu isprati, a čime ne, kako psa prevesti veterinaru i kada je rana hitna."
 needs_vet_review: true
 sources:
-  - claim: "Šok: ubrzan rad srca, blijede desni, ubrzano disanje; ozlijeđen pas može ugristi, brnjica; šapa: pritisak 5–10 min; nokat: hemostatski prah, brašno, škrob; duboko strano tijelo vadi veterinar; krvarenje dulje od 10–15 min hitno; noga: pritisak, iznad srca, natopljeni ručnik ne skidati; prsa: traka, zvuk usisavanja, predmet ne vaditi; uho: dva prsta ispod zavoja (M. Weir, R. Llera, L. Buzhardt, DVM; 7/2025)"
+  - claim: "Šok: ubrzan rad srca, blijede desni, ubrzano disanje; pas u boli može ugristi; šapa: pritisak 5–10 min; nokat: hemostatski prah, brašno, škrob; duboko zabodeno vadi veterinar; krvarenje dulje od 10–15 min hitno; noga: pritisak, iznad srca, natopljeni ručnik ne skidati; prsa: traka, zvuk usisavanja; predmet ne vaditi; uho: dva prsta ispod zavoja (M. Weir, R. Llera, L. Buzhardt, DVM; 7/2025)"
     title: "First Aid for Bleeding in Dogs"
     url: "https://vcahospitals.com/know-your-pet/first-aid-for-bleeding-in-dogs"
     publisher: "VCA Animal Hospitals"
