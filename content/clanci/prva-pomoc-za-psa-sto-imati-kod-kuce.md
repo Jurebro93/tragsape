@@ -8,12 +8,12 @@ seo_title: "Prva pomoć za psa: popis pribora za kuću"
 seo_description: "Što staviti u kućni pribor prve pomoći za psa, koje ljudske lijekove ne držati u njemu, kako ga čuvati i kada odmah veterinaru. Popis za označavanje."
 needs_vet_review: true
 sources:
-  - claim: "Popis pribora: brojevi telefona, kopija zdravstvenog kartona s lijekovima, digitalni toplomjer, brnjica (ne ako povraća), rezervni povodac i ogrlica, gaza u roli, čisti ručnici, jastučići koji se ne lijepe, samoljepljivi i ljepljivi zavoj, škare tupog vrha, rukavice, svjetiljka, pinceta, štrcaljka bez igle, lubrikantni gel, fiziološka otopina; peroksid i ugljen samo po uputi; veterinar može predložiti dodatke (2025.)"
+  - claim: "Popis pribora: brojevi telefona, kopija zdravstvenog kartona s lijekovima, digitalni toplomjer, brnjica (ne ako povraća), povodac i ogrlica, gaza, ručnici, jastučići koji se ne lijepe, samoljepljivi i ljepljivi zavoj, škare tupog vrha, rukavice, svjetiljka, pinceta, štrcaljka bez igle, lubrikantni gel, fiziološka otopina; peroksid i ugljen samo po uputi; veterinar može predložiti dodatke"
     title: "Pet First Aid"
     url: "https://ebusiness.avma.org/files/ProductDownloads/mcm-client-brochures-pet-first-aid-2025.pdf"
     publisher: "American Veterinary Medical Association (AVMA)"
     accessed_on: 2026-12-01
-  - claim: "Kutija sa sigurnim poklopcem nadohvat ruke; znati koristiti sve u njoj; tečajevi prve pomoći i u veterinarskim ambulantama; pribor ne zamjenjuje veterinara; popis: brnjica, zavoji, škare tupog vrha, vata, fiziološka otopina, udlage, pinceta, štrcaljka, toplomjer, gel, rukavice, mala zaliha psećeg lijeka; prije svakog lijeka bez recepta pitati veterinara; rokove provjeriti barem jednom godišnje (J. Textor, DVM; prosinac 2025.)"
+  - claim: "Kutija sa sigurnim poklopcem nadohvat ruke; znati koristiti sve; tečajevi i u veterinarskim ambulantama; ne zamjenjuje veterinara; popis: brnjica, zavoji, škare tupog vrha, vata, fiziološka otopina, udlage, pinceta, štrcaljka, toplomjer, gel, rukavice, mala zaliha psećeg lijeka; prije lijeka bez recepta pitati veterinara; rokove provjeriti barem jednom godišnje (J. Textor, DVM; 12/2025.)"
     title: "First Aid Kit for a Pet"
     url: "https://www.msdvetmanual.com/special-pet-topics/emergencies/first-aid-kit-for-a-pet"
     publisher: "MSD Veterinary Manual"
@@ -28,7 +28,7 @@ sources:
     url: "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-poisons-and-toxins"
     publisher: "PDSA"
     accessed_on: 2026-12-01
-  - claim: "Mnogi ljudski lijekovi bez recepta otrovni su za pse; ljudski NSAID (aspirin, ibuprofen, naproksen) imaju mali sigurnosni raspon, i djelić tablete može izazvati teške znakove; gelovi s NSAID-om opasni ako ih pas poliže; paracetamol oštećuje jetru i crvene krvne stanice; dekongestivi u lijekovima za prehladu, kapima za nos i oči; ksilitol u pastilama i gumenim vitaminima; lijekove držati zaključane (R. Schmid, C. Barnes)"
+  - claim: "Mnogi ljudski lijekovi bez recepta otrovni su za pse; aspirin, ibuprofen i naproksen imaju mali sigurnosni raspon, i djelić tablete može otrovati; gelovi s NSAID-om opasni ako ih poliže; paracetamol oštećuje jetru i eritrocite; dekongestivi u lijekovima za prehladu i kapima; ksilitol u pastilama i gumenim vitaminima; pas jede pale tablete; držati ih zaključane (R. Schmid, C. Barnes)"
     title: "Common Over-the-Counter Toxins in Dogs"
     url: "https://vcahospitals.com/know-your-pet/common-over-the-counter-toxins-in-dogs"
     publisher: "VCA Animal Hospitals"
@@ -96,7 +96,7 @@ Ljudske lijekove. VCA-ovi veterinari pišu da su mnogi lijekovi bez recepta otro
 | Sredstvo | Zašto ne | Izvor |
 | --- | --- | --- |
 | Ibuprofen, naproksen, aspirin | mali sigurnosni raspon; kod nekih i djelić tablete izaziva teške znakove | VCA [5] |
-| Gelovi i kreme protiv bolova | pas ih može polizati s tvoje kože ili sa svog krzna | VCA [5] |
+| Gelovi i kreme s protuupalnim lijekom | pas ih može polizati s tvoje kože ili sa svog krzna | VCA [5] |
 | Paracetamol | oštećuje jetru i crvene krvne stanice | VCA [5] |
 | Lijekovi za prehladu, kapi za nos i oči s dekongestivom | već male količine mogu otrovati | VCA [5] |
 | Pastile i gumeni vitamini s ksilitolom | snižava šećer u krvi i oštećuje jetru | VCA [5] |
@@ -113,7 +113,7 @@ Hranu i biljke koje psu štete opisuje članak [Otrovne namirnice za pse i mačk
 
 MSD-ov priručnik savjetuje kutiju sa sigurnim poklopcem, na mjestu gdje je brzo možeš dohvatiti [2]. PDSA predlaže i manji pribor u autu ili torbi ako s psom putuješ [3].
 
-Svoje lijekove drži odvojeno i zaključane, jer VCA navodi da pas često pojede tabletu koja je pala na pod ili ostala u torbi [5].
+Svoje lijekove drži odvojeno i zaključane, jer VCA navodi da se psi otruju i tabletama koje su pale na pod ili ostale u torbi [5].
 
 > [!SAVJET] Nauči koristiti pribor
 > MSD-ov priručnik savjetuje da znaš koristiti sve što je u kutiji i spominje tečajeve prve pomoći za životinje, koje održavaju i neke veterinarske ambulante [2]. Toplomjer, brnjicu i zavoj isprobaj dok je pas miran.
@@ -126,7 +126,7 @@ PDSA-ovi veterinari predlažu redoslijed: provjeri je li sigurno za tebe, reagir
 
 ## Što učiniti u prvim minutama?
 
-Ovo su prvi koraci iz AVMA-ina i PDSA-ova letka; u svakoj od ovih situacija nakon toga ideš veterinaru [1][4].
+Ovo su prvi koraci prema uputama AVMA-e i PDSA-a; u svakoj od ovih situacija nakon toga ideš veterinaru [1][4].
 
 | Situacija | Što učiniti | Što ne raditi |
 | --- | --- | --- |
@@ -153,7 +153,7 @@ Pribor služi samo za prve minute. Kreni odmah, i noću, ako pas [1][3][4]:
 - ima napadaj ili je pao i ne reagira
 - ne diše ili mu ne osjećaš otkucaje srca
 - ima strano tijelo u rani ili sumnjaš na prijelom
-- ga je udario auto, i kad izgleda nepovrijeđeno
+- ga je udario auto
 - pokazuje znakove pregrijavanja
 
 I kad je prva pomoć uspjela, PDSA savjetuje da psa što prije pregleda veterinar [3]. Koliko stoji dolazak izvan radnog vremena, piše u članku [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
