@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Bricolage_Grotesque, DM_Sans, Fraunces, Newsreader } from "next/font/google";
+import { GoogleAnalytics } from "@/components/consent/google-analytics";
 import { MetaPixel } from "@/components/consent/meta-pixel";
 import { CookieNotice } from "@/components/cookie-notice";
 import { NewsletterPopup } from "@/components/newsletter/newsletter-popup";
@@ -68,6 +69,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CookieNotice />
         <Suspense fallback={null}>
           <MetaPixel />
+        </Suspense>
+        <Suspense fallback={null}>
+          <GoogleAnalytics />
         </Suspense>
         <Suspense fallback={null}>
           <NewsletterPopup />

@@ -19,7 +19,7 @@ export function readConsent(): Consent | null {
   }
 }
 
-/** Sprema izbor; povlačenje privole briše Metine kolačiće i učitava stranicu ispočetka. */
+/** Sprema izbor; povlačenje privole briše Metine i Googleove kolačiće i učitava stranicu ispočetka. */
 export function saveConsent(value: Consent | null): void {
   const previous = readConsent();
   try {
@@ -32,7 +32,11 @@ export function saveConsent(value: Consent | null): void {
     // Bez pohrane izbor vrijedi do kraja posjeta.
   }
   if (previous === "granted" && value !== "granted") {
-    for (const name of ["_fbp", "_fbc"]) {
+    const googleCookies = document.cookie
+      .split(";")
+      .map((part) => part.trim().split("=")[0])
+      .filter((name) => name === "_ga" || name.startsWith("_ga_"));
+    for (const name of ["_fbp", "_fbc", ...googleCookies]) {
       document.cookie = `${name}=; Max-Age=0; path=/; domain=.${window.location.hostname.replace(/^www\./, "")}`;
       document.cookie = `${name}=; Max-Age=0; path=/`;
     }

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { parseConsent, pixelAllowedPath, validPixelId } from "@/lib/consent";
+import { parseConsent, trackingAllowedPath, validGaId, validPixelId } from "@/lib/consent";
 
 describe("Meta Pixel: privola i stranice", () => {
   it("učitava se samo na javnim informativnim stranicama", () => {
     for (const path of ["/", "/cjenik", "/primjer", "/livada", "/vodic", "/vodic/uginuo-mi-je-pas-sto-sada", "/alati/psece-godine", "/imenik/veterinari", "/izradi", "/cjenik?utm_source=fb"]) {
-      expect(pixelAllowedPath(path), path).toBe(true);
+      expect(trackingAllowedPath(path), path).toBe(true);
     }
   });
 
@@ -26,7 +26,7 @@ describe("Meta Pixel: privola i stranice", () => {
       "/poklon/abc",
       "/gesta/abc",
     ]) {
-      expect(pixelAllowedPath(path), path).toBe(false);
+      expect(trackingAllowedPath(path), path).toBe(false);
     }
   });
 
@@ -42,5 +42,14 @@ describe("Meta Pixel: privola i stranice", () => {
     expect(validPixelId("")).toBeNull();
     expect(validPixelId(undefined)).toBeNull();
     expect(validPixelId("abc<script>")).toBeNull();
+  });
+
+  it("prihvaća samo ispravan GA4 ID mjerenja", () => {
+    expect(validGaId("G-ABC123XYZ9")).toBe("G-ABC123XYZ9");
+    expect(validGaId(" g-abc123xyz9 ")).toBe("G-ABC123XYZ9");
+    expect(validGaId("UA-12345-1")).toBeNull();
+    expect(validGaId("")).toBeNull();
+    expect(validGaId(undefined)).toBeNull();
+    expect(validGaId("G-<script>")).toBeNull();
   });
 });

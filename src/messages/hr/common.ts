@@ -59,7 +59,7 @@ export const common = {
     required: "Ovo polje je obavezno.",
   },
   cookieNotice: {
-    body: "Nužni kolačići čuvaju prijavu i nacrt. Uz tvoj pristanak koristimo i Meta Pixel za mjerenje oglasa, samo na javnim stranicama, nikad na spomenima.",
+    body: "Nužni kolačići čuvaju prijavu i nacrt. Uz tvoj pristanak koristimo i Google Analytics za broj posjeta te Meta Pixel za mjerenje oglasa, samo na javnim stranicama, nikad na spomenima.",
     more: "Više o kolačićima",
     accept: "Prihvaćam",
     deny: "Samo nužni",

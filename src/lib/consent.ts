@@ -1,5 +1,6 @@
 /**
- * Privola za kolačiće trećih strana (Meta Pixel). Bez izričitog „Prihvaćam” ništa se ne učitava.
+ * Privola za kolačiće trećih strana (Meta Pixel i Google Analytics 4). Bez izričitog „Prihvaćam”
+ * ništa se ne učitava.
  * Čista logika; pohrana i učitavanje su u `src/components/consent/`.
  */
 
@@ -12,14 +13,14 @@ export function parseConsent(value: string | null): Consent | null {
 }
 
 /**
- * Stranice na kojima se Pixel smije učitati: samo javne informativne stranice. Nikad spomeni,
+ * Stranice na kojima se Pixel i GA4 smiju učitati: samo javne informativne stranice. Nikad spomeni,
  * poveznice „samo s linkom”, nacrti, račun, prijava, plaćanje, tragovi na Livadi ni admin:
  * ondje su tuđa tuga, ključevi za dijeljenje i osobni podaci.
  */
 const ALLOWED_EXACT = new Set(["/", "/cjenik", "/primjer", "/livada", "/donacije", "/izradi", "/alati", "/vodic", "/imenik"]);
 const ALLOWED_PREFIXES = ["/vodic/", "/alati/", "/imenik/"];
 
-export function pixelAllowedPath(path: string): boolean {
+export function trackingAllowedPath(path: string): boolean {
   const clean = path.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
   return ALLOWED_EXACT.has(clean) || ALLOWED_PREFIXES.some((prefix) => clean.startsWith(prefix));
 }
@@ -27,4 +28,10 @@ export function pixelAllowedPath(path: string): boolean {
 /** ID Pixela je javan (vidi se u izvoru stranice), ali mora biti samo znamenke. */
 export function validPixelId(value: string | undefined): string | null {
   return value && /^\d{10,20}$/.test(value.trim()) ? value.trim() : null;
+}
+
+/** ID mjerenja za GA4 je javan (vidi se u izvoru stranice), oblika „G-” i velika slova ili znamenke. */
+export function validGaId(value: string | undefined): string | null {
+  const id = value?.trim().toUpperCase();
+  return id && /^G-[A-Z0-9]{4,16}$/.test(id) ? id : null;
 }

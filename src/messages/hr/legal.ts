@@ -239,7 +239,7 @@ const privacy = {
           list: [
             "Prikupljamo samo ono što je potrebno da spomen radi.",
             "Ne prodajemo podatke i na stranici ne prikazujemo oglase.",
-            "Meta Pixel za mjerenje naših oglasa koristimo samo uz tvoj pristanak i samo na javnim informativnim stranicama, nikad na spomenima.",
+            "Google Analytics za broj posjeta i Meta Pixel za mjerenje naših oglasa koristimo samo uz tvoj pristanak i samo na javnim informativnim stranicama, nikad na spomenima.",
             "IP adrese ne spremamo u svoju bazu; koristimo sažetak koji se svaki dan mijenja.",
             "Podatke o kartici ne vidimo; plaćanje obrađuje Stripe.",
           ],
@@ -279,7 +279,7 @@ const privacy = {
             "Izvršenje ugovora: vođenje računa, izrada i prikaz spomena, isporuka plaćenih paketa, gesta i poklona te slanje podsjetnika koje uključiš.",
             "Legitimni interes: zaštita od neželjenih poruka i zlouporabe, moderiranje i obrada prijava, sigurnost servisa te razumijevanje gdje ljudi u izradi zapinju, bez praćenja pojedinca.",
             "Zakonska obveza: izdavanje i čuvanje računa te odgovori nadležnim tijelima.",
-            "Privola: samo ondje gdje je izričito zatražimo, primjerice za newsletter i za Meta Pixel. Možeš je povući u svakom trenutku; za newsletter poveznicom za odjavu u svakom e-mailu, a za Pixel u „Postavkama kolačića” u podnožju.",
+            "Privola: samo ondje gdje je izričito zatražimo, primjerice za newsletter, Google Analytics i Meta Pixel. Možeš je povući u svakom trenutku; za newsletter poveznicom za odjavu u svakom e-mailu, a za Google Analytics i Pixel u „Postavkama kolačića” u podnožju.",
           ],
         },
         "[PRAVNE OSNOVE PO SVRHAMA: potvrditi s pravnikom]",
@@ -307,6 +307,7 @@ const privacy = {
             "slanje e-mailova (prijava, obavijesti, podsjetnici, poklon, newsletter)",
             "zaštita javnih obrazaca od automatiziranih prijava, ako je uključena",
             "AI usluge za tekst i slike, samo kad pokreneš AI pomoćnika ili izradu portreta",
+            "mjerenje posjeta: Google Ireland Limited (Google Analytics 4), samo uz tvoj pristanak",
             "mjerenje oglasa: Meta Platforms Ireland Ltd. (Meta Pixel), samo uz tvoj pristanak",
           ],
         },
@@ -382,15 +383,15 @@ const privacy = {
 
 const cookies = {
   title: "Kolačići",
-  description: "Nužni kolačići za prijavu i nacrt, a uz tvoj pristanak i Meta Pixel za mjerenje oglasa na javnim stranicama.",
+  description: "Nužni kolačići za prijavu i nacrt, a uz tvoj pristanak Google Analytics za broj posjeta i Meta Pixel za mjerenje oglasa na javnim stranicama.",
   version: "Nacrt od 25. studenoga 2026.",
   sections: [
     {
       heading: "1. Ukratko",
       blocks: [
         "Kolačići bez kojih stranica ne može raditi (prijava i spremanje nacrta) rade uvijek.",
-        "Meta Pixel, koji služi za mjerenje i prikazivanje oglasa na Facebooku i Instagramu, učitava se samo ako klikneš „Prihvaćam”. Ako klikneš „Samo nužni”, ne učitava se. Izbor možeš promijeniti u svakom trenutku poveznicom „Postavke kolačića” u podnožju stranice.",
-        "[POTVRDITI S PRAVNIKOM: izuzeće nužnih kolačića od privole i tekst privole za Meta Pixel]",
+        "Google Analytics, kojim brojimo posjete javnim stranicama, i Meta Pixel, koji služi za mjerenje i prikazivanje oglasa na Facebooku i Instagramu, učitavaju se samo ako klikneš „Prihvaćam”. Ako klikneš „Samo nužni”, ne učitavaju se. Izbor možeš promijeniti u svakom trenutku poveznicom „Postavke kolačića” u podnožju stranice.",
+        "[POTVRDITI S PRAVNIKOM: izuzeće nužnih kolačića od privole i tekst privole za Google Analytics i Meta Pixel]",
       ],
     },
     {
@@ -436,18 +437,27 @@ const cookies = {
         "Pixel se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi i uređivanju spomena, na računu, prijavi, plaćanju ni na tragovima na Livadi. Ne šaljemo Meti e-mail adrese, imena ljubimaca ni sadržaj spomena, a automatsko prikupljanje podataka s gumba i obrazaca je isključeno.",
         { list: ["_fbp: Metin kolačić koji prepoznaje preglednik između posjeta. Trajanje: 90 dana.", "_fbc: postavlja se samo ako si na stranicu došao klikom na Metin oglas. Trajanje: 90 dana."] },
         "Meta podatke obrađuje i prema vlastitim pravilima, a dio ih može prenositi izvan Europske unije. [POTVRDITI S PRAVNIKOM: zajednička odgovornost s Metom i prijenos podataka]",
+      ],
+    },
+    {
+      heading: "8. Analitika: Google Analytics 4 (samo uz pristanak)",
+      blocks: [
+        "Ako pristaneš, na istim javnim informativnim stranicama kao i Meta Pixel učitavamo Google Analytics 4 tvrtke Google Ireland Limited. Njime vidimo koliko ljudi dolazi, na koje stranice i odakle, kako bismo znali koji su tekstovi i alati korisni.",
+        "Google Analytics se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi i uređivanju spomena, na računu, prijavi, plaćanju ni na tragovima na Livadi; ako s javne stranice prijeđeš na takvu, slanje se zaustavlja. Googleu ne šaljemo e-mail adrese, imena ljubimaca ni sadržaj spomena, a Googleovi signali i personalizacija oglasa su isključeni.",
+        { list: ["_ga: Googleov kolačić koji razlikuje preglednike između posjeta. Trajanje: 2 godine.", "_ga_<ID>: čuva stanje posjeta za naše mjerenje. Trajanje: 2 godine."] },
+        "Google podatke obrađuje i prema vlastitim pravilima, a dio ih može prenositi izvan Europske unije. [POTVRDITI S PRAVNIKOM: uvjeti obrade s Googleom i prijenos podataka]",
         "Posjete ne mjerimo drugim alatima koji koriste kolačiće.",
       ],
     },
     {
-      heading: "8. Kako obrisati kolačiće",
+      heading: "9. Kako obrisati kolačiće",
       blocks: [
         "Kolačiće možeš obrisati ili blokirati u postavkama preglednika. Bez kolačića sesije prijava i spremanje nacrta ne rade.",
         "Ako je nacrt započet bez e-mail adrese, upiši e-mail prije brisanja kolačića. Inače nacrtu više nećeš moći pristupiti.",
       ],
     },
     {
-      heading: "9. Kontakt",
+      heading: "10. Kontakt",
       blocks: ["Pitanja o kolačićima šalji na [KONTAKT E-MAIL]."],
     },
   ],

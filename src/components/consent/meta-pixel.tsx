@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { readConsent, subscribeConsent } from "@/components/consent/consent-store";
-import { pixelAllowedPath, validPixelId } from "@/lib/consent";
+import { trackingAllowedPath, validPixelId } from "@/lib/consent";
 
 type Fbq = ((...args: unknown[]) => void) & { callMethod?: (...args: unknown[]) => void; queue: unknown[]; loaded: boolean; version: string; push: unknown };
 
@@ -44,14 +44,14 @@ function loadPixel(id: string): void {
 }
 
 /**
- * Meta Pixel: samo uz privolu, samo na javnim informativnim stranicama (`pixelAllowedPath`) i samo
+ * Meta Pixel: samo uz privolu, samo na javnim informativnim stranicama (`trackingAllowedPath`) i samo
  * kad je postavljen NEXT_PUBLIC_META_PIXEL_ID. Na svakoj takvoj stranici šalje se PageView.
  */
 export function MetaPixel() {
   const pathname = usePathname();
   const consent = useSyncExternalStore(subscribeConsent, readConsent, () => null);
   useEffect(() => {
-    if (!PIXEL_ID || consent !== "granted" || !pixelAllowedPath(pathname)) {
+    if (!PIXEL_ID || consent !== "granted" || !trackingAllowedPath(pathname)) {
       return;
     }
     loadPixel(PIXEL_ID);
