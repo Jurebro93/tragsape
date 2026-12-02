@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
     serverActions: { bodySizeLimit: "11mb" },
     // Fotografije (do 12 MB) prolaze kroz proxy.ts, koji tijelo zahtjeva inače reže na 10 MB.
     proxyClientMaxBodySize: "13mb",
+    // Render pri izgradnji vidi 47 jezgri, pa je s toliko procesa za statične stranice potrošio svih
+    // 8 GB memorije (1. i 2. 12. 2026.). Osam procesa je dovoljno brzo i sigurno.
+    cpus: 8,
   },
   turbopack: {
     rules: {
