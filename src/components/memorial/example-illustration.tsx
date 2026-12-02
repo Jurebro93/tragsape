@@ -1,7 +1,7 @@
 import { PetArt } from "@/components/examples/pet-art";
 import type { ExamplePetKey } from "@/lib/examples";
 
-/** Crtež izmišljenog ljubimca za stranicu primjera. Stoji umjesto fotografije. */
+/** Portret izmišljenog ljubimca na stranici primjera spomena (šira slika, izrezana u krug). */
 export function ExampleIllustration({ pet }: { pet: ExamplePetKey }) {
-  return <PetArt pet={pet} />;
+  return <PetArt pet={pet} variant="wide" priority />;
 }

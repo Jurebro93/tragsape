@@ -94,6 +94,13 @@ export const marketing = {
     },
   },
 
+  /** Opisi slika izmišljenih ljubimaca iz primjera (alt tekst). */
+  examplePhotos: {
+    medo: "Zlatni retriver leži na podu s glavom na staroj cipeli",
+    mrvica: "Siva mačka spava na plavom pokrivaču na kauču",
+    grof: "Bijeli kunić jede peršin na tepihu u kuhinji",
+    kiki: "Zeleno-žuta papiga tigrica sjedi na naslonu drvene stolice u kuhinji",
+  },
   pricing: {
     metaTitle: "Cjenik",
     metaDescription:

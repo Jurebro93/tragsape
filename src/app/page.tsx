@@ -63,7 +63,7 @@ function MemorialPreview() {
           {t.hero.previewLabel}
         </span>
         <span className="mt-4 size-36 overflow-hidden rounded-full shadow-[0_0_0_6px_var(--color-sun)]">
-          <PetArt pet="medo" decorative />
+          <PetArt pet="medo" decorative priority />
         </span>
         <span className="mt-1 font-display text-4xl font-extrabold leading-none">{pet.name}</span>
         <Chip tone="teal" className="px-3 py-1 text-sm">
