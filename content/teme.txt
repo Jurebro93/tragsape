@@ -270,3 +270,7 @@ zdravlje|1|Kako znati koliko je star pas ili mačka
 zdravlje|1|Znakovi da je pas bolestan: 12 upozorenja
 zdravlje|1|Znakovi da je mačka bolesna: 12 upozorenja
 zdravlje|1|Kada je hitno: stanja zbog kojih se ide veterinaru odmah
+tugovanje|0|Smrt ljubimca pred blagdane: kako proći Božić i Novu godinu
+tugovanje|0|Kad ljubimac nestane i ne vrati se: kako živjeti s neizvjesnošću
+nakon-smrti|0|Zbrinjavanje uginulog ljubimca preko veterinara: što to znači i koliko košta
+kraj-zivota|1|Iznenadna smrt mačke: mogući uzroci i što učiniti
