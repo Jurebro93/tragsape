@@ -82,7 +82,8 @@ Trag šape je hrvatski servis za trajne spomen-stranice kućnih ljubimaca. Ovaj 
 - **Izmjena `globals.css` ne učitava se uživo** u razvojnom poslužitelju: nakon nje ga treba ponovno pokrenuti. Nove Tailwind klase u komponentama učitavaju se normalno.
 - **Obrasci s `useActionState`** uz `action` dobivaju i `onSubmit={keepValues(action)}` (`src/lib/keep-values.ts`). Bez toga React nakon greške u provjeri vrati polja na početne vrijednosti i posjetitelj izgubi upisano.
 - **Identifikatori u kodu su na engleskom**, tekstovi sučelja i putanje ruta na hrvatskom (`/spomen`, `/izradi`, `/moji-ljubimci`).
-- **Objava članaka unesenih izravno u bazu** (skripta + SQL, mimo admina) ne osvježava predmemoriju: popis u Vodiču i sitemap ostaju stari i nakon običnog deploya, jer Render čuva predmemoriju izgradnje. Nakon takve objave deploy se pokreće s čišćenjem predmemorije (`clearCache`), pa se provjeri broj članaka na `/vodic` i u `/sitemap.xml`.
+- **Hosting je Hetzner** (od 10. 12. 2026.; Render je pauziran). Poslužitelj sam preuzme svaki push na radnu granu, izgradi ga čisto i prebaci se na novu verziju za nekoliko minuta; ručni deploy ne postoji. Postavljanje i pravila su u `deploy/hetzner/README.md`. Tajne su samo u `/etc/tragsape/env` na poslužitelju.
+- **Objava članaka unesenih izravno u bazu** (skripta + SQL, mimo admina) ne osvježava predmemoriju pokrenute aplikacije: popis u Vodiču i sitemap osvježe se tek s novom izgradnjom. Zato se nakon takve objave datoteke članaka commitaju i pushaju, a nakon nekoliko minuta provjeri se broj članaka na `/vodic` i u `/sitemap.xml`.
 - **Lokalni rad:** `npx supabase start`, `npm run dev`; provjere: `npx tsc --noEmit`, `npm run lint`, `npm test`. E-mailovi lokalno stižu u Mailpit na `http://127.0.0.1:54324`.
 
 <!-- BEGIN:nextjs-agent-rules -->
