@@ -1,0 +1,16 @@
+[Unit]
+Description=Trag šape (Next.js)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=app
+WorkingDirectory=/srv/tragsape/current
+EnvironmentFile=/etc/tragsape/env
+Environment=NODE_ENV=production
+ExecStart=/opt/node/bin/node node_modules/next/dist/bin/next start -p 3000 -H 127.0.0.1
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

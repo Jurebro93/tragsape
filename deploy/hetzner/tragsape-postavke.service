@@ -1,0 +1,9 @@
+[Unit]
+Description=Trag šape: jednokratni obrazac za tajne i stanje postavljanja
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/lib/tragsape/postavke.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+[Unit]
+Description=Trag šape: preuzimanje i izgradnja nove verzije
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/tragsape-deploy
+TimeoutStartSec=45min

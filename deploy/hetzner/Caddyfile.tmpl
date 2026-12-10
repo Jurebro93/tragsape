@@ -1,0 +1,24 @@
+# Nastaje iz deploy/hetzner/Caddyfile.tmpl pri postavljanju poslužitelja.
+tragsape.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Real-IP {remote_host}
+	}
+}
+
+www.tragsape.com {
+	redir https://tragsape.com{uri} permanent
+}
+
+# Privremena adresa za provjeru prije prebacivanja domene i za jednokratni unos tajni.
+__TEST_HOST__ {
+	encode zstd gzip
+	handle /__TOKEN__* {
+		reverse_proxy 127.0.0.1:8099
+	}
+	handle {
+		reverse_proxy 127.0.0.1:3000 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+}

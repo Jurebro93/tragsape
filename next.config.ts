@@ -15,7 +15,8 @@ const nextConfig: NextConfig = {
     proxyClientMaxBodySize: "13mb",
     // Render pri izgradnji vidi 47 jezgri, pa je s toliko procesa za statične stranice potrošio svih
     // 8 GB memorije (1. i 2. 12. 2026.). Osam procesa je dovoljno brzo i sigurno.
-    cpus: 8,
+    // Na manjem poslužitelju (Hetzner, 4 GB) broj se smanjuje varijablom BUILD_CPUS.
+    cpus: Number(process.env.BUILD_CPUS) || 8,
   },
   turbopack: {
     rules: {
