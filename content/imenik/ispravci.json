@@ -1,5 +1,5 @@
 {
-  "_opis": "Ispravci službenog upisnika koje skripta ne smije pregaziti. Skriveni zapis se ne prikazuje u imeniku ni u sitemapu. Uz svaki stoji tko je javio i kada.",
+  "_opis": "Ispravci službenog upisnika koje skripta ne smije pregaziti. Skriveni zapis (hidden) se ne prikazuje u imeniku ni u sitemapu; fields mijenja pojedina polja zapisa (npr. web stranicu koja više ne postoji). Uz svaki stoji razlog.",
   "hidden": [
     {
       "id": "rex-rovinj",
@@ -7,5 +7,211 @@
       "reportedBy": "komentar na Facebook stranici Trag šape",
       "reportedOn": "2026-12-12"
     }
-  ]
+  ],
+  "fields": {
+    "al-shamil-opca-veterinarska-praksa-za-male-zagreb": {
+      "website": "",
+      "reason": "domena www.vipet.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "anima-vita-opca-veterinarska-praksa-za-male-dubrovnik": {
+      "website": "",
+      "reason": "domena www.vetdubrovnik.com ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "bunarevic-mircetic-specijalisticka-veterinarska-zagreb": {
+      "website": "http://www.veterinarskaambulanta.com.hr/",
+      "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+    },
+    "galavet-specijalisticka-veterinarska-praksa-za-zagreb": {
+      "website": "",
+      "reason": "domena www.galavet.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "gancevic-veterina-opca-veterinarska-praksa-za-split": {
+      "website": "",
+      "reason": "domena splitvet.com ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "maza-zajednicka-veterinarska-ambulanta-privatne-samobor": {
+      "website": "https://maza.hr/",
+      "reason": "podstranica ne postoji, naslovnica radi (provjereno 13. 12. 2026.)"
+    },
+    "ossavet-specijalisticka-veterinarska-praksa-za-samobor": {
+      "website": "",
+      "reason": "domena www.dogtor.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "praxis-vet-veterinarska-ambulanta-privatne-slavonski-brod": {
+      "website": "",
+      "reason": "domena www.praxis-vet.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "puntamika-zadar": {
+      "website": "",
+      "reason": "domena vet-puntamika.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-ambulanta-bibino-zagreb": {
+      "website": "",
+      "reason": "domena bibino.com.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-ambulanta-dugo-selo": {
+      "website": "",
+      "reason": "domena www.vads.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-ambulanta-filipovic-split": {
+      "website": "http://www.inet.hr/~veterine/",
+      "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-ambulanta-istra-vet-rovinj": {
+      "website": "",
+      "reason": "domena www.vaistravet.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-ambulanta-korenica-plitvicka-jezera": {
+      "website": "",
+      "reason": "domena vet-ambulanta-korenica.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-ambulanta-ogulin": {
+      "website": "",
+      "reason": "domena www.veterinarska-ambulanta-ogulin.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-ambulanta-pag": {
+      "website": "",
+      "reason": "domena www.vet-pag.com ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-ambulanta-pag-specijalisticka-novalja": {
+      "website": "",
+      "reason": "domena www.vet-pag.com ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-ambulanta-privatne-prakse-u-sastavu-bjelovar": {
+      "website": "",
+      "reason": "domena www.veterinarska-ambulanta-holubek.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-ambulanta-sedlic-opca-veterinarska-berek": {
+      "website": "",
+      "reason": "domena vas.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-ambulanta-vet-plus-duga-resa": {
+      "website": "http://www.va-vet-plus.hr/hr/",
+      "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-klinika-u-sastavu-veterinarska-varazdin": {
+      "website": "https://www.vsv.hr/",
+      "reason": "podstranica ne postoji, naslovnica radi (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-ambulanta-u-sjedistu-grubisno-polje": {
+      "website": "",
+      "reason": "domena veterinarska-stanica.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-ambulanta-u-sjedistu-zupanja": {
+      "website": "",
+      "reason": "domena vs-zupanja.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-kutina-ambulanta-u-sjedistu-kutina": {
+      "website": "https://www.vskutina.hr/index.php/ambulante/ambulanta-kutina",
+      "reason": "neispravna poveznica u upisniku"
+    },
+    "veterinarska-stanica-pakrac-ambulanta-u-sjedistu-pakrac": {
+      "website": "",
+      "reason": "domena vs-pakrac.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-pakrac-podrucna-lipik": {
+      "website": "",
+      "reason": "domena vs-pakrac.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-podrucna-veterinarska-babina-greda": {
+      "website": "",
+      "reason": "domena vs-zupanja.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-podrucna-veterinarska-bosnjaci": {
+      "website": "",
+      "reason": "domena vs-zupanja.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-podrucna-veterinarska-cerna": {
+      "website": "",
+      "reason": "domena vs-zupanja.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-podrucna-veterinarska-donji-miholjac": {
+      "website": "",
+      "reason": "domena vs-zupanja.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-podrucna-veterinarska-drenovci": {
+      "website": "",
+      "reason": "domena vs-zupanja.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-podrucna-veterinarska-stitar": {
+      "website": "",
+      "reason": "domena vs-zupanja.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-podrucna-veterinarska-veliki-grdjevac": {
+      "website": "",
+      "reason": "domena veterinarska-stanica.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-podrucna-veterinarska-vrbanja": {
+      "website": "",
+      "reason": "domena vs-zupanja.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-podrucna-veterinarska-vrbanja-2": {
+      "website": "",
+      "reason": "domena vs-zupanja.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-rijeka-ambulanta-u-sjedistu-rijeka": {
+      "website": "http://www.vetstri.hr/",
+      "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-rijeka-podrucna-fuzine": {
+      "website": "http://www.vetstri.hr/",
+      "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-sesvete-amb-belovar-zagreb": {
+      "website": "http://www.vs-sesvete.hr/",
+      "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-sesvete-ambulanta-u-zagreb": {
+      "website": "http://www.vs-sesvete.hr/",
+      "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-sesvete-zagreb": {
+      "website": "http://www.vs-sesvete.hr/",
+      "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-slatina": {
+      "website": "",
+      "reason": "domena www.vsslatina.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-slatina-ambulanta-u-slatina": {
+      "website": "",
+      "reason": "domena www.vsslatina.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-slatina-podrucna-nova-bukovica": {
+      "website": "",
+      "reason": "domena www.vsslatina.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-varazdin-podrucna-jalzabet": {
+      "website": "https://www.vsv.hr/",
+      "reason": "podstranica ne postoji, naslovnica radi (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-varazdin-podrucna-petrijanec": {
+      "website": "https://www.vsv.hr/",
+      "reason": "podstranica ne postoji, naslovnica radi (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-varazdin-podrucna-vidovec": {
+      "website": "https://www.vsv.hr/",
+      "reason": "podstranica ne postoji, naslovnica radi (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-velika-gorica-ambulanta-u-velika-gorica": {
+      "website": "http://www.vgvet.hr/",
+      "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-velika-gorica-podrucna-kravarsko": {
+      "website": "http://www.vgvet.hr/",
+      "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-velika-gorica-podrucna-orle": {
+      "website": "http://www.vgvet.hr/",
+      "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-zupanja-podrucna-gradiste": {
+      "website": "",
+      "reason": "domena vs-zupanja.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarske-ambulante-mustac-za-djelatnost-zadar": {
+      "website": "http://www.mustac-vet.hr/index.html#",
+      "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+    }
+  }
 }

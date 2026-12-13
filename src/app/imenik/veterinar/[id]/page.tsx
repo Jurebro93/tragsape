@@ -82,7 +82,7 @@ export default async function VetPage({ params }: PageProps<"/imenik/veterinar/[
             label: t.entry.website,
             value: (
               <a href={vet.website} target="_blank" rel="noopener noreferrer nofollow" className={link}>
-                {vet.website.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                {vet.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
               </a>
             ),
           },
