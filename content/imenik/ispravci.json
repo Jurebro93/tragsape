@@ -1,0 +1,11 @@
+{
+  "_opis": "Ispravci službenog upisnika koje skripta ne smije pregaziti. Skriveni zapis se ne prikazuje u imeniku ni u sitemapu. Uz svaki stoji tko je javio i kada.",
+  "hidden": [
+    {
+      "id": "rex-rovinj",
+      "reason": "Javljeno da ambulanta godinama ne radi jer je vlasnik preminuo; službeni upisnik (veljača 2026.) je još navodi.",
+      "reportedBy": "komentar na Facebook stranici Trag šape",
+      "reportedOn": "2026-12-12"
+    }
+  ]
+}

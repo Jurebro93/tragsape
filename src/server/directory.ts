@@ -1,14 +1,17 @@
 import "server-only";
 import cremation from "../../content/imenik/krematoriji.json";
+import corrections from "../../content/imenik/ispravci.json";
 import data from "../../content/imenik/veterinari.json";
 import type { CremationEntry, VetEntry, VetKind, VetSource } from "@/lib/directory";
 
 /**
  * Imenik veterinara iz službenog upisnika. Podaci su u repozitoriju (`content/imenik/veterinari.json`)
- * i osvježavaju se skriptom `scripts/imenik-veterinari.py`, pa su stranice statične.
+ * i osvježavaju se skriptom `scripts/imenik-veterinari.py`, pa su stranice statične. Zapisi navedeni u
+ * `content/imenik/ispravci.json` (npr. ustanova koja više ne radi) se ne prikazuju.
  */
 
-const entries = data.entries as VetEntry[];
+const hidden = new Set(corrections.hidden.map((entry) => entry.id));
+const entries = (data.entries as VetEntry[]).filter((entry) => !hidden.has(entry.id));
 const byId = new Map(entries.map((entry) => [entry.id, entry]));
 
 export function listVets(): VetEntry[] {
