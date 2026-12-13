@@ -433,7 +433,7 @@ const cookies = {
     {
       heading: "7. Oglašavanje: Meta Pixel (samo uz pristanak)",
       blocks: [
-        "Ako pristaneš, na javnim informativnim stranicama (naslovnica, cjenik, primjer, Livada, Vodič, alati i imenik) učitavamo Meta Pixel tvrtke Meta Platforms Ireland Ltd. On Meti šalje da je stranica posjećena, kako bismo mjerili koliko oglasi pomažu i mogli ih prikazati ljudima kojima su korisni.",
+        "Ako pristaneš, na javnim informativnim stranicama (naslovnica, cjenik, primjer, Livada, Vodič, alati i imenik) učitavamo Meta Pixel tvrtke Meta Platforms Ireland Ltd. On Meti šalje da je stranica posjećena i, na Livadi, da je poslan trag (bez imena ljubimca i e-mail adrese), kako bismo mjerili koliko oglasi pomažu i mogli ih prikazati ljudima kojima su korisni.",
         "Pixel se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi i uređivanju spomena, na računu, prijavi, plaćanju ni na tragovima na Livadi. Ne šaljemo Meti e-mail adrese, imena ljubimaca ni sadržaj spomena, a automatsko prikupljanje podataka s gumba i obrazaca je isključeno.",
         { list: ["_fbp: Metin kolačić koji prepoznaje preglednik između posjeta. Trajanje: 90 dana.", "_fbc: postavlja se samo ako si na stranicu došao klikom na Metin oglas. Trajanje: 90 dana."] },
         "Meta podatke obrađuje i prema vlastitim pravilima, a dio ih može prenositi izvan Europske unije. [POTVRDITI S PRAVNIKOM: zajednička odgovornost s Metom i prijenos podataka]",
@@ -442,7 +442,7 @@ const cookies = {
     {
       heading: "8. Analitika: Google Analytics 4 (samo uz pristanak)",
       blocks: [
-        "Ako pristaneš, na istim javnim informativnim stranicama kao i Meta Pixel učitavamo Google Analytics 4 tvrtke Google Ireland Limited. Njime vidimo koliko ljudi dolazi, na koje stranice i odakle, kako bismo znali koji su tekstovi i alati korisni.",
+        "Ako pristaneš, na istim javnim informativnim stranicama kao i Meta Pixel učitavamo Google Analytics 4 tvrtke Google Ireland Limited. Njime vidimo koliko ljudi dolazi, na koje stranice i odakle te koliko je tragova poslano na Livadu (bez imena ljubimca i e-mail adrese), kako bismo znali koji su tekstovi i alati korisni.",
         "Google Analytics se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi i uređivanju spomena, na računu, prijavi, plaćanju ni na tragovima na Livadi; ako s javne stranice prijeđeš na takvu, slanje se zaustavlja. Googleu ne šaljemo e-mail adrese, imena ljubimaca ni sadržaj spomena, a Googleovi signali i personalizacija oglasa su isključeni.",
         { list: ["_ga: Googleov kolačić koji razlikuje preglednike između posjeta. Trajanje: 2 godine.", "_ga_<ID>: čuva stanje posjeta za naše mjerenje. Trajanje: 2 godine."] },
         "Google podatke obrađuje i prema vlastitim pravilima, a dio ih može prenositi izvan Europske unije. [POTVRDITI S PRAVNIKOM: uvjeti obrade s Googleom i prijenos podataka]",

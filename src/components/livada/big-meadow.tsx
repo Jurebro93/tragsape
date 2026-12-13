@@ -37,6 +37,7 @@ import { placeText } from "@/lib/meadow-text";
 import { fill } from "@/lib/text";
 import { meadow as t } from "@/messages/hr/meadow";
 import { FitIcon } from "@/components/icons";
+import { trackEvent } from "@/components/consent/track-event";
 import { readMine } from "./mine";
 
 type Flower = {
@@ -1838,6 +1839,7 @@ function ClaimSheet({ onClose }: { onClose: () => void }) {
       if (response.ok && data.status === "sent") {
         setDays(data.days ?? 7);
         setStep(3);
+        trackEvent("meadowTrail");
         return;
       }
       const key = data.error && data.error in t.claim.errors ? (data.error as keyof typeof t.claim.errors) : "failed";
