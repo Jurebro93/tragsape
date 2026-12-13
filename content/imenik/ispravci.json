@@ -1,11 +1,35 @@
 {
-  "_opis": "Ispravci službenog upisnika koje skripta ne smije pregaziti. Skriveni zapis (hidden) se ne prikazuje u imeniku ni u sitemapu; fields mijenja pojedina polja zapisa (npr. web stranicu koja više ne postoji). Uz svaki stoji razlog.",
+  "_opis": "Ispravci službenog upisnika koje skripta ne smije pregaziti. Skriveni zapis (hidden) se ne prikazuje u imeniku ni u sitemapu; fields mijenja pojedina polja zapisa (name, phone, website). Uz svaki stoji razlog.",
   "hidden": [
     {
       "id": "rex-rovinj",
       "reason": "Javljeno da ambulanta godinama ne radi jer je vlasnik preminuo; službeni upisnik (veljača 2026.) je još navodi.",
       "reportedBy": "komentar na Facebook stranici Trag šape",
       "reportedOn": "2026-12-12"
+    },
+    {
+      "id": "perokovic-u-sastavu-tvrtke-veterinarska-zagreb",
+      "reason": "Stari zapis tvrtke Veterinarska Ambulanta Peroković d.o.o.; ambulanta danas posluje kao Peroković j.d.o.o. na istoj adresi (zaseban zapis).",
+      "reportedBy": "poruka Vet. amb. Peroković",
+      "reportedOn": "2026-12-13"
+    },
+    {
+      "id": "specijalisticka-veterinarska-praksa-za-male-zagreb-2",
+      "reason": "Holypet više ne postoji; nije pronađen ni na Google kartama (13. 12. 2026.).",
+      "reportedBy": "poruka Vet. amb. Peroković",
+      "reportedOn": "2026-12-13"
+    },
+    {
+      "id": "cosa-del-cani-specijalisticka-veterinarska-zagreb",
+      "reason": "Doktor Vau više ne postoji; na istoj adresi Google karte vode drugu ambulantu (13. 12. 2026.).",
+      "reportedBy": "poruka Vet. amb. Peroković",
+      "reportedOn": "2026-12-13"
+    },
+    {
+      "id": "buba-zagreb",
+      "reason": "Stara adresa (Ilica 184); isti telefon Google karte vode kao Bubu na Dore Pfanove 11, koja je zaseban zapis (13. 12. 2026.).",
+      "reportedBy": "poruka Vet. amb. Peroković; provjera na Google kartama",
+      "reportedOn": "2026-12-13"
     }
   ],
   "fields": {
@@ -36,6 +60,12 @@
     "ossavet-specijalisticka-veterinarska-praksa-za-samobor": {
       "website": "",
       "reason": "domena www.dogtor.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "perokovic-opca-veterinarska-praksa-za-male-zagreb": {
+      "name": "Peroković j.d.o.o. za veterinarske usluge, Opća veterinarska praksa za male životinje",
+      "phone": "01/7898-850; 091/2001-167 (hitni slučajevi)",
+      "website": "https://www.facebook.com/vet.perokovic/",
+      "reason": "Službeni naziv i telefoni prema poruci ambulante (13. 12. 2026.)."
     },
     "praxis-vet-veterinarska-ambulanta-privatne-slavonski-brod": {
       "website": "",
@@ -88,6 +118,10 @@
     "veterinarska-ambulanta-vet-plus-duga-resa": {
       "website": "http://www.va-vet-plus.hr/hr/",
       "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-klinika-buba-zagreb": {
+      "name": "Veterinarska klinika Vetti Zagreb (bivša klinika Buba)",
+      "reason": "Klinika Buba nosi naziv Veterinarska klinika Vetti Zagreb (vetti-group.hr i vetti-buba.hr/kontakt, 13. 12. 2026.)."
     },
     "veterinarska-klinika-u-sastavu-veterinarska-varazdin": {
       "website": "https://www.vsv.hr/",

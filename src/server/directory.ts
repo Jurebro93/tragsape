@@ -12,12 +12,18 @@ import type { CremationEntry, VetEntry, VetKind, VetSource } from "@/lib/directo
  */
 
 const hidden = new Set(corrections.hidden.map((entry) => entry.id));
-const fields: Record<string, { website?: string }> = corrections.fields;
+const fields: Record<string, Partial<Pick<VetEntry, "name" | "phone" | "website">>> = corrections.fields;
 const entries = (data.entries as VetEntry[])
   .filter((entry) => !hidden.has(entry.id))
   .map((entry) => {
     const fix = fields[entry.id];
-    return fix?.website === undefined ? entry : { ...entry, website: fix.website };
+    if (!fix) return entry;
+    return {
+      ...entry,
+      ...(fix.name !== undefined && { name: fix.name }),
+      ...(fix.phone !== undefined && { phone: fix.phone }),
+      ...(fix.website !== undefined && { website: fix.website }),
+    };
   });
 const byId = new Map(entries.map((entry) => [entry.id, entry]));
 
