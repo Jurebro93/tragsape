@@ -7,8 +7,14 @@ Jedan Hetzner Cloud poslužitelj (Ubuntu 24.04) s Caddyjem ispred Next.js aplika
 - **Tajne koje ima samo vlasnik** (Stripe, Resend) upisuju se jednokratnim obrascem `postavke.py` na privremenoj adresi `https://<ip-s-crticama>.sslip.io/<token>`. Ista adresa s `/stanje` pokazuje kraj dnevnika postavljanja i izgradnje.
 - **Adresa posjetitelja:** Caddy šalje `X-Real-IP`, pa je `CLIENT_IP_HEADER=x-real-ip`.
 - **Samoažuriranje:** nakon svakog uspješnog deploya poslužitelj preuzme nove inačice `deploy.sh`, `postavke.py` i systemd jedinica iz repozitorija (Caddyfile ne).
-- **Promjena postavki:** poslužitelj se ne mijenja ručno. Novi poslužitelj se stvara s novim postavkama i dobiva istu glavnu IP adresu (Primary IP), pa DNS ostaje isti.
+- **Promjena tajni:** Stripe i Resend ključ mogu se promijeniti obrascem `postavke.py`. Za ostale postavke stvara se novi poslužitelj (Hetzner API, isti cloud-init), provjeri se na `https://<ip-s-crticama>.sslip.io`, zatim se A zapis za `tragsape.com` u Cloudflareu prebaci na novu adresu, novi poslužitelj ponovno pokrene (da Caddy odmah dobije certifikat), a stari obriše. Tako je napravljeno 14. 12. 2026. (tragsape-2).
 
 ## Prebacivanje domene (iskustvo od 10. 12. 2026.)
 
 Caddy pokušava dobiti certifikat za `tragsape.com` čim se pokrene. Dok domena još pokazuje na stari poslužitelj, pokušaji ne uspijevaju i Caddy ih sve rjeđe ponavlja. Nakon promjene DNS-a zato ponovno pokreni poslužitelj (Hetzner API: `POST /servers/{id}/actions/reboot`), pa Caddy certifikat dobije unutar minute. Bez toga je domena 10. 12. oko 15 minuta vraćala grešku HTTPS-a.
+
+## E-mail
+
+- Slanje: Resend, domena `tragsape.com` u regiji EU (Irska); DKIM, SPF (poddomena `send`) i DMARC su u Cloudflareu. Pošiljatelj je `Trag šape <info@tragsape.com>`.
+- Prijava i potvrda e-maila: Supabase šalje preko SMTP-a Resenda (`smtp.resend.com:465`, korisnik `resend`); hrvatski predlošci iz `supabase/templates/` upisani su i u produkcijski projekt (Authentication → Email Templates).
+- Primanje: Cloudflare Email Routing prosljeđuje `info@tragsape.com` vlasniku.
