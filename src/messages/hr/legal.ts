@@ -2,7 +2,7 @@
  * Pravni tekstovi: uvjeti korištenja, pravila privatnosti i kolačići.
  *
  * SVE JE OVO NACRT. Prije lansiranja tekstove mora pregledati pravnik, a svaku uglatu
- * zagradu (TECHNIKO, obrt za propagandu i usluge, vl. Nikola Kljajić, Put Drage 25, Žaborić, Šibenik, [OIB]…) treba zamijeniti provjerenim podatkom.
+ * zagradu ([OIB], [ROK ZA ODGOVOR NA ZAHTJEV]…) treba zamijeniti provjerenim podatkom.
  * U tekstu namjerno nema brojeva članaka ni naziva zakona: dodaje ih pravnik, s izvorom.
  */
 
