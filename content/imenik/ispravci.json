@@ -47,9 +47,23 @@
       "website": "",
       "reason": "domena www.vetdubrovnik.com ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
     },
+    "bobanovic-specijalizirana-veterinarska-ambulanta-dubrovnik": {
+      "street": "Ulica kneza Domagoja 4",
+      "postalCode": "20000",
+      "lat": 42.6567543,
+      "lng": 18.0782017,
+      "reason": "Adresa prema Google profilu tvrtke („Specijalistička Veterinarska Praksa Za Male Životinje Bobano”, isti telefon) i na web stranici ustanove, provjereno 14. 12. 2026.; službeni upisnik (veljača 2026.) navodi „A. Starčevića 33”."
+    },
     "bunarevic-mircetic-specijalisticka-veterinarska-zagreb": {
       "website": "http://www.veterinarskaambulanta.com.hr/",
       "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+    },
+    "domi-vet-opca-veterinarska-praksa-za-male-zlatar": {
+      "street": "Zagrebačka ulica 16A",
+      "postalCode": "49250",
+      "lat": 46.0896654,
+      "lng": 16.0778071,
+      "reason": "Adresa prema Google profilu tvrtke („DOMI-VET d.o.o.”, isti telefon), provjereno 14. 12. 2026.; službeni upisnik (veljača 2026.) navodi „bez adrese”."
     },
     "galavet-specijalisticka-veterinarska-praksa-za-zagreb": {
       "website": "",
@@ -71,6 +85,13 @@
       "website": "https://maza.hr/",
       "reason": "podstranica ne postoji, naslovnica radi (provjereno 13. 12. 2026.)"
     },
+    "njuska-rijeka": {
+      "street": "Ulica Antuna Barca 3B",
+      "postalCode": "51000",
+      "lat": 45.3423719,
+      "lng": 14.4121946,
+      "reason": "Adresa prema Google profilu tvrtke („Veterinarska ambulanta i salon Njuška”, isti telefon), provjereno 14. 12. 2026.; službeni upisnik (veljača 2026.) navodi „Ivana Matrljana 1a”."
+    },
     "ossavet-specijalisticka-veterinarska-praksa-za-samobor": {
       "website": "",
       "reason": "domena www.dogtor.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
@@ -89,9 +110,23 @@
       "website": "",
       "reason": "domena vet-puntamika.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
     },
+    "vet-flex-zadar": {
+      "street": "Ulica dr. Franje Tuđmana 62",
+      "postalCode": "23000",
+      "lat": 44.1207646,
+      "lng": 15.2341626,
+      "reason": "Adresa prema Google profilu tvrtke („Opća veterinarska praksa Vet flex d.o.o.”, isti telefon), provjereno 14. 12. 2026.; službeni upisnik (veljača 2026.) navodi „Šopotska Ulica 4”."
+    },
     "veterinarska-ambulanta-bibino-zagreb": {
       "website": "",
       "reason": "domena bibino.com.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-ambulanta-cetiri-sape-veterinarska-ivanic-grad": {
+      "street": "Ulica Ivana Šveara 19",
+      "postalCode": "10310",
+      "lat": 45.6975696,
+      "lng": 16.3796805,
+      "reason": "Adresa prema Google profilu tvrtke („[hr] VETERINARSKA AMBULANTA ČETIRI ŠAPE dežurstvo 24 h na 09”, isti telefon), provjereno 14. 12. 2026.; službeni upisnik (veljača 2026.) navodi „Basaričekova 4”."
     },
     "veterinarska-ambulanta-dugo-selo": {
       "website": "",
@@ -109,6 +144,13 @@
       "website": "",
       "reason": "domena vet-ambulanta-korenica.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
     },
+    "veterinarska-ambulanta-more-sibenik": {
+      "street": "Ulica Velimira Škorpika 19",
+      "postalCode": "22000",
+      "lat": 43.7140574,
+      "lng": 15.9112667,
+      "reason": "Adresa prema Google profilu tvrtke („Veterinarska ambulanta More”, isti telefon), provjereno 14. 12. 2026.; službeni upisnik (veljača 2026.) navodi „Kralja Zvonimira 83”."
+    },
     "veterinarska-ambulanta-ogulin": {
       "website": "",
       "reason": "domena www.veterinarska-ambulanta-ogulin.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
@@ -125,6 +167,13 @@
       "website": "",
       "reason": "domena www.veterinarska-ambulanta-holubek.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
     },
+    "veterinarska-ambulanta-privatne-prakse-za-male-split-4": {
+      "street": "Velebitska ulica 70",
+      "postalCode": "21000",
+      "lat": 43.5177752,
+      "lng": 16.4624696,
+      "reason": "Adresa prema Google profilu tvrtke („PET VET Specijalistička veterinarska praksa (Raunig)”, isti telefon), provjereno 14. 12. 2026.; službeni upisnik (veljača 2026.) navodi „Roosweltova 1”."
+    },
     "veterinarska-ambulanta-sedlic-opca-veterinarska-berek": {
       "website": "",
       "reason": "domena vas.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
@@ -132,6 +181,13 @@
     "veterinarska-ambulanta-vet-plus-duga-resa": {
       "website": "http://www.va-vet-plus.hr/hr/",
       "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-ambulanta-vrgorac": {
+      "street": "Ulica Tina Ujevića 5",
+      "postalCode": "21276",
+      "lat": 43.2039916,
+      "lng": 17.3705155,
+      "reason": "Adresa prema Google profilu tvrtke („VETERINARSKA STANICA VRGORAC d.o.o.”, isti telefon), provjereno 14. 12. 2026.; službeni upisnik (veljača 2026.) navodi „Lipanjskih žrtava 1”."
     },
     "veterinarska-klinika-buba-zagreb": {
       "name": "Veterinarska klinika Vetti Zagreb (bivša klinika Buba)",
@@ -141,6 +197,13 @@
       "website": "https://www.vsv.hr/",
       "reason": "podstranica ne postoji, naslovnica radi (provjereno 13. 12. 2026.)"
     },
+    "veterinarska-praksa-ava-fizio-vet-veterinarska-vrsar": {
+      "street": "Dalmatinska ulica 35",
+      "postalCode": "52450",
+      "lat": 45.1491397,
+      "lng": 13.6078801,
+      "reason": "Adresa prema Google profilu tvrtke („Ava Fizio Vet”, isti telefon), provjereno 14. 12. 2026.; službeni upisnik (veljača 2026.) navodi „Tina Ujevića 30”."
+    },
     "veterinarska-stanica-ambulanta-u-sjedistu-grubisno-polje": {
       "website": "",
       "reason": "domena veterinarska-stanica.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
@@ -148,6 +211,13 @@
     "veterinarska-stanica-ambulanta-u-sjedistu-zupanja": {
       "website": "",
       "reason": "domena vs-zupanja.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "veterinarska-stanica-bjelovar-amb-rovisce": {
+      "street": "Ulica Stjepana Radića 11",
+      "postalCode": "43212",
+      "lat": 45.9444499,
+      "lng": 16.729345,
+      "reason": "Adresa prema Google profilu tvrtke („Veterinarska ambulanta Rovišće”, isti telefon), provjereno 14. 12. 2026.; službeni upisnik (veljača 2026.) navodi „Rovišće 49”."
     },
     "veterinarska-stanica-kutina-ambulanta-u-sjedistu-kutina": {
       "website": "https://www.vskutina.hr/index.php/ambulante/ambulanta-kutina",
@@ -179,7 +249,11 @@
     },
     "veterinarska-stanica-podrucna-veterinarska-drenovci": {
       "website": "",
-      "reason": "domena vs-zupanja.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+      "reason": "Adresa prema Google profilu tvrtke („Veterinarska Stanica Drenovci”, isti telefon), provjereno 14. 12. 2026.; službeni upisnik (veljača 2026.) navodi „Veliki šor 29”.",
+      "street": "Ulica Ante Starčevića 68",
+      "postalCode": "32257",
+      "lat": 44.9202309,
+      "lng": 18.9133699
     },
     "veterinarska-stanica-podrucna-veterinarska-stitar": {
       "website": "",
@@ -247,7 +321,11 @@
     },
     "veterinarska-stanica-velika-gorica-podrucna-kravarsko": {
       "website": "http://www.vgvet.hr/",
-      "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+      "reason": "Adresa prema Google profilu tvrtke („VETERINARSKA STANICA VELIKA GORICA d.o.o.”, isti telefon), provjereno 14. 12. 2026.; službeni upisnik (veljača 2026.) navodi „Kravarsko bbbb”.",
+      "street": "Velikogorička cesta 8",
+      "postalCode": "10413",
+      "lat": 45.5858142,
+      "lng": 16.050613
     },
     "veterinarska-stanica-velika-gorica-podrucna-orle": {
       "website": "http://www.vgvet.hr/",
