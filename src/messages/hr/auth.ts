@@ -81,4 +81,9 @@ export const auth = {
     generic: "Lozinka nije spremljena. Pokušaj ponovno za trenutak.",
   },
   signOut: "Odjava",
+  signedIn: {
+    body: "Ovaj preglednik je već prijavljen kao {email}.",
+    continue: "Nastavi s ovim računom",
+    switch: "Odjavi se i prijavi drugim e-mailom",
+  },
 } as const;

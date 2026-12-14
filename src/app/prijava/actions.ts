@@ -141,6 +141,14 @@ export async function confirmLinkAction(formData: FormData): Promise<void> {
   redirect(next);
 }
 
+/** Odjava pa natrag na prijavu, za prijavu drugim računom u istom pregledniku. */
+export async function switchAccountAction(formData: FormData): Promise<void> {
+  const next = safeNextPath(String(formData.get("next") ?? ""));
+  const supabase = await createSessionClient();
+  await supabase.auth.signOut();
+  redirect(`/prijava?dalje=${encodeURIComponent(next)}`);
+}
+
 export async function signOutAction(): Promise<void> {
   const supabase = await createSessionClient();
   await supabase.auth.signOut();
