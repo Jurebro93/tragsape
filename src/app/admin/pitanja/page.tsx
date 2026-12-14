@@ -7,12 +7,14 @@ import { requests } from "@/messages/hr/requests";
 import { REQUEST_STATUSES, loadTopicRequests, type RequestStatus } from "@/server/admin/topic-requests";
 import { setRequestStatusAction } from "./actions";
 import { AnswerForm } from "./answer-form";
+import { requireAdmin } from "@/server/auth";
 
 const t = requests.admin;
 
 export const metadata: Metadata = { title: t.title };
 
 async function List({ searchParams }: Pick<PageProps<"/admin/pitanja">, "searchParams">) {
+  await requireAdmin("/admin/pitanja");
   const params = await searchParams;
   const raw = Array.isArray(params.stanje) ? params.stanje[0] : params.stanje;
   const status: RequestStatus = (REQUEST_STATUSES as readonly string[]).includes(raw ?? "") ? (raw as RequestStatus) : "new";

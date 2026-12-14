@@ -200,6 +200,66 @@ export type Database = {
           },
         ]
       }
+      correction_reports: {
+        Row: {
+          admin_note: string | null
+          claim_token: string
+          coupon_sent_at: string | null
+          created_at: string
+          email: string | null
+          id: string
+          ip_hash: string | null
+          message: string
+          page: string
+          promo_code_id: string | null
+          resolved_at: string | null
+          status: string
+          subject: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          claim_token?: string
+          coupon_sent_at?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          ip_hash?: string | null
+          message: string
+          page: string
+          promo_code_id?: string | null
+          resolved_at?: string | null
+          status?: string
+          subject?: string | null
+          updated_at?: string
+        }
+        Update: {
+          admin_note?: string | null
+          claim_token?: string
+          coupon_sent_at?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          ip_hash?: string | null
+          message?: string
+          page?: string
+          promo_code_id?: string | null
+          resolved_at?: string | null
+          status?: string
+          subject?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "correction_reports_promo_code_id_fkey"
+            columns: ["promo_code_id"]
+            isOneToOne: false
+            referencedRelation: "promo_codes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cta_blocks: {
         Row: {
           active: boolean
@@ -1701,6 +1761,7 @@ export type Database = {
     }
     Functions: {
       accept_member_invite: { Args: { p_token: string }; Returns: string }
+      admin_attention: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_attribution_report: {
         Args: { p_since?: string }
         Returns: {
@@ -1749,6 +1810,20 @@ export type Database = {
       check_rate_limit: {
         Args: { p_key: string; p_max: number; p_window_seconds: number }
         Returns: boolean
+      }
+      claim_correction_coupon: {
+        Args: {
+          p_code: string
+          p_email: string
+          p_percent: number
+          p_token: string
+          p_valid_to: string
+        }
+        Returns: {
+          code: string
+          reused: boolean
+          valid_to: string
+        }[]
       }
       claim_drafts: { Args: { p_token: string }; Returns: number }
       confirm_meadow_email: {

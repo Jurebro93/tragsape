@@ -869,7 +869,7 @@ describe("popis adresa admina", () => {
     return must(await service.from("profiles").select("role").eq("id", id).single()).role;
   }
 
-  it("adresa s popisa postaje admin tek kad je potvrđena", async () => {
+  it("adresa s popisa ne postaje admin sama od sebe, ni prijavom ni potvrdom ni promjenom e-maila", async () => {
     must(await service.from("admin_emails").insert({ email: emails[0] }).select("email"));
     const created = await service.auth.admin.createUser({ email: emails[0].toUpperCase(), email_confirm: false });
     expect(created.error).toBeNull();
@@ -878,7 +878,17 @@ describe("popis adresa admina", () => {
     expect(await roleOf(id)).toBe("user");
 
     expect((await service.auth.admin.updateUserById(id, { email_confirm: true })).error).toBeNull();
-    expect(await roleOf(id)).toBe("admin");
+    expect(await roleOf(id)).toBe("user");
+
+    // Postojeći račun koji promijeni adresu na onu s popisa također ostaje običan korisnik.
+    const other = await service.auth.admin.createUser({ email: `drugi-${run}@test.tragsape.local`, email_confirm: true });
+    const otherId = other.data.user!.id;
+    ids.push(otherId);
+    await service.from("admin_emails").delete().eq("email", emails[0]);
+    await service.auth.admin.deleteUser(id);
+    must(await service.from("admin_emails").insert({ email: emails[0] }).select("email"));
+    expect((await service.auth.admin.updateUserById(otherId, { email: emails[0], email_confirm: true })).error).toBeNull();
+    expect(await roleOf(otherId)).toBe("user");
   });
 
   it("adresa dodana na popis poslije prijave odmah dobiva ulogu", async () => {

@@ -5,10 +5,12 @@ import { formatDateTime } from "@/lib/format";
 import { adminMeadow as t } from "@/messages/hr/meadow";
 import { loadMeadowFlowers, loadPendingDedications } from "@/server/admin/meadow";
 import { setDedicationStatusAction, setFlowerStatusAction } from "./actions";
+import { requireAdmin } from "@/server/auth";
 
 export const metadata: Metadata = { title: t.title };
 
 async function Flowers({ searchParams }: Pick<PageProps<"/admin/livada">, "searchParams">) {
+  await requireAdmin("/admin/livada");
   const params = await searchParams;
   const raw = Array.isArray(params.q) ? params.q[0] : params.q;
   const query = raw?.trim().slice(0, 40) || null;
@@ -77,6 +79,7 @@ async function Flowers({ searchParams }: Pick<PageProps<"/admin/livada">, "searc
 }
 
 async function Dedications() {
+  await requireAdmin("/admin/livada");
   const rows = await loadPendingDedications();
   return (
     <Section title={t.dedicationsTitle} description={t.dedicationsIntro}>

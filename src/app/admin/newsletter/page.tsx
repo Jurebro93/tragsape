@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Badge, DataTable, EmptyState, LoadingBlock, PageHeader, Section, Td, Th } from "@/components/admin/ui";
 import { formatDateTime } from "@/lib/format";
 import { loadNewsletter, type NewsletterRow } from "@/server/admin/newsletter";
+import { requireAdmin } from "@/server/auth";
 
 export const metadata: Metadata = { title: "Newsletter" };
 
@@ -13,6 +14,7 @@ const STATUS: Record<NewsletterRow["status"], { label: string; tone: "good" | "w
 };
 
 async function Subscribers() {
+  await requireAdmin("/admin/newsletter");
   const rows = await loadNewsletter();
   const count = (status: NewsletterRow["status"]) => rows.filter((row) => row.status === status).length;
   const bySource = new Map<string, number>();

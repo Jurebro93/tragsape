@@ -1,6 +1,7 @@
 import type { Route } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { AttentionBell } from "@/components/admin/attention-bell";
 import { Logo } from "@/components/site-chrome";
 import { admin } from "@/messages/hr/admin";
 
@@ -15,9 +16,14 @@ export function AdminShell({ children }: { children: ReactNode }) {
               <Logo />
               <span className="rounded-full bg-plum px-3 py-1 text-[13px] font-bold text-white">{admin.title}</span>
             </span>
-            <Link href="/" className="min-h-11 content-center text-[15px] font-semibold">
-              {admin.backToSite}
-            </Link>
+            <span className="flex items-center gap-2">
+              <Suspense fallback={null}>
+                <AttentionBell />
+              </Suspense>
+              <Link href="/" className="min-h-11 content-center text-[15px] font-semibold">
+                {admin.backToSite}
+              </Link>
+            </span>
           </div>
           <nav aria-label={admin.title} className="-mx-2 flex gap-1 overflow-x-auto pb-1 text-[15px] font-semibold">
             {admin.nav.map((item) => (

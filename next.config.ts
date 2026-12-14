@@ -5,7 +5,20 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   // Jezik sadržaja i u zaglavlju odgovora, uz lang="hr" u HTML-u.
   async headers() {
-    return [{ source: "/:path*", headers: [{ key: "Content-Language", value: "hr" }] }];
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Content-Language", value: "hr" },
+          // Preglednik nakon prvog posjeta ide samo na HTTPS, pa se kolačić sesije ne može presresti.
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          // Stranice se ne prikazuju u tuđem okviru (zaštita od podmetnutih klikova, npr. u adminu).
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+    ];
   },
   partialPrefetching: true,
   experimental: {

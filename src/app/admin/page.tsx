@@ -2,11 +2,12 @@ import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { FilterTabs, LoadingBlock, PageHeader, Stat } from "@/components/admin/ui";
-import { attentionItems, percent } from "@/lib/admin-dashboard";
+import { attentionItems, percent, recentItems } from "@/lib/admin-dashboard";
 import { formatEuro } from "@/lib/format";
 import { speciesLabel } from "@/lib/species";
 import { fill, plural } from "@/lib/text";
 import { adminPanel } from "@/messages/hr/admin-panel";
+import { loadAttention } from "@/server/admin/attention";
 import { loadDashboard } from "@/server/admin/dashboard";
 import { FUNNEL_PERIODS, parseFunnelPeriod } from "@/server/admin/funnel";
 import { firstParam, type SearchParams } from "@/server/admin/queries";
@@ -53,9 +54,10 @@ async function Period({ searchParams }: { searchParams: SearchParams }) {
 async function DashboardData({ searchParams }: { searchParams: SearchParams }) {
   await requireAdmin("/admin");
   const days = parseFunnelPeriod(firstParam((await searchParams).dana));
-  const { numbers, sales, funnel } = await loadDashboard(days);
+  const [{ numbers, sales, funnel }, attentionNumbers] = await Promise.all([loadDashboard(days), loadAttention()]);
   const n = t.numbers;
-  const attention = attentionItems(numbers);
+  const attention = attentionItems(attentionNumbers);
+  const recent = recentItems(attentionNumbers);
   const funnelMax = Math.max(0, ...funnel.steps.map((step) => step.count));
   const speciesMax = Math.max(0, ...numbers.species.map((row) => row.count));
   const topSources = [...funnel.attribution]
@@ -87,6 +89,20 @@ async function DashboardData({ searchParams }: { searchParams: SearchParams }) {
             ))}
           </ul>
         )}
+        {recent.length > 0 ? (
+          <ul className="flex flex-wrap gap-2" aria-label={t.attention.recentTitle}>
+            {recent.map((item) => (
+              <li key={item.key}>
+                <Link
+                  href={item.href as Route}
+                  className="inline-flex min-h-11 items-center rounded-full bg-mint px-4 font-bold text-plum no-underline hover:bg-butter"
+                >
+                  {plural(item.count, t.attention.recent[item.key])}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </section>
 
       <section aria-labelledby="ploca-brojke" className="flex flex-col gap-3">

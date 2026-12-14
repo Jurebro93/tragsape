@@ -6,6 +6,7 @@ import { emailSchema } from "@/lib/validation";
 import { auth as messages } from "@/messages/hr/auth";
 import { getViewer, safeNextPath } from "@/server/auth";
 import { env } from "@/server/env";
+import { actionIpHash, emailRateKey, withinRateLimit } from "@/server/public/visitor";
 import { createSessionClient } from "@/server/supabase/session";
 
 const CLAIM_COOKIE = "ts-preuzimanje";
@@ -35,6 +36,12 @@ export async function requestCodeAction(_previous: EmailCodeState, formData: For
     return { step: "email", email: String(formData.get("email") ?? ""), mode: "email", error: messages.errors.email };
   }
   const email = parsed.data;
+  // Vlastito ograničenje po posjetitelju i adresi: Supabase sve zahtjeve vidi s adrese poslužitelja,
+  // pa bi jedan napadač inače potrošio kvotu e-mailova za sve, i zatrpao tuđi sandučić kodovima.
+  const ipHash = await actionIpHash();
+  if (!(await withinRateLimit(`kod-ip:${ipHash}`, 3600, 10)) || !(await withinRateLimit(`kod-email:${emailRateKey(email)}`, 3600, 5))) {
+    return { step: "email", email, mode: "email", error: messages.errors.rate };
+  }
   const next = safeNextPath(String(formData.get("next") ?? ""));
   const redirectTo = `${env.siteUrl}${next}`;
   const supabase = await createSessionClient();
@@ -103,6 +110,11 @@ export async function verifyCodeAction(_previous: EmailCodeState, formData: Form
   if (code.length !== 6) {
     return { step: "code", email, mode, error: messages.errors.code };
   }
+  // Pogađanje koda: najviše 10 pokušaja u 15 minuta po adresi i 20 po posjetitelju.
+  const ipHash = await actionIpHash();
+  if (!(await withinRateLimit(`provjera-ip:${ipHash}`, 900, 20)) || !(await withinRateLimit(`provjera-email:${emailRateKey(email)}`, 900, 10))) {
+    return { step: "code", email, mode, error: messages.password.rate };
+  }
   const supabase = await createSessionClient();
   const { error } = await supabase.auth.verifyOtp({ email, token: code, type: mode });
   if (error) {
@@ -145,6 +157,11 @@ export async function passwordSignInAction(_previous: PasswordState, formData: F
   const next = safeNextPath(String(formData.get("next") ?? "/admin"));
   if (!emailSchema.safeParse(email).success || password.length === 0 || password.length > 200) {
     return { email, error: messages.password.error };
+  }
+  // Pogađanje lozinke: najviše 10 pokušaja u 15 minuta po posjetitelju i 10 na sat po adresi.
+  const ipHash = await actionIpHash();
+  if (!(await withinRateLimit(`lozinka-ip:${ipHash}`, 900, 10)) || !(await withinRateLimit(`lozinka-email:${emailRateKey(email)}`, 3600, 10))) {
+    return { email, error: messages.password.rate };
   }
   const supabase = await createSessionClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });

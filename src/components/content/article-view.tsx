@@ -5,6 +5,7 @@ import { ArticleBody } from "@/components/content/article-body";
 import { FactsBar } from "@/components/content/facts-bar";
 import { extractCallouts } from "@/lib/content/callouts";
 import { CtaBlock } from "@/components/content/cta-block";
+import { CorrectionReport } from "@/components/corrections/correction-report";
 import { ArrowRightIcon, CheckIcon } from "@/components/icons";
 import { Eyebrow } from "@/components/ui/card";
 import { extractHeadings, type ArticleHeading } from "@/lib/content/headings";
@@ -13,6 +14,7 @@ import type { ArticleSummary, ArticleView as ArticleViewData } from "@/lib/conte
 import { formatDateTime, formatPetDate } from "@/lib/format";
 import { fill } from "@/lib/text";
 import { content } from "@/messages/hr/content";
+import { CORRECTION_DISCOUNT_PCT } from "@/server/corrections";
 
 /**
  * Članak onako kako ga vidi čitatelj: naslov, uvod, tekst s prodajnim sekcijama, izvori i povezani
@@ -224,6 +226,7 @@ export function ArticleView({
       <Related articles={related} />
       <More />
       <Sources sources={article.sources} />
+      <CorrectionReport percent={CORRECTION_DISCOUNT_PCT} subject={article.title} />
     </article>
   );
 }

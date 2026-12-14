@@ -2,6 +2,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
+import { SESSION_COOKIE_OPTIONS } from "@/lib/session-cookie";
 import { env } from "@/server/env";
 import type { Database } from "./database.types";
 
@@ -16,6 +17,7 @@ export async function createSessionClient(options: { shareKey?: string | null } 
   const cookieStore = await cookies();
   return createServerClient<Database>(env.supabaseUrl, env.supabasePublishableKey, {
     global: options.shareKey ? { headers: { "x-share-key": options.shareKey } } : undefined,
+    cookieOptions: SESSION_COOKIE_OPTIONS,
     cookies: {
       getAll() {
         return cookieStore.getAll();

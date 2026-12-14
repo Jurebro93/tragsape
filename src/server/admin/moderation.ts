@@ -8,6 +8,8 @@ import { must, type MemorialRef, type SessionClient } from "./queries";
 export const REPORT_LIMIT = 100;
 const HIDDEN_LIMIT = 200;
 const SEARCH_LIMIT = 10;
+/** Koliko dana unatrag „nedavno objavljeni”; isto kao u obavijestima admina. */
+export const RECENT_DAYS = 3;
 
 export type ModerationMemorial = MemorialRef & { tier: string; updatedAt: string };
 
@@ -30,6 +32,8 @@ export type ModerationData = {
   reports: ReportItem[];
   openReports: number;
   hidden: ModerationMemorial[];
+  /** Spomeni objavljeni u zadnja tri dana: objavljuju se bez odobrenja, pa ih admin pregleda. */
+  recent: ModerationMemorial[];
   /** Rezultat pretrage; null kad se ništa nije tražilo. */
   search: { query: string; results: ModerationMemorial[] } | null;
 };
@@ -93,7 +97,8 @@ export async function loadModeration(searchInput: string): Promise<ModerationDat
   const typed = searchInput.trim();
   const slug = slugFromInput(typed);
 
-  const [reportsResult, hidden, searchResults] = await Promise.all([
+  const recentSince = new Date(Date.now() - RECENT_DAYS * 24 * 60 * 60 * 1000).toISOString();
+  const [reportsResult, hidden, recent, searchResults] = await Promise.all([
     supabase
       .from("reports")
       .select("id, target_type, target_id, memorial_id, reason, details, reporter_email, created_at", {
@@ -110,6 +115,14 @@ export async function loadModeration(searchInput: string): Promise<ModerationDat
       .order("updated_at", { ascending: false })
       .limit(HIDDEN_LIMIT)
       .then((result) => must(result, "skriveni spomeni")),
+    supabase
+      .from("memorials")
+      .select(MEMORIAL_COLUMNS)
+      .eq("status", "published")
+      .gte("published_at", recentSince)
+      .order("published_at", { ascending: false })
+      .limit(HIDDEN_LIMIT)
+      .then((result) => must(result, "nedavno objavljeni spomeni")),
     slug === "" ? Promise.resolve(null) : searchMemorials(supabase, slug),
   ]);
   const reports = must(reportsResult, "prijave");
@@ -194,6 +207,7 @@ export async function loadModeration(searchInput: string): Promise<ModerationDat
     }),
     openReports: reportsResult.count ?? reports.length,
     hidden: hidden.map(toMemorial),
+    recent: recent.map(toMemorial),
     // Unos koji ne može biti adresa također je „nema takvog spomena", a ne tišina.
     search: typed === "" ? null : { query: slug || typed.slice(0, 80), results: searchResults ?? [] },
   };

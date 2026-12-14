@@ -89,7 +89,7 @@ export const directory = {
     title: "Odakle su podaci",
     text: "Podaci su iz službenih upisnika veterinarskih organizacija Ministarstva poljoprivrede, šumarstva i ribarstva (verzija {version}), objavljenih na data.gov.hr pod Otvorenom dozvolom. Preuzeli smo ih {fetched}",
     link: "Upisnik na data.gov.hr",
-    fix: "Podatak nije točan? Javi nam i ispravit ćemo ga:",
+    fix: "Podatak nije točan? Prijavi ga gumbom ispod i ispravit ćemo ga. Možeš pisati i na",
   },
   jumpLabel: "Skoči na županiju",
   tiles: {

@@ -1,4 +1,5 @@
 import "server-only";
+import { headers } from "next/headers";
 import { createHmac } from "node:crypto";
 import { zagrebDay } from "@/lib/time";
 import { env } from "@/server/env";
@@ -36,6 +37,16 @@ export function dailyIpHash(request: Request, now: Date = new Date()): string {
 /** Sažetak posjetitelja za dnevnu svijeću: isti uređaj i mreža istog dana daju isti sažetak. */
 export function dailyVisitorHash(request: Request, now: Date = new Date()): string {
   return hmac(`posjetitelj|${zagrebDay(now)}|${clientIp(request)}|${request.headers.get("user-agent") ?? ""}`);
+}
+
+/** Sažetak e-mail adrese za ključ ograničenja, da se adrese ne spremaju u tablicu brojača. */
+export function emailRateKey(email: string): string {
+  return hmac(`email|${email.trim().toLowerCase()}`);
+}
+
+/** Isti IP sažetak u poslužiteljskoj akciji, gdje nema objekta Request, nego samo zaglavlja. */
+export async function actionIpHash(): Promise<string> {
+  return dailyIpHash(new Request("https://tragsape.local/", { headers: await headers() }));
 }
 
 /** True ako je zahtjev unutar ograničenja učestalosti. */

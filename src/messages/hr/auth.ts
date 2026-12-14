@@ -10,7 +10,7 @@ export const auth = {
   },
   code: {
     title: "Upiši kod",
-    sentTo: "Poslali smo šesteroznamenkasti kod na {email}. Vrijedi jedan sat.",
+    sentTo: "Poslali smo šesteroznamenkasti kod na {email}. Vrijedi 15 minuta.",
     label: "Kod iz e-maila",
     confirm: "Potvrdi",
     confirming: "Provjeravam…",

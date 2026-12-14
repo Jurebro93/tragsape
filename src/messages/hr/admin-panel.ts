@@ -54,11 +54,20 @@ export const adminPanel = {
       none: "Ništa ne čeka.",
       items: {
         stripe: { one: "Stripe događaj s greškom", few: "Stripe događaja s greškom", other: "Stripe događaja s greškom" },
-        reports: { one: "otvorena prijava", few: "otvorene prijave", other: "otvorenih prijava" },
+        reports: { one: "otvorena prijava spomena", few: "otvorene prijave spomena", other: "otvorenih prijava spomena" },
+        corrections: { one: "nova prijava netočnog podatka", few: "nove prijave netočnog podatka", other: "novih prijava netočnog podatka" },
         questions: { one: "novo pitanje čitatelja", few: "nova pitanja čitatelja", other: "novih pitanja čitatelja" },
         dedications: { one: "posveta čeka odobrenje", few: "posvete čekaju odobrenje", other: "posveta čeka odobrenje" },
         articles: { one: "članak na pregledu", few: "članka na pregledu", other: "članaka na pregledu" },
       },
+      recentTitle: "Novo u zadnja 3 dana",
+      recent: {
+        trails: { one: "novi trag na Livadi", few: "nova traga na Livadi", other: "novih tragova na Livadi" },
+        memorials: { one: "novi objavljeni spomen", few: "nova objavljena spomena", other: "novih objavljenih spomena" },
+      },
+      bell: "Obavijesti",
+      bellCount: { one: "stvar čeka", few: "stvari čekaju", other: "stvari čeka" },
+      failed: "Obavijesti trenutno nisu dostupne.",
     },
     numbers: {
       title: "U odabranom razdoblju",
@@ -598,6 +607,11 @@ export const adminPanel = {
         notHidable: "Spomen nije objavljen pa se ne može sakriti.",
         notHidden: "Spomen nije skriven.",
       },
+    },
+    recent: {
+      title: "Nedavno objavljeni (zadnja 3 dana)",
+      empty: "U zadnja tri dana nije objavljen nijedan spomen.",
+      open: "Otvori",
     },
     hidden: {
       title: "Skriveni spomeni",

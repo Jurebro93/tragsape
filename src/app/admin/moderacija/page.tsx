@@ -166,7 +166,7 @@ function ReportCard({ report }: { report: ReportItem }) {
 async function ModerationData({ searchParams }: { searchParams: SearchParams }) {
   await requireAdmin("/admin/moderacija");
   const searchInput = firstParam((await searchParams).slug);
-  const { reports, openReports, hidden, search } = await loadModeration(searchInput);
+  const { reports, openReports, hidden, recent, search } = await loadModeration(searchInput);
 
   return (
     <div className="flex flex-col gap-5">
@@ -233,6 +233,32 @@ async function ModerationData({ searchParams }: { searchParams: SearchParams }) 
                 ) : (
                   <ActionButton action={setMemorialHiddenAction.bind(null, memorial.id, false)} label={t.search.restore} />
                 )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </Section>
+
+      <Section title={t.recent.title} id="nedavno">
+        {recent.length === 0 ? (
+          <EmptyState>{t.recent.empty}</EmptyState>
+        ) : (
+          <ul className="flex flex-col gap-3">
+            {recent.map((memorial) => (
+              <li key={memorial.id} className="flex flex-col gap-2 rounded-2xl border-2 border-line p-4">
+                <MemorialSummary memorial={memorial} />
+                <span className="text-[15px] text-plum-soft [overflow-wrap:anywhere]">
+                  <a href={`/spomen/${memorial.slug}`} target="_blank" rel="noopener noreferrer" className="font-bold text-teal">
+                    /spomen/{memorial.slug}
+                  </a>{" "}
+                  · {label(common.visibility, memorial.visibility)} · {label(common.tier, memorial.tier)}
+                </span>
+                <ActionButton
+                  action={setMemorialHiddenAction.bind(null, memorial.id, true)}
+                  label={t.search.hide}
+                  confirm={t.search.confirmHide}
+                  variant="primary"
+                />
               </li>
             ))}
           </ul>

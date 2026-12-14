@@ -2,12 +2,14 @@ import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DirectoryHeader, JsonLd } from "@/components/directory/directory-header";
+import { CorrectionReport } from "@/components/corrections/correction-report";
 import { SourceNote } from "@/components/directory/source-note";
 import { VetCard } from "@/components/directory/vet-card";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { groupOfKind, mapsUrl, phoneNumbers, VET_ENTRY_PAGES_INDEXED } from "@/lib/directory";
 import { fill } from "@/lib/text";
 import { directory as t } from "@/messages/hr/directory";
+import { CORRECTION_DISCOUNT_PCT } from "@/server/corrections";
 import { getVet, listVets, vetSource, vetSourceVersion } from "@/server/directory";
 import { env } from "@/server/env";
 
@@ -124,6 +126,7 @@ export default async function VetPage({ params }: PageProps<"/imenik/veterinar/[
             </div>
           ))}
         </dl>
+        <CorrectionReport percent={CORRECTION_DISCOUNT_PCT} subject={vet.name} className="-mt-4" />
         <p role="note" className="rounded-3xl bg-butter px-5 py-4 text-[15px] leading-relaxed">
           {t.entry.before}
         </p>
@@ -142,7 +145,7 @@ export default async function VetPage({ params }: PageProps<"/imenik/veterinar/[
         <Link href={`/imenik/veterinari/${group}#${vet.countySlug}` as Route} className="inline-flex min-h-11 items-center font-bold text-teal">
           {fill(t.entry.allIn, { county: vet.county })}
         </Link>
-        <SourceNote url={source.url} version={vetSourceVersion([vet.kind])} fetchedOn={source.fetchedOn} />
+        <SourceNote url={source.url} version={vetSourceVersion([vet.kind])} fetchedOn={source.fetchedOn} subject={vet.name} />
       </main>
       <SiteFooter />
     </>

@@ -1,6 +1,7 @@
 import type { Metadata, Route } from "next";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import Link from "next/link";
+import { CorrectionReport } from "@/components/corrections/correction-report";
 import { DirectoryHeader, JsonLd } from "@/components/directory/directory-header";
 import { ArrowRightIcon } from "@/components/icons";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
@@ -9,6 +10,7 @@ import { formatPetDate } from "@/lib/format";
 import { fill } from "@/lib/text";
 import { common } from "@/messages/hr/common";
 import { directory } from "@/messages/hr/directory";
+import { CORRECTION_DISCOUNT_PCT } from "@/server/corrections";
 import { listCremation } from "@/server/directory";
 import { env } from "@/server/env";
 
@@ -185,6 +187,7 @@ export default function CremationPage() {
             {CONTACT_EMAIL}
           </a>
         </p>
+        <CorrectionReport percent={CORRECTION_DISCOUNT_PCT} subject={t.title} />
       </main>
       <SiteFooter />
     </>

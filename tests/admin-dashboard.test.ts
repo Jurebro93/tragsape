@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attentionItems, percent, readDashboard } from "@/lib/admin-dashboard";
+import { attentionItems, percent, readAttention, readDashboard, recentItems } from "@/lib/admin-dashboard";
 import { suggestPromoCode } from "@/lib/promo-code";
 import { parsePromoForm } from "@/server/admin/schemas";
 
@@ -27,21 +27,33 @@ describe("brojke na ploči", () => {
       const numbers = readDashboard(data as never);
       expect(numbers.memorials.created).toBe(0);
       expect(numbers.species).toEqual([]);
-      expect(attentionItems(numbers)).toEqual([]);
+      const attention = readAttention(data as never);
+      expect(attentionItems(attention)).toEqual([]);
+      expect(recentItems(attention)).toEqual([]);
     }
   });
 
   it("„čeka tebe” pokazuje samo ono što stvarno čeka, Stripe greške prve", () => {
-    const numbers = readDashboard({
-      attention: { reports: 2, questions: 0, articlesInReview: 3, stripeErrors: 1 },
-      trails: { dedicationsPending: 1 },
+    const attention = readAttention({
+      reports: 2,
+      corrections: 4,
+      questions: 0,
+      articlesInReview: 3,
+      stripeErrors: 1,
+      dedicationsPending: 1,
+      newTrails: 5,
+      newMemorials: "x",
     });
-    expect(attentionItems(numbers).map((item) => [item.key, item.count])).toEqual([
+    expect(attentionItems(attention).map((item) => [item.key, item.count])).toEqual([
       ["stripe", 1],
       ["reports", 2],
+      ["corrections", 4],
       ["dedications", 1],
       ["articles", 3],
     ]);
+    expect(attentionItems(attention).find((item) => item.key === "corrections")?.href).toBe("/admin/ispravci");
+    // Novi tragovi i spomeni su za pregled, ne čekaju odluku, pa ne ulaze u broj obavijesti.
+    expect(recentItems(attention).map((item) => [item.key, item.count])).toEqual([["trails", 5]]);
   });
 
   it("udio u postocima, bez dijeljenja s nulom", () => {

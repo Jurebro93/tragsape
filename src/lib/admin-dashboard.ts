@@ -56,16 +56,54 @@ export function readDashboard(data: Json | undefined): DashboardNumbers {
   };
 }
 
-export type AttentionKey = "reports" | "questions" | "dedications" | "articles" | "stripe";
+/** Što čeka admina; odgovor funkcije `admin_attention`. */
+export type AttentionNumbers = {
+  stripeErrors: number;
+  reports: number;
+  corrections: number;
+  questions: number;
+  dedicationsPending: number;
+  articlesInReview: number;
+  newTrails: number;
+  newMemorials: number;
+};
 
-/** Samo ono što stvarno čeka, redom važnosti; prazan popis znači da ništa ne čeka. */
-export function attentionItems(numbers: DashboardNumbers): Array<{ key: AttentionKey; count: number; href: string }> {
+const ATTENTION_KEYS = [
+  "stripeErrors",
+  "reports",
+  "corrections",
+  "questions",
+  "dedicationsPending",
+  "articlesInReview",
+  "newTrails",
+  "newMemorials",
+] as const;
+
+export function readAttention(data: Json | undefined): AttentionNumbers {
+  return pick(data, ATTENTION_KEYS);
+}
+
+export type AttentionKey = "stripe" | "reports" | "corrections" | "questions" | "dedications" | "articles";
+export type RecentKey = "trails" | "memorials";
+
+/** Samo ono što stvarno čeka odluku, redom važnosti; prazan popis znači da ništa ne čeka. */
+export function attentionItems(numbers: AttentionNumbers): Array<{ key: AttentionKey; count: number; href: string }> {
   const items: Array<{ key: AttentionKey; count: number; href: string }> = [
-    { key: "stripe", count: numbers.attention.stripeErrors, href: "/admin/postavke#stripe" },
-    { key: "reports", count: numbers.attention.reports, href: "/admin/moderacija" },
-    { key: "questions", count: numbers.attention.questions, href: "/admin/pitanja" },
-    { key: "dedications", count: numbers.trails.dedicationsPending, href: "/admin/livada" },
-    { key: "articles", count: numbers.attention.articlesInReview, href: "/admin/clanci" },
+    { key: "stripe", count: numbers.stripeErrors, href: "/admin/postavke#stripe" },
+    { key: "reports", count: numbers.reports, href: "/admin/moderacija" },
+    { key: "corrections", count: numbers.corrections, href: "/admin/ispravci" },
+    { key: "questions", count: numbers.questions, href: "/admin/pitanja" },
+    { key: "dedications", count: numbers.dedicationsPending, href: "/admin/livada" },
+    { key: "articles", count: numbers.articlesInReview, href: "/admin/clanci" },
+  ];
+  return items.filter((item) => item.count > 0);
+}
+
+/** Novo u zadnja tri dana, za pregled: tragovi su vidljivi odmah, spomeni se objavljuju bez odobrenja. */
+export function recentItems(numbers: AttentionNumbers): Array<{ key: RecentKey; count: number; href: string }> {
+  const items: Array<{ key: RecentKey; count: number; href: string }> = [
+    { key: "trails", count: numbers.newTrails, href: "/admin/livada" },
+    { key: "memorials", count: numbers.newMemorials, href: "/admin/moderacija" },
   ];
   return items.filter((item) => item.count > 0);
 }
