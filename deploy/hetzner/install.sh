@@ -36,7 +36,7 @@ chmod 600 /etc/tragsape/postavke-token
 
 install -m 755 "$HERE/deploy.sh" /usr/local/bin/tragsape-deploy
 mkdir -p /usr/local/lib/tragsape && install -m 755 "$HERE/postavke.py" /usr/local/lib/tragsape/postavke.py
-install -m 644 "$HERE"/tragsape.service "$HERE"/tragsape-deploy.service "$HERE"/tragsape-deploy.timer "$HERE"/tragsape-postavke.service /etc/systemd/system/
+install -m 644 "$HERE"/tragsape.service "$HERE"/tragsape-deploy.service "$HERE"/tragsape-deploy.timer "$HERE"/tragsape-postavke.service "$HERE"/tragsape-cron.service "$HERE"/tragsape-cron.timer /etc/systemd/system/
 
 IP=$(curl -fsS http://169.254.169.254/hetzner/v1/metadata/public-ipv4)
 TEST_HOST="${IP//./-}.sslip.io"
@@ -51,6 +51,6 @@ systemctl daemon-reload
 systemctl enable --now tragsape-postavke caddy
 systemctl reload caddy
 tragsape-deploy --force
-systemctl enable tragsape tragsape-deploy.timer
-systemctl start tragsape-deploy.timer
+systemctl enable tragsape tragsape-deploy.timer tragsape-cron.timer
+systemctl start tragsape-deploy.timer tragsape-cron.timer
 echo "POSTAVLJANJE GOTOVO"

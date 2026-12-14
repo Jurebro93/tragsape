@@ -1788,6 +1788,33 @@ export type Database = {
         }
         Relationships: []
       }
+      upgrade_offers: {
+        Row: {
+          memorial_id: string | null
+          sent_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          memorial_id?: string | null
+          sent_at?: string
+          user_id: string
+        }
+        Update: {
+          memorial_id?: string | null
+          sent_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "upgrade_offers_memorial_id_fkey"
+            columns: ["memorial_id"]
+            isOneToOne: false
+            referencedRelation: "memorials"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never

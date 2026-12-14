@@ -37,7 +37,7 @@ export const marketing = {
         name: "Besplatni spomen",
         price: "0 €",
         note: "Uvijek javan i zauvijek besplatan.",
-        tiles: ["Fotografija", "Posveta", "Knjiga sjećanja", "Svijeće", "Mjesto na Livadi", "Kartica za dijeljenje"],
+        tiles: ["2 fotografije", "Posveta", "Knjiga sjećanja", "Svijeće", "Mjesto na Livadi", "Kartica za dijeljenje"],
       },
       memorial: {
         name: "Memorijal",
@@ -125,7 +125,7 @@ export const marketing = {
         lead: "Sadrži:",
         features: [
           "Ime, vrsta, pasmina i datumi",
-          "Jedna fotografija",
+          "Do 2 fotografije",
           "Posveta do 300 znakova",
           "Knjiga sjećanja koju moderiraš",
           "Mjesto na Livadi sjećanja",

@@ -18,3 +18,7 @@ Caddy pokušava dobiti certifikat za `tragsape.com` čim se pokrene. Dok domena 
 - Slanje: Resend, domena `tragsape.com` u regiji EU (Irska); DKIM, SPF (poddomena `send`) i DMARC su u Cloudflareu. Pošiljatelj je `Trag šape <info@tragsape.com>`.
 - Prijava i potvrda e-maila: Supabase šalje preko SMTP-a Resenda (`smtp.resend.com:465`, korisnik `resend`); hrvatski predlošci iz `supabase/templates/` upisani su i u produkcijski projekt (Authentication → Email Templates).
 - Primanje: Cloudflare Email Routing prosljeđuje `info@tragsape.com` vlasniku.
+
+## Dnevni zakazani posao
+
+`tragsape-cron.timer` svaki dan u 7:15 po hrvatskom vremenu poziva `/api/cron/podsjetnici` na samom poslužitelju, s `CRON_SECRET` iz `/etc/tragsape/env`. Taj poziv šalje godišnje podsjetnike, zakazane poklone, podsjetnike za tragove na Livadi i jednokratnu ponudu Memorijala. Poslužitelj ga sam instalira i uključuje (`self_update` u `deploy.sh`, odnosno `install.sh` na novom poslužitelju); ponovni poziv istog dana ništa ne šalje dvaput. Zapis zadnjeg pokretanja: `journalctl -u tragsape-cron`.

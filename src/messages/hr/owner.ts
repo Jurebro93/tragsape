@@ -277,6 +277,21 @@ export const owner = {
       failed: "Brisanje nije dovršeno. Pokušaj ponovno za trenutak.",
     },
   },
+  upgradeOffer: {
+    subject: "Spomen {name}: što još možeš dodati",
+    heading: "Ovo spomenu možeš dodati kad poželiš",
+    intro: "Spomen {name} je objavljen i takav ostaje zauvijek, besplatno. Ako mu jednom poželiš dodati više, to donosi Memorijal:",
+    features: [
+      "priča i karakter: nadimci, osobine, omiljene stvari i navike",
+      "do 50 fotografija umjesto 2 i poveznica na video",
+      "podsjetnici e-mailom na rođendan, dan kad je stigao u obitelj i godišnjicu, uz poveznicu na spomen",
+      "privatnost po izboru: javno, samo s poveznicom ili samo obitelj",
+      "pisma ljubimcu, vremenska crta i obitelj kao suradnici",
+    ],
+    code: "Ako odlučiš, ovaj kod daje {percent} % popusta: {code}. Upišeš ga pri plaćanju; vrijedi za jednu kupnju, do {date}.",
+    button: "Pogledaj Memorijal",
+    footnote: "Ovo je jedina takva poruka. Druge ponude ti nećemo slati.",
+  },
 } as const;
 
 /**

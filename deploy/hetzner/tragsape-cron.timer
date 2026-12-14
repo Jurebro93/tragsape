@@ -1,0 +1,9 @@
+[Unit]
+Description=Trag šape: dnevni zakazani posao u 7:15 po hrvatskom vremenu
+
+[Timer]
+OnCalendar=*-*-* 07:15:00 Europe/Zagreb
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -17,10 +17,15 @@ self_update() {
   local src="$1" changed=0
   [ -d "$src" ] || return 0
   cmp -s "$src/postavke.py" /usr/local/lib/tragsape/postavke.py || { install -m 755 "$src/postavke.py" /usr/local/lib/tragsape/postavke.py; systemctl restart tragsape-postavke || true; }
-  for unit in tragsape.service tragsape-deploy.service tragsape-deploy.timer tragsape-postavke.service; do
+  for unit in tragsape.service tragsape-deploy.service tragsape-deploy.timer tragsape-postavke.service tragsape-cron.service tragsape-cron.timer; do
+    [ -f "$src/$unit" ] || continue
     cmp -s "$src/$unit" "/etc/systemd/system/$unit" || { install -m 644 "$src/$unit" "/etc/systemd/system/$unit"; changed=1; }
   done
   [ "$changed" = 1 ] && systemctl daemon-reload
+  # Dnevni posao (podsjetnici, pokloni, ponude) mora biti uključen i nakon zamjene poslužitelja.
+  if [ -f /etc/systemd/system/tragsape-cron.timer ] && ! systemctl is-enabled --quiet tragsape-cron.timer; then
+    systemctl enable --now tragsape-cron.timer || true
+  fi
   cmp -s "$src/deploy.sh" /usr/local/bin/tragsape-deploy || install -m 755 "$src/deploy.sh" /usr/local/bin/tragsape-deploy
   return 0
 }

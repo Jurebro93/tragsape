@@ -92,7 +92,7 @@ export const memorial = {
     unlisted: "Samo s poveznicom. Nije na Livadi ni u tražilicama.",
     hidden: "Ovaj spomen je privremeno skriven.",
     confirmEmail: "Potvrdi adresu iz e-maila koji smo ti poslali: tada spomenom upravljaš s bilo kojeg uređaja.",
-    upgrade: "Dodaj priču, do 50 fotografija i podsjetnike",
+    upgrade: "Dodaj priču, do 50 fotografija i podsjetnike za rođendan i godišnjicu",
   },
   publishedNotice: {
     title: "Spomen je objavljen",

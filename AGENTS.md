@@ -21,7 +21,7 @@ Trag šape je hrvatski servis za trajne spomen-stranice kućnih ljubimaca. Ovaj 
 - Javni unosi (poruke, svijeće, geste, prijave) idu kroz poslužiteljske endpointove. Prava i primatelji obavijesti izvode se iz pohranjenog vlasništva, nikad iz zahtjeva.
 - Memorijal se dohvaća kroz jedan poslužiteljski modul za pristup. Nema zaobilaznih upita.
 - Nacrt je samo vlasnikov: ne vidi ga ni admin ni suradnik. Admin moderira objavljene i skrivene spomene.
-- Što je dio plaćenog paketa (pisma, vremenska crta, podsjetnici, privatnost, broj fotografija) čuva i baza, ne samo aplikacija.
+- Što je dio plaćenog paketa (pisma, vremenska crta, podsjetnici, privatnost, broj fotografija: besplatni spomen 2, Memorijal 50) čuva i baza, ne samo aplikacija.
 - Adresa objavljenog spomena se ne mijenja, ni nakon povlačenja i ponovne objave.
 - Trag na Velikoj livadi vidljiv je odmah nakon slanja (odluka vlasnika 14. 12. 2026.). E-mail adresa potvrđuje se zasebno (`email_confirmed_at`), i tek potvrđena adresa uključuje newsletter i godišnji podsjetnik. Neprimjeren trag admin skriva u adminu.
 - Memorijali „samo s linkom" i privatni nikad nisu u sitemapu, na Livadi, na obiteljskoj stranici ni u slikama za dijeljenje sa sadržajem.
@@ -35,7 +35,7 @@ Trag šape je hrvatski servis za trajne spomen-stranice kućnih ljubimaca. Ovaj 
 
 - Cijene i popusti žive u bazi i na poslužitelju. Klijent nikad ne šalje iznos.
 - Narudžbu ispunjava isključivo Stripe webhook nakon provjere potpisa, idempotentno.
-- Bez pretplata. Bez odbrojavanja, lažne oskudice i pritiska na naplati. Bez e-mailova koji požuruju kupnju ili obnovu.
+- Bez pretplata. Bez odbrojavanja, lažne oskudice i pritiska na naplati. Bez e-mailova koji požuruju kupnju ili obnovu. Iznimka (odluka vlasnika 14. 12. 2026.): vlasnik besplatnog spomena jednom, najranije dva dana nakon objave i potvrde adrese, dobiva mirnu poruku o Memorijalu s kodom (`sendUpgradeOffers`, zapis u `upgrade_offers`), bez roka i bez ponavljanja.
 - Azil i partneri se ne izmišljaju; prikazuje se samo ono što je vlasnik unio.
 - Prijava netočnog podatka (gumb na imeniku i člancima) i potvrđena prijava na newsletter (odluke vlasnika 14. 12. 2026.) donose jednokratni kod od 30 % na e-mail. Kod izdaje samo poslužitelj (`claim_correction_coupon`, `issue_email_coupon`); jedna adresa ima najviše jedan neiskorišten kod, iz bilo kojeg od ta dva izvora.
 - Gdje god se prikazuje cijena proizvoda, uz nju stoji bazna cijena (`products.base_amount_cents`; ZZP čl. 7.). Cjenik za strojno čitanje na `/cjenik.csv` stvara baza pri svakoj izmjeni proizvoda; ne slaže se ručno. Izvori su u README-u, korak h).

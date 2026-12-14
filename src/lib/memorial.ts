@@ -5,7 +5,7 @@ export type Visibility = "public" | "unlisted" | "private";
 export type MemorialStatus = "draft" | "published" | "hidden";
 export type GuestbookMode = "premoderate" | "open" | "off";
 
-export const FREE_PHOTO_LIMIT = 5;
+export const FREE_PHOTO_LIMIT = 2;
 export const PAID_PHOTO_LIMIT = 50;
 export const DEDICATION_MAX = 300;
 

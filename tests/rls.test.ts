@@ -147,18 +147,18 @@ describe("što korisnik ne smije promijeniti", () => {
     expect(data?.status).toBe("draft");
   });
 
-  it("besplatni spomen prima najviše pet fotografija", async () => {
+  it("besplatni spomen prima najviše dvije fotografije", async () => {
     const id = await createDraft(owner.client);
-    for (let index = 0; index < 5; index += 1) {
+    for (let index = 0; index < 2; index += 1) {
       const added = await owner.client
         .from("memorial_photos")
         .insert({ memorial_id: id, storage_path: `${id}/${index}`, created_by: owner.id });
       expect(added.error).toBeNull();
     }
-    const sixth = await owner.client
+    const third = await owner.client
       .from("memorial_photos")
-      .insert({ memorial_id: id, storage_path: `${id}/5`, created_by: owner.id });
-    expect(sixth.error?.message).toContain("photo_limit");
+      .insert({ memorial_id: id, storage_path: `${id}/2`, created_by: owner.id });
+    expect(third.error?.message).toContain("photo_limit");
     // Tuđi korisnik ne može dodati fotografiju.
     const foreign = await stranger.client
       .from("memorial_photos")

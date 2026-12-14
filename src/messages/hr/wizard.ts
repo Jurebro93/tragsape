@@ -108,14 +108,14 @@ export const wizard = {
     choose: "Kako želiš objaviti?",
     free: {
       name: "Besplatni spomen",
-      body: "Ime, datumi, naslovna fotografija, posveta i knjiga sjećanja. Uvijek javan.",
+      body: "Ime, datumi, do 2 fotografije, posveta i knjiga sjećanja. Uvijek javan.",
       action: "Objavi besplatno",
       publishing: "Objavljujem…",
       price: "0 €",
     },
     paid: {
       memorial: "Memorijal",
-      memorialBody: "Do 50 fotografija, priča, karakter i omiljene stvari, privatnost po izboru.",
+      memorialBody: "Do 50 fotografija, priča, karakter i omiljene stvari, privatnost po izboru i podsjetnici e-mailom za rođendan, dan dolaska i godišnjicu.",
       portrait: "Memorijal + Portret",
       portraitBody: "Sve iz Memorijala, tri AI portreta iz fotografije i spomen-list za ispis.",
       action: "Nastavi na plaćanje",

@@ -68,7 +68,7 @@ const terms = {
     {
       heading: "4. Besplatni spomen",
       blocks: [
-        "Besplatni spomen sadrži: ime, vrstu, pasminu i datume, jednu fotografiju, posvetu do 300 znakova, knjigu sjećanja koju moderiraš, mjesto na Livadi sjećanja i karticu za dijeljenje.",
+        "Besplatni spomen sadrži: ime, vrstu, pasminu i datume, do 2 fotografije, posvetu do 300 znakova, knjigu sjećanja koju moderiraš, mjesto na Livadi sjećanja i karticu za dijeljenje.",
         "Besplatni spomen je uvijek javan: može ga vidjeti svatko, a mogu ga pronaći i tražilice.",
         "Besplatni spomen ostaje besplatan. Ne tražimo karticu i ne naplaćujemo ga naknadno.",
       ],
@@ -261,6 +261,7 @@ const privacy = {
             "Suradnici: e-mail adresa osobe koju pozoveš da uređuje spomen s tobom.",
             "Prijave sadržaja: razlog i opis prijave te, ako je ostaviš, e-mail adresa.",
             "Podsjetnici: datumi iz spomena (rođendan, dan udomljenja, godišnjica) i tvoj izbor podsjetnika.",
+            "Ponuda Memorijala: vlasniku besplatnog spomena najranije dva dana nakon objave i potvrde adrese šaljemo jedan e-mail o tome što donosi Memorijal, s jednokratnim kodom za popust. Takva poruka stiže samo jednom; bilježimo da je poslana.",
             "Newsletter: e-mail adresa, stranica na kojoj si se prijavio, tekst privole koju si potvrdio i vremena prijave, potvrde i odjave. Prijava vrijedi tek kad je potvrdiš gumbom iz e-maila. Nakon potvrde šaljemo ti jedan e-mail s jednokratnim kodom za popust; kod čuvamo uz adresu, kako bi ista adresa imala najviše jedan neiskorišten kod.",
             "Velika livada: ime ljubimca, vrsta i boja cvijeta te e-mail adresa na koju šaljemo poveznicu na cvijet, tekst privole i vrijeme potvrde adrese. Trag je vidljiv odmah nakon slanja. Newsletter i godišnji podsjetnik, ako ih uz trag uključiš, vrijede tek kad adresu potvrdiš gumbom iz e-maila. Ako napišeš posvetu, prikazujemo je tek kad je pregledamo. Ako uključiš godišnji podsjetnik, jednom godišnje šaljemo poveznicu na cvijet; odjava je u svakom takvom e-mailu.",
             "Pitanja čitatelja: tekst pitanja, e-mail adresa, stranica s koje je poslano, tekst privole i vrijeme. Pitanje ne objavljujemo. Kad o temi objavimo članak, na adresu šaljemo jedan e-mail s poveznicom; pitanje i adresu potom čuvamo samo kao zapis da je odgovoreno.",
