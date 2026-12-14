@@ -2,7 +2,7 @@
  * Pravni tekstovi: uvjeti korištenja, pravila privatnosti i kolačići.
  *
  * SVE JE OVO NACRT. Prije lansiranja tekstove mora pregledati pravnik, a svaku uglatu
- * zagradu ([NAZIV I ADRESA TVRTKE], [OIB]…) treba zamijeniti provjerenim podatkom.
+ * zagradu (TECHNIKO, obrt za propagandu i usluge, vl. Nikola Kljajić, Put Drage 25, Žaborić, Šibenik, [OIB]…) treba zamijeniti provjerenim podatkom.
  * U tekstu namjerno nema brojeva članaka ni naziva zakona: dodaje ih pravnik, s izvorom.
  */
 
@@ -43,7 +43,7 @@ const terms = {
     {
       heading: "1. Tko stoji iza servisa",
       blocks: [
-        "Trag šape je internetski servis koji vodi [NAZIV I ADRESA TVRTKE], OIB: [OIB], upisan u [REGISTAR I BROJ UPISA] (dalje: „mi”).",
+        "Trag šape je internetski servis koji vodi TECHNIKO, obrt za propagandu i usluge, vl. Nikola Kljajić, Put Drage 25, Žaborić, Šibenik, OIB: [OIB], upisan u Obrtni registar pod matičnim brojem 98667360 (dalje: „mi”).",
         "Možeš nam pisati na info@tragsape.com.",
       ],
     },
@@ -120,7 +120,7 @@ const terms = {
     {
       heading: "9. Prigovori i reklamacije",
       blocks: [
-        "Ako nešto ne radi kako je opisano ili imaš prigovor na uslugu, piši nam na info@tragsape.com ili poštom na adresu [NAZIV I ADRESA TVRTKE]. Navedi e-mail adresu računa i, ako ga imaš, broj narudžbe.",
+        "Ako nešto ne radi kako je opisano ili imaš prigovor na uslugu, piši nam na info@tragsape.com ili poštom na adresu TECHNIKO, obrt za propagandu i usluge, vl. Nikola Kljajić, Put Drage 25, Žaborić, Šibenik. Navedi e-mail adresu računa i, ako ga imaš, broj narudžbe.",
         "Na pisani prigovor odgovaramo u roku od [ROK ZA ODGOVOR NA PRIGOVOR].",
         "Za nedostatke digitalnog sadržaja odgovaramo prema propisima o zaštiti potrošača. [ODGOVORNOST ZA NEDOSTATKE DIGITALNOG SADRŽAJA: formulaciju potvrditi s pravnikom]",
         "Spor možeš pokušati riješiti i izvansudski: [TIJELO ZA IZVANSUDSKO RJEŠAVANJE POTROŠAČKIH SPOROVA].",
@@ -209,7 +209,7 @@ const terms = {
     },
     {
       heading: "19. Kontakt",
-      blocks: ["[NAZIV I ADRESA TVRTKE], e-mail: info@tragsape.com."],
+      blocks: ["TECHNIKO, obrt za propagandu i usluge, vl. Nikola Kljajić, Put Drage 25, Žaborić, Šibenik, e-mail: info@tragsape.com."],
     },
   ],
   related: [
@@ -228,7 +228,7 @@ const privacy = {
     {
       heading: "1. Tko obrađuje tvoje podatke",
       blocks: [
-        "Voditelj obrade je [NAZIV I ADRESA TVRTKE], OIB: [OIB]. Za sva pitanja o osobnim podacima piši na info@tragsape.com.",
+        "Voditelj obrade je TECHNIKO, obrt za propagandu i usluge, vl. Nikola Kljajić, Put Drage 25, Žaborić, Šibenik, OIB: [OIB]. Za sva pitanja o osobnim podacima piši na info@tragsape.com.",
         "[SLUŽBENIK ZA ZAŠTITU PODATAKA, ako je imenovan]",
       ],
     },
@@ -372,7 +372,7 @@ const privacy = {
     },
     {
       heading: "13. Kontakt",
-      blocks: ["[NAZIV I ADRESA TVRTKE], e-mail: info@tragsape.com."],
+      blocks: ["TECHNIKO, obrt za propagandu i usluge, vl. Nikola Kljajić, Put Drage 25, Žaborić, Šibenik, e-mail: info@tragsape.com."],
     },
   ],
   related: [
