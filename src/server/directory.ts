@@ -12,18 +12,16 @@ import type { CremationEntry, VetEntry, VetKind, VetSource } from "@/lib/directo
  */
 
 const hidden = new Set(corrections.hidden.map((entry) => entry.id));
-const fields: Record<string, Partial<Pick<VetEntry, "name" | "phone" | "website">>> = corrections.fields;
+type Fix = Partial<Pick<VetEntry, "name" | "phone" | "website" | "street" | "postalCode" | "lat" | "lng">>;
+const FIXABLE = ["name", "phone", "website", "street", "postalCode", "lat", "lng"] as const;
+const fields: Record<string, Fix> = corrections.fields;
 const entries = (data.entries as VetEntry[])
   .filter((entry) => !hidden.has(entry.id))
   .map((entry) => {
     const fix = fields[entry.id];
     if (!fix) return entry;
-    return {
-      ...entry,
-      ...(fix.name !== undefined && { name: fix.name }),
-      ...(fix.phone !== undefined && { phone: fix.phone }),
-      ...(fix.website !== undefined && { website: fix.website }),
-    };
+    const patch = Object.fromEntries(FIXABLE.filter((key) => fix[key] !== undefined).map((key) => [key, fix[key]]));
+    return { ...entry, ...patch };
   });
 const byId = new Map(entries.map((entry) => [entry.id, entry]));
 

@@ -1,5 +1,5 @@
 {
-  "_opis": "Ispravci službenog upisnika koje skripta ne smije pregaziti. Skriveni zapis (hidden) se ne prikazuje u imeniku ni u sitemapu; fields mijenja pojedina polja zapisa (name, phone, website). Uz svaki stoji razlog.",
+  "_opis": "Ispravci službenog upisnika koje skripta ne smije pregaziti. Skriveni zapis (hidden) se ne prikazuje u imeniku ni u sitemapu; fields mijenja pojedina polja zapisa (name, phone, website, street, postalCode, lat, lng). Uz svaki stoji razlog.",
   "hidden": [
     {
       "id": "rex-rovinj",
@@ -30,6 +30,12 @@
       "reason": "Stara adresa (Ilica 184); isti telefon Google karte vode kao Bubu na Dore Pfanove 11, koja je zaseban zapis (13. 12. 2026.).",
       "reportedBy": "poruka Vet. amb. Peroković; provjera na Google kartama",
       "reportedOn": "2026-12-13"
+    },
+    {
+      "id": "dr-pezo-zagreb",
+      "reason": "Dr. Pezo radi samo na adresi Ede Murtića 2 (zaseban zapis); Stonska 1f više nije njihova adresa. I Google karte vode samo Ede Murtića.",
+      "reportedBy": "poruka Vet. amb. Peroković",
+      "reportedOn": "2026-12-14"
     }
   ],
   "fields": {
@@ -52,6 +58,14 @@
     "gancevic-veterina-opca-veterinarska-praksa-za-split": {
       "website": "",
       "reason": "domena splitvet.com ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"
+    },
+    "goldi-silvija-rakocevic-i-dr-sc-tatjana-soban-zagreb": {
+      "street": "Medvedgradska ulica 1c",
+      "postalCode": "10000",
+      "lat": 45.8216625,
+      "lng": 15.9768345,
+      "phone": "01/4854-725; 091/6085-069",
+      "reason": "Nova adresa i telefoni prema goldi-vet.hr i Google kartama (14. 12. 2026.); javila Vet. amb. Peroković."
     },
     "maza-zajednicka-veterinarska-ambulanta-privatne-samobor": {
       "website": "https://maza.hr/",
