@@ -1,4 +1,5 @@
 import type { Route } from "next";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import Link from "next/link";
 import { TopicRequest } from "@/components/requests/topic-request";
 import { AttributedLink } from "@/components/attributed-link";
@@ -149,6 +150,9 @@ export function SiteFooter() {
               {link.label}
             </Link>
           ))}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="py-2 text-white underline-offset-4 hover:underline">
+            {common.footer.contact}: {CONTACT_EMAIL}
+          </a>
           <CookieSettingsButton />
           <a
             href={SOCIAL_PROFILES.facebook}

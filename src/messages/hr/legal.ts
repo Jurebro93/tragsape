@@ -44,7 +44,7 @@ const terms = {
       heading: "1. Tko stoji iza servisa",
       blocks: [
         "Trag šape je internetski servis koji vodi [NAZIV I ADRESA TVRTKE], OIB: [OIB], upisan u [REGISTAR I BROJ UPISA] (dalje: „mi”).",
-        "Možeš nam pisati na [KONTAKT E-MAIL].",
+        "Možeš nam pisati na info@tragsape.com.",
       ],
     },
     {
@@ -120,7 +120,7 @@ const terms = {
     {
       heading: "9. Prigovori i reklamacije",
       blocks: [
-        "Ako nešto ne radi kako je opisano ili imaš prigovor na uslugu, piši nam na [KONTAKT E-MAIL] ili poštom na adresu [NAZIV I ADRESA TVRTKE]. Navedi e-mail adresu računa i, ako ga imaš, broj narudžbe.",
+        "Ako nešto ne radi kako je opisano ili imaš prigovor na uslugu, piši nam na info@tragsape.com ili poštom na adresu [NAZIV I ADRESA TVRTKE]. Navedi e-mail adresu računa i, ako ga imaš, broj narudžbe.",
         "Na pisani prigovor odgovaramo u roku od [ROK ZA ODGOVOR NA PRIGOVOR].",
         "Za nedostatke digitalnog sadržaja odgovaramo prema propisima o zaštiti potrošača. [ODGOVORNOST ZA NEDOSTATKE DIGITALNOG SADRŽAJA: formulaciju potvrditi s pravnikom]",
         "Spor možeš pokušati riješiti i izvansudski: [TIJELO ZA IZVANSUDSKO RJEŠAVANJE POTROŠAČKIH SPOROVA].",
@@ -156,7 +156,7 @@ const terms = {
     {
       heading: "12. Prijava i uklanjanje sadržaja",
       blocks: [
-        "Svatko može prijaviti spomen, fotografiju, poruku ili gestu koji krše ove uvjete ili nečija prava: poveznicom za prijavu na stranici spomena ili e-mailom na [KONTAKT E-MAIL].",
+        "Svatko može prijaviti spomen, fotografiju, poruku ili gestu koji krše ove uvjete ili nečija prava: poveznicom za prijavu na stranici spomena ili e-mailom na info@tragsape.com.",
         "Prijave pregledavamo u roku od [ROK ZA OBRADU PRIJAVE]. Sadržaj koji krši uvjete možemo sakriti ili ukloniti, a kod teških ili ponovljenih kršenja zatvoriti račun.",
         "Kad sakrijemo ili uklonimo sadržaj, vlasniku javljamo što smo učinili i zašto, osim ako nam to zakon brani. Ako misliš da smo pogriješili, odgovori na tu poruku i pogledat ćemo ponovno.",
         "[POSTUPAK PRIJAVE I PRIGOVORA NA ODLUKU: uskladiti s propisima o digitalnim uslugama]",
@@ -209,7 +209,7 @@ const terms = {
     },
     {
       heading: "19. Kontakt",
-      blocks: ["[NAZIV I ADRESA TVRTKE], e-mail: [KONTAKT E-MAIL]."],
+      blocks: ["[NAZIV I ADRESA TVRTKE], e-mail: info@tragsape.com."],
     },
   ],
   related: [
@@ -228,7 +228,7 @@ const privacy = {
     {
       heading: "1. Tko obrađuje tvoje podatke",
       blocks: [
-        "Voditelj obrade je [NAZIV I ADRESA TVRTKE], OIB: [OIB]. Za sva pitanja o osobnim podacima piši na [KONTAKT E-MAIL].",
+        "Voditelj obrade je [NAZIV I ADRESA TVRTKE], OIB: [OIB]. Za sva pitanja o osobnim podacima piši na info@tragsape.com.",
         "[SLUŽBENIK ZA ZAŠTITU PODATAKA, ako je imenovan]",
       ],
     },
@@ -342,7 +342,7 @@ const privacy = {
       heading: "9. Tvoja prava",
       blocks: [
         "Imaš pravo na pristup podacima, ispravak, brisanje, ograničenje obrade, prijenos podataka i prigovor na obradu koja se temelji na legitimnom interesu.",
-        "Izvoz i brisanje podataka pokrećeš u svom računu. Za sve ostalo, ili ako ti to ne uspije, piši na [KONTAKT E-MAIL]. Odgovaramo u roku od [ROK ZA ODGOVOR NA ZAHTJEV].",
+        "Izvoz i brisanje podataka pokrećeš u svom računu. Za sve ostalo, ili ako ti to ne uspije, piši na info@tragsape.com. Odgovaramo u roku od [ROK ZA ODGOVOR NA ZAHTJEV].",
         "Ako smatraš da podatke obrađujemo protivno propisima, možeš podnijeti pritužbu nadzornom tijelu: [NAZIV I KONTAKT NADZORNOG TIJELA].",
         "Ako je netko o tebi nešto objavio na spomenu ili u poruci, prijavi to poveznicom za prijavu na toj stranici ili na isti e-mail.",
       ],
@@ -372,7 +372,7 @@ const privacy = {
     },
     {
       heading: "13. Kontakt",
-      blocks: ["[NAZIV I ADRESA TVRTKE], e-mail: [KONTAKT E-MAIL]."],
+      blocks: ["[NAZIV I ADRESA TVRTKE], e-mail: info@tragsape.com."],
     },
   ],
   related: [
@@ -458,7 +458,7 @@ const cookies = {
     },
     {
       heading: "10. Kontakt",
-      blocks: ["Pitanja o kolačićima šalji na [KONTAKT E-MAIL]."],
+      blocks: ["Pitanja o kolačićima šalji na info@tragsape.com."],
     },
   ],
   related: [

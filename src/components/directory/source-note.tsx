@@ -2,7 +2,7 @@ import { formatPetDate } from "@/lib/format";
 import { fill } from "@/lib/text";
 import { directory as t } from "@/messages/hr/directory";
 
-const CONTACT = "pozdrav@tragsape.com";
+import { CONTACT_EMAIL as CONTACT } from "@/lib/contact";
 
 /** Odakle su podaci i kako prijaviti ispravak. */
 export function SourceNote({ url, version, fetchedOn }: { url: string; version: string; fetchedOn: string }) {

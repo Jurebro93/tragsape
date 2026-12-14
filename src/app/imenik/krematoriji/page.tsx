@@ -1,4 +1,5 @@
 import type { Metadata, Route } from "next";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import Link from "next/link";
 import { DirectoryHeader, JsonLd } from "@/components/directory/directory-header";
 import { ArrowRightIcon } from "@/components/icons";
@@ -180,8 +181,8 @@ export default function CremationPage() {
         </section>
         <p className="rounded-3xl bg-butter px-5 py-4 text-[15px] leading-relaxed">
           {fill(t.checked, { date: formatPetDate(checkedOn) ?? checkedOn })} {directory.source.fix}{" "}
-          <a href="mailto:pozdrav@tragsape.com" className="font-semibold text-teal-deep underline underline-offset-4">
-            pozdrav@tragsape.com
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-teal-deep underline underline-offset-4">
+            {CONTACT_EMAIL}
           </a>
         </p>
       </main>

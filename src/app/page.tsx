@@ -1,4 +1,5 @@
 import type { Metadata, Route } from "next";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import Link from "next/link";
 import { ExampleGrid } from "@/components/examples/example-card";
 import { PetArt } from "@/components/examples/pet-art";
@@ -119,6 +120,7 @@ export default async function HomePage() {
             name: common.brand,
             url: env.siteUrl,
             logo: `${env.siteUrl}/brand/trag-sape-profilna.png`,
+            email: CONTACT_EMAIL,
             sameAs: Object.values(SOCIAL_PROFILES),
           }).replace(/</g, "\\u003c"),
         }}
