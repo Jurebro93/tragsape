@@ -11,17 +11,17 @@ import type { SecretName } from "@/lib/secret-keys";
 const TOKEN_FILE = process.env.SECRETS_TOKEN_FILE ?? "/etc/tragsape/postavke-token";
 const FORM_URL = process.env.SECRETS_FORM_URL ?? "http://127.0.0.1:8099";
 
-export type SaveSecretsResult = { ok: true } | { ok: false; reason: "unavailable" | "rejected" | "failed" };
+export type SaveSecretsResult = { ok: true } | { ok: false; reason: "no-token" | "unavailable" | "rejected" | "failed" };
 
 export async function saveSecrets(values: Partial<Record<SecretName, string>>): Promise<SaveSecretsResult> {
   let token: string;
   try {
     token = (await readFile(TOKEN_FILE, "utf8")).trim();
   } catch {
-    return { ok: false, reason: "unavailable" };
+    return { ok: false, reason: "no-token" };
   }
   if (!/^[A-Za-z0-9_-]+$/.test(token)) {
-    return { ok: false, reason: "unavailable" };
+    return { ok: false, reason: "no-token" };
   }
   try {
     const response = await fetch(`${FORM_URL}/${token}`, {

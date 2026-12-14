@@ -60,8 +60,10 @@ export async function saveSecretsAction(_previous: SecretsState, formData: FormD
       message:
         result.reason === "rejected"
           ? "Poslužitelj je odbio vrijednosti. Ništa nije spremljeno."
-          : result.reason === "unavailable"
-            ? "Na ovom poslužitelju spremanje ključeva nije dostupno (nema lokalnog obrasca za tajne)."
+          : result.reason === "no-token"
+            ? "Aplikacija ne može pročitati token obrasca za tajne. Dozvola se postavlja pri deployu; pokušaj za nekoliko minuta."
+            : result.reason === "unavailable"
+              ? "Lokalni obrazac za tajne se ne javlja. Pokušaj ponovno za minutu."
             : "Spremanje nije uspjelo. Pokušaj ponovno za minutu.",
     };
   }
