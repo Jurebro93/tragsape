@@ -2032,6 +2032,16 @@ function ClaimSheet({ onClose }: { onClose: () => void }) {
             <a href={`/livada?trag=${placed ?? ""}`} className={`${primary} no-underline`}>
               {t.claim.sentClose}
             </a>
+            <div className="flex flex-col gap-2 rounded-2xl bg-butter p-4">
+              <p className="font-display text-lg font-extrabold">{t.claim.memorialTitle}</p>
+              <p className="text-[15px] leading-relaxed [overflow-wrap:anywhere]">{fill(t.claim.memorialBody, { name })}</p>
+              <a
+                href="/izradi?iz=livada&utm_source=livada&utm_medium=trag&utm_campaign=spomen"
+                className="inline-flex min-h-11 items-center self-start font-bold text-teal-deep underline underline-offset-4"
+              >
+                {t.claim.memorialAction}
+              </a>
+            </div>
           </>
         ) : null}
       </div>

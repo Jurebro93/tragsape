@@ -9,7 +9,7 @@ import { createSessionClient } from "@/server/supabase/session";
  * Traka koju vide samo vlasnik i suradnici: stanje spomena i put do upravljanja.
  * Čita sesiju, pa se prikazuje unutar <Suspense> i ne ulazi u predmemoriranu stranicu.
  */
-export async function OwnerBar({ memorial }: { memorial: Pick<Memorial, "id" | "ownerId" | "status" | "visibility"> }) {
+export async function OwnerBar({ memorial }: { memorial: Pick<Memorial, "id" | "ownerId" | "status" | "visibility" | "tier"> }) {
   const viewer = await getViewer();
   if (!viewer) {
     return null;
@@ -33,12 +33,24 @@ export async function OwnerBar({ memorial }: { memorial: Pick<Memorial, "id" | "
           : memorial.visibility === "unlisted"
             ? messages.ownerBar.unlisted
             : messages.ownerBar.yours;
+  // Besplatni objavljeni spomen: vlasnik vidi put do Memorijala (posjetitelji ga ne vide).
+  const canUpgrade = memorial.tier === "free" && memorial.status === "published" && viewer.id === memorial.ownerId;
   return (
     <div className="mx-5 mb-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl bg-plum px-4 py-2.5 text-[15px] text-white">
-      <span>{note}</span>
-      <Link href={`/moji-ljubimci/${memorial.id}` as Route} className="min-h-11 content-center font-bold text-butter">
-        {messages.ownerBar.manage}
-      </Link>
+      <span>{viewer.isAnonymous ? messages.ownerBar.confirmEmail : note}</span>
+      <span className="flex flex-wrap gap-x-4">
+        {canUpgrade ? (
+          <Link href={`/izradi/${memorial.id}/pregled` as Route} className="min-h-11 content-center font-bold text-butter">
+            {messages.ownerBar.upgrade}
+          </Link>
+        ) : null}
+        {/* Anonimni vlasnik u „Moji ljubimci” ulazi tek s potvrđenom adresom. */}
+        {viewer.isAnonymous ? null : (
+          <Link href={`/moji-ljubimci/${memorial.id}` as Route} className="min-h-11 content-center font-bold text-butter">
+            {messages.ownerBar.manage}
+          </Link>
+        )}
+      </span>
     </div>
   );
 }

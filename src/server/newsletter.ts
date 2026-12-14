@@ -1,5 +1,6 @@
 import "server-only";
 import { newsletter as t } from "@/messages/hr/newsletter";
+import { issueNewsletterCoupon } from "@/server/coupons";
 import { renderEmail, sendEmail } from "@/server/email/send";
 import { env } from "@/server/env";
 import { createAdminClient } from "@/server/supabase/admin";
@@ -109,6 +110,9 @@ export async function subscribeConfirmed(email: string, source: string | null, c
   if (result.error) {
     throw new Error(`newsletter: upis potvrđene prijave: ${result.error.message}`);
   }
+  await issueNewsletterCoupon(email.trim()).catch((failure) => {
+    console.error("[newsletter] kod za popust nije izdan", failure);
+  });
 }
 
 /** Potvrda prijave gumbom s poveznice iz e-maila. Vraća false za nepoznatu ili već iskorištenu poveznicu. */
@@ -121,8 +125,15 @@ export async function confirmSubscription(token: string): Promise<boolean> {
     .update({ status: "confirmed", confirmed_at: new Date().toISOString() })
     .eq("confirm_token", token)
     .eq("status", "pending")
-    .select("id");
-  return !error && (data?.length ?? 0) > 0;
+    .select("id, email");
+  const confirmed = !error && (data?.length ?? 0) > 0;
+  if (confirmed && data?.[0]?.email) {
+    // Kod za popust je zahvala za prijavu; prijava vrijedi i ako slanje koda ne uspije.
+    await issueNewsletterCoupon(data[0].email).catch((failure) => {
+      console.error("[newsletter] kod za popust nije izdan", failure);
+    });
+  }
+  return confirmed;
 }
 
 /** Odjava gumbom s poveznice iz svakog newslettera. Ponovljena odjava je također uspjeh. */

@@ -10,7 +10,7 @@ export const requests = {
   emailLabel: "Tvoj e-mail",
   emailPlaceholder: "ime@primjer.hr",
   consent: "Pristajem da mi Trag šape pošalje e-mail kad članak o ovoj temi bude objavljen.",
-  newsletter: "Želim i jednom mjesečno nove vodiče (odjava je u svakom e-mailu).",
+  newsletter: "Želim i jednom mjesečno nove vodiče, uz kod za 30 % popusta na Memorijal (odjava je u svakom e-mailu).",
   privacyLink: "Privatnost",
   submit: "Pošalji pitanje",
   sending: "Šaljem…",

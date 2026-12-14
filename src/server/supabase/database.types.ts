@@ -398,6 +398,39 @@ export type Database = {
         }
         Relationships: []
       }
+      email_coupons: {
+        Row: {
+          created_at: string
+          email_normalized: string
+          id: string
+          promo_code_id: string
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email_normalized: string
+          id?: string
+          promo_code_id: string
+          source: string
+        }
+        Update: {
+          created_at?: string
+          email_normalized?: string
+          id?: string
+          promo_code_id?: string
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "email_coupons_promo_code_id_fkey"
+            columns: ["promo_code_id"]
+            isOneToOne: false
+            referencedRelation: "promo_codes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       entitlements: {
         Row: {
           applied_at: string | null
@@ -1895,6 +1928,20 @@ export type Database = {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_member: { Args: { p_memorial_id: string }; Returns: boolean }
       is_paid_memorial: { Args: { p_memorial_id: string }; Returns: boolean }
+      issue_email_coupon: {
+        Args: {
+          p_code: string
+          p_email: string
+          p_percent: number
+          p_source: string
+          p_valid_to: string
+        }
+        Returns: {
+          code: string
+          reused: boolean
+          valid_to: string
+        }[]
+      }
       livada_breeds: {
         Args: { p_species?: string }
         Returns: {

@@ -1,5 +1,6 @@
 import "server-only";
 import { suggestPromoCode } from "@/lib/promo-code";
+import { EMAIL_COUPON_DAYS, EMAIL_COUPON_PCT } from "@/server/coupons";
 import { fill } from "@/lib/text";
 import { corrections as t } from "@/messages/hr/corrections";
 import { renderEmail, sendEmail } from "@/server/email/send";
@@ -13,9 +14,9 @@ import { createAdminClient } from "@/server/supabase/admin";
  */
 
 /** Popust za prijavu, u postocima. Kod je jednokratan; ista adresa dobiva isti kod dok ga ne iskoristi. */
-export const CORRECTION_DISCOUNT_PCT = 30;
+export const CORRECTION_DISCOUNT_PCT = EMAIL_COUPON_PCT;
 /** Koliko dugo kod vrijedi od izdavanja. */
-export const CORRECTION_COUPON_DAYS = 365;
+export const CORRECTION_COUPON_DAYS = EMAIL_COUPON_DAYS;
 
 export async function createCorrectionReport(input: {
   page: string;

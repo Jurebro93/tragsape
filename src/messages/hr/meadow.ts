@@ -104,7 +104,7 @@ export const meadow = {
     emailLabel: "Tvoj e-mail",
     emailPlaceholder: "ime@primjer.hr",
     consent: "Pristajem da mi Trag šape pošalje e-mail s poveznicom na ovaj trag.",
-    newsletter: "Želim i jednom mjesečno nove vodiče (odjava je u svakom e-mailu).",
+    newsletter: "Želim i jednom mjesečno nove vodiče, uz kod za 30 % popusta na Memorijal (odjava je u svakom e-mailu).",
     anniversary: "Jednom godišnje, na dan kad je cvijet dobio mjesto, pošalji mi poveznicu na njega.",
     dedicationLabel: "Posveta (neobavezno)",
     dedicationHint: "Do 80 znakova. Pišeš ti, ne ljubimac. Prikazuje se kad je pregledamo, obično isti dan.",
@@ -116,6 +116,10 @@ export const meadow = {
     sentBody: "{name} ima svoje mjesto na Velikoj livadi pod brojem {number}. Poveznicu do cvijeta poslali smo na {email}.",
     sentSpam: "Newsletter i godišnji podsjetnik, ako si ih uključio ili uključila, vrijede tek kad potvrdiš adresu gumbom iz tog e-maila.",
     sentClose: "Pogledaj svoj cvijet",
+    memorialTitle: "Uz cvijet i vlastita stranica",
+    memorialBody:
+      "{name} može imati i spomen-stranicu: s fotografijom, posvetom i knjigom sjećanja u koju obitelj i prijatelji upisuju uspomene. Osnovna je besplatna, a Memorijal ima i priču, do 50 fotografija i podsjetnike za važne datume.",
+    memorialAction: "Napravi spomen-stranicu",
     errors: {
       empty: "Upiši ime ljubimca.",
       long: "Ime može imati najviše 30 znakova.",

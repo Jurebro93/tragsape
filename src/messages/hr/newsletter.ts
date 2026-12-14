@@ -2,7 +2,7 @@
 export const newsletter = {
   eyebrow: "Vodič u tvom sandučiću",
   title: "Novi vodiči jednom mjesečno",
-  lead: "Jedan e-mail mjesečno: novi članci i alati za vlasnike ljubimaca, s izvorima. Bez reklama, odjava jednim klikom.",
+  lead: "Jedan e-mail mjesečno: novi članci i alati za vlasnike ljubimaca, s izvorima. Bez reklama, odjava jednim klikom. Kad potvrdiš prijavu, dobivaš kod za 30 % popusta na Memorijal.",
   popupTitle: "Želiš li nove vodiče u sandučiću?",
   email: "Tvoj e-mail",
   emailPlaceholder: "ime@primjer.hr",
@@ -24,7 +24,7 @@ export const newsletter = {
     title: "Potvrdi prijavu",
     body: "Pritisni gumb i potvrdi da želiš primati e-mail s novim vodičima jednom mjesečno.",
     button: "Potvrđujem prijavu",
-    done: "Prijava je potvrđena. Prvi e-mail stiže s idućim izborom novih vodiča.",
+    done: "Prijava je potvrđena. Kod za 30 % popusta na Memorijal poslali smo ti e-mailom, a prvi newsletter stiže s idućim izborom novih vodiča.",
     invalid: "Poveznica nije valjana ili je prijava već potvrđena.",
     back: "Natrag na Vodič",
   },
@@ -35,6 +35,15 @@ export const newsletter = {
     button: "Odjavi me",
     done: "Odjavljen si. Više ti nećemo slati newsletter.",
     invalid: "Poveznica za odjavu nije valjana.",
+  },
+  coupon: {
+    subject: "Hvala na prijavi: tvoj kod za {percent} % popusta",
+    heading: "Hvala što pratiš Trag šape",
+    confirmed: "Prijava na newsletter je potvrđena. Jednom mjesečno stižu novi vodiči i alati.",
+    code: "Kao zahvalu, ovo je tvoj kod za {percent} % popusta na Memorijal, spomen s pričom, do 50 fotografija i podsjetnicima: {code}",
+    howTo: "Kod upišeš pri plaćanju (poveznica „Imaš kod za popust?”). Vrijedi za jednu kupnju, do {date}.",
+    button: "Napravi spomen",
+    footnote: "Odjava s newslettera je u svakom e-mailu.",
   },
   email_: {
     subject: "Potvrdi prijavu na vodiče Traga šape",

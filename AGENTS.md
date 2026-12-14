@@ -37,7 +37,7 @@ Trag šape je hrvatski servis za trajne spomen-stranice kućnih ljubimaca. Ovaj 
 - Narudžbu ispunjava isključivo Stripe webhook nakon provjere potpisa, idempotentno.
 - Bez pretplata. Bez odbrojavanja, lažne oskudice i pritiska na naplati. Bez e-mailova koji požuruju kupnju ili obnovu.
 - Azil i partneri se ne izmišljaju; prikazuje se samo ono što je vlasnik unio.
-- Prijava netočnog podatka (gumb na imeniku i člancima, odluka vlasnika 14. 12. 2026.) donosi jednokratni kod od 30 % na e-mail. Kod izdaje samo poslužitelj (`claim_correction_coupon`); ista adresa dobiva isti kod dok ga ne iskoristi.
+- Prijava netočnog podatka (gumb na imeniku i člancima) i potvrđena prijava na newsletter (odluke vlasnika 14. 12. 2026.) donose jednokratni kod od 30 % na e-mail. Kod izdaje samo poslužitelj (`claim_correction_coupon`, `issue_email_coupon`); jedna adresa ima najviše jedan neiskorišten kod, iz bilo kojeg od ta dva izvora.
 - Gdje god se prikazuje cijena proizvoda, uz nju stoji bazna cijena (`products.base_amount_cents`; ZZP čl. 7.). Cjenik za strojno čitanje na `/cjenik.csv` stvara baza pri svakoj izmjeni proizvoda; ne slaže se ručno. Izvori su u README-u, korak h).
 
 ## AI
