@@ -63,7 +63,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == f"/{TOKEN}/stanje":
             out = subprocess.run(
                 "tail -n 40 /var/log/tragsape-install.log; echo ---; "
-                "journalctl -u tragsape-deploy -u tragsape -n 60 --no-pager -o cat",
+                "journalctl -u tragsape-deploy -u tragsape -n 60 --no-pager -o cat; echo ---; "
+                "systemctl list-timers 'tragsape-*' --no-pager; echo ---; "
+                "journalctl -u tragsape-cron -n 20 --no-pager -o cat",
                 shell=True, capture_output=True, text=True).stdout
             return self.reply(200, out, "text/plain; charset=utf-8")
         self.reply(404, "")
