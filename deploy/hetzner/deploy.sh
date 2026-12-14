@@ -11,6 +11,20 @@ REPO=https://github.com/Jurebro93/tragsape.git
 BRANCH=$(cat /etc/tragsape/branch)
 FORCE=${1:-}
 
+# Nakon uspješnog deploya poslužitelj preuzima i nove inačice vlastitih skripti i servisa iz repozitorija,
+# pa promjena u deploy/hetzner/ ne traži novi poslužitelj. Caddyfile se ne dira (ima adresu i token poslužitelja).
+self_update() {
+  local src="$1" changed=0
+  [ -d "$src" ] || return 0
+  cmp -s "$src/postavke.py" /usr/local/lib/tragsape/postavke.py || { install -m 755 "$src/postavke.py" /usr/local/lib/tragsape/postavke.py; systemctl restart tragsape-postavke || true; }
+  for unit in tragsape.service tragsape-deploy.service tragsape-deploy.timer tragsape-postavke.service; do
+    cmp -s "$src/$unit" "/etc/systemd/system/$unit" || { install -m 644 "$src/$unit" "/etc/systemd/system/$unit"; changed=1; }
+  done
+  [ "$changed" = 1 ] && systemctl daemon-reload
+  cmp -s "$src/deploy.sh" /usr/local/bin/tragsape-deploy || install -m 755 "$src/deploy.sh" /usr/local/bin/tragsape-deploy
+  return 0
+}
+
 NEW=$(git ls-remote "$REPO" "refs/heads/$BRANCH" | cut -f1)
 [ -n "$NEW" ] || { echo "grana $BRANCH nije pronađena"; exit 1; }
 CUR=$(cat "$BASE/current/.release" 2>/dev/null || true)
@@ -45,6 +59,7 @@ for _ in $(seq 1 30); do
     echo "radi $NEW"
     rm -f "$BASE/failed"
     ls -1dt "$BASE"/releases/* | tail -n +4 | xargs -r rm -rf
+    self_update "$DIR/deploy/hetzner"
     exit 0
   fi
   sleep 2

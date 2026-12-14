@@ -14,11 +14,12 @@ ENV = "/etc/tragsape/env"
 FIELDS = {
     "STRIPE_SECRET_KEY": re.compile(r"^(sk|rk)_(live|test)_[A-Za-z0-9]+$"),
     "STRIPE_WEBHOOK_SECRET": re.compile(r"^whsec_[A-Za-z0-9]+$"),
+    "RESEND_API_KEY": re.compile(r"^re_[A-Za-z0-9_]+$"),
 }
 PAGE = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>Trag šape – postavke</title><body style="font-family:sans-serif;max-width:32rem;margin:2rem auto;padding:0 1rem">
 {body}</body>"""
-FORM = """<h1>Stripe ključevi</h1><p>Zalijepi vrijednosti s Rendera (Environment). Polja su skrivena i nigdje se ne prikazuju.</p>
+FORM = """<h1>Tajne aplikacije</h1><p>Zalijepi samo vrijednosti koje mijenjaš; prazna polja ostaju kakva jesu. Polja su skrivena i nigdje se ne prikazuju.</p>
 <form method=post>{fields}<p><button style="font-size:1.1rem;padding:.6rem 1.2rem">Spremi</button></p></form>{note}"""
 
 
