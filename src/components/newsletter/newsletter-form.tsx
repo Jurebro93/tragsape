@@ -1,5 +1,6 @@
 "use client";
 
+import { trackEvent } from "@/components/consent/track-event";
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -60,6 +61,7 @@ export function NewsletterForm({
       const data = (await response.json().catch(() => ({}))) as { status?: string; error?: string };
       if (response.ok && data.status === "pending") {
         setResult({ kind: "sent" });
+        trackEvent("emailLeft", email);
         onSent?.();
       } else if (data.error === "email") {
         setResult({ kind: "error", message: t.invalidEmail });

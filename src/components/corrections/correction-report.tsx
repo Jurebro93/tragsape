@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
+import { trackEvent } from "@/components/consent/track-event";
 import { FlagIcon } from "@/components/icons";
 import { Button, buttonClass } from "@/components/ui/button";
 import { Input } from "@/components/ui/field";
@@ -102,7 +103,10 @@ export function CorrectionReport({
         email,
         newsletter: form.get("newsletter") === "on",
       });
-      if (ok && data.status === "sent") setStep({ kind: "coupon", email });
+      if (ok && data.status === "sent") {
+        setStep({ kind: "coupon", email });
+        trackEvent("emailLeft", email);
+      }
       else showError(data);
     } catch {
       setError("failed");

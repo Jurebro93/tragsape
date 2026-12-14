@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
+import { trackEvent } from "@/components/consent/track-event";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/field";
 import { cn } from "@/lib/cn";
@@ -74,7 +75,10 @@ export function TopicRequest({ tone = "light", collapsible = false }: { tone?: "
         }),
       });
       const data = (await response.json().catch(() => ({}))) as { status?: string; error?: string };
-      if (response.ok && data.status === "sent") setResult({ kind: "sent" });
+      if (response.ok && data.status === "sent") {
+        setResult({ kind: "sent" });
+        trackEvent("emailLeft", email);
+      }
       else if (data.error && data.error in t.errors) setResult({ kind: "error", message: t.errors[data.error as keyof typeof t.errors] });
       else setResult({ kind: "error", message: t.errors.failed });
     } catch {

@@ -239,7 +239,7 @@ const privacy = {
           list: [
             "Prikupljamo samo ono što je potrebno da spomen radi.",
             "Ne prodajemo podatke i na stranici ne prikazujemo oglase.",
-            "Google Analytics za broj posjeta i Meta Pixel za mjerenje naših oglasa koristimo samo uz tvoj pristanak i samo na javnim informativnim stranicama, nikad na spomenima.",
+            "Google Analytics za broj posjeta i Meta Pixel za mjerenje naših oglasa koristimo samo uz tvoj pristanak i samo na javnim informativnim stranicama, nikad na spomenima. Ako na takvoj stranici upišeš e-mail adresu u obrazac (trag na Livadi, newsletter, pitanje, kod za popust), Meta Pixel uz događaj šalje Meti i tu adresu, šifriranu (SHA-256), kako bi Meta mogla povezati posjet s oglasima.",
             "IP adrese ne spremamo u svoju bazu; koristimo sažetak koji se svaki dan mijenja.",
             "Podatke o kartici ne vidimo; plaćanje obrađuje Stripe.",
           ],
@@ -434,8 +434,8 @@ const cookies = {
     {
       heading: "7. Oglašavanje: Meta Pixel (samo uz pristanak)",
       blocks: [
-        "Ako pristaneš, na javnim informativnim stranicama (naslovnica, cjenik, primjer, Livada, Vodič, alati, imenik i početna stranica izrade) učitavamo Meta Pixel tvrtke Meta Platforms Ireland Ltd. On Meti šalje da je stranica posjećena, na Livadi da je poslan trag, a na početnoj stranici izrade da je izrada spomena započeta (bez imena ljubimca i e-mail adrese), kako bismo mjerili koliko oglasi pomažu i mogli ih prikazati ljudima kojima su korisni.",
-        "Pixel se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi nakon prvog koraka i uređivanju spomena, na računu, prijavi, plaćanju ni na tragovima na Livadi. Ne šaljemo Meti e-mail adrese, imena ljubimaca ni sadržaj spomena, a automatsko prikupljanje podataka s gumba i obrazaca je isključeno.",
+        "Ako pristaneš, na javnim informativnim stranicama (naslovnica, cjenik, primjer, Livada, Vodič, alati, imenik i početna stranica izrade) učitavamo Meta Pixel tvrtke Meta Platforms Ireland Ltd. On Meti šalje da je stranica posjećena, na Livadi da je poslan trag, na početnoj stranici izrade da je izrada spomena započeta, a kad u obrazac upišeš e-mail adresu (trag na Livadi, newsletter, pitanje, kod za popust), i tu adresu, šifriranu (SHA-256) u tvom pregledniku. Meta je koristi da posjet poveže s oglasima i prikaže ih ljudima kojima su korisni; ime ljubimca nikad ne šaljemo.",
+        "Pixel se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi nakon prvog koraka i uređivanju spomena, na računu, prijavi, plaćanju ni na tragovima na Livadi. Meti ne šaljemo imena ljubimaca ni sadržaj spomena. E-mail adresu šaljemo samo šifriranu i samo ako si je upisao u obrazac na jednoj od navedenih javnih stranica, uz pristanak na kolačiće.",
         { list: ["_fbp: Metin kolačić koji prepoznaje preglednik između posjeta. Trajanje: 90 dana.", "_fbc: postavlja se samo ako si na stranicu došao klikom na Metin oglas. Trajanje: 90 dana."] },
         "Meta podatke obrađuje i prema vlastitim pravilima, a dio ih može prenositi izvan Europske unije. [POTVRDITI S PRAVNIKOM: zajednička odgovornost s Metom i prijenos podataka]",
       ],

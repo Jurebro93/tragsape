@@ -1840,7 +1840,7 @@ function ClaimSheet({ onClose }: { onClose: () => void }) {
         rememberMine(data.number);
         setPlaced(data.number);
         setStep(3);
-        trackEvent("meadowTrail");
+        trackEvent("meadowTrail", email);
         return;
       }
       const key = data.error && data.error in t.claim.errors ? (data.error as keyof typeof t.claim.errors) : "failed";
