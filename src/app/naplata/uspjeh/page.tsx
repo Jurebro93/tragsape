@@ -99,8 +99,8 @@ async function OrderStatus({ searchParams }: { searchParams: SearchParams }) {
   const hasGesture = orderLines.some((line) => line.kind === "gesture");
 
   return (
-    <StatusCard title={t.paid.title}>
-      <p>{t.paid.body}</p>
+    <StatusCard title={order.total_cents === 0 ? t.free.title : t.paid.title}>
+      <p>{order.total_cents === 0 ? t.free.body : t.paid.body}</p>
       {order.total_cents > 0 ? (
         <p className="font-bold">{fill(t.paid.total, { amount: formatEuro(order.total_cents) })}</p>
       ) : null}
