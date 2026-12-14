@@ -38,7 +38,7 @@ import { fill } from "@/lib/text";
 import { meadow as t } from "@/messages/hr/meadow";
 import { FitIcon } from "@/components/icons";
 import { trackEvent } from "@/components/consent/track-event";
-import { readMine } from "./mine";
+import { readMine, rememberMine } from "./mine";
 
 type Flower = {
   number: number;
@@ -1776,7 +1776,7 @@ function ClaimSheet({ onClose }: { onClose: () => void }) {
   const [dedication, setDedication] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [days, setDays] = useState(7);
+  const [placed, setPlaced] = useState<number | null>(null);
   const startedAt = useRef(0);
   const nameInput = useRef<HTMLInputElement>(null);
   const emailInput = useRef<HTMLInputElement>(null);
@@ -1835,9 +1835,10 @@ function ClaimSheet({ onClose }: { onClose: () => void }) {
           website: "",
         }),
       });
-      const data = (await response.json().catch(() => ({}))) as { status?: string; days?: number; error?: string };
-      if (response.ok && data.status === "sent") {
-        setDays(data.days ?? 7);
+      const data = (await response.json().catch(() => ({}))) as { status?: string; number?: number; error?: string };
+      if (response.ok && data.status === "visible" && typeof data.number === "number") {
+        rememberMine(data.number);
+        setPlaced(data.number);
         setStep(3);
         trackEvent("meadowTrail");
         return;
@@ -2023,11 +2024,14 @@ function ClaimSheet({ onClose }: { onClose: () => void }) {
             <h3 id="trag-naslov" className="font-display text-2xl font-extrabold">
               {t.claim.sentTitle}
             </h3>
-            <p className="text-[16px] leading-relaxed [overflow-wrap:anywhere]">{fill(t.claim.sentBody, { email: email.trim(), days })}</p>
-            <p className="text-[14px] text-plum-soft">{t.claim.sentSpam}</p>
-            <button type="button" onClick={onClose} className={primary}>
+            <p className="text-[16px] leading-relaxed [overflow-wrap:anywhere]">
+              {fill(t.claim.sentBody, { name, number: placed ?? "", email: email.trim() })}
+            </p>
+            {newsletter || anniversary ? <p className="text-[14px] text-plum-soft">{t.claim.sentSpam}</p> : null}
+            {/* Puno učitavanje, da livada iznova dohvati cvjetove i pokaže novi. */}
+            <a href={`/livada?trag=${placed ?? ""}`} className={`${primary} no-underline`}>
               {t.claim.sentClose}
-            </button>
+            </a>
           </>
         ) : null}
       </div>

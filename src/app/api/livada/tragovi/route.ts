@@ -1,6 +1,7 @@
+import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { checkDedication, checkFlowerName, isMeadowPetal, isMeadowSpecies } from "@/lib/meadow";
-import { createPendingFlower, listMeadowRows, PENDING_DAYS } from "@/server/meadow";
+import { createFlower, listMeadowRows, MEADOW_TAG } from "@/server/meadow";
 import { NEWSLETTER_EMAIL } from "@/server/newsletter";
 import { dailyIpHash, withinRateLimit } from "@/server/public/visitor";
 
@@ -16,8 +17,8 @@ export async function GET() {
 }
 
 /**
- * Novi trag bez računa: ime, vrsta, boja i e-mail s privolom. Trag čeka potvrdu iz e-maila i tek tada
- * dobiva mjesto. Zamka, vrijeme ispunjavanja, ograničenje po IP sažetku i po adresi.
+ * Novi trag bez računa: ime, vrsta, boja i e-mail s privolom. Trag odmah dobiva mjesto na livadi
+ * (odluka vlasnika 14. 12. 2026.). Zamka, vrijeme ispunjavanja, ograničenje po IP sažetku i po adresi.
  */
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
@@ -53,7 +54,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "rate" }, { status: 429 });
   }
   try {
-    const result = await createPendingFlower({
+    const result = await createFlower({
       name: name.name,
       species: body.species,
       petal: body.petal,
@@ -66,7 +67,8 @@ export async function POST(request: Request) {
     if (result === "limit") {
       return NextResponse.json({ error: "limit" }, { status: 429 });
     }
-    return NextResponse.json({ status: "sent", days: PENDING_DAYS });
+    revalidateTag(MEADOW_TAG, "max");
+    return NextResponse.json({ status: "visible", number: result.number });
   } catch (error) {
     console.error(error);
     return NextResponse.json({ error: "failed" }, { status: 500 });

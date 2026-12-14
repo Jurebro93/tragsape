@@ -59,7 +59,11 @@ export const PENDING_DAYS = 7;
  * Novi trag na čekanju: ime, vrsta, boja, e-mail i privola. Mjesto (broj) dobiva tek potvrdom iz e-maila.
  * Vraća false ako je na istu adresu u zadnja 24 sata već poslano previše potvrda.
  */
-export async function createPendingFlower(input: {
+/**
+ * Novi trag bez računa (od 14. 12. 2026. vidljiv odmah): upis, broj i mjesto odmah, pa e-mail s poveznicom.
+ * Newsletter i godišnji podsjetnik vrijede tek kad posjetitelj potvrdi adresu gumbom iz tog e-maila.
+ */
+export async function createFlower(input: {
   name: string;
   species: MeadowSpecies;
   petal: MeadowPetal;
@@ -68,14 +72,13 @@ export async function createPendingFlower(input: {
   anniversary: boolean;
   dedication: string | null;
   ipHash: string;
-}): Promise<"sent" | "limit"> {
+}): Promise<{ number: number } | "limit"> {
   const admin = createAdminClient();
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const { count, error: countError } = await admin
     .from("meadow_flowers")
     .select("id", { count: "exact", head: true })
     .ilike("email", input.email.replace(/[%_\\]/g, "\\$&"))
-    .eq("status", "pending")
     .gte("created_at", since);
   if (countError) {
     throw new Error(`Livada: provjera adrese: ${countError.message}`);
@@ -108,14 +111,24 @@ export async function createPendingFlower(input: {
   if (error) {
     throw new Error(`Livada: upis traga: ${error.message}`);
   }
+  const { data: placed, error: placeError } = await admin.rpc("confirm_meadow_flower", { p_token: data.claim_token });
+  const row = placed?.[0];
+  if (placeError || !row) {
+    throw new Error(`Livada: mjesto na livadi: ${placeError?.message ?? "nema retka"}`);
+  }
+  const optIn = input.newsletter || input.anniversary;
   const { html, text } = renderEmail({
     heading: t.email.heading,
-    paragraphs: [fill(t.email.paragraph, { name: input.name }), fill(t.email.validity, { days: PENDING_DAYS })],
-    button: { label: t.email.button, url: `${env.siteUrl}/livada/potvrda?t=${data.claim_token}` },
+    paragraphs: [fill(t.email.paragraph, { name: input.name, number: row.number }), ...(optIn ? [t.email.optIn] : [])],
+    button: optIn
+      ? { label: t.email.buttonConfirm, url: `${env.siteUrl}/livada/potvrda?t=${data.claim_token}` }
+      : { label: t.email.buttonView, url: trailUrl(row.number) },
     footnote: t.email.footnote,
   });
-  await sendEmail({ to: input.email, subject: t.email.subject, html, text });
-  return "sent";
+  await sendEmail({ to: input.email, subject: t.email.subject, html, text }).catch((failure) => {
+    console.error("[livada] e-mail uz novi trag nije poslan", failure);
+  });
+  return { number: row.number };
 }
 
 export function trailUrl(number: number): string {
@@ -183,6 +196,7 @@ export async function sendDueAnniversaries(now: Date = new Date()): Promise<numb
     .eq("anniversary_opt_in", true)
     .not("email", "is", null)
     .not("confirmed_at", "is", null)
+    .not("email_confirmed_at", "is", null)
     .limit(5000);
   if (error) {
     throw new Error(`Livada: čitanje podsjetnika: ${error.message}`);
@@ -223,8 +237,8 @@ export async function stopAnniversary(token: string): Promise<boolean> {
 const TOKEN = /^[0-9a-f]{48}$/;
 
 /**
- * Potvrda traga gumbom s poveznice iz e-maila: trag postaje vidljiv i dobiva broj.
- * Ako je uz trag tražen i newsletter, potvrda adrese vrijedi i za njega.
+ * Gumb iz e-maila: potvrđuje adresu (i, za stare tragove koji još čekaju, daje im mjesto na livadi).
+ * Tek potvrđena adresa uključuje newsletter, ako je tražen uz trag.
  */
 export async function confirmFlower(
   token: string,
@@ -232,7 +246,8 @@ export async function confirmFlower(
   if (!TOKEN.test(token)) {
     return null;
   }
-  const { data, error } = await createAdminClient().rpc("confirm_meadow_flower", { p_token: token });
+  const admin = createAdminClient();
+  const { data, error } = await admin.rpc("confirm_meadow_flower", { p_token: token });
   if (error) {
     throw new Error(`Livada: potvrda traga: ${error.message}`);
   }
@@ -240,9 +255,14 @@ export async function confirmFlower(
   if (!row) {
     return null;
   }
-  if (row.newly_confirmed && row.newsletter_opt_in && row.email) {
-    await subscribeConfirmed(row.email, "livada", t.claim.newsletter).catch((failure) => {
-      console.error("[livada] newsletter uz potvrdu traga nije upisan", failure);
+  const { data: emailData, error: emailError } = await admin.rpc("confirm_meadow_email", { p_token: token });
+  if (emailError) {
+    throw new Error(`Livada: potvrda adrese: ${emailError.message}`);
+  }
+  const confirmed = emailData?.[0];
+  if (confirmed?.newly_confirmed && confirmed.newsletter_opt_in && confirmed.email) {
+    await subscribeConfirmed(confirmed.email, "livada", t.claim.newsletter).catch((failure) => {
+      console.error("[livada] newsletter uz potvrdu adrese nije upisan", failure);
     });
   }
   return {

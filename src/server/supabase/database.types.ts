@@ -19,6 +19,7 @@ export type Database = {
           created_at: string
           email: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -35,6 +36,7 @@ export type Database = {
           cta_key: string
           slot: string
         }
+        ComputedFields: never
         Insert: {
           article_id: string
           cta_key: string
@@ -73,6 +75,7 @@ export type Database = {
           title: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           accessed_on: string
           article_id: string
@@ -124,6 +127,7 @@ export type Database = {
           vet_reviewed_at: string | null
           vet_reviewed_by: string | null
         }
+        ComputedFields: never
         Insert: {
           animals?: string[]
           body_md?: string
@@ -173,6 +177,7 @@ export type Database = {
           memorial_id: string
           visitor_hash: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           day: string
@@ -206,6 +211,7 @@ export type Database = {
           updated_at: string
           variant: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           body?: string | null
@@ -237,6 +243,7 @@ export type Database = {
           shelter_id: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           created_at?: string
@@ -281,6 +288,7 @@ export type Database = {
           published: boolean
           shelter_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           created_at?: string
@@ -317,6 +325,7 @@ export type Database = {
           created_at: string
           token_hash: string
         }
+        ComputedFields: never
         Insert: {
           anon_user_id: string
           created_at?: string
@@ -340,6 +349,7 @@ export type Database = {
           status: string
           tier: string
         }
+        ComputedFields: never
         Insert: {
           applied_at?: string | null
           created_at?: string
@@ -387,6 +397,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           intro?: string | null
@@ -416,6 +427,7 @@ export type Database = {
           occurred_at: string
           order_id: string | null
         }
+        ComputedFields: never
         Insert: {
           attribution?: Json | null
           id?: never
@@ -462,6 +474,7 @@ export type Database = {
           starts_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name: string
@@ -519,6 +532,7 @@ export type Database = {
           send_at: string
           sent_at: string | null
         }
+        ComputedFields: never
         Insert: {
           buyer_name?: string | null
           code: string
@@ -578,6 +592,7 @@ export type Database = {
           moderated_at: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           author_email?: string | null
           author_name: string
@@ -622,6 +637,7 @@ export type Database = {
           visibility: string
           written_on: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -665,6 +681,7 @@ export type Database = {
           dedication: string | null
           dedication_status: string
           email: string | null
+          email_confirmed_at: string | null
           email_saved_at: string | null
           id: string
           ip_hash: string | null
@@ -678,6 +695,7 @@ export type Database = {
           status: string
           zone_index: number | null
         }
+        ComputedFields: never
         Insert: {
           anniversary_last_year?: number | null
           anniversary_opt_in?: boolean
@@ -688,6 +706,7 @@ export type Database = {
           dedication?: string | null
           dedication_status?: string
           email?: string | null
+          email_confirmed_at?: string | null
           email_saved_at?: string | null
           id?: string
           ip_hash?: string | null
@@ -711,6 +730,7 @@ export type Database = {
           dedication?: string | null
           dedication_status?: string
           email?: string | null
+          email_confirmed_at?: string | null
           email_saved_at?: string | null
           id?: string
           ip_hash?: string | null
@@ -744,6 +764,7 @@ export type Database = {
           role: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -787,6 +808,7 @@ export type Database = {
           taken_on: string | null
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -869,6 +891,7 @@ export type Database = {
           video_url: string | null
           visibility: string
         }
+        ComputedFields: never
         Insert: {
           adoption_date?: string | null
           attribution?: Json | null
@@ -967,6 +990,7 @@ export type Database = {
           unsubscribe_token: string
           unsubscribed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           confirm_token?: string
           confirmation_sent_at?: string | null
@@ -975,7 +999,7 @@ export type Database = {
           consented_at?: string
           created_at?: string
           email: string
-          email_normalized?: string | null
+          email_normalized?: never
           id?: string
           source?: string | null
           status?: string
@@ -990,7 +1014,7 @@ export type Database = {
           consented_at?: string
           created_at?: string
           email?: string
-          email_normalized?: string | null
+          email_normalized?: never
           id?: string
           source?: string | null
           status?: string
@@ -1006,20 +1030,21 @@ export type Database = {
           id: string
           kind: string
           memorial_id: string | null
-          meta: Json
+          meta: NonNullable<Json>
           order_id: string
           position: number
           product_key: string
           total_cents: number
           unit_amount_cents: number
         }
+        ComputedFields: never
         Insert: {
           discount_cents?: number
           discount_reason?: string | null
           id?: string
           kind: string
           memorial_id?: string | null
-          meta?: Json
+          meta?: NonNullable<Json>
           order_id: string
           position?: number
           product_key: string
@@ -1032,7 +1057,7 @@ export type Database = {
           id?: string
           kind?: string
           memorial_id?: string | null
-          meta?: Json
+          meta?: NonNullable<Json>
           order_id?: string
           position?: number
           product_key?: string
@@ -1082,6 +1107,7 @@ export type Database = {
           user_id: string | null
           withdrawal_waiver_at: string | null
         }
+        ComputedFields: never
         Insert: {
           attribution?: Json | null
           created_at?: string
@@ -1140,6 +1166,7 @@ export type Database = {
           payout_note: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           base_cents: number
           commission_cents: number
@@ -1191,6 +1218,7 @@ export type Database = {
           notes: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           commission_type?: string
@@ -1222,6 +1250,7 @@ export type Database = {
           published_at: string
           replaced_at: string | null
         }
+        ComputedFields: never
         Insert: {
           csv: string
           id?: never
@@ -1246,6 +1275,7 @@ export type Database = {
           unit_amount_cents: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           base_amount_cents: number
@@ -1274,6 +1304,7 @@ export type Database = {
           role: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -1306,6 +1337,7 @@ export type Database = {
           valid_from: string | null
           valid_to: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           applies_to?: string[]
@@ -1352,6 +1384,7 @@ export type Database = {
           key: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           count?: number
           key: string
@@ -1372,6 +1405,7 @@ export type Database = {
           user_id: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           kind: string
           memorial_id: string
@@ -1405,6 +1439,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           adoption?: boolean
           anniversary?: boolean
@@ -1445,6 +1480,7 @@ export type Database = {
           target_id: string
           target_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details?: string | null
@@ -1489,6 +1525,7 @@ export type Database = {
           repeat_discount_pct: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active_shelter_id?: string | null
           donation_per_memorial_cents?: number
@@ -1521,6 +1558,7 @@ export type Database = {
           name: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -1545,6 +1583,7 @@ export type Database = {
           received_at: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           error?: string | null
           event_id: string
@@ -1573,6 +1612,7 @@ export type Database = {
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -1626,6 +1666,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           article_slug?: string | null
           consent_text: string
@@ -1683,7 +1724,7 @@ export type Database = {
         }[]
       }
       admin_memorial_counts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           drafts: number
           hidden: number
@@ -1710,6 +1751,14 @@ export type Database = {
         Returns: boolean
       }
       claim_drafts: { Args: { p_token: string }; Returns: number }
+      confirm_meadow_email: {
+        Args: { p_token: string }
+        Returns: {
+          email: string
+          newly_confirmed: boolean
+          newsletter_opt_in: boolean
+        }[]
+      }
       confirm_meadow_flower: {
         Args: { p_token: string }
         Returns: {
@@ -1722,13 +1771,13 @@ export type Database = {
           zone_index: number
         }[]
       }
-      create_draft_claim: { Args: never; Returns: string }
+      create_draft_claim: { Args: Record<PropertyKey, never>; Returns: string }
       create_memorial_draft: { Args: { p_attribution?: Json }; Returns: string }
       create_order: { Args: { p_lines: Json; p_order: Json }; Returns: string }
       csv_amount: { Args: { p_cents: number }; Returns: string }
       csv_field: { Args: { p_value: string }; Returns: string }
       donation_totals: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           accrued_cents: number
           paid_out_cents: number
@@ -1768,7 +1817,7 @@ export type Database = {
         Args: { p_email: string; p_memorial_id: string }
         Returns: string
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_member: { Args: { p_memorial_id: string }; Returns: boolean }
       is_paid_memorial: { Args: { p_memorial_id: string }; Returns: boolean }
       livada_breeds: {
@@ -1782,7 +1831,7 @@ export type Database = {
       memorial_share_key: { Args: { p_id: string }; Returns: string }
       next_meadow_zone_index: { Args: { p_species: string }; Returns: number }
       order_memorials: { Args: { p_order_id: string }; Returns: Json }
-      price_list_csv: { Args: never; Returns: string }
+      price_list_csv: { Args: Record<PropertyKey, never>; Returns: string }
       public_meadow_trail: {
         Args: { p_number: number }
         Returns: {
@@ -1800,7 +1849,7 @@ export type Database = {
       publish_memorial: { Args: { p_id: string }; Returns: string }
       redeem_gift: { Args: { p_code: string }; Returns: string }
       refund_order: { Args: { p_order_id: string }; Returns: Json }
-      request_share_key: { Args: never; Returns: string }
+      request_share_key: { Args: Record<PropertyKey, never>; Returns: string }
       save_family: {
         Args: { p_intro: string; p_is_public: boolean; p_title: string }
         Returns: string
