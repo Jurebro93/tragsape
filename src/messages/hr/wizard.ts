@@ -125,6 +125,18 @@ export const wizard = {
       waiverRequired: "Za nastavak je potrebna ova suglasnost.",
       notConfigured: "Plaćanje još nije uključeno. Spomen možeš objaviti besplatno i nadograditi ga kasnije.",
       promo: "Kod za popust",
+      promoApply: "Primijeni",
+      promoChecking: "Provjeravam…",
+      promoEmpty: "Upiši kod pa klikni „Primijeni”.",
+      promoNoEffect: "Ovaj kod ne mijenja cijenu ovog paketa.",
+      promoDiscount: "Kod {code} vrijedi: {product} umjesto {before} stoji {after}.",
+      promoFree: {
+        title: "Kod {code} daje besplatnu objavu",
+        body: "{product} ti je s ovim kodom besplatan. Ništa se ne naplaćuje i ne otvara se stranica za plaćanje: klikom na gumb spomen se odmah objavljuje s paketom {product}.",
+        lead: "Uz paket dobivaš:",
+        action: "Objavi s kodom, besplatno",
+        publishing: "Objavljujem…",
+      },
       visibility: "Tko smije vidjeti spomen?",
       visibilityOptions: {
         public: "Svi (javno)",

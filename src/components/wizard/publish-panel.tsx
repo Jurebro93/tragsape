@@ -1,9 +1,9 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, useTransition } from "react";
 import { keepValues } from "@/lib/keep-values";
 import { applyEntitlementAndPublishAction, publishFreeAction } from "@/app/izradi/actions";
-import { startMemorialCheckoutAction } from "@/app/izradi/checkout-actions";
+import { checkMemorialPromoAction, startMemorialCheckoutAction, type PromoCheck } from "@/app/izradi/checkout-actions";
 import { EmailCodeForm } from "@/components/auth/email-code-form";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -14,6 +14,7 @@ import { fill } from "@/lib/text";
 import { common } from "@/messages/hr/common";
 import { account } from "@/messages/hr/account";
 import { gift } from "@/messages/hr/gift";
+import { marketing } from "@/messages/hr/marketing";
 import { wizard } from "@/messages/hr/wizard";
 
 const text = wizard.review;
@@ -54,6 +55,17 @@ export function PublishPanel({
     startMemorialCheckoutAction.bind(null, memorialId, path),
     { error: null },
   );
+  const [promo, setPromo] = useState("");
+  const [promoCheck, setPromoCheck] = useState<PromoCheck | null>(null);
+  const [checkingPromo, startPromoCheck] = useTransition();
+  const promoFree = promoCheck?.ok === true && promoCheck.totalCents === 0;
+  const productName = product === "memorial_portrait" ? text.paid.portrait : text.paid.memorial;
+
+  function applyPromo() {
+    startPromoCheck(async () => {
+      setPromoCheck(await checkMemorialPromoAction(memorialId, product, promo));
+    });
+  }
 
   if (!canPublish) {
     return (
@@ -131,7 +143,10 @@ export function PublishPanel({
                   name="product"
                   value={option.key}
                   checked={product === option.key}
-                  onChange={() => setProduct(option.key)}
+                  onChange={() => {
+                    setProduct(option.key);
+                    setPromoCheck(null);
+                  }}
                   className="mt-1 size-5 accent-teal"
                 />
                 <span className="flex flex-1 flex-col gap-0.5">
@@ -161,19 +176,67 @@ export function PublishPanel({
                 </Select>
               </Field>
               <Field label={text.paid.promo} htmlFor="promo" optional>
-                <Input id="promo" name="promo" maxLength={40} autoComplete="off" autoCapitalize="characters" />
+                <div className="flex gap-2">
+                  <Input
+                    id="promo"
+                    name="promo"
+                    maxLength={40}
+                    autoComplete="off"
+                    autoCapitalize="characters"
+                    value={promo}
+                    onChange={(event) => {
+                      setPromo(event.target.value);
+                      setPromoCheck(null);
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter") {
+                        event.preventDefault();
+                        applyPromo();
+                      }
+                    }}
+                  />
+                  <Button type="button" variant="secondary" size="md" className="shrink-0" disabled={checkingPromo} onClick={applyPromo}>
+                    {checkingPromo ? text.paid.promoChecking : text.paid.promoApply}
+                  </Button>
+                </div>
               </Field>
-              <label className="flex cursor-pointer items-start gap-3 text-[15px]">
-                <input type="checkbox" name="waiver" required className="mt-0.5 size-6 shrink-0 accent-teal" />
-                <span>{text.paid.waiver}</span>
-              </label>
+              <div aria-live="polite">
+                {promoCheck && !promoCheck.ok ? (
+                  <p className="text-sm font-medium text-danger">{promoCheck.error}</p>
+                ) : null}
+                {promoCheck?.ok && !promoFree ? (
+                  <p className="rounded-2xl bg-mint px-4 py-3 text-[15px] font-medium">
+                    {fill(text.paid.promoDiscount, {
+                      code: promoCheck.code,
+                      product: productName,
+                      before: formatEuro(promoCheck.subtotalCents),
+                      after: formatEuro(promoCheck.totalCents),
+                    })}
+                  </p>
+                ) : null}
+                {promoCheck?.ok && promoFree ? (
+                  <PromoFreeNotice code={promoCheck.code} product={product} productName={productName} />
+                ) : null}
+              </div>
+              {promoFree ? null : (
+                <label className="flex cursor-pointer items-start gap-3 text-[15px]">
+                  <input type="checkbox" name="waiver" required className="mt-0.5 size-6 shrink-0 accent-teal" />
+                  <span>{text.paid.waiver}</span>
+                </label>
+              )}
               {paidState.error ? (
                 <p className="text-sm font-medium text-danger" role="alert">
                   {paidState.error}
                 </p>
               ) : null}
-              <Button type="submit" variant="secondary" disabled={redirecting}>
-                {redirecting ? text.paid.redirecting : text.paid.action}
+              <Button type="submit" variant="secondary" disabled={redirecting || checkingPromo}>
+                {promoFree
+                  ? redirecting
+                    ? text.paid.promoFree.publishing
+                    : text.paid.promoFree.action
+                  : redirecting
+                    ? text.paid.redirecting
+                    : text.paid.action}
               </Button>
             </>
           ) : (
@@ -181,6 +244,34 @@ export function PublishPanel({
           )}
         </form>
       </Card>
+    </div>
+  );
+}
+
+/** Obavijest da kod pokriva cijeli paket: što kupac dobiva i da se ništa ne naplaćuje. */
+function PromoFreeNotice({
+  code,
+  product,
+  productName,
+}: {
+  code: string;
+  product: "memorial" | "memorial_portrait";
+  productName: string;
+}) {
+  const t = text.paid.promoFree;
+  const tiers = marketing.pricing.tiers;
+  const features: readonly string[] =
+    product === "memorial_portrait" ? [...tiers.memorial.features, ...tiers.portrait.features] : tiers.memorial.features;
+  return (
+    <div className="flex flex-col gap-2 rounded-2xl bg-mint px-4 py-3 text-[15px]" role="status">
+      <p className="font-display text-lg font-extrabold">{fill(t.title, { code })}</p>
+      <p>{fill(t.body, { product: productName })}</p>
+      <p className="font-bold">{t.lead}</p>
+      <ul className="list-disc pl-5">
+        {features.map((feature) => (
+          <li key={feature}>{feature}</li>
+        ))}
+      </ul>
     </div>
   );
 }

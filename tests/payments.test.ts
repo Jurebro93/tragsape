@@ -11,7 +11,20 @@ vi.mock("@/server/email/send", async (importOriginal) => ({
   sendEmail: vi.fn(async () => {}),
 }));
 
+// Poslužiteljske akcije čitaju prijavljenog korisnika i preusmjeravaju; u testu se oboje podmeće.
+const actionViewer = vi.hoisted(() => ({ current: null as import("@/server/auth").Viewer | null }));
+vi.mock("@/server/auth", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/server/auth")>()),
+  getViewer: vi.fn(async () => actionViewer.current),
+}));
+vi.mock("next/navigation", () => ({
+  redirect: vi.fn((url: string) => {
+    throw new Error(`REDIRECT:${url}`);
+  }),
+}));
+
 import { revalidateTag } from "next/cache";
+import { checkMemorialPromoAction, startMemorialCheckoutAction } from "@/app/izradi/checkout-actions";
 import { POST } from "@/app/api/stripe/webhook/route";
 import { percentOf } from "@/lib/pricing";
 import type { Viewer } from "@/server/auth";
@@ -1066,6 +1079,56 @@ describe("webhook: geste, pokloni, kodovi", () => {
     ]);
     expect(await redeemedCount(larger.id)).toBe(1);
     expect(await redeemedCount(partnerCode.id)).toBe(0);
+  });
+
+  it("provjera koda kaže unaprijed da kod daje besplatnu objavu, a objava ne traži plaćanje ni kvačicu", async () => {
+    const buyer = await createUser("kodprovjera");
+    const memorialId = await createMemorial(buyer.id);
+    const full = await createPromo({ discount_type: "percent", discount_value: 100 });
+    const half = await createPromo({ discount_type: "percent", discount_value: 50 });
+    actionViewer.current = buyer;
+    try {
+      expect(await checkMemorialPromoAction(memorialId, "memorial", ` ${full.code.toLowerCase()} `)).toEqual({
+        ok: true,
+        code: full.code,
+        subtotalCents: prices.memorial,
+        totalCents: 0,
+      });
+      expect(await checkMemorialPromoAction(memorialId, "memorial", half.code)).toMatchObject({
+        ok: true,
+        totalCents: prices.memorial - percentOf(prices.memorial, 50),
+      });
+      expect(await checkMemorialPromoAction(memorialId, "memorial", "NEPOSTOJI-123")).toMatchObject({ ok: false });
+      expect(await checkMemorialPromoAction(memorialId, "memorial", "  ")).toMatchObject({ ok: false });
+      // Provjera ništa ne stvara.
+      expect(await ordersOfUser(buyer.id)).toBe(0);
+
+      // Djelomičan popust i dalje traži suglasnost prije plaćanja.
+      const partial = new FormData();
+      partial.set("product", "memorial");
+      partial.set("promo", half.code);
+      expect(await startMemorialCheckoutAction(memorialId, "/x", { error: null }, partial)).toEqual({
+        error: expect.any(String),
+      });
+      expect(await ordersOfUser(buyer.id)).toBe(0);
+
+      // Kod od 100 % objavljuje spomen bez Stripea i bez kvačice.
+      const free = new FormData();
+      free.set("product", "memorial");
+      free.set("promo", full.code);
+      await expect(startMemorialCheckoutAction(memorialId, "/x", { error: null }, free)).rejects.toThrow(
+        `REDIRECT:${SITE_URL}/naplata/uspjeh?n=`,
+      );
+      expect(sessionCreate).not.toHaveBeenCalled();
+      const { data } = await admin.from("orders").select("id, total_cents, status").eq("user_id", buyer.id);
+      for (const row of data ?? []) {
+        orderIds.add(row.id);
+      }
+      expect(data).toEqual([expect.objectContaining({ total_cents: 0, status: "paid" })]);
+      expect(await getMemorial(memorialId)).toMatchObject({ tier: "memorial", status: "published" });
+    } finally {
+      actionViewer.current = null;
+    }
   });
 
   it("narudžba od 0 € preskače Stripe i ispunjava se odmah", async () => {

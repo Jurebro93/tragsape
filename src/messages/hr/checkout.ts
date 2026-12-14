@@ -56,6 +56,10 @@ export const checkout = {
       myPets: "Moji ljubimci",
       home: "Na početnu",
     },
+    free: {
+      title: "Kod je iskorišten",
+      body: "Kod je pokrio cijeli iznos, pa ništa nije naplaćeno. Sve iz narudžbe aktivno je odmah.",
+    },
     pending: {
       title: "Plaćanje se obrađuje",
       body: "Čekamo potvrdu plaćanja. Obično traje nekoliko sekundi, a stranica se osvježava sama.",
