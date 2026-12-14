@@ -4,8 +4,14 @@ import { redirect } from "next/navigation";
 import { wizard } from "@/messages/hr/wizard";
 import { getViewer } from "@/server/auth";
 import { createCheckout, quoteCart } from "@/server/checkout/create";
+import { attachPublishEmail } from "@/server/publish-email";
+import { createSessionClient } from "@/server/supabase/session";
 
-export type CheckoutState = { error: string | null };
+export type CheckoutState = {
+  error: string | null;
+  /** Upisana adresa već ima račun: poslan je kod za prijavu. */
+  existingEmail?: string;
+};
 
 /** Rezultat provjere koda prije plaćanja. Iznosi su u centima i računa ih poslužitelj. */
 export type PromoCheck =
@@ -40,12 +46,28 @@ export async function startMemorialCheckoutAction(
       return { error: wizard.review.paid.waiverRequired };
     }
   }
+  // E-mail se upisuje uz plaćanje i potvrđuje poslije (odluka vlasnika 14. 12. 2026.).
+  const attached = await attachPublishEmail(viewer, formData.get("email"), cancelPath);
+  if (!attached.ok) {
+    return "existing" in attached ? { error: null, existingEmail: attached.existing } : { error: attached.error };
+  }
+  if (formData.get("reminders") === "on" && viewer) {
+    // Podsjetnici stižu tek kad je paket plaćen i adresa potvrđena; ovdje se samo pamti pristanak.
+    const supabase = await createSessionClient();
+    await supabase
+      .from("reminder_prefs")
+      .upsert(
+        { memorial_id: memorialId, user_id: viewer.id, birthday: true, adoption: true, anniversary: true, updated_at: new Date().toISOString() },
+        { onConflict: "memorial_id,user_id" },
+      );
+  }
   const result = await createCheckout({
     viewer,
     items: [{ kind: "memorial", productKey, memorialId, publish: true, visibility }],
     promoCode,
     waiverAccepted: true,
     cancelPath,
+    email: attached.email,
   });
   if (!result.ok) {
     return { error: result.message };

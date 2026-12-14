@@ -28,7 +28,7 @@ Trag šape je hrvatski servis za trajne spomen-stranice kućnih ljubimaca. Ovaj 
 - IP adrese se ne spremaju; samo sažetak s dnevno rotiranom soli. Adresa se čita kroz `clientIp()` (`src/server/public/visitor.ts`), koji uz `CLIENT_IP_HEADER` vjeruje samo zaglavlju posrednika.
 - Admin se dodjeljuje samo izričitom radnjom u bazi (uloga u `profiles`, ili upis na `admin_emails` kad račun s potvrđenom adresom već postoji), nikad prijavom, potvrdom ili promjenom e-maila (sigurnosni pregled 14. 12. 2026.).
 - Kolačić sesije je HttpOnly i Secure; preglednik nema Supabase klijenta. Prijava kodom i lozinkom ima vlastito ograničenje po posjetitelju i adresi (`withinRateLimit`), jer Supabase sve zahtjeve vidi s adrese poslužitelja.
-- U Supabaseu mora biti uključena potvrda e-maila („Confirm email"). Bez nje se e-mail dodjeljuje nacrtu bez provjere koda i spomen bi se mogao objaviti pod tuđom adresom.
+- U Supabaseu mora biti uključena potvrda e-maila („Confirm email"). Objava i plaćanje (odluka vlasnika 14. 12. 2026.) idu odmah uz upisanu adresu: anonimni vlasnik je upisuje na pregledu, Supabase je drži kao promjenu koja čeka potvrdu (`auth.users.email_change`), a `publish_memorial` bez upisane adrese odbija objavu. Dok adresa nije potvrđena, korisnik ostaje anoniman i na adresu ne idu poruke iz knjige sjećanja ni podsjetnici; neprimjeren spomen admin skriva u Moderaciji.
 - Prijava: kod iz e-maila, poveznica koja traži klik na gumb (skeneri pošte je ne mogu potrošiti) ili lozinka koju korisnik sam postavi u računu (odluka vlasnika 14. 12. 2026.; najmanje 12 znakova, zaboravljena lozinka na `/prijava/nova-lozinka` kodom iz e-maila). Nacrt prije prijave pripada anonimnom korisniku Supabasea.
 
 ## Novac

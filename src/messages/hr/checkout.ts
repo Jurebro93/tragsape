@@ -55,6 +55,8 @@ export const checkout = {
       gestureNote: "Tvoja gesta je sada na spomenu.",
       myPets: "Moji ljubimci",
       home: "Na početnu",
+      confirmEmail:
+        "Poslali smo ti e-mail za potvrdu adrese. Potvrdi je jednim klikom: tek tada ti stižu podsjetnici i poruke iz knjige sjećanja, a spomenu se možeš vratiti s bilo kojeg uređaja.",
     },
     free: {
       title: "Kod je iskorišten",

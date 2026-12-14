@@ -7,7 +7,7 @@ import { checkMemorialPromoAction, startMemorialCheckoutAction, type PromoCheck 
 import { EmailCodeForm } from "@/components/auth/email-code-form";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Field, Input, Select } from "@/components/ui/field";
+import { Field, Input } from "@/components/ui/field";
 import { cn } from "@/lib/cn";
 import { formatEuro } from "@/lib/format";
 import { fill } from "@/lib/text";
@@ -27,9 +27,12 @@ export type PackagePrices = {
   base?: { memorial: number; memorialPortrait: number | null };
 };
 
+type Choice = "free" | "memorial" | "memorial_portrait";
+
 /**
- * Zadnji korak: potvrda e-maila ako je potrebna, zatim izbor između besplatne objave i
- * plaćenog paketa. Plaćanje dolazi tek ovdje, nakon pregleda, i bez ikakvog požurivanja.
+ * Zadnji korak, na jednom ekranu: paket, e-mail i objava ili plaćanje. Anonimni vlasnik upisuje
+ * e-mail ovdje i potvrđuje ga poslije (odluka vlasnika 14. 12. 2026.). Plaćanje dolazi tek nakon
+ * pregleda i bez ikakvog požurivanja; iznos uvijek računa poslužitelj.
  */
 export function PublishPanel({
   memorialId,
@@ -40,6 +43,7 @@ export function PublishPanel({
   available = null,
 }: {
   memorialId: string;
+  /** Korisnik je prijavljen s potvrđenim e-mailom, pa ga ne treba upisivati. */
   canPublish: boolean;
   prices: PackagePrices | null;
   checkoutReady: boolean;
@@ -49,17 +53,21 @@ export function PublishPanel({
   available?: { id: string; tier: "memorial" | "portrait" } | null;
 }) {
   const path = `/izradi/${memorialId}/pregled`;
-  const [product, setProduct] = useState<"memorial" | "memorial_portrait">("memorial");
+  const [choice, setChoice] = useState<Choice>(allowFree ? "free" : "memorial");
+  const product: "memorial" | "memorial_portrait" = choice === "memorial_portrait" ? "memorial_portrait" : "memorial";
   const [freeState, freeAction, publishing] = useActionState(publishFreeAction.bind(null, memorialId), { error: null });
   const [paidState, paidAction, redirecting] = useActionState(
     startMemorialCheckoutAction.bind(null, memorialId, path),
     { error: null },
   );
+  const [showPromo, setShowPromo] = useState(false);
   const [promo, setPromo] = useState("");
   const [promoCheck, setPromoCheck] = useState<PromoCheck | null>(null);
   const [checkingPromo, startPromoCheck] = useTransition();
   const promoFree = promoCheck?.ok === true && promoCheck.totalCents === 0;
   const productName = product === "memorial_portrait" ? text.paid.portrait : text.paid.memorial;
+  const needsEmail = !canPublish;
+  const existingEmail = freeState.existingEmail ?? paidState.existingEmail;
 
   function applyPromo() {
     startPromoCheck(async () => {
@@ -67,14 +75,14 @@ export function PublishPanel({
     });
   }
 
-  if (!canPublish) {
+  if (existingEmail) {
     return (
       <Card className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <h2 className="text-2xl font-extrabold">{text.email.title}</h2>
-          <p className="text-plum-soft">{text.email.body}</p>
+          <h2 className="text-2xl font-extrabold">{text.emailField.existingTitle}</h2>
+          <p className="text-plum-soft">{fill(text.emailField.existingBody, { email: existingEmail })}</p>
         </div>
-        <EmailCodeForm next={path} sendLabel={text.email.send} />
+        <EmailCodeForm next={path} sentTo={existingEmail} />
       </Card>
     );
   }
@@ -83,7 +91,10 @@ export function PublishPanel({
     return <AvailablePackage memorialId={memorialId} available={available} />;
   }
 
-  const options: Array<{ key: "memorial" | "memorial_portrait"; name: string; body: string; price: number; base?: number }> = [];
+  const options: Array<{ key: Choice; name: string; body: string; price: number | null; base?: number }> = [];
+  if (allowFree) {
+    options.push({ key: "free", name: text.free.name, body: text.free.body, price: null });
+  }
   if (prices) {
     options.push({
       key: "memorial",
@@ -102,79 +113,77 @@ export function PublishPanel({
       });
     }
   }
+  const paid = choice !== "free";
+  const action = paid ? paidAction : freeAction;
+  const error = paid ? paidState.error : freeState.error;
+  const pending = paid ? redirecting : publishing;
+  const listPrice = options.find((option) => option.key === choice)?.price ?? null;
+  const toPay = promoCheck?.ok ? promoCheck.totalCents : listPrice;
 
   return (
-    <div className="flex flex-col gap-5">
+    <Card className="flex flex-col gap-5">
       <h2 className="text-[28px] font-extrabold">{text.choose}</h2>
-
-      {allowFree ? (
-        <Card className="flex flex-col gap-4">
-          <div className="flex flex-col gap-1">
-            <h3 className="text-xl font-extrabold">{text.free.name}</h3>
-            <p className="text-plum-soft">{text.free.body}</p>
-          </div>
-          <form action={freeAction} className="flex flex-col gap-3">
-            {freeState.error ? (
-              <p className="text-sm font-medium text-danger" role="alert">
-                {freeState.error}
-              </p>
-            ) : null}
-            <Button type="submit" disabled={publishing}>
-              {publishing ? text.free.publishing : text.free.action}
-            </Button>
-          </form>
-        </Card>
-      ) : null}
-
-      <Card className="flex flex-col gap-4">
-        <form action={paidAction} onSubmit={keepValues(paidAction)} className="flex flex-col gap-4">
-          <fieldset className="flex flex-col gap-2.5">
-            <legend className="sr-only">{text.choose}</legend>
-            {options.map((option) => (
-              <label
-                key={option.key}
-                className={cn(
-                  "flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4",
-                  product === option.key ? "border-teal bg-mint" : "border-line bg-white",
-                )}
-              >
-                <input
-                  type="radio"
-                  name="product"
-                  value={option.key}
-                  checked={product === option.key}
-                  onChange={() => {
-                    setProduct(option.key);
-                    setPromoCheck(null);
-                  }}
-                  className="mt-1 size-5 accent-teal"
-                />
-                <span className="flex flex-1 flex-col gap-0.5">
-                  <span className="flex items-baseline justify-between gap-3">
-                    <span className="font-display text-xl font-extrabold">{option.name}</span>
-                    <span className="shrink-0 font-bold">{formatEuro(option.price)}</span>
-                  </span>
-                  {option.base !== undefined ? (
-                    <span className="self-end text-[13px] text-plum-soft">
-                      {fill(common.price.base, { amount: formatEuro(option.base) })}
-                    </span>
-                  ) : null}
-                  <span className="text-[15px] text-plum-soft">{option.body}</span>
+      <form action={action} onSubmit={keepValues(action)} className="flex flex-col gap-5">
+        <input type="hidden" name="visibility" value="public" />
+        <fieldset className="flex flex-col gap-2.5">
+          <legend className="sr-only">{text.choose}</legend>
+          {options.map((option) => (
+            <label
+              key={option.key}
+              className={cn(
+                "flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4",
+                choice === option.key ? "border-teal bg-mint" : "border-line bg-white",
+              )}
+            >
+              <input
+                type="radio"
+                name="product"
+                value={option.key}
+                checked={choice === option.key}
+                onChange={() => {
+                  setChoice(option.key);
+                  setPromoCheck(null);
+                }}
+                className="mt-1 size-5 accent-teal"
+              />
+              <span className="flex flex-1 flex-col gap-0.5">
+                <span className="flex items-baseline justify-between gap-3">
+                  <span className="font-display text-xl font-extrabold">{option.name}</span>
+                  <span className="shrink-0 font-bold">{option.price === null ? text.free.price : formatEuro(option.price)}</span>
                 </span>
-              </label>
-            ))}
-          </fieldset>
-          <p className="text-sm text-plum-soft">{text.paid.oneOff}</p>
+                {option.base !== undefined ? (
+                  <span className="self-end text-[13px] text-plum-soft">
+                    {fill(common.price.base, { amount: formatEuro(option.base) })}
+                  </span>
+                ) : null}
+                <span className="text-[15px] text-plum-soft">{option.body}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
 
-          {checkoutReady && options.length > 0 ? (
-            <>
-              <Field label={text.paid.visibility} htmlFor="visibility">
-                <Select id="visibility" name="visibility" defaultValue="public">
-                  <option value="public">{text.paid.visibilityOptions.public}</option>
-                  <option value="unlisted">{text.paid.visibilityOptions.unlisted}</option>
-                  <option value="private">{text.paid.visibilityOptions.private}</option>
-                </Select>
-              </Field>
+        {needsEmail ? (
+          <Field label={text.emailField.label} htmlFor="publish-email" hint={text.emailField.hint}>
+            <Input
+              id="publish-email"
+              name="email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              required
+              maxLength={254}
+              placeholder={text.emailField.placeholder}
+            />
+          </Field>
+        ) : null}
+
+        {paid && checkoutReady ? (
+          <>
+            <label className="flex cursor-pointer items-start gap-3 text-[15px]">
+              <input type="checkbox" name="reminders" defaultChecked className="mt-0.5 size-6 shrink-0 accent-teal" />
+              <span>{text.paid.reminders}</span>
+            </label>
+            {showPromo ? (
               <Field label={text.paid.promo} htmlFor="promo" optional>
                 <div className="flex gap-2">
                   <Input
@@ -183,6 +192,7 @@ export function PublishPanel({
                     maxLength={40}
                     autoComplete="off"
                     autoCapitalize="characters"
+                    autoFocus
                     value={promo}
                     onChange={(event) => {
                       setPromo(event.target.value);
@@ -200,51 +210,70 @@ export function PublishPanel({
                   </Button>
                 </div>
               </Field>
-              <div aria-live="polite">
-                {promoCheck && !promoCheck.ok ? (
-                  <p className="text-sm font-medium text-danger">{promoCheck.error}</p>
-                ) : null}
-                {promoCheck?.ok && !promoFree ? (
-                  <p className="rounded-2xl bg-mint px-4 py-3 text-[15px] font-medium">
-                    {fill(text.paid.promoDiscount, {
-                      code: promoCheck.code,
-                      product: productName,
-                      before: formatEuro(promoCheck.subtotalCents),
-                      after: formatEuro(promoCheck.totalCents),
-                    })}
-                  </p>
-                ) : null}
-                {promoCheck?.ok && promoFree ? (
-                  <PromoFreeNotice code={promoCheck.code} product={product} productName={productName} />
-                ) : null}
-              </div>
-              {promoFree ? null : (
-                <label className="flex cursor-pointer items-start gap-3 text-[15px]">
-                  <input type="checkbox" name="waiver" required className="mt-0.5 size-6 shrink-0 accent-teal" />
-                  <span>{text.paid.waiver}</span>
-                </label>
-              )}
-              {paidState.error ? (
-                <p className="text-sm font-medium text-danger" role="alert">
-                  {paidState.error}
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShowPromo(true)}
+                className="min-h-11 self-start text-[15px] font-bold text-teal underline underline-offset-4"
+              >
+                {text.paid.promoToggle}
+              </button>
+            )}
+            <div aria-live="polite">
+              {promoCheck && !promoCheck.ok ? <p className="text-sm font-medium text-danger">{promoCheck.error}</p> : null}
+              {promoCheck?.ok && !promoFree ? (
+                <p className="rounded-2xl bg-mint px-4 py-3 text-[15px] font-medium">
+                  {fill(text.paid.promoDiscount, {
+                    code: promoCheck.code,
+                    product: productName,
+                    before: formatEuro(promoCheck.subtotalCents),
+                    after: formatEuro(promoCheck.totalCents),
+                  })}
                 </p>
               ) : null}
-              <Button type="submit" variant="secondary" disabled={redirecting || checkingPromo}>
-                {promoFree
-                  ? redirecting
-                    ? text.paid.promoFree.publishing
-                    : text.paid.promoFree.action
-                  : redirecting
-                    ? text.paid.redirecting
+              {promoCheck?.ok && promoFree ? (
+                <PromoFreeNotice code={promoCheck.code} product={product} productName={productName} />
+              ) : null}
+            </div>
+            {promoFree ? null : (
+              <label className="flex cursor-pointer items-start gap-3 text-[15px]">
+                <input type="checkbox" name="waiver" required className="mt-0.5 size-6 shrink-0 accent-teal" />
+                <span>{text.paid.waiver}</span>
+              </label>
+            )}
+          </>
+        ) : null}
+
+        {paid && !checkoutReady ? (
+          <p className="rounded-2xl bg-butter px-4 py-3 text-[15px] font-medium">{text.paid.notConfigured}</p>
+        ) : null}
+
+        {error ? (
+          <p className="text-sm font-medium text-danger" role="alert">
+            {error}
+          </p>
+        ) : null}
+
+        {!paid || checkoutReady ? (
+          <Button type="submit" disabled={pending || checkingPromo}>
+            {!paid
+              ? publishing
+                ? text.free.publishing
+                : text.free.action
+              : promoFree
+                ? redirecting
+                  ? text.paid.promoFree.publishing
+                  : text.paid.promoFree.action
+                : redirecting
+                  ? text.paid.redirecting
+                  : toPay !== null
+                    ? fill(text.paid.pay, { amount: formatEuro(toPay) })
                     : text.paid.action}
-              </Button>
-            </>
-          ) : (
-            <p className="rounded-2xl bg-butter px-4 py-3 text-[15px] font-medium">{text.paid.notConfigured}</p>
-          )}
-        </form>
-      </Card>
-    </div>
+          </Button>
+        ) : null}
+        {paid && checkoutReady && !promoFree ? <p className="-mt-2 text-center text-sm text-plum-soft">{text.paid.oneOff}</p> : null}
+      </form>
+    </Card>
   );
 }
 

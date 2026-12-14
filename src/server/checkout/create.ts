@@ -289,12 +289,19 @@ async function resolveCart(
   viewer: Viewer | null,
   items: ParsedItem[],
   promoCode: string | null,
+  allowAnonymousOwner = false,
 ): Promise<{ ok: true; cart: ResolvedCart } | CheckoutFailure> {
   const t = checkout.errors;
 
-  // Paket, nadogradnju i poklon kupuje samo korisnik s potvrđenim e-mailom; gestu može bilo tko.
+  // Nadogradnju i poklon kupuje samo korisnik s potvrđenim e-mailom; gestu može bilo tko.
+  // Paket za vlastiti nacrt smije kupiti i anonimni vlasnik koji je upisao e-mail (odluka vlasnika
+  // 14. 12. 2026.); adresu potvrđuje nakon plaćanja. Vlasništvo se uvijek čita iz baze.
   const member = viewer && !viewer.isAnonymous ? viewer : null;
-  if (items.some((item) => item.kind !== "gesture") && !member) {
+  const owner = member ?? (allowAnonymousOwner && viewer ? viewer : null);
+  if (items.some((item) => item.kind !== "gesture" && item.kind !== "memorial") && !member) {
+    return fail("not_allowed", t.signInRequired);
+  }
+  if (items.some((item) => item.kind === "memorial") && !owner) {
     return fail("not_allowed", t.signInRequired);
   }
   if (items.some((item) => item.kind === "gift") && !member?.email) {
@@ -310,7 +317,7 @@ async function resolveCart(
   const memorialIds = Array.from(new Set(items.flatMap((item) => (item.kind === "gift" ? [] : [item.memorialId]))));
   const [memorials, paidIds, products, repeatDiscountPct, promo] = await Promise.all([
     loadMemorials(admin, memorialIds),
-    member && ownIds.length > 0 ? loadPaidMemorialIds(admin, member.id) : Promise.resolve([]),
+    owner && ownIds.length > 0 ? loadPaidMemorialIds(admin, owner.id) : Promise.resolve([]),
     loadProducts(admin),
     loadRepeatDiscountPct(admin),
     promoCode ? loadPromo(admin, promoCode) : Promise.resolve(null),
@@ -329,7 +336,8 @@ async function resolveCart(
       continue;
     }
     // Vlasništvo se čita iz baze; nepostojeći i tuđi memorijal daju isti odgovor.
-    if (!memorial || !member || memorial.owner_id !== member.id) {
+    const buyer = item.kind === "upgrade" ? member : owner;
+    if (!memorial || !buyer || memorial.owner_id !== buyer.id) {
       return fail("not_allowed", t.notAllowed);
     }
     if (item.kind === "upgrade") {
@@ -407,11 +415,13 @@ export async function quoteCart(input: {
     if (!items.success) {
       return fail("invalid", checkout.errors.invalid);
     }
+    // Izračun ne stvara ništa, pa ga smije vidjeti i anonimni vlasnik nacrta prije upisa e-maila.
     const resolved = await resolveCart(
       createAdminClient(),
       input.viewer,
       items.data,
       normalizePromoCode(input.promoCode),
+      true,
     );
     return resolved.ok ? { ok: true, quote: resolved.cart.quote } : resolved;
   } catch (error) {
@@ -438,6 +448,8 @@ export async function createCheckout(input: {
   waiverAccepted: boolean;
   cancelPath: string;
   attribution?: Record<string, unknown> | null;
+  /** Adresa koju je anonimni vlasnik upisao (čeka potvrdu); prijavljeni kupac koristi svoju. */
+  email?: string | null;
 }): Promise<CheckoutResult> {
   const t = checkout.errors;
   try {
@@ -454,7 +466,14 @@ export async function createCheckout(input: {
     }
 
     const admin = createAdminClient();
-    const resolved = await resolveCart(admin, input.viewer, items.data, normalizePromoCode(input.promoCode));
+    const pendingEmail = input.viewer?.isAnonymous ? (input.email?.trim().toLowerCase() || null) : null;
+    const resolved = await resolveCart(
+      admin,
+      input.viewer,
+      items.data,
+      normalizePromoCode(input.promoCode),
+      pendingEmail !== null,
+    );
     if (!resolved.ok) {
       return resolved;
     }
@@ -463,7 +482,7 @@ export async function createCheckout(input: {
       return fail("failed", t.amountTooSmall);
     }
 
-    const email = input.viewer?.email ?? null;
+    const email = input.viewer?.email ?? pendingEmail;
     const { data: orderId, error: orderError } = await admin.rpc("create_order", {
       p_order: {
         user_id: input.viewer?.id ?? null,

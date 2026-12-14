@@ -163,7 +163,7 @@ async function ordersOfUser(userId: string): Promise<number> {
   return count ?? 0;
 }
 
-type CheckoutExtra = { promoCode?: string | null; waiverAccepted?: boolean; cancelPath?: string };
+type CheckoutExtra = { promoCode?: string | null; waiverAccepted?: boolean; cancelPath?: string; email?: string | null };
 
 function startCheckout(viewer: Viewer | null, items: CheckoutItem[], extra: CheckoutExtra = {}) {
   return createCheckout({
@@ -172,6 +172,7 @@ function startCheckout(viewer: Viewer | null, items: CheckoutItem[], extra: Chec
     promoCode: extra.promoCode ?? null,
     waiverAccepted: extra.waiverAccepted ?? true,
     cancelPath: extra.cancelPath ?? "/cjenik",
+    email: extra.email ?? null,
   });
 }
 
@@ -480,6 +481,31 @@ describe("stvaranje narudžbe", () => {
     ).toMatchObject({ ok: false, error: "not_allowed" });
     expect(sessionCreate).not.toHaveBeenCalled();
     expect(await ordersOfUser(owner.id)).toBe(before);
+  });
+
+  it("anonimni vlasnik nacrta s upisanim e-mailom kupuje paket za svoj spomen, ali ne i tuđi, nadogradnju ni poklon", async () => {
+    // Odluka vlasnika 14. 12. 2026.: e-mail se upisuje uz plaćanje i potvrđuje poslije.
+    const memorialId = await createMemorial(owner.id);
+    const foreign = await createMemorial(stranger.id);
+    const anonymous: Viewer = { id: owner.id, email: null, isAnonymous: true };
+    const email = "Novi.Kupac@Example.com";
+
+    const result = await startCheckout(anonymous, [memorialItem(memorialId)], { email });
+    expect(result).toMatchObject({ ok: true });
+    expect(sessionCreate).toHaveBeenCalledTimes(1);
+    const params = sessionCreate.mock.calls[0][0] as Stripe.Checkout.SessionCreateParams;
+    expect(params.customer_email).toBe("novi.kupac@example.com");
+    const orderId = params.metadata?.order_id as string;
+    orderIds.add(orderId);
+    expect(await getOrder(orderId)).toMatchObject({ user_id: owner.id, email: "novi.kupac@example.com", status: "pending" });
+
+    sessionCreate.mockClear();
+    expect(await startCheckout(anonymous, [memorialItem(foreign)], { email })).toMatchObject({ ok: false, error: "not_allowed" });
+    expect(await startCheckout(anonymous, [{ kind: "upgrade", memorialId }], { email })).toMatchObject({ ok: false, error: "not_allowed" });
+    expect(
+      await startCheckout(anonymous, [{ kind: "gift", productKey: "memorial", recipientEmail: "netko@example.com" }], { email }),
+    ).toMatchObject({ ok: false, error: "not_allowed" });
+    expect(sessionCreate).not.toHaveBeenCalled();
   });
 
   it("odbija kupnju za tuđi memorijal", async () => {

@@ -111,6 +111,7 @@ export const wizard = {
       body: "Ime, datumi, naslovna fotografija, posveta i knjiga sjećanja. Uvijek javan.",
       action: "Objavi besplatno",
       publishing: "Objavljujem…",
+      price: "0 €",
     },
     paid: {
       memorial: "Memorijal",
@@ -118,7 +119,10 @@ export const wizard = {
       portrait: "Memorijal + Portret",
       portraitBody: "Sve iz Memorijala, tri AI portreta iz fotografije i spomen-list za ispis.",
       action: "Nastavi na plaćanje",
+      pay: "Plati {amount}",
       redirecting: "Otvaram plaćanje…",
+      reminders: "Šalji mi podsjetnike za rođendan, dan dolaska i godišnjicu. Možeš ih isključiti kad god želiš.",
+      promoToggle: "Imaš kod za popust?",
       oneOff: "Jednokratno, bez pretplate.",
       waiver:
         "Slažem se da isporuka digitalnog sadržaja počne odmah i znam da time gubim pravo na jednostrani raskid ugovora.",
@@ -143,6 +147,13 @@ export const wizard = {
         unlisted: "Samo oni kojima pošaljem poveznicu",
         private: "Samo ja i obitelj koju pozovem",
       },
+    },
+    emailField: {
+      label: "Tvoj e-mail",
+      hint: "Na njega stižu poruke iz knjige sjećanja, podsjetnici i poveznica za povratak spomenu. Nakon objave potvrdi ga jednim klikom. Adresa se nigdje ne prikazuje.",
+      placeholder: "ime@primjer.hr",
+      existingTitle: "Ta adresa već ima račun",
+      existingBody: "Poslali smo kod za prijavu na {email}. Upiši ga i spomen ostaje na tvom računu, a zatim ga objaviš jednim klikom.",
     },
     email: {
       title: "Još samo e-mail",

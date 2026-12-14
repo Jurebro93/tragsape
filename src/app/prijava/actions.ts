@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { CLAIM_COOKIE } from "@/lib/claim";
 import { checkNewPassword, passwordErrorKey } from "@/lib/password";
 import { emailSchema } from "@/lib/validation";
 import { auth as messages } from "@/messages/hr/auth";
@@ -10,7 +11,6 @@ import { env } from "@/server/env";
 import { actionIpHash, emailRateKey, withinRateLimit } from "@/server/public/visitor";
 import { createSessionClient } from "@/server/supabase/session";
 
-const CLAIM_COOKIE = "ts-preuzimanje";
 
 export type EmailCodeState = {
   step: "email" | "code";

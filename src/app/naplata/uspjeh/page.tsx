@@ -104,6 +104,9 @@ async function OrderStatus({ searchParams }: { searchParams: SearchParams }) {
       {order.total_cents > 0 ? (
         <p className="font-bold">{fill(t.paid.total, { amount: formatEuro(order.total_cents) })}</p>
       ) : null}
+      {viewer.isAnonymous && ownMemorials.length > 0 ? (
+        <p className="rounded-2xl bg-butter px-4 py-3 text-[15px] font-medium">{t.paid.confirmEmail}</p>
+      ) : null}
       {ownMemorials.length > 0 ? (
         <ul className="flex flex-col gap-3">
           {ownMemorials.map((item) => (
@@ -111,7 +114,10 @@ async function OrderStatus({ searchParams }: { searchParams: SearchParams }) {
               <span className="font-display text-xl font-extrabold [overflow-wrap:anywhere]">
                 {item.name || t.paid.unnamedMemorial}
               </span>
-              <ButtonLink href={`/moji-ljubimci/${item.id}`}>{t.paid.openMemorial}</ButtonLink>
+              {/* Anonimni vlasnik dolazi u „Moji ljubimci” tek kad potvrdi adresu; do tada vidi sam spomen. */}
+              <ButtonLink href={viewer.isAnonymous ? `/spomen/${item.slug}` : `/moji-ljubimci/${item.id}`}>
+                {t.paid.openMemorial}
+              </ButtonLink>
             </li>
           ))}
         </ul>

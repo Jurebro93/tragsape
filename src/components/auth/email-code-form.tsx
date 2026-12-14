@@ -14,8 +14,20 @@ const initial: EmailCodeState = { step: "email", email: "", mode: "email", error
  * E-mail, zatim šesteroznamenkasti kod. Kod radi i kad se e-mail otvori u drugom pregledniku,
  * što je čest slučaj u aplikacijama društvenih mreža.
  */
-export function EmailCodeForm({ next, sendLabel }: { next: string; sendLabel?: string }) {
-  const [requested, requestAction, requesting] = useActionState(requestCodeAction, initial);
+export function EmailCodeForm({
+  next,
+  sendLabel,
+  sentTo,
+}: {
+  next: string;
+  sendLabel?: string;
+  /** Kod je već poslan na ovu adresu (npr. uz objavu): obrazac kreće od upisa koda. */
+  sentTo?: string;
+}) {
+  const [requested, requestAction, requesting] = useActionState(
+    requestCodeAction,
+    sentTo ? { step: "code" as const, email: sentTo, mode: "email" as const, error: null } : initial,
+  );
   const [verified, verifyAction, verifying] = useActionState(verifyCodeAction, requested);
   // Greška provjere koda pripada koraku s kodom; stanje slanja određuje na kojem smo koraku.
   const state = requested.step === "code" ? { ...requested, error: verified.error ?? requested.error } : requested;

@@ -9,6 +9,7 @@ import { wizard } from "@/messages/hr/wizard";
 import { ensureViewer, getViewer } from "@/server/auth";
 import { memorialTags } from "@/server/memorials/access";
 import { removePhotoFiles } from "@/server/memorials/photos";
+import { attachPublishEmail } from "@/server/publish-email";
 import { createSessionClient } from "@/server/supabase/session";
 
 export type BasicsState = {
@@ -228,13 +229,21 @@ export async function deletePhotoAction(memorialId: string, photoId: string): Pr
   return { ok: true };
 }
 
-export type PublishState = { error: string | null };
+export type PublishState = {
+  error: string | null;
+  /** Upisana adresa već ima račun: poslan je kod za prijavu. */
+  existingEmail?: string;
+};
 
-/** Objava besplatnog spomena. Baza traži potvrđen e-mail i ime; ovdje se samo prevodi odgovor. */
-export async function publishFreeAction(id: string, _previous: PublishState): Promise<PublishState> {
+/**
+ * Objava besplatnog spomena. Anonimni vlasnik uz objavu upisuje e-mail koji potvrđuje poslije
+ * (odluka vlasnika 14. 12. 2026.); baza provjerava vlasništvo, ime i da je adresa upisana.
+ */
+export async function publishFreeAction(id: string, _previous: PublishState, formData: FormData): Promise<PublishState> {
   const viewer = await getViewer();
-  if (!viewer || viewer.isAnonymous) {
-    return { error: wizard.review.email.body };
+  const attached = await attachPublishEmail(viewer, formData.get("email"), `/izradi/${id}/pregled`);
+  if (!attached.ok) {
+    return "existing" in attached ? { error: null, existingEmail: attached.existing } : { error: attached.error };
   }
   const supabase = await createSessionClient();
   const { data: slug, error } = await supabase.rpc("publish_memorial", { p_id: id });
@@ -256,7 +265,7 @@ export async function publishFreeAction(id: string, _previous: PublishState): Pr
   updateTag(`memorial-slug:${slug}`);
   updateTag("sitemap");
   updateTag("livada");
-  redirect(`/spomen/${slug}?objavljeno=1`);
+  redirect(`/spomen/${slug}?objavljeno=1${attached.pending ? "&potvrda=1" : ""}`);
 }
 
 /**
