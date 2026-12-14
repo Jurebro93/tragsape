@@ -43,11 +43,11 @@ sources:
     url: "https://www.veterinabranimir.hr/cjenik/"
     publisher: "Veterina Branimir"
     accessed_on: 2026-11-30
-  - claim: "Cjenik od 14. 11. 2024.: operacija luksacije patele malih životinja I. stupanj 300 €, II. stupanj 400 €, III. stupanj 550 €; ortopedski pregled 40 €; usluge od 18 do 8 sati te nedjeljom i praznikom iza 11 sati skuplje za 50 %"
-    title: "Cjenik, Sveučilište u Zagrebu Veterinarski fakultet, Odjel klinika"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: operacija luksacije patele malih životinja I. stupanj 300 €, II. stupanj 400 €, III. stupanj 550 €; ortopedski pregled 50 €; usluge od 18 do 8 sati te nedjeljom i praznikom iza 11 sati skuplje za 50 %"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-30
+    accessed_on: 2026-12-14
   - claim: "Cjenik usluga bez datuma: operacijsko liječenje luksacije patele 1. stupanj 350 €, 2. stupanj 400 €, 3. stupanj 500 €, PGR 700 €; ortopedski pregled 75 €; RTG snimak - ortopedija 70 €"
     title: "Cjenik"
     url: "https://veterinarska.hr/cjenik/"
@@ -144,7 +144,7 @@ Javni cjenici navode cijenu zahvata; pregled, snimanje, anestezija, lijekovi i m
 | Ustanova i datum cjenika | I. stupanj | II. stupanj | III. stupanj | Pregled |
 | --- | --- | --- | --- | --- |
 | Veterina Branimir, Lanište, Zagreb (17. 11. 2026.) | 346,50 € [6] | 472,50 € [6] | nije navedena | specijalistički ortopedski 55 € [6] |
-| Veterinarski fakultet, Zagreb (14. 11. 2024.) | 300 € [8] | 400 € [8] | 550 € [8] | ortopedski 40 € [8] |
+| Veterinarski fakultet, Zagreb (17. 11. 2026.) | 300 € [8] | 400 € [8] | 550 € [8] | ortopedski 50 € [8] |
 | Veterinarska stanica Rijeka (bez datuma) | 350 € [9] | 400 € [9] | 500 €; PGR 700 € [9] | ortopedski 75 € [9] |
 
 Cjenici ne objašnjavaju znači li „stupanj” stupanj iščašenja ili zahtjevnost zahvata, pa to pitaj prije operacije. Cjenici Veterinarske stanice Osijek i prakse Pilić u Splitu operaciju patele ne navode, pa cijene iz treće regije nemamo [10][11].

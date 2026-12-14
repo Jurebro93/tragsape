@@ -48,11 +48,11 @@ sources:
     url: "https://www.merckvetmanual.com/eye-diseases-and-disorders/chlamydial-conjunctivitis/chlamydial-conjunctivitis-in-animals"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Cjenik od 14. 11. 2024.: pregled pas/mačka 30 €; oftalmološki pregled 50 €; kontrolni oftalmološki pregled 15 €; pregled prednjeg očnog segmenta (STT, fluorescein test, tonometrija) 35 €; fluorescein test 9 €"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: pregled pas/mačka 45 €; oftalmološki pregled 65 €; kontrolni oftalmološki pregled 25 €; pregled prednjeg očnog segmenta (STT, fluorescein test, tonometrija) 35 €; fluorescein test 9 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-29
+    accessed_on: 2026-12-14
   - claim: "Cjenik objavljen 29. 11. 2026., sve cijene uključuju PDV: opći klinički pregled 29 €; oftalmološki pregled 29 €; oftalmološki pregled s fluorescinskim testom i mjerenjem očnog tlaka 58 €; florescinska pretraga 27 €; Schirmer tear test 15 €; mjerenje očnog tlaka 20 €; uzimanje i slanje brisa oka 37 €"
     title: "Cjenik"
     url: "https://veterina-ivana-pilic.hr/cjenik/"
@@ -150,12 +150,12 @@ Na ljude prelazi rijetko: Merck navodi da je Chlamydia felis rijetko izolirana k
 
 ## Koliko stoji pregled oka?
 
-Iznosi su iz tri cjenika otvorena 29. studenoga 2026.; stavke se razlikuju po opsegu, a ustanove navodimo samo kao izvore cjenika.
+Iznosi su iz tri cjenika otvorena 29. studenoga i 14. prosinca 2026.; stavke se razlikuju po opsegu, a ustanove navodimo samo kao izvore cjenika.
 
 | Ustanova (datum cjenika) | Opći pregled | Pregled oka | Fluorescein | Očni tlak |
 | --- | --- | --- | --- | --- |
 | VS Osijek (bez datuma) [11] | pregled i liječenje mačke 43,75 € | prednji očni segment 31,25 € | nema zasebne stavke | 18,75 € |
-| Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [9] | 30 € | 50 €; kontrolni 15 € | 9 € | u pregledu prednjeg segmenta 35 € |
+| Klinike Veterinarskog fakulteta, Zagreb (17. 11. 2026.) [9] | 45 € | 65 €; kontrolni 25 € | 9 € | u pregledu prednjeg segmenta 35 € |
 | Praksa Pilić, Split (29. 11. 2026.) [10] | 29 € | 29 €; s fluoresceinom i tlakom 58 € | 27 € | 20 € |
 
 Lijekovi i kontrole plaćaju se posebno. Više cjenika s pregledom oka ima u članku [Upala oka kod psa: konjunktivitis](/vodic/upala-oka-kod-psa-konjunktivitis), a ostale usluge u [Cjeniku veterinarskih usluga u Hrvatskoj](/vodic/cjenik-veterinarskih-usluga-u-hrvatskoj-pregled-po-zahvatima).

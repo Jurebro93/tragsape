@@ -73,11 +73,11 @@ sources:
     url: "https://vcahospitals.com/know-your-pet/urticaria-or-hives-in-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-28
-  - claim: "Cjenik od 14. 11. 2024.: subspecijalistički dermatološki pregled 45 €, kontrolni 20 €; citološka pretraga s bojanjem (otisak kože, selotejp, obrisak) 10,62 €; struganje kože 5,31 €; trihogram 5,31 €; struganje i citološka pretraga s bojanjem 13,27 €; parazitološka pretraga kože 20 €; intradermalno kožno testiranje psa 20 alergena 99,54 €, kompletni panel do 62 alergena 165,90 €"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: subspecijalistički dermatološki pregled 45 €, kontrolni 25 €; citološka pretraga s bojanjem (otisak kože, selotejp, obrisak) 10,62 €; struganje kože 5,31 €; trihogram 5,31 €; struganje i citološka pretraga s bojanjem 13,27 €; parazitološka pretraga kože 20 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-28
+    accessed_on: 2026-12-14
   - claim: "Cjenik usluga ordinacije Lanište (CSV; cjenik ažuriran 17. 11. 2026.): dermatološki pregled 30 €; bris/otisak/strugotina kože 13,75 €; citološka pretraga (unutar ambulante) 11,25 €; pregled Woodovom lampom 11 €; MyLav alergotest, kompletni panel okoliš 328,25 €; alergeni hrana (IgG+E) pas 151,96 €"
     title: "Cjenik usluga, VB Lanište (CSV)"
     url: "https://www.veterinabranimir.hr/wp-content/uploads/vb-cjenik/cjenik-laniste.csv"
@@ -102,6 +102,11 @@ sources:
     title: "Cjenik usluga, Veterinarska ambulanta Koprivnica (CSV, 27. 11. 2026.)"
     url: "https://veterinarska-koprivnica.hr/wp-content/uploads/cijenehr/35631964454_veterinarska-ambulanta_Mihovila-P.-Miskine-66-Koprivnica_AMB-KC_usluge_014_20261127_0715.csv"
     publisher: "Veterinarska ambulanta Otto, Koprivnica"
+    accessed_on: 2026-11-28
+  - claim: "Cjenik od 14. 11. 2024.: intradermalno kožno testiranje psa 20 alergena 99,54 €, kompletni panel do 62 alergena 165,90 €"
+    title: "Cjenik – svi odjeli (14. 11. 2024.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+    publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
     accessed_on: 2026-11-28
 ---
 Pas koji se stalno češe, liže šape ili ima upale kože koje se vraćaju često ima alergiju: na buhe, na tvari iz okoliša ili na hranu [1][5]. Bakterijske infekcije kože kod pasa nastaju kao posljedica neke druge bolesti, najčešće alergije, pa se vraćaju dok se taj uzrok ne pronađe [10]. Do uzroka se dolazi redom, isključivanjem parazita, infekcija i alergije na hranu [2].
@@ -180,11 +185,11 @@ Plan se slaže za svakog psa. VCA navodi lijekove protiv upale i svrbeža, masne
 
 ## Koliko stoje dermatološki pregled i pretrage?
 
-Stavke se razlikuju po nazivu i opsegu, pa ih uspoređuj s oprezom. U tablici su iznosi iz pet cjenika otvorenih 28. studenoga 2026.; ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
+Stavke se razlikuju po nazivu i opsegu, pa ih uspoređuj s oprezom. U tablici su iznosi iz pet cjenika otvorenih 28. studenoga i 14. prosinca 2026.; ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
 
 | Ustanova (datum cjenika) | Pregled | Strugotina ili trihogram | Citologija kože | Alergijski test |
 | --- | --- | --- | --- | --- |
-| Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [14] | dermatološki 45 €; kontrolni 20 € | 5,31 €; uz citologiju 13,27 € | 10,62 € | kožni test 99,54 € (20 alergena), 165,90 € (do 62) |
+| Klinike Veterinarskog fakulteta, Zagreb (17. 11. 2026.) [14] | dermatološki 45 €; kontrolni 25 € | 5,31 €; uz citologiju 13,27 € | 10,62 € | kožni test 99,54 € za 20 alergena, 165,90 € do 62 (cjenik iz studenoga 2024.) [20] |
 | Veterina Branimir, Lanište, Zagreb (17. 11. 2026.) [15] | dermatološki 30 € | bris, otisak ili strugotina 13,75 € | 11,25 € | panel okoliša 328,25 € |
 | CellulaVet, Osijek (bez datuma) [16] | dermatološki 30 € | nema stavke | nema stavke | nema stavke |
 | VS Rijeka (bez datuma) [17] | opći 40 € | pretraga strugotine 30 € | uzorkovanje 30 € | nema stavke |

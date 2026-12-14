@@ -33,11 +33,11 @@ sources:
     url: "https://www.esccap.org/uploads/docs/axizynm2_0559_ESCCAP_MG3__English_20230308.pdf"
     publisher: "ESCCAP"
     accessed_on: 2026-11-29
-  - claim: "Cjenik od 14. 11. 2024.: pregled pas/mačka 30 €; subspecijalistički dermatološki pregled 45 €; dermatološka dijagnostika – struganje kože 5,31 €; parazitološka pretraga kože 20 €"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: pregled pas/mačka 45 €; subspecijalistički dermatološki pregled 45 €; dermatološka dijagnostika – struganje kože 5,31 €; parazitološka pretraga kože 20 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-29
+    accessed_on: 2026-12-14
   - claim: "Cjenik ordinacije Lanište (CSV, cjenik na stranici ažuriran 17. 11. 2026.): opći klinički pregled 39 €; dermatološki pregled 30 €; bris/otisak/strugotina kože 13,75 €"
     title: "Cjenik usluga, VB Lanište (CSV)"
     url: "https://www.veterinabranimir.hr/wp-content/uploads/vb-cjenik/cjenik-laniste.csv"
@@ -130,11 +130,11 @@ Pas s generaliziranom demodikozom ne bi se trebao pariti, jer bolest može biti 
 
 ## Koliko stoje pregled i strugotina kože?
 
-Stavke se razlikuju po nazivu i opsegu. U tablici su iznosi iz četiri cjenika otvorena 29. studenoga 2026.; ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
+Stavke se razlikuju po nazivu i opsegu. U tablici su iznosi iz četiri cjenika otvorena 29. studenoga i 14. prosinca 2026.; ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
 
 | Ustanova (datum cjenika) | Pregled | Strugotina ili pretraga kože na parazite |
 | --- | --- | --- |
-| Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [6] | 30 €; dermatološki 45 € | struganje kože 5,31 €; parazitološka pretraga kože 20 € |
+| Klinike Veterinarskog fakulteta, Zagreb (17. 11. 2026.) [6] | 45 €; dermatološki 45 € | struganje kože 5,31 €; parazitološka pretraga kože 20 € |
 | Veterina Branimir, Lanište, Zagreb (17. 11. 2026.) [7] | 39 €; dermatološki 30 € | bris, otisak ili strugotina 13,75 € |
 | VS Rijeka (bez datuma) [8] | 40 € | parazitološka pretraga skarifikata kože 30 € |
 | Praksa Pilić, Split (29. 11. 2026.) [9] | 29 € | strugotina s pretragom u vanjskom laboratoriju 93,75 € |

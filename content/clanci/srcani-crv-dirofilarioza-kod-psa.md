@@ -58,11 +58,11 @@ sources:
     url: "https://www.veterinabranimir.hr/wp-content/uploads/vb-cjenik/cjenik-laniste.csv"
     publisher: "Veterina Branimir, Zagreb"
     accessed_on: 2026-11-28
-  - claim: "Cjenik od 14. 11. 2024., laboratorijske pretrage: Knottov test 10,00 €"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026., laboratorijske pretrage: Knottov test 10,00 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-28
+    accessed_on: 2026-12-14
   - claim: "Cjenik objavljen 28. 11. 2026., cijene s PDV-om: antigenski brzi test na bolesti koje prenose vektori (4D) 40,00 €"
     title: "Cjenik"
     url: "https://veterina-ivana-pilic.hr/cjenik/"
@@ -132,7 +132,7 @@ Veterinar uzima krv za dvije pretrage koje se nadopunjuju: antigenski test na od
 
 Cijene iz objavljenih cjenika (stanje 28. 11. 2026.):
 
-| Pretraga | Osijek, VS Osijek [9] | Zagreb, Veterina Branimir Lanište [10] | Zagreb, klinike VEF-a, cjenik 14. 11. 2024. [11] | Split, praksa Pilić [12] |
+| Pretraga | Osijek, VS Osijek [9] | Zagreb, Veterina Branimir Lanište [10] | Zagreb, klinike VEF-a, cjenik 17. 11. 2026. [11] | Split, praksa Pilić [12] |
 | --- | --- | --- | --- | --- |
 | Antigen srčanog crva | 39,75 € (laboratorij) | 18,00 € | – | – |
 | Knottov test | 10,00 € (u ambulanti), 40,50 € (laboratorij) | 28,13 € | 10,00 € | – |

@@ -43,11 +43,11 @@ sources:
     url: "https://vcahospitals.com/know-your-pet/ringworm-in-cats"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-29
-  - claim: "Cjenik od 14. 11. 2024.: subspecijalistički dermatološki pregled 45 €, kontrolni 20 €; struganje kože 5,31 €; trihogram 5,31 €; citološka pretraga s bojanjem (otisak kože, selotejp, obrisak) 10,62 €; struganje i citološka pretraga 13,27 €"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: subspecijalistički dermatološki pregled 45 €, kontrolni 25 €; struganje kože 5,31 €; trihogram 5,31 €; citološka pretraga s bojanjem (otisak kože, selotejp, obrisak) 10,62 €; struganje i citološka pretraga 13,27 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-29
+    accessed_on: 2026-12-14
   - claim: "Cjenik ordinacije Lanište (CSV; na stranici cjenika: ažuriran 17. 11. 2026.): dermatološki pregled 30 €; bris/otisak/strugotina kože 13,75 €; citološka pretraga (unutar ambulante) 11,25 €"
     title: "Cjenik usluga, VB Lanište (CSV)"
     url: "https://www.veterinabranimir.hr/wp-content/uploads/vb-cjenik/cjenik-laniste.csv"
@@ -139,11 +139,11 @@ Kod grinja Cheyletiella VCA naglašava da se liječe sve životinje u kući isto
 
 ## Koliko stoje pregled i pretrage kože?
 
-Stavke se razlikuju po nazivu i opsegu, pa ih uspoređuj s oprezom. Iznosi su iz cjenika otvorenih 29. studenoga 2026.; ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
+Stavke se razlikuju po nazivu i opsegu, pa ih uspoređuj s oprezom. Iznosi su iz cjenika otvorenih 29. studenoga i 14. prosinca 2026.; ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
 
 | Ustanova (datum cjenika) | Pregled | Strugotina | Citologija kože |
 | --- | --- | --- | --- |
-| Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [8] | dermatološki 45 €; kontrolni 20 € | 5,31 €; trihogram 5,31 € | 10,62 € |
+| Klinike Veterinarskog fakulteta, Zagreb (17. 11. 2026.) [8] | dermatološki 45 €; kontrolni 25 € | 5,31 €; trihogram 5,31 € | 10,62 € |
 | Veterina Branimir, Lanište, Zagreb (17. 11. 2026.) [9] | dermatološki 30 € | bris, otisak ili strugotina 13,75 € | 11,25 € |
 | CellulaVet, Osijek (bez datuma) [10] | dermatološki 30 € | nema stavke | nema stavke |
 | VS Rijeka (bez datuma) [11] | opći 40 € | pretraga strugotine 30 € | uzorkovanje 30 € |

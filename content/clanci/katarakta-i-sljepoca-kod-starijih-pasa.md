@@ -53,11 +53,11 @@ sources:
     url: "https://csuveterinaryhealth.org/caring-for-your-blind-dog/"
     publisher: "Colorado State University Veterinary Health System"
     accessed_on: 2026-11-29
-  - claim: "Cjenik od 14. 11. 2024.: oftalmološki pregled 50 €; kontrolni oftalmološki pregled 15 €; tonometrija 15 €; ultrazvuk oka orijentacijski 25 €, sondom 20 MHz 40 €; ERG snimanje 26,98 €, materijalni trošak 50 €, interpretacija 40 €; fakoemulzifikacija leće 600 €; od 18 do 8 h te nedjeljom i praznikom iza 11 h +50 %"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: oftalmološki pregled 65 €; kontrolni oftalmološki pregled 25 €; tonometrija 15 €; ultrazvuk oka orijentacijski 25 €, sondom 20 MHz 50 €; ERG snimanje 26,98 €, materijalni trošak 50 €, interpretacija 40 €; fakoemulzifikacija leće 600 €; od 18 do 8 h te nedjeljom i praznikom iza 11 h +50 %"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-29
+    accessed_on: 2026-12-14
   - claim: "Cjenik ažuriran 17. 11. 2026., cijene uključuju PDV: specijalistički oftalmološki pregled 55 €; UZV oka 70 €"
     title: "Cjenik veterinarskih usluga u Zagrebu"
     url: "https://www.veterinabranimir.hr/cjenik/"
@@ -135,11 +135,11 @@ Ako nisi siguran ubraja li se tvoj pas već u starije, izračunaj koliko bi imao
 
 ## Koliko stoje pregled oka i operacija?
 
-Oftalmološki pregled u četiri cjenika otvorena 29. studenoga 2026. stoji od 29 do 75 € [12][13]. Fakoemulzifikaciju kao posebnu stavku od njih ima samo cjenik klinika Veterinarskog fakulteta; anestezija, bolnički dani, lijekovi i kontrole zaračunavaju se posebno, pa ukupan iznos pitaj unaprijed. Ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
+Oftalmološki pregled u četiri cjenika otvorena 29. studenoga i 14. prosinca 2026. stoji od 29 do 75 € [12][13]. Fakoemulzifikaciju kao posebnu stavku od njih ima samo cjenik klinika Veterinarskog fakulteta; anestezija, bolnički dani, lijekovi i kontrole zaračunavaju se posebno, pa ukupan iznos pitaj unaprijed. Ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
 
 | Ustanova (datum cjenika) | Oftalmološki pregled | Očni tlak | Ultrazvuk oka | Ostalo |
 | --- | --- | --- | --- | --- |
-| Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [10] | 50 €; kontrola 15 € | 15 € | 25 € ili 40 € | ERG 26,98 € + 50 € materijal + 40 € očitanje; fakoemulzifikacija 600 € |
+| Klinike Veterinarskog fakulteta, Zagreb (17. 11. 2026.) [10] | 65 €; kontrola 25 € | 15 € | 25 € ili 50 € | ERG 26,98 € + 50 € materijal + 40 € očitanje; fakoemulzifikacija 600 € |
 | Veterina Branimir, Zagreb (17. 11. 2026.) [11] | specijalistički 55 € | nema stavke | 70 € | — |
 | VS Rijeka (bez datuma) [12] | 75 € | 75 € | nema stavke | — |
 | Praksa Pilić, Split (29. 11. 2026.) [13] | 29 €; s fluoresceinom i tlakom 58 € | 20 € | nema stavke | — |

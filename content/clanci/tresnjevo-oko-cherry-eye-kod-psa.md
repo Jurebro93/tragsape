@@ -28,11 +28,11 @@ sources:
     url: "https://csuveterinaryhealth.org/cherry-eye/"
     publisher: "Colorado State University Veterinary Health System"
     accessed_on: 2026-11-29
-  - claim: "Cjenik od 14. 11. 2024.: oftalmološki pregled 50 €; kontrolni oftalmološki pregled 15 €; pregled prednjeg očnog segmenta (STT, fluorescein test, tonometrija) 35 €; STT 10 €; fluorescein test 9 €; od 18 do 8 h te nedjeljom i praznikom iza 11 h +50 %"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: oftalmološki pregled 65 €; kontrolni oftalmološki pregled 25 €; pregled prednjeg očnog segmenta (STT, fluorescein test, tonometrija) 35 €; STT 10 €; fluorescein test 9 €; od 18 do 8 h te nedjeljom i praznikom iza 11 h +50 %"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-29
+    accessed_on: 2026-12-14
   - claim: "Cjenik ažuriran 17. 11. 2026., cijene uključuju PDV: specijalistički oftalmološki pregled 55 €"
     title: "Cjenik veterinarskih usluga u Zagrebu"
     url: "https://www.veterinabranimir.hr/cjenik/"
@@ -115,11 +115,11 @@ Ni uspješna operacija ne isključuje suho oko poslije. Hamor navodi da oko 20 %
 
 ## Koliko stoje pregled i test suza?
 
-Oftalmološki pregled u četiri cjenika otvorena 29. studenoga 2026. stoji od 29 do 75 € [7][8]. Nijedan od tih cjenika nema stavku koja se izričito zove vraćanje žlijezde treće vjeđe, pa cijenu operacije, anestezije i kontrola traži unaprijed od ustanove. Ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
+Oftalmološki pregled u četiri cjenika otvorena 29. studenoga i 14. prosinca 2026. stoji od 29 do 75 € [7][8]. Nijedan od tih cjenika nema stavku koja se izričito zove vraćanje žlijezde treće vjeđe, pa cijenu operacije, anestezije i kontrola traži unaprijed od ustanove. Ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
 
 | Ustanova (datum cjenika) | Oftalmološki pregled | Test suza (Schirmer) | Ostalo |
 | --- | --- | --- | --- |
-| Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [5] | 50 €; kontrola 15 € | 10 € | pregled prednjeg dijela oka (test suza, fluorescein, tlak) 35 € |
+| Klinike Veterinarskog fakulteta, Zagreb (17. 11. 2026.) [5] | 65 €; kontrola 25 € | 10 € | pregled prednjeg dijela oka (test suza, fluorescein, tlak) 35 € |
 | Veterina Branimir, Zagreb (17. 11. 2026.) [6] | specijalistički 55 € | nema stavke | — |
 | VS Rijeka (bez datuma) [7] | 75 € | nema stavke | operacijsko liječenje izvrtanja treće očne vjeđe 200 € |
 | Praksa Pilić, Split (29. 11. 2026.) [8] | 29 €; s fluoresceinom 40 € | 15 € | — |

@@ -8,11 +8,11 @@ seo_title: "Hitni veterinar noću i vikendom: doplate (2026.)"
 seo_description: "Doplate za veterinara izvan radnog vremena, noću, nedjeljom i na terenu iz sedam objavljenih cjenika, prijem 0–24 i što propisi kažu o dežurstvu."
 needs_vet_review: false
 sources:
-  - claim: "Cjenik od 14. 11. 2024.: cijene pregleda i drugih usluga od 18 do 8 sati te nedjeljom i praznikom iza 11 sati uvećavaju se za 50 % (umnožak 1,5); pregled hitnog pacijenta 40 €, pregled hitnog pacijenta (teren) 60 €; sat anesteziologa radnim danom 8–16 h 20 €, u dežurstvu (16–8 h, vikend i blagdan) 30 €"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: cijene pregleda i drugih usluga od 18 do 8 sati te nedjeljom i praznikom iza 11 sati uvećavaju se za 50 % (umnožak 1,5); pregled hitnog pacijenta 60 €, pregled hitnog pacijenta (teren) 60 €; sat anesteziologa radnim danom 8–16 h 20 €, u dežurstvu (16–8 h, vikend i blagdan) 30 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-27
+    accessed_on: 2026-12-14
   - claim: "Cjenik ažuriran 17. 11. 2026., cijene s PDV-om: dolazak dežurnog veterinara izvan radnog vremena 100 € (10. 9. 2026.: 70 €), pregled se plaća posebno, opći klinički pregled 39 €; radno vrijeme pon–pet 9–20, sub 9–13; dežurni veterinar 7 dana u tjednu 00–24 uz obaveznu telefonsku najavu"
     title: "Cjenik veterinarskih usluga u Zagrebu"
     url: "https://www.veterinabranimir.hr/cjenik/"
@@ -121,7 +121,7 @@ sources:
 ---
 Noću, nedjeljom i blagdanom veterinar se gotovo uvijek plaća više, ali svaka ustanova to obračunava drukčije. Neke dodaju postotak na cijelu uslugu, druge naplaćuju fiksni iznos za dolazak ili hitni prijem, a pregled i liječenje zatim idu posebno.
 
-Ovdje su doplate onako kako stoje u objavljenim cjenicima koje smo otvorili 27. studenoga 2026. Ustanove navodimo samo kao izvore cjenika i primjere, ne kao preporuku.
+Ovdje su doplate onako kako stoje u objavljenim cjenicima koje smo otvorili 27. studenoga 2026., a cjenik Veterinarskog fakulteta 14. prosinca 2026. Ustanove navodimo samo kao izvore cjenika i primjere, ne kao preporuku.
 
 ## Ukratko
 
@@ -142,8 +142,8 @@ Stavke se zovu različito i nisu usporedive jedna s drugom. Negdje je to dolazak
 
 | Ustanova (datum cjenika) | Stavka u cjeniku | Iznos |
 | --- | --- | --- |
-| Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [1] | pregledi i usluge od 18 do 8 h te nedjeljom i praznikom iza 11 h | +50 % |
-| | pregled hitnog pacijenta; na terenu | 40,00 €; 60,00 € |
+| Klinike Veterinarskog fakulteta, Zagreb (17. 11. 2026.) [1] | pregledi i usluge od 18 do 8 h te nedjeljom i praznikom iza 11 h | +50 % |
+| | pregled hitnog pacijenta; na terenu | 60,00 €; 60,00 € |
 | Veterina Branimir, Zagreb (17. 11. 2026.) [2][3] | dolazak dežurnog veterinara izvan radnog vremena, pregled posebno | 100,00 € |
 | | radni sat veterinara van radnog vremena | 100,00 € |
 | | operacijski zahvat izvan radnog vremena | 400,00 € |
@@ -165,7 +165,7 @@ Osječki cjenik ima i stavke „usluge van radnog vremena” s 1 € i „rad ne
 
 Doplata je obično samo prvi dio računa. Veterina Branimir uz dolazak dežurnog veterinara od 100 € naplaćuje i opći pregled od 39 €, dakle 139 € prije pretraga, lijekova i zahvata [2].
 
-Na klinikama Veterinarskog fakulteta pregled hitnog pacijenta stoji 40 € [1]. Ako se pravilo o 50 % primijeni na njega, noću ili nedjeljom poslijepodne to je 60 €; to je naš izračun iz cjenika, ne iznos koji je ustanova objavila.
+Na klinikama Veterinarskog fakulteta pregled hitnog pacijenta stoji 60 € [1]. Ako se pravilo o 50 % primijeni na njega, noću ili nedjeljom poslijepodne to je 90 €; to je naš izračun iz cjenika, ne iznos koji je ustanova objavila.
 
 Pravilo vrijedi i za druge usluge, pa i za uspavljivanje izvan radnog vremena [1]. Što još ulazi u taj račun, piše u članku [Uspavljivanje psa: cijena, postupak i što slijedi](/vodic/uspavljivanje-psa-cijena), a cijene redovnih pregleda u [Cjeniku veterinarskih usluga u Hrvatskoj](/vodic/cjenik-veterinarskih-usluga-u-hrvatskoj-pregled-po-zahvatima).
 

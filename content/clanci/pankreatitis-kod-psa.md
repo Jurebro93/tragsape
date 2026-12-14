@@ -38,11 +38,11 @@ sources:
     url: "https://vetos.hr/cjenik/"
     publisher: "Veterinarska stanica Osijek"
     accessed_on: 2026-11-28
-  - claim: "Cjenik od 14. 11. 2024.: cPL brzi kvantitativni test (pas) 18,58 €; CPL test 34,51 €; UZV pretraga abdomena stupanj I–III 20–60 €; boravak na Klinici 24 sata 20 €"
-    title: "Cjenik, Sveučilište u Zagrebu Veterinarski fakultet, Odjel klinika"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: Vcheck cPL 15,25 €; cPL brzi kvantitativni test (pas) 18,58 €; CPL test 34,51 €; UZV pretraga abdomena stupanj I–III 25–70 €; boravak na Klinici 24 sata 40 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-28
+    accessed_on: 2026-12-14
   - claim: "Cjenik usluga ordinacije Lanište (CSV), maloprodajna cijena: DGGR lipaza 16,25 €; UZV abdomen 70 €; infuzija s infuzomatom 23,50–25,50 €; cjelodnevni smještaj u stacionaru 24 sata 80 €"
     title: "Cjenik usluga, VB Lanište (CSV)"
     url: "https://www.veterinabranimir.hr/wp-content/uploads/vb-cjenik/cjenik-laniste.csv"
@@ -69,7 +69,7 @@ Ovaj tekst ne zamjenjuje veterinara. Ima li pas pankreatitis i kako ga liječiti
 - Okidač može biti masni obrok, smeće ili ostaci sa stola, ali kod mnogih pasa uzrok se ne nađe [1][2].
 - Dijagnoza se postavlja iz pregleda, krvnih pretraga s testom lipaze i ultrazvuka; nijedna pretraga ne odlučuje sama [3].
 - Teži oblik znači dva do četiri dana u bolnici na infuziji i lijekovima [1].
-- Test lipaze u hrvatskim cjenicima stoji od 16,25 do 34,51 €, a dan u stacionaru od 13,27 do 80 € [5][6][7][8][10].
+- Test lipaze u hrvatskim cjenicima stoji od 15,25 do 34,51 €, a dan u stacionaru od 13,27 do 80 € [5][6][7][8][10].
 
 ## Što se događa kod pankreatitisa?
 
@@ -140,7 +140,7 @@ Ukupan račun čine pregled, krvne pretrage, test lipaze, ultrazvuk, infuzija, l
 | Veterina Branimir, Lanište, Zagreb (17. 11. 2026.) | 16,25 € (DGGR lipaza) [8][9] | 70 € [8] | 80 € [8] |
 | Praksa Pilić, Split (28. 11. 2026.) | 25 € (specifična lipaza), 34 € (brzi test) [5] | 55 € [5] | 15 € [5] |
 | Veterinarska stanica Osijek (datum nije naveden) | 33,58 € [6] | 37,50 € [6] | 13,27 € [6] |
-| Veterinarski fakultet, Zagreb (14. 11. 2024.) | 18,58 € (brzi kvantitativni), 34,51 € [7] | 20–60 € po stupnju [7] | 20 € [7] |
+| Veterinarski fakultet, Zagreb (17. 11. 2026.) | 15,25 € (Vcheck cPL), 18,58 € (brzi kvantitativni), 34,51 € [7] | 25–70 € po stupnju [7] | 40 € [7] |
 | Veterinarska stanica Rijeka (bez datuma) | nije navedena | 50 € [10] | 30 €, intenzivna njega 50 € [10] |
 
 Infuzija se ponegdje plaća zasebno: 7 € u Pilića, 12,50 € u Osijeku i 23,50 do 25,50 € u Laništu [5][6][8]. Koliko će dana pas ostati i koje pretrage trebaju, zna tek veterinar nakon pregleda [9].
@@ -148,7 +148,7 @@ Infuzija se ponegdje plaća zasebno: 7 € u Pilića, 12,50 € u Osijeku i 23,5
 > [!BROJKE] Pankreatitis u brojkama
 > - **2 do 4 dana** u bolnici kod većine pasa s teškim oblikom [1]
 > - **7 do 10 dana** za postupan prijelaz na novu hranu [4]
-> - **16,25 do 34,51 €** test lipaze u hrvatskim cjenicima [5][6][7][8]
+> - **15,25 do 34,51 €** test lipaze u hrvatskim cjenicima [5][6][7][8]
 
 ## Što jede pas nakon pankreatitisa?
 

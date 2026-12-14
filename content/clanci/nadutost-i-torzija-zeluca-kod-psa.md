@@ -53,11 +53,11 @@ sources:
     url: "https://veterina-ivana-pilic.hr/cjenik/"
     publisher: "Specijalistička veterinarska praksa Pilić, Split"
     accessed_on: 2026-11-28
-  - claim: "Cjenik od 14. 11. 2024.: gastropeksija incizijska 160 €; dnevni boravak kirurškog intenzivnog pacijenta 35 €; usluge od 18 do 8 sati te nedjeljom i praznikom iza 11 sati uvećavaju se za 50 %"
-    title: "Cjenik, Sveučilište u Zagrebu Veterinarski fakultet, Odjel klinika"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: kirurško liječenje proširenja i zavrnuća želuca u psa I. stupanj 490 €, II. stupanj 620 €, III. stupanj 750 €; gastropeksija incizijska 160 €; dnevni boravak kirurškog intenzivnog pacijenta 50 €; usluge od 18 do 8 sati te nedjeljom i praznikom iza 11 sati uvećavaju se za 50 %"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-28
+    accessed_on: 2026-12-14
 ---
 Pas s napuhanim trbuhom koji se napinje da povrati, a ništa ne izlazi, može imati nadutost ili torziju želuca, a izvana se to dvoje ne može razlikovati [4]. Torzija je jedno od najtežih hitnih stanja kod pasa i bez operacije završava smrću, zato se ne čeka ni sat [2][4]. Ovdje je što se događa u tijelu, što radi veterinar, koliko to košta u Hrvatskoj i što smanjuje rizik.
 
@@ -68,7 +68,7 @@ Ovaj tekst ne zamjenjuje veterinara. Što se psu događa može reći samo veteri
 - Nadutost i torzija na pregledu izgledaju jednako; razliku pokazuje tek rendgen [3][4].
 - VCA-ovi veterinari pišu da pomoć treba stići unutar minuta do nekoliko sati [4]; prema ACVS-u, znakovi dulji od šest sati povećavaju smrtnost [1].
 - Liječenje je stabilizacija, ispuštanje plina iz želuca i operacija; uz liječenje preživi više od 80 % pasa [1][2].
-- U hrvatskim cjenicima operacija torzije stoji od 250 do 682,50 €, bez anestezije, pretraga i stacionara [5][7][8][9].
+- U hrvatskim cjenicima operacija torzije stoji od 250 do 750 €, bez anestezije, pretraga i stacionara [5][7][8][9][10].
 - Preventivna gastropeksija, često uz sterilizaciju ili kastraciju, sprječava zakretanje, ali ne i nadutost [1][2].
 
 ## Što je razlika između nadutosti i torzije?
@@ -141,7 +141,7 @@ Javni cjenici navode cijenu samog zahvata; pregled, pretrage, rendgen, anestezij
 | Veterinarska stanica Rijeka (bez datuma) | 500 €; konzervativno liječenje nadutosti 250 € [7] | 175 € [7] | 30 €, intenzivna njega 50 € [7] |
 | Veterinarska stanica Osijek (datum nije naveden) | 437,50 €, s gastropeksijom [8] | 312,50 € [8] | 13,27 € [8] |
 | Praksa Pilić, Split (28. 11. 2026.) | 250 € [9] | nije zasebno navedena | 15 € [9] |
-| Veterinarski fakultet, Zagreb (14. 11. 2024.) | nije zasebno navedena | 160 € [10] | 35 €, kirurški intenzivni pacijent [10] |
+| Veterinarski fakultet, Zagreb (17. 11. 2026.) | 490 € (st. I.), 620 € (st. II.), 750 € (st. III.) [10] | 160 € [10] | 50 €, kirurški intenzivni pacijent [10] |
 
 Lanište za operacijski zahvat izvan radnog vremena naplaćuje 400 €, a Veterinarski fakultet usluge od 18 do 8 sati te nedjeljom i praznikom poslije 11 sati uvećava za 50 % [5][10]. Više o dežurstvima piše u članku [Hitna veterinarska pomoć noću i vikendom: doplate](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
 

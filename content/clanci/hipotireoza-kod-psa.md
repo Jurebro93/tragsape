@@ -23,11 +23,11 @@ sources:
     url: "https://www.msdvetmanual.com/endocrine-system/the-thyroid-gland/hypothyroidism-in-animals"
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-11-30
-  - claim: "Cjenik od 14. 11. 2024.: Synlab T4 ukupni 17,38 €; Laboklin Thyroxin T4 20,22 €; Synlab T4 slobodni 21,38 €; Laboklin slobodni T4 25,20 €; Synlab TSH pas 24,72 €; Laboklin T4+TSH 40,85 €; Laboklin preventivni profil štitnjača II (T4, TSH, protutijela na tireoglobulin) 62,72 €"
-    title: "Cjenik, Sveučilište u Zagrebu Veterinarski fakultet, Odjel klinika"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: Mylav tT4 16,50 €; Synlab T4 ukupni 17,38 €; Laboklin Thyroxin T4 27,75 €; Mylav fT4 19 €; Synlab T4 slobodni 21,38 €; Laboklin slobodni T4 27,82 €; Synlab TSH pas 24,72 €; Laboklin T4+TSH 46,12 €; Laboklin preventivni profil štitnjača II (T4, TSH, protutijela na tireoglobulin) 62,72 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-30
+    accessed_on: 2026-12-14
   - claim: "Cjenik objavljen 30. 11. 2026., sve cijene uključuju PDV: T4 24 €; TSH 22 €; Laboklin fT4 40 €; Laboklin fT4+TSH (psi, mačke) 55 €; Laboklin T4, fT4, TSH, TgAb 84 €"
     title: "Cjenik"
     url: "https://veterina-ivana-pilic.hr/cjenik/"
@@ -59,7 +59,7 @@ Ovaj tekst ne zamjenjuje veterinara. Ima li pas hipotireozu i kako je liječiti 
 - Tipični znakovi su debljanje bez većeg apetita, umor, slabo podnošenje hladnoće i prorijeđena, suha dlaka [1][2].
 - Jedan nizak T4 nije dovoljan za dijagnozu, jer ga snižavaju i druge bolesti i neki lijekovi [1][3].
 - Liječenje je tableta hormona štitnjače svaki dan, doživotno, uz kontrole krvi [1][2].
-- Pretraga ukupnog T4 u hrvatskim cjenicima stoji od 17,38 do 39 € [4][5][6][7].
+- Pretraga ukupnog T4 u hrvatskim cjenicima stoji od 16,50 do 39 € [4][5][6][7].
 
 ## Zašto štitnjača psa radi presporo?
 
@@ -107,7 +107,7 @@ Cijene iz javnih cjenika u Hrvatskoj; uzorci se često šalju u vanjski laborato
 
 | Ustanova i datum cjenika | Ukupni T4 | Slobodni T4 | Kombinacija ili profil |
 | --- | --- | --- | --- |
-| Veterinarski fakultet, Zagreb (14. 11. 2024.) | 17,38–20,22 € [4] | 21,38–25,20 € [4] | T4 i TSH 40,85 €; T4, TSH i protutijela 62,72 € [4] |
+| Veterinarski fakultet, Zagreb (17. 11. 2026.) | 16,50–27,75 € [4] | 19,00–27,82 € [4] | T4 i TSH 46,12 €; T4, TSH i protutijela 62,72 € [4] |
 | Praksa Pilić, Split (30. 11. 2026.) | 24 € [5] | 40 € [5] | fT4 i TSH 55 €; T4, fT4, TSH i protutijela 84 € [5] |
 | Veterinarska stanica Osijek (datum nije naveden) | 20,09–26,25 € [6] | 32,25 € [6] | T4 i TSH 54,75 € [6] |
 | Veterina Branimir, Lanište, Zagreb (17. 11. 2026.) | 39 € [7][8] | 39 € [7] | T4, fT4 i TSH 105,63 € [7] |

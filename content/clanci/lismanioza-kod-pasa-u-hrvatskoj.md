@@ -83,11 +83,11 @@ sources:
     url: "https://veterina-ivana-pilic.hr/cjenik/"
     publisher: "PILIĆ - Specijalistička veterinarska praksa, Split"
     accessed_on: 2026-11-28
-  - claim: "Cjenik klinika od 14. 11. 2024.: lišmanioza, određivanje titra protutijela (usluga) 20,00 EUR; kombinirani brzi test na bolesti koje prenose vektori s lišmanijom 15,00 EUR; panel vanjskog laboratorija „Psi južna Europa” (protutijela na lišmaniju, erlihiju, babeziju i dr.) 148,98 EUR"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik klinika od 17. 11. 2026.: serološka dijagnostika lišmanioze pasa brzim imunokromatografskim testom 10,00 EUR; kombinirani brzi test na bolesti koje prenose vektori s lišmanijom (Idexx 4Dx Leish) 15,00 EUR; lišmanioza, određivanje titra protutijela (usluga) 20,00 EUR; panel vanjskog laboratorija „Psi južna Europa” (protutijela na lišmaniju, erlihiju, babeziju i dr.) 148,98 EUR"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-28
+    accessed_on: 2026-12-14
   - claim: "Cjenik usluga s datumom sidrene cijene 10. 9. 2026.: laboratorijski profil za lišmaniozu, manji 85,50 €, veći 106,50 € (MPC jednaka sidrenoj cijeni)"
     title: "Cjenik"
     url: "https://vetos.hr/cjenik/"
@@ -104,7 +104,7 @@ Ovaj tekst ne zamjenjuje veterinara. Ima li pas lišmaniozu, koji mu test treba 
 - Od zaraze do prvih znakova prođu najmanje tri mjeseca, a može i nekoliko godina [1].
 - Najčešći znakovi su mršavljenje, povećani limfni čvorovi i promjene na koži, osobito oko očiju, na ušima i nosu [1][2].
 - Nakon boravka u kraju s lišmaniozom LeishVet savjetuje test protutijela šest mjeseci kasnije [2].
-- U tri hrvatska cjenika pretrage na lišmaniju stoje od 15,00 € za brzi test do 148,98 € za laboratorijski panel [15][16][17].
+- U tri hrvatska cjenika pretrage na lišmaniju stoje od 10,00 € za brzi test do 148,98 € za laboratorijski panel [15][16][17].
 
 ## Kako se pas zarazi lišmaniozom
 
@@ -166,12 +166,13 @@ U tablici je samo stavka pretrage iz objavljenog cjenika; pregled se navodi zase
 | Ustanova i datum cjenika | Pretraga | Cijena |
 | --- | --- | --- |
 | Specijalistička veterinarska praksa Pilić, Split (28. 11. 2026., s PDV-om) | brzi test na protutijela za lišmaniju | 32,00 € [15] |
-| Veterinarski fakultet, Zagreb (14. 11. 2024.) | kombinirani brzi test koji uključuje lišmaniju | 15,00 € [16] |
-| Veterinarski fakultet, Zagreb (14. 11. 2024.) | određivanje titra protutijela (usluga) | 20,00 € [16] |
-| Veterinarski fakultet, Zagreb (14. 11. 2024.) | panel „Psi južna Europa” u vanjskom laboratoriju | 148,98 € [16] |
+| Veterinarski fakultet, Zagreb (17. 11. 2026.) | brzi imunokromatografski test na lišmaniozu | 10,00 € [16] |
+| Veterinarski fakultet, Zagreb (17. 11. 2026.) | kombinirani brzi test koji uključuje lišmaniju | 15,00 € [16] |
+| Veterinarski fakultet, Zagreb (17. 11. 2026.) | određivanje titra protutijela (usluga) | 20,00 € [16] |
+| Veterinarski fakultet, Zagreb (17. 11. 2026.) | panel „Psi južna Europa” u vanjskom laboratoriju | 148,98 € [16] |
 | Veterinarska stanica Osijek (sidrena cijena 10. 9. 2026.) | laboratorijski profil za lišmaniozu, manji / veći | 85,50 € / 106,50 € [17] |
 
-Cjenik fakulteta je iz 2024., pa cijenu provjeri. Ostale pretrage usporedi u članku [Veterinarski pregled, rendgen i ultrazvuk: cijene](/vodic/veterinarski-pregled-rendgen-i-ultrazvuk-cijene).
+Ostale pretrage usporedi u članku [Veterinarski pregled, rendgen i ultrazvuk: cijene](/vodic/veterinarski-pregled-rendgen-i-ultrazvuk-cijene).
 
 ## Može li se lišmanioza izliječiti
 

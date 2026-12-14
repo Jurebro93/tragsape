@@ -85,11 +85,11 @@ sources:
     url: "https://www.vef.unizg.hr/usluge/sveucilisna-veterinarska-bolnica/zavod-za-veterinarsku-patologiju/"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
     accessed_on: 2026-12-10
-  - claim: "Cjenik klinika i zavoda od 14. 11. 2024.: razudba psa ili mačke – usluga 45,00 EUR; razudba psa ili mačke – materijalni trošak s patohistologijom 45,00 EUR"
-    title: "Cjenik – svi odjeli (Odjel klinika)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik klinika i zavoda od 17. 11. 2026.: razudba psa ili mačke – usluga 45,00 EUR; razudba psa ili mačke – materijalni trošak s patohistologijom 45,00 EUR"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-12-10
+    accessed_on: 2026-12-14
   - claim: "Krivnja je normalna reakcija na smrt ljubimca; ako je ljubimac uginuo prirodnom smrću, vlasnik može misliti da ga je trebao uspavati ili da je trebao ranije primijetiti da nešto nije u redu; često krivimo sebe jer želimo shvatiti što se dogodilo; osjećaj krivnje s vremenom slabi"
     title: "The Experience of Pet Loss"
     url: "https://smallanimal.vethospital.ufl.edu/resources-2/pet-loss-support/the-experience-of-pet-loss/"
@@ -106,7 +106,7 @@ Ovaj tekst ne zamjenjuje veterinara. Skuplja ono što o naglom uginuću pišu ve
 - Mnoge mačke s bolešću srca ne izgledaju bolesno, a rizik od iznenadne smrti postoji, iako je relativno rijedak [1].
 - Kod mačaka je trauma bila drugi najčešći utvrđeni uzrok, 15 % slučajeva u australskoj studiji [4].
 - Mačak s potpuno začepljenim mokraćnim putom može uginuti za manje od 24 do 48 sati [6].
-- Obdukcija na Veterinarskom fakultetu u Zagrebu stoji 45 € za uslugu i 45 € za materijal s patohistologijom, prema cjeniku iz 2024. [16].
+- Obdukcija na Veterinarskom fakultetu u Zagrebu stoji 45 € za uslugu i 45 € za materijal s patohistologijom, prema cjeniku iz studenoga 2026. [16].
 
 ## Zašto mačka umre bez upozorenja?
 
@@ -170,7 +170,7 @@ Obdukcija daje dijagnozu bolesti i, kad je moguće, uzrok smrti [14]. Veterinars
 
 Može pomoći kad sumnjaš na otrov i kad ti je važno znati što se dogodilo; veterinari je preporučuju i zato što vlasniku daje mir [12][13]. U Zagrebu je obavlja Zavod za veterinarsku patologiju Veterinarskog fakulteta, i za fizičke osobe, uz dodatne pretrage po potrebi, među njima toksikološke [15]. Radi radnim danom od 8 do 15 sati, a vikendom i blagdanom od 9 do 11, na telefonu 01/2390-312 [15].
 
-Prema cjeniku fakulteta od 14. studenoga 2024. razudba psa ili mačke stoji 45 € za uslugu i 45 € za materijalni trošak s patohistologijom [16]. Izvan Zagreba pitaj svoju ambulantu kamo šalje tijelo i koliko to stoji.
+Prema cjeniku fakulteta od 17. studenoga 2026. razudba psa ili mačke stoji 45 € za uslugu i 45 € za materijalni trošak s patohistologijom [16]. Izvan Zagreba pitaj svoju ambulantu kamo šalje tijelo i koliko to stoji.
 
 Dvije stvari dobro je znati unaprijed. Nakon obdukcije fakultet tijelo neškodljivo uklanja, pa kremiranje treba najaviti prije nje [15]. Nalaz može potrajati; na Sveučilištu UC Davis stiže za otprilike 30 dana [14].
 
@@ -203,7 +203,7 @@ Moguće je, ali rjeđe nego što se misli: u kanadskoj seriji od 71 mačke trova
 
 ### Koliko košta obdukcija mačke?
 
-Na Veterinarskom fakultetu u Zagrebu, prema cjeniku iz 2024., 45 € za uslugu i 45 € za materijal s patohistologijom [16]. Ostale ambulante pitaj izravno.
+Na Veterinarskom fakultetu u Zagrebu, prema cjeniku iz studenoga 2026., 45 € za uslugu i 45 € za materijal s patohistologijom [16]. Ostale ambulante pitaj izravno.
 
 ### Mogu li nakon obdukcije kremirati mačku?
 
