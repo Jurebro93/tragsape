@@ -85,8 +85,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(400, self.form(f"<p style=color:#b00>Ne izgleda ispravno: {html.escape(', '.join(bad))}. Ništa nije spremljeno.</p>"))
         if values:
             save(values)
-            subprocess.run(["systemctl", "restart", "tragsape"])
         self.reply(200, self.form(f"<p style=color:#070>Spremljeno: {html.escape(', '.join(values) or 'ništa')}. Aplikacija je ponovno pokrenuta.</p>"))
+        if values:
+            # Ponovno pokretanje tek nakon odgovora: zahtjev može stići i iz same aplikacije (admin → Stanje sustava),
+            # koja bi inače bila ugašena prije nego što primi odgovor.
+            subprocess.Popen(["sh", "-c", "sleep 2; systemctl restart tragsape"])
 
 
 HTTPServer(("127.0.0.1", 8099), Handler).serve_forever()

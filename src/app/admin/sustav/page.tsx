@@ -1,8 +1,10 @@
 import { headers } from "next/headers";
 import { Suspense } from "react";
+import { SecretsForm } from "@/app/admin/sustav/secrets-form";
 import { TestEmailForm } from "@/app/admin/sustav/test-email-form";
 import { Card, Chip } from "@/components/ui/card";
 import { requireAdmin } from "@/server/auth";
+import { stripeKeyMode } from "@/lib/secret-keys";
 import { env } from "@/server/env";
 import { clientIp } from "@/server/public/visitor";
 import { createSessionClient } from "@/server/supabase/session";
@@ -73,8 +75,8 @@ async function Status() {
         ? "Nema STRIPE_SECRET_KEY: kupnja je isključena."
         : !has("STRIPE_WEBHOOK_SECRET")
           ? "Nema STRIPE_WEBHOOK_SECRET: plaćanja se ne bi mogla potvrditi, pa je kupnja isključena."
-          : stripeKey.startsWith("sk_test_")
-            ? "Testni način (sk_test_…). Naplate nisu stvarne."
+          : stripeKeyMode(stripeKey) === "test"
+            ? "Testni način (sk_test_ ili rk_test_). Naplate nisu stvarne."
             : "Stvarni ključ: naplate su stvarne.",
     },
     {
@@ -157,6 +159,14 @@ async function Status() {
             </li>
           ))}
         </ul>
+      </Card>
+      <Card className="flex flex-col gap-3">
+        <h2 className="text-2xl font-extrabold">Stripe ključevi</h2>
+        <p className="text-plum-soft">
+          Upiši samo ono što mijenjaš; prazno polje ostaje kakvo jest. Ključ se sprema na poslužitelj, nikad u bazu ni na
+          GitHub, i ovdje se više ne prikazuje.
+        </p>
+        <SecretsForm />
       </Card>
       <Card className="flex flex-col gap-3">
         <h2 className="text-2xl font-extrabold">Probni e-mail</h2>

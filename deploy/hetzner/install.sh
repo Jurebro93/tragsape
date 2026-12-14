@@ -32,7 +32,7 @@ apt-get update && apt-get install -y caddy
 id app >/dev/null 2>&1 || useradd --system --create-home --shell /usr/sbin/nologin app
 mkdir -p /srv/tragsape/releases && chown -R app:app /srv/tragsape
 chown root:app /etc/tragsape/env && chmod 640 /etc/tragsape/env
-chmod 600 /etc/tragsape/postavke-token
+chown root:app /etc/tragsape/postavke-token && chmod 640 /etc/tragsape/postavke-token
 
 install -m 755 "$HERE/deploy.sh" /usr/local/bin/tragsape-deploy
 mkdir -p /usr/local/lib/tragsape && install -m 755 "$HERE/postavke.py" /usr/local/lib/tragsape/postavke.py
