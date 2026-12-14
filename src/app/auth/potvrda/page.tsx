@@ -30,7 +30,7 @@ function readRedirect(value: string | undefined): { next: string; claim: string 
 async function Confirm({ searchParams }: Pick<PageProps<"/auth/potvrda">, "searchParams">) {
   const params = await searchParams;
   const tokenHash = typeof params.token_hash === "string" ? params.token_hash : "";
-  const type = params.type === "email_change" ? "email_change" : "email";
+  const type = params.type === "email_change" ? "email_change" : params.type === "recovery" ? "recovery" : "email";
   if (tokenHash === "") {
     redirect("/prijava?greska=poveznica");
   }

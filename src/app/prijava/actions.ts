@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { checkNewPassword, passwordErrorKey } from "@/lib/password";
 import { emailSchema } from "@/lib/validation";
 import { auth as messages } from "@/messages/hr/auth";
 import { getViewer, safeNextPath } from "@/server/auth";
@@ -127,7 +128,8 @@ export async function verifyCodeAction(_previous: EmailCodeState, formData: Form
 /** Potvrda poveznicom iz e-maila. Traži klik na gumb, pa je skeneri pošte ne mogu potrošiti. */
 export async function confirmLinkAction(formData: FormData): Promise<void> {
   const tokenHash = String(formData.get("token_hash") ?? "");
-  const type = formData.get("type") === "email_change" ? "email_change" : "email";
+  const rawType = formData.get("type");
+  const type = rawType === "email_change" ? "email_change" : rawType === "recovery" ? "recovery" : "email";
   const next = safeNextPath(String(formData.get("next") ?? ""));
   const claim = String(formData.get("claim") ?? "") || null;
   const supabase = await createSessionClient();
@@ -147,14 +149,24 @@ export async function signOutAction(): Promise<void> {
 
 export type PasswordState = { email: string; error: string | null };
 
+/** Kamo nakon prijave lozinkom kad adresa nije zadana: admin u admin, ostali na svoje ljubimce. */
+async function homeAfterSignIn(requested: string): Promise<string> {
+  if (requested !== "") {
+    return safeNextPath(requested);
+  }
+  const supabase = await createSessionClient();
+  const { data } = await supabase.rpc("is_admin");
+  return data === true ? "/admin" : "/moji-ljubimci";
+}
+
 /**
- * Prijava lozinkom, za račune kojima je lozinka postavljena ručno (vlasnikov račun admina dok
- * e-mail ne radi). Javni posjetitelji nemaju lozinku i prijavljuju se kodom.
+ * Prijava lozinkom (odluka vlasnika 14. 12. 2026.): uz kod iz e-maila, svatko tko je u računu
+ * postavio lozinku može se prijaviti i njome.
  */
 export async function passwordSignInAction(_previous: PasswordState, formData: FormData): Promise<PasswordState> {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
-  const next = safeNextPath(String(formData.get("next") ?? "/admin"));
+  const requested = String(formData.get("next") ?? "");
   if (!emailSchema.safeParse(email).success || password.length === 0 || password.length > 200) {
     return { email, error: messages.password.error };
   }
@@ -168,5 +180,56 @@ export async function passwordSignInAction(_previous: PasswordState, formData: F
   if (error) {
     return { email, error: error.status === 429 ? messages.password.rate : messages.password.error };
   }
-  redirect(next);
+  redirect(await homeAfterSignIn(requested));
+}
+
+export type ResetState = { step: "email" | "code"; email: string; error: string | null };
+
+/** Zaboravljena lozinka, prvi korak: kod na e-mail. Odgovor je isti postoji li račun ili ne. */
+export async function requestPasswordResetAction(_previous: ResetState, formData: FormData): Promise<ResetState> {
+  const parsed = emailSchema.safeParse(String(formData.get("email") ?? "").trim().toLowerCase());
+  if (!parsed.success) {
+    return { step: "email", email: String(formData.get("email") ?? ""), error: messages.errors.email };
+  }
+  const email = parsed.data;
+  const ipHash = await actionIpHash();
+  if (!(await withinRateLimit(`reset-ip:${ipHash}`, 3600, 5)) || !(await withinRateLimit(`reset-email:${emailRateKey(email)}`, 3600, 3))) {
+    return { step: "email", email, error: messages.password.rate };
+  }
+  const supabase = await createSessionClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${env.siteUrl}/moji-ljubimci/racun#lozinka`,
+  });
+  if (error && error.status === 429) {
+    return { step: "email", email, error: messages.password.rate };
+  }
+  return { step: "code", email, error: null };
+}
+
+/** Zaboravljena lozinka, drugi korak: kod iz e-maila i nova lozinka; nakon toga je korisnik prijavljen. */
+export async function completePasswordResetAction(_previous: ResetState, formData: FormData): Promise<ResetState> {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const code = String(formData.get("code") ?? "").replace(/\D/g, "");
+  const password = String(formData.get("password") ?? "");
+  const problem = checkNewPassword(password, String(formData.get("repeat") ?? ""));
+  if (problem) {
+    return { step: "code", email, error: messages.passwordErrors[problem] };
+  }
+  if (code.length !== 6 || !emailSchema.safeParse(email).success) {
+    return { step: "code", email, error: messages.reset.errors.code };
+  }
+  const ipHash = await actionIpHash();
+  if (!(await withinRateLimit(`provjera-ip:${ipHash}`, 900, 20)) || !(await withinRateLimit(`provjera-email:${emailRateKey(email)}`, 900, 10))) {
+    return { step: "code", email, error: messages.password.rate };
+  }
+  const supabase = await createSessionClient();
+  const { error } = await supabase.auth.verifyOtp({ email, token: code, type: "recovery" });
+  if (error) {
+    return { step: "code", email, error: messages.reset.errors.code };
+  }
+  const { error: updateError } = await supabase.auth.updateUser({ password });
+  if (updateError) {
+    return { step: "code", email, error: messages.passwordErrors[passwordErrorKey(updateError)] };
+  }
+  redirect(await homeAfterSignIn(""));
 }

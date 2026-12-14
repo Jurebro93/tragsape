@@ -11,6 +11,8 @@ import { trackingAllowedPath } from "@/lib/consent";
 export const TRACKED_EVENTS = {
   /** Posjetitelj je poslao trag na Veliku livadu (prije potvrde e-mailom). */
   meadowTrail: { pixel: "TragNaLivadi", ga: "trag_na_livadi" },
+  /** Posjetitelj je na /izradi poslao prvi korak i time započeo spomen (i anonimni račun). */
+  startMemorial: { pixel: "PocetakIzrade", ga: "pocetak_izrade" },
 } as const;
 
 export function trackEvent(event: keyof typeof TRACKED_EVENTS): void {

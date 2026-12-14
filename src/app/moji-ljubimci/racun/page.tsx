@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { SetPasswordForm } from "@/components/auth/set-password-form";
 import { DeleteAccountForm } from "@/components/owner/account-forms";
 import { PageShell } from "@/components/site-chrome";
 import { buttonClass } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { auth } from "@/messages/hr/auth";
 import { owner } from "@/messages/hr/owner";
 import { requireMember } from "@/server/auth";
 import { deleteAccountAction } from "./actions";
@@ -20,6 +22,11 @@ async function Account() {
       <Card className="flex flex-col gap-1">
         <span className="text-sm text-plum-soft">{t.email}</span>
         <span className="font-bold [overflow-wrap:anywhere]">{viewer.email}</span>
+      </Card>
+      <Card className="flex scroll-mt-6 flex-col gap-3" id="lozinka">
+        <h2 className="text-2xl font-extrabold">{auth.setPassword.title}</h2>
+        <p>{auth.setPassword.intro}</p>
+        <SetPasswordForm email={viewer.email ?? ""} />
       </Card>
       <Card className="flex flex-col gap-3">
         <h2 className="text-2xl font-extrabold">{t.export.title}</h2>

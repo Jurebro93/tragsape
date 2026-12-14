@@ -299,6 +299,14 @@
         "email_change": {
           "subject": "Potvrdi e-mail za Trag šape",
           "content_path": "./supabase/templates/potvrda-emaila.html"
+        },
+        "recovery": {
+          "subject": "Kod za novu lozinku na Tragu šape",
+          "content_path": "./supabase/templates/nova-lozinka.html"
+        },
+        "reauthentication": {
+          "subject": "Kod za promjenu lozinke na Tragu šape",
+          "content_path": "./supabase/templates/potvrda-promjene.html"
         }
       },
 

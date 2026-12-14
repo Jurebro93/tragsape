@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { trackEvent } from "@/components/consent/track-event";
 import { keepValues } from "@/lib/keep-values";
 import type { BasicsState } from "@/app/izradi/actions";
 import { AttributionFields } from "@/components/wizard/attribution-fields";
@@ -86,15 +87,26 @@ export function PetBasicsForm({
   action,
   initial = empty,
   withAttribution = false,
+  trackStart = false,
 }: {
   action: (state: BasicsState, formData: FormData) => Promise<BasicsState>;
   initial?: BasicsInitial;
   /** Samo za novi nacrt: uz obrazac se šalje izvor posjeta iz adrese. */
   withAttribution?: boolean;
+  /** Samo na /izradi: uz privolu se Pixelu i GA4 javlja da je izrada započeta, bez ikakvih podataka. */
+  trackStart?: boolean;
 }) {
   const [state, formAction, pending] = useActionState(action, { errors: {} });
   return (
-    <form action={formAction} onSubmit={keepValues(formAction)} className="flex flex-col gap-5">
+    <form
+      action={formAction}
+      onSubmit={(event) => {
+        // Javlja se dok je posjetitelj još na /izradi; nakon slanja prelazi u nacrt, gdje se ništa ne mjeri.
+        if (trackStart && event.currentTarget.checkValidity()) trackEvent("startMemorial");
+        keepValues(formAction)(event);
+      }}
+      className="flex flex-col gap-5"
+    >
       {withAttribution ? <AttributionFields /> : null}
       <Card className="flex flex-col gap-5">
         <Field label={wizard.pet.name} htmlFor="name" error={state.errors.name}>

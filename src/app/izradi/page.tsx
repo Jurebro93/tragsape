@@ -53,7 +53,7 @@ export default function CreatePage() {
       <Suspense fallback={null}>
         <ExistingDrafts />
       </Suspense>
-      <PetBasicsForm action={startDraftAction} withAttribution />
+      <PetBasicsForm action={startDraftAction} withAttribution trackStart />
     </WizardFrame>
   );
 }
