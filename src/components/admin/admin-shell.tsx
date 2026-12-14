@@ -11,7 +11,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-full flex-1 flex-col bg-vanilla">
       <header className="border-b-2 border-line bg-white">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-3">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <span className="flex items-center gap-3">
               <Logo />
               <span className="rounded-full bg-plum px-3 py-1 text-[13px] font-bold text-white">{admin.title}</span>

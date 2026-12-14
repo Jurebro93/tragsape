@@ -90,7 +90,7 @@ export function AttentionMenu({
       {open ? (
         <div
           id={`${id}-popis`}
-          className="absolute right-0 top-full z-30 mt-2 flex w-[min(22rem,calc(100vw-2.5rem))] flex-col gap-3 rounded-3xl border-2 border-line bg-white p-3 shadow-lg"
+          className="fixed inset-x-4 top-20 z-30 flex flex-col gap-3 rounded-3xl border-2 border-line bg-white p-3 shadow-lg sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[22rem]"
         >
           {action.length === 0 && recent.length === 0 ? <p className="px-2 py-1 text-plum-soft">{texts.none}</p> : null}
           {list(texts.actionTitle, action, "warn")}
