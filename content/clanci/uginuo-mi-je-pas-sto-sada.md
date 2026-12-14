@@ -70,11 +70,11 @@ sources:
     url: "https://vs-zelina.hr/cjenici/"
     publisher: "Veterinarska stanica Sveti Ivan Zelina"
     accessed_on: 2026-11-26
-  - claim: "Cjenik klinika od 14. 11. 2024.: neškodljivo uklanjanje lešine, psi i mačke (oko 2–80 kg), 25,00 EUR"
-    title: "Cjenik – svi odjeli (Odjel klinika)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: neškodljivo uklanjanje lešine, psi i mačke (oko 2–80 kg), usluga (PAT), 25,00 EUR"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-26
+    accessed_on: 2026-12-14
   - claim: "Cjenik ažuriran 17. 11. 2026., cijene s PDV-om: promjena vlasnika i odjava u aplikaciji „Središnji upisnik kućnih ljubimaca” i putovnici 5,60 €"
     title: "Cjenik veterinarskih usluga u Zagrebu"
     url: "https://www.veterinabranimir.hr/cjenik/"
@@ -162,13 +162,13 @@ Grad ili općina mogu imati vlastita pravila, pa prije kopanja nazovi komunalni 
 
 ## Koliko to stoji
 
-Cijene su iz cjenika koje smo otvorili 26. studenoga 2026. Uzeli smo tri primjera težine; tvoj razred provjeri u samom cjeniku.
+Cijene su iz cjenika koje smo otvorili 26. studenoga 2026., a cjenik Veterinarskog fakulteta 14. prosinca 2026. Uzeli smo tri primjera težine; tvoj razred provjeri u samom cjeniku.
 
 | Usluga i pružatelj | Pas od 8 kg | Pas od 25 kg | Pas od 45 kg |
 | --- | --- | --- | --- |
 | Zbrinjavanje, VS Sveti Ivan Zelina [12] | 37,50 € | 50,00 € | 62,50 € |
 | Zbrinjavanje lešina pasa, VS Osijek [11] | 37,50 € | 37,50 € | 37,50 € |
-| Neškodljivo uklanjanje, Veterinarski fakultet (cjenik iz 2024.) [13] | 25,00 € | 25,00 € | 25,00 € |
+| Neškodljivo uklanjanje, Veterinarski fakultet (cjenik od 17. 11. 2026.) [13] | 25,00 € | 25,00 € | 25,00 € |
 | Skupno kremiranje, Spomengaj [6] | 78,31 € | 146,00 € | nije u cjeniku |
 | Grupno kremiranje, Pet Memo [8] | 140 € | nije u cjeniku | nije u cjeniku |
 | Pojedinačno kremiranje, Spomengaj [6] | 112,81 € | 171,21 € | 225,63 € |

@@ -38,11 +38,11 @@ sources:
     url: "https://www.merckvetmanual.com/integumentary-system/mange/mange-in-dogs-and-cats"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Cjenik od 14. 11. 2024.: pregled pas/mačka 30 €; otoskopiranje 14,60 €; parazitološka pretraga vanjskih zvukovoda 15 €; kontrolni parazitološki pregled kože i zvukovoda 10 €; ispiranje zvukovoda 6,64 €"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: pregled pas/mačka 45 €; otoskopiranje 20 €; parazitološka pretraga vanjskih zvukovoda 15 €; kontrolni parazitološki pregled kože i zvukovoda 10 €; ispiranje zvukovoda 6,64 € i 10 € (dvije stavke)"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-29
+    accessed_on: 2026-12-14
   - claim: "Cjenik ažuriran 17. 11. 2026., cijene uključuju PDV: opći klinički pregled 39 €; čišćenje ušiju 13 €; bris uha i pregled pod mikroskopom (citologija) 12,50 €"
     title: "Cjenik veterinarskih usluga u Zagrebu"
     url: "https://www.veterinabranimir.hr/cjenik/"
@@ -132,11 +132,11 @@ Neprestano češanje može ozlijediti uši i lice [2], a puknuće krvnih žila u
 
 ## Koliko stoje pregled uha i pretraga na grinje?
 
-Stavke se razlikuju po nazivu i opsegu, pa ih uspoređuj s oprezom. U tablici su iznosi iz četiri cjenika otvorena 29. studenoga 2026.; ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
+Stavke se razlikuju po nazivu i opsegu, pa ih uspoređuj s oprezom. U tablici su iznosi iz četiri cjenika otvorena 29. studenoga 2026., a cjenik Veterinarskog fakulteta 14. prosinca 2026.; ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
 
 | Ustanova (datum cjenika) | Pregled | Otoskopija | Pretraga uha | Čišćenje uha |
 | --- | --- | --- | --- | --- |
-| Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [7] | 30 € | 14,60 € | na parazite 15 €; kontrolna 10 € | 6,64 € |
+| Klinike Veterinarskog fakulteta, Zagreb (17. 11. 2026.) [7] | 45 € | 20 € | na parazite 15 €; kontrolna 10 € | 6,64–10 € |
 | Veterina Branimir, Zagreb (17. 11. 2026.) [8] | 39 € | nema stavke | bris i citologija 12,50 € | 13 € |
 | VS Rijeka (bez datuma) [9] | 40 € | 30 € | na parazite 30 € | 30 € |
 | Praksa Pilić, Split (29. 11. 2026.) [10] | 29 € | 15 € i 25 € | bris uha 15 € | 12 € i 25 € |

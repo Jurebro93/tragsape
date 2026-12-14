@@ -43,11 +43,11 @@ sources:
     url: "https://www.merckvetmanual.com/toxicology/toxicities-from-human-drugs/decongestants-toxicity"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Cjenik od 14. 11. 2024.: pregled pas/mačka 30 €; oftalmološki pregled 50 €; kontrolni oftalmološki pregled 15 €; pregled prednjeg očnog segmenta (STT, fluorescein test, tonometrija) 35 €; fluorescein test 9 €"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: pregled pas/mačka 45 €; oftalmološki pregled 65 €; kontrolni oftalmološki pregled 25 €; pregled prednjeg očnog segmenta (STT, fluorescein test, tonometrija) 35 €; fluorescein test 9 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-29
+    accessed_on: 2026-12-14
   - claim: "Cjenik ažuriran 17. 11. 2026., cijene uključuju PDV: opći klinički pregled 39 €; specijalistički oftalmološki pregled 55 €; UZV oka 70 €"
     title: "Cjenik veterinarskih usluga u Zagrebu"
     url: "https://www.veterinabranimir.hr/cjenik/"
@@ -147,12 +147,12 @@ Zato prije sredstava za uklanjanje mrlja neka veterinar pogleda oko.
 
 ## Koliko stoji pregled oka?
 
-Iznosi su iz pet cjenika otvorenih 29. studenoga 2026.; stavke se razlikuju po opsegu, a ustanove navodimo samo kao izvore cjenika.
+Iznosi su iz pet cjenika otvorenih 29. studenoga 2026., a cjenik Veterinarskog fakulteta 14. prosinca 2026.; stavke se razlikuju po opsegu, a ustanove navodimo samo kao izvore cjenika.
 
 | Ustanova (datum cjenika) | Opći pregled | Pregled oka | Fluorescein | Očni tlak | Ostalo |
 | --- | --- | --- | --- | --- | --- |
 | VS Osijek (bez datuma) [12] | 18,75 € | prednji očni segment 31,25 € | trakica uz pregled 1,66 € | 18,75 € | ispiranje suznog kanala 37,50 € |
-| Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [8] | 30 € | 50 €; kontrolni 15 € | 9 € | u pregledu prednjeg segmenta sa Schirmerovim testom i fluoresceinom 35 € | nema stavke |
+| Klinike Veterinarskog fakulteta, Zagreb (17. 11. 2026.) [8] | 45 € | 65 €; kontrolni 25 € | 9 € | u pregledu prednjeg segmenta sa Schirmerovim testom i fluoresceinom 35 € | nema stavke |
 | Veterina Branimir, Zagreb (17. 11. 2026.) [9] | 39 € | specijalistički 55 € | nema stavke | nema stavke | ultrazvuk oka 70 € |
 | VS Rijeka (bez datuma) [10] | 40 € | 75 € | nema stavke | 75 € | sondiranje suznih kanalića 150 € |
 | Praksa Pilić, Split (29. 11. 2026.) [11] | 29 € | 29 €; s fluoresceinom i tlakom 58 € | 27 € | 20 € | Schirmerov test 15 €; bris oka 37 € |
@@ -194,7 +194,7 @@ Ovisi o uzroku. Površinski čir rožnice obično zacijeli za tri do pet dana, d
 
 ### Koliko stoji pregled oka kod veterinara?
 
-U četiri cjenika oftalmološki pregled stoji od 29 € do 75 €, a opći pregled u pet cjenika od 18,75 € do 40 € [10][11][12].
+U četiri cjenika oftalmološki pregled stoji od 29 € do 75 €, a opći pregled u pet cjenika od 18,75 € do 45 € [8][9][10][11][12].
 
 ## Sljedeći korak
 

@@ -70,11 +70,11 @@ sources:
     url: "https://vs-zelina.hr/cjenici/"
     publisher: "Veterinarska stanica Sveti Ivan Zelina"
     accessed_on: 2026-11-26
-  - claim: "Cjenik klinika od 14. 11. 2024.: neškodljivo uklanjanje lešine, psi i mačke (oko 2–80 kg), 25,00 EUR"
-    title: "Cjenik – svi odjeli (Odjel klinika)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: neškodljivo uklanjanje lešine, psi i mačke (oko 2–80 kg), usluga (PAT), 25,00 EUR"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-26
+    accessed_on: 2026-12-14
   - claim: "Cjenik ažuriran 17. 11. 2026., cijene s PDV-om: promjena vlasnika i odjava u aplikaciji „Središnji upisnik kućnih ljubimaca” i putovnici 5,60 €"
     title: "Cjenik veterinarskih usluga u Zagrebu"
     url: "https://www.veterinabranimir.hr/cjenik/"
@@ -174,7 +174,7 @@ Više o tome u članku [Kremiranje mačke: cijena](/vodic/kremiranje-macke-cijen
 
 Cijene nisu izravno usporedive. Paket Pet Mema uključuje hladnjaču i osnovnu urnu, a u Zagrebu i okolnim gradovima i prijevoz [9]. Spomengaj prijevoz u krugu 20 km naplaćuje 10,62 €, a hladnjaču 3,05 € po danu [7].
 
-Klinike Veterinarskog fakulteta u cjeniku iz 2024. navode neškodljivo uklanjanje lešine psa ili mačke za 25,00 € [13]. Veterinarska stanica Osijek ima i stavku „Zbrinjavanje za kremaciju” od 18,75 € [11].
+Klinike Veterinarskog fakulteta u cjeniku od 17. 11. 2026. navode neškodljivo uklanjanje lešine psa ili mačke za 25,00 € [13]. Veterinarska stanica Osijek ima i stavku „Zbrinjavanje za kremaciju” od 18,75 € [11].
 
 Pepela ostaje otprilike 4 % težine životinje [10]. Od mačke teške četiri kilograma to je oko 160 grama. Postupak je opisan u članku [Kremiranje kućnih ljubimaca: cijena i postupak](/vodic/kremiranje-kucnih-ljubimaca-cijena).
 

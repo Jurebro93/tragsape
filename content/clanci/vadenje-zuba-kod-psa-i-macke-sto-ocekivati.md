@@ -68,11 +68,11 @@ sources:
     url: "https://www.veterinabranimir.hr/wp-content/uploads/vb-cjenik/cjenik-laniste.csv"
     publisher: "Veterina Branimir"
     accessed_on: 2026-11-29
-  - claim: "Cjenik od 14. 11. 2024.: ekstrakcija sjekutića 50 €; I.–III. pretkutnjaka 90 €; IV. pretkutnjaka i kutnjaka 105 €; očnjaka u psa 105 €, dva ili više 160 €; očnjaka u mačke 90 €; svih zubi u mačke 240 €; korijena zuba 50 € po zubu; decidualnih zubi 65 €; dentalni RTG čeljusti 20 € i 30 €"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: ekstrakcija sjekutića 50 €; I.–III. pretkutnjaka 90 €; IV. pretkutnjaka i kutnjaka 105 €; očnjaka u psa 105 €, dva ili više 160 €; očnjaka u mačke 90 €; svih zubi u mačke 240 €; korijena zuba 50 € po zubu; decidualnih zubi 65 €; dentalni RTG čeljusti 20 € i 30 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-29
+    accessed_on: 2026-12-14
   - claim: "Cjenik usluga bez datuma: ekstrakcija sjekutića i decidualnih zuba 65 €; pretkutnjaka i kutnjaka 90 €; očnjaka pasa 120 €; očnjaka mačke 100 €; vađenje svih zubi u mačke 500 €; RTG snimak zuba (dentalni RTG) 50 € po snimku; inhalacijska anestezija 100 € po satu"
     title: "Cjenik"
     url: "https://veterinarska.hr/cjenik/"
@@ -142,13 +142,13 @@ Dogovori što se smije raditi ako te ne mogu dobiti. AAHA preporučuje da prista
 
 ## Koliko stoji vađenje zuba u Hrvatskoj
 
-Cijena ovisi o zubu i ustanovi. U tablici su stavke iz pet cjenika otvorenih 29. studenoga 2026.; ustanove navodimo samo kao izvore cjenika.
+Cijena ovisi o zubu i ustanovi. U tablici su stavke iz pet cjenika otvorenih 29. studenoga 2026., a cjenik Veterinarskog fakulteta 14. prosinca 2026.; ustanove navodimo samo kao izvore cjenika.
 
 | Ustanova (datum cjenika) | Jedan zub psa | Očnjak psa | Očnjak mačke | Svi zubi mačke |
 | --- | --- | --- | --- | --- |
 | VS Osijek (bez datuma) [11] | 12,50 € sjekutić; 25,00–37,50 € pretkutnjak; 31,25 € kutnjak | 56,25 € | 31,25 € | 112,50 € |
 | Veterina Branimir, Lanište, Zagreb (17. 11. 2026.) [12] | 13,94 € sjekutić; 27,88 € pretkutnjak i kutnjak; 50,00 € IV. pretkutnjak | 62,75 € | 41,80 € | nema stavke |
-| Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [13] | 50,00 € sjekutić; 90,00–105,00 € pretkutnjak i kutnjak | 105,00 € | 90,00 € | 240,00 € |
+| Klinike Veterinarskog fakulteta, Zagreb (17. 11. 2026.) [13] | 50,00 € sjekutić; 90,00–105,00 € pretkutnjak i kutnjak | 105,00 € | 90,00 € | 240,00 € |
 | VS Rijeka (bez datuma) [14] | 65,00 € sjekutić; 90,00 € pretkutnjak i kutnjak | 120,00 € | 100,00 € | 500,00 € |
 | Praksa Pilić, Split (29. 11. 2026.) [15] | 47,00 € i 50,00 € (dvije stavke vađenja, vrsta nije navedena) | nema posebne stavke | nema posebne stavke | nema stavke |
 

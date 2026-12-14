@@ -38,11 +38,11 @@ sources:
     url: "https://vs-zelina.hr/cjenici/"
     publisher: "Veterinarska stanica Sveti Ivan Zelina"
     accessed_on: 2026-11-25
-  - claim: "Cjenik klinika od 14. 11. 2024.: „Eutanazija psa po usluzi (nakon traume)” 39,82 EUR; neškodljivo uklanjanje lešine psa ili mačke (oko 2–80 kg) 25,00 EUR; usluge od 18 do 8 sati te nedjeljom i praznikom iza 11 sati uvećavaju se za 50 %"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: „Eutanazija psa po usluzi (nakon traume)” 40,00 EUR; neškodljivo uklanjanje lešine psa ili mačke (oko 2–80 kg), usluga (PAT) 25,00 EUR; usluge od 18 do 8 sati te nedjeljom i praznikom iza 11 sati uvećavaju se za 50 %"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-25
+    accessed_on: 2026-12-14
   - claim: "Prije eutanazije preporučuje se sedacija; prevladava intravenski način; vlasnici potpisuju obrazac „Zahtjev za eutanaziju”; 58 % vlasnika (220/379) odabralo je skupno neškodljivo zbrinjavanje, 5,5 % krematorij, 5,3 % preuzimanje tijela"
     title: "Lulić, E., Musulin, A., Brkljačić, M. (2025.): Eutanazija – viša sila ili nužni zahvat? Veterinar 63(1)"
     url: "https://hrcak.srce.hr/file/478637"
@@ -80,14 +80,14 @@ Ovaj tekst ne zamjenjuje veterinara. Je li vrijeme, koji je postupak primjeren i
 
 ## Koliko košta uspavljivanje psa
 
-Jedinstvene cijene nema. Svaka ambulanta ima svoj cjenik, a konačni iznos ovisi o tome što je sve potrebno. U cjenicima koje smo otvorili 25. studenoga 2026. sama stavka eutanazije izgleda ovako:
+Jedinstvene cijene nema. Svaka ambulanta ima svoj cjenik, a konačni iznos ovisi o tome što je sve potrebno. U cjenicima koje smo otvorili 25. studenoga 2026. (cjenik Veterinarskog fakulteta 14. prosinca 2026.) sama stavka eutanazije izgleda ovako:
 
 | Ambulanta (vlastiti cjenik) | Stavka u cjeniku | Cijena |
 | --- | --- | --- |
 | Veterinarska stanica Osijek [4] | eutanazija psa | 29,86 € |
 | Veterina Branimir, Zagreb [5] | Eutanazija | 50,00 € |
 | Veterinarska stanica Sveti Ivan Zelina [6] | Eutanazija | 50,00 € |
-| Klinike Veterinarskog fakulteta u Zagrebu, cjenik od 14. 11. 2024. [7] | Eutanazija psa po usluzi (nakon traume) | 39,82 € |
+| Klinike Veterinarskog fakulteta u Zagrebu, cjenik od 17. 11. 2026. [7] | Eutanazija psa po usluzi (nakon traume) | 40,00 € |
 
 To su četiri primjera, a ne prosjek ni preporuka. Cijene se mijenjaju i razlikuju se od mjesta do mjesta, pa prije dolaska nazovi i pitaj za ukupan iznos.
 

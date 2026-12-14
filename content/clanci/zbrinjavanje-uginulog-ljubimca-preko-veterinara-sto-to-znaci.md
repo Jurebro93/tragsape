@@ -59,11 +59,11 @@ sources:
     url: "https://veterina-ivana-pilic.hr/cjenik/"
     publisher: "Specijalistička veterinarska praksa Pilić (Veterina Ivana Pilić d.o.o.), Split"
     accessed_on: 2026-12-10
-  - claim: "Cjenik klinika od 14. 11. 2024.: neškodljivo uklanjanje lešine, psi i mačke (oko 2–80 kg), 25,00 EUR; glodavci, ukrasne ptice i egzotične životinje (do oko 2 kg) 10,00 EUR"
-    title: "Cjenik – svi odjeli (Odjel klinika)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: neškodljivo uklanjanje lešine (usluga, PAT), psi i mačke (oko 2–80 kg) 25,00 EUR; glodavci, ukrasne ptice i egzotične životinje (do oko 2 kg) 10,00 EUR"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-12-10
+    accessed_on: 2026-12-14
   - claim: "Na Klinici za unutarnje bolesti i Klinici za kirurgiju, ortopediju i oftalmologiju Veterinarskog fakulteta u Zagrebu vlasnici 58 % eutanaziranih pasa i mačaka (220/379) odabrali su skupno neškodljivo zbrinjavanje lešine, 5,5 % krematorij, 5,3 % preuzimanje lešine, a 1,1 % razudbu"
     title: "Lulić, E., Musulin, A., Brkljačić, M. (2025.): Eutanazija – viša sila ili nužni zahvat? Veterinar 63(1)"
     url: "https://hrcak.srce.hr/file/478637"
@@ -75,14 +75,14 @@ sources:
     publisher: "Narodne novine"
     accessed_on: 2026-12-10
 ---
-Zbrinjavanje preko veterinara znači da tijelo ostaje u ambulanti, a ona ga predaje ovlaštenom sakupljaču, koji ga zajedno s drugim životinjama prerađuje ili spaljuje. Pepeo ne dobivaš. U cjenicima koje smo otvorili 10. prosinca 2026. ta usluga stoji od 25 € do 160 €, ovisno o ambulanti i težini ljubimca [8][9][10][11].
+Zbrinjavanje preko veterinara znači da tijelo ostaje u ambulanti, a ona ga predaje ovlaštenom sakupljaču, koji ga zajedno s drugim životinjama prerađuje ili spaljuje. Pepeo ne dobivaš. U cjenicima koje smo otvorili 10. i 14. prosinca 2026. ta usluga stoji od 25 € do 160 €, ovisno o ambulanti i težini ljubimca [8][9][10][11].
 
 ## Ukratko
 
 - Tijelo kućnog ljubimca po propisima EU-a spada u nusproizvode kategorije 1, s najstrožim pravilima uklanjanja [2].
 - Posjednik ga je dužan predati koncesionaru ili ovlaštenom sakupljaču [1]; ambulante to organiziraju i naplaćuju prema svom cjeniku [8][9][10].
 - Kod zbrinjavanja preko veterinara pepeo se ne vraća. Ako ga želiš, treba ti pojedinačno kremiranje [6][7].
-- Objavljene cijene: od 25 € (Veterinarski fakultet, cjenik iz 2024.) do 160 € (Split, pas teži od 40 kg) [10][11].
+- Objavljene cijene: od 25 € (Veterinarski fakultet, cjenik od 17. 11. 2026.) do 160 € (Split, pas teži od 40 kg) [10][11].
 - Cijenu ne određuje država nego tržište, pa je svaka ambulanta ima u svom cjeniku [3].
 
 ## Što se događa s tijelom kad ga ostaviš veterinaru?
@@ -117,11 +117,11 @@ Razliku između skupnog i pojedinačnog kremiranja potanko objašnjava članak [
 
 ## Koliko košta zbrinjavanje preko veterinara?
 
-Pravilnik kaže da je naknada za lešine kućnih ljubimaca „regulirana tržišnim odnosima” i da mora biti javno dostupna u cjeniku [3]. Zato nema jedinstvene cijene. Ovo su iznosi iz cjenika koje smo otvorili 10. prosinca 2026.:
+Pravilnik kaže da je naknada za lešine kućnih ljubimaca „regulirana tržišnim odnosima” i da mora biti javno dostupna u cjeniku [3]. Zato nema jedinstvene cijene. Ovo su iznosi iz cjenika koje smo otvorili 10. prosinca 2026. (cjenik Veterinarskog fakulteta 14. prosinca 2026.):
 
 | Pružatelj (datum cjenika) | Mačka ili mali pas | Pas od 25 kg | Pas od 45 kg |
 | --- | --- | --- | --- |
-| Veterinarski fakultet u Zagrebu (14. 11. 2024.) [11] | 25,00 € | 25,00 € | 25,00 € |
+| Veterinarski fakultet u Zagrebu (17. 11. 2026.) [11] | 25,00 € | 25,00 € | 25,00 € |
 | Veterinarska stanica Osijek (sidrena cijena 10. 9. 2026.) [9] | 37,50 € | 37,50 € | 37,50 € |
 | VS Sveti Ivan Zelina (10. 12. 2026.) [8] | 37,50 € (do 10 kg) | 50,00 € | 62,50 € |
 | Praksa Pilić, Split (10. 12. 2026.) [10] | 50,00 ili 75,00 € (do 5 kg), 90,00 € (5–10 kg) | 120,00 € | 160,00 € |
@@ -131,7 +131,7 @@ Fakultetska cijena vrijedi za pse i mačke od oko 2 do 80 kg; za glodavce i ukra
 Uz zbrinjavanje na računu mogu biti i pregled, uspavljivanje ili odvoz s adrese. Sve stavke nakon smrti ljubimca zbrojene su u članku [Koliko košta sve nakon smrti ljubimca](/vodic/koliko-kosta-sve-nakon-smrti-ljubimca-pregled-troskova).
 
 > [!BROJKE] Zbrinjavanje u brojkama
-> - **25 €** neškodljivo uklanjanje psa ili mačke na Veterinarskom fakultetu, cjenik iz 2024. [11]
+> - **25 €** neškodljivo uklanjanje psa ili mačke na Veterinarskom fakultetu, cjenik od 17. 11. 2026. [11]
 > - **37,50 €** zbrinjavanje mačke ili psa u Osijeku [9]
 > - **160 €** zbrinjavanje psa težeg od 40 kg u splitskoj praksi Pilić [10]
 > - **58 %** vlasnika na dvije fakultetske klinike odabralo je skupno zbrinjavanje [12]

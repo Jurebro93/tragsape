@@ -32,11 +32,11 @@ sources:
     url: "https://vs-zelina.hr/cjenici/"
     publisher: "Veterinarska stanica Sveti Ivan Zelina"
     accessed_on: 2026-11-27
-  - claim: "Cjenik klinika od 14. 11. 2024.: „Izlazak na teren/sat” 27,00 EUR i „Izlazak na teren (PER) /sat” 30,00 EUR; usluge od 18 do 8 sati te nedjeljom i praznikom iza 11 sati uvećavaju se za 50 %"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: „Izlazak na teren/sat” 30,00 EUR i „Izlazak na teren (PER) /sat” 30,00 EUR; usluge od 18 do 8 sati te nedjeljom i praznikom iza 11 sati uvećavaju se za 50 %"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-27
+    accessed_on: 2026-12-14
   - claim: "Novinska izjava, ne objava ambulante (24sata, 27. 3. 2026., autorica Karolina Krčelić): Dragan Petrović, univ. mag. med. vet. (Veterinarska ambulanta Nera, Zagreb): postupak sa sedacijom obično traje 15–30 minuta; „Mi uvijek preferiramo da se eutanazija obavi u ambulanti iz praktičnih razloga, ali na zahtjev vlasnika može se to obaviti i kod kuće.”"
     title: "Hrvatski veterinari objasnili sve o eutanaziji pasa: Evo kako se izvodi i u kojim slučajevima..."
     url: "https://www.24sata.hr/lifestyle/hrvatski-veterinari-objasnili-sve-o-eutanaziji-pasa-evo-kako-se-izvodi-i-u-kojim-slucajevima-1117610"
@@ -167,15 +167,15 @@ Iz objavljenih cjenika vidi se samo cijena izlaska, a ne cijena cijelog kućnog 
 | Veterinarska stanica Vukovar, 26. 11. 2026. [22] | izlazak na intervenciju | 25,00 € |
 | Veterinarska stanica Sveti Ivan Zelina, 27. 11. 2026. [5] | Izlazak na teren bez intervencije | 12,50 € |
 | Veterinarska stanica Sveti Ivan Zelina [5] | Dolazak vet. izvan radnog vremena | 25,00 € |
-| Klinike Veterinarskog fakulteta, 14. 11. 2024. [6] | Izlazak na teren/sat | 27,00 € |
+| Klinike Veterinarskog fakulteta, 17. 11. 2026. [6] | Izlazak na teren/sat | 30,00 € |
 
 Osječki cjenik razliku između dviju stavki „pregled i liječenje u kući vlasnika” ne objašnjava. Obje imaju isti naziv i isti datum, a cjenik nema stupac za vrstu životinje ni jedinicu [4]; pitaj ambulantu koja se primjenjuje.
 
-Vukovarski cjenik jedini u tablici odvaja izlazak na intervenciju od poziva nakon kojeg intervencije nije bilo, a ne navodi za koje se životinje stavke primjenjuju [22]. Uz izlazak se zasebno plaćaju eutanazija, sedacija i zbrinjavanje tijela; te cijene su u člancima [Uspavljivanje psa: cijena i postupak](/vodic/uspavljivanje-psa-cijena) i [Uspavljivanje mačke: cijena i postupak](/vodic/uspavljivanje-macke-cijena-i-postupak). Na klinikama Veterinarskog fakulteta usluge od 18 do 8 sati te nedjeljom i praznikom skuplje su za 50 % [6].
+Vukovarski cjenik jedini u tablici odvaja izlazak na intervenciju od poziva nakon kojeg intervencije nije bilo, a ne navodi za koje se životinje stavke primjenjuju [22]. Uz izlazak se zasebno plaćaju eutanazija, sedacija i zbrinjavanje tijela; te cijene su u člancima [Uspavljivanje psa: cijena i postupak](/vodic/uspavljivanje-psa-cijena) i [Uspavljivanje mačke: cijena i postupak](/vodic/uspavljivanje-macke-cijena-i-postupak). Na klinikama Veterinarskog fakulteta usluge od 18 do 8 sati te nedjeljom i praznikom iza 11 sati skuplje su za 50 % [6].
 
 > [!BROJKE] Kućni termin u brojkama
-> - **12,50–27 €** izlazak veterinara u cjenicima [4][5][6]
-> - **50 %** skuplje od 18 do 8 sati te nedjeljom i praznikom na klinikama Veterinarskog fakulteta [6]
+> - **12,50–30 €** izlazak veterinara u cjenicima [4][5][6]
+> - **50 %** skuplje od 18 do 8 sati te nedjeljom i praznikom iza 11 sati na klinikama Veterinarskog fakulteta [6]
 > - **15–30 minuta** postupak sa sedacijom, prema izjavi veterinara [7]
 > - **7 dana** rok za prijavu uginuća čipirane životinje [15]
 
@@ -241,7 +241,7 @@ Kućni termin se čeka samo dok životinja ne pati jako. Zakon kaže da vlasnik 
 
 ### Koliko stoji uspavljivanje kod kuće?
 
-Cijenu cijelog kućnog postupka nismo našli ni u jednom objavljenom cjeniku. Izlazak se naplaćuje posebno, u cjenicima od 12,50 € do 27 € [4][5][6], a eutanazija, sedacija i zbrinjavanje tijela zasebno.
+Cijenu cijelog kućnog postupka nismo našli ni u jednom objavljenom cjeniku. Izlazak se naplaćuje posebno, u cjenicima od 12,50 € do 30 € [4][5][6], a eutanazija, sedacija i zbrinjavanje tijela zasebno.
 
 ### Smije li veterinar uspavati psa ili mačku kod kuće?
 

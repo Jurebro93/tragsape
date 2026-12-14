@@ -28,11 +28,11 @@ sources:
     url: "https://www.veterinabranimir.hr/wp-content/uploads/vb-cjenik/cjenik-laniste.csv"
     publisher: "Veterina Branimir"
     accessed_on: 2026-11-27
-  - claim: "Cjenik od 14. 11. 2024.: pregled pas/mačka 30 €; kontrolni pregled 5,50, 8 i 10 €; interpretacija rendgenograma 20 €, troškovi obrade 8 €, dodatna regija 10 € + 4 €; UZV abdomena I–III 20–60 €; ehokardiografija 55 €; snimanje EKG 8,09 €; CT pas do 10 kg i mačka 102,86 €, 10–25 kg 119,45 €, iznad 25 kg 152,63 €; CT materijal 70,34 €; sedacija psa ili mačke 25 €; od 18 do 8 h +50 %"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: pregled pas/mačka 45 €; kontrolni pregled 12 i 20 €; interpretacija rendgenograma 21 €, obrada 9 €, dodatna regija 10 € + 4 €; UZV abdomena I–III (INT) 25–70 €; ehokardiografija 55 €; EKG 8,09 €; CT pas do 10 kg i mačka 110 €, 10–25 kg 130 €, iznad 25 kg 160 €; CT materijal 70,34 €; sedacija psa ili mačke 25 €; od 18 do 8 h te nedjeljom i praznikom iza 11 h +50 %"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-27
+    accessed_on: 2026-12-14
   - claim: "Cjenik objavljen 27. 11. 2026., sve cijene uključuju PDV: opći klinički pregled 29 €; kontrolni pregled I.–III. 8–12 €; RTG dijagnostika 34 €; RTG kontrolni 30 €; RTG s kontrastom 46,50 €; RTG dijagnostika očitovanje 39 €; ultrazvuk abdomena 55 €; ultrazvuk srca color doppler 75 €; EKG 24 €; sedacija od 30 do 150 € ovisno o stavci; hitni prijem van radnog vremena 40 €"
     title: "Cjenik"
     url: "https://veterina-ivana-pilic.hr/cjenik/"
@@ -64,25 +64,25 @@ sources:
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-11-27
 ---
-Opći klinički pregled psa ili mačke u cjenicima koje smo otvorili 27. studenoga 2026. stoji od 18,75 € do 40 €, osnovni rendgen od 18,58 € do 50 €, a ultrazvuk trbuha od 20 € do 70 €. Uz snimanje se često posebno plaćaju sedacija, očitanje i dodatne snimke. Iznosi su iz sedam objavljenih cjenika ambulanti i klinika, s datumom svakog cjenika.
+Opći klinički pregled psa ili mačke u cjenicima koje smo otvorili 27. studenoga i 14. prosinca 2026. stoji od 18,75 € do 45 €, osnovni rendgen od 18,58 € do 50 €, a ultrazvuk trbuha od 25 € do 70 €. Uz snimanje se često posebno plaćaju sedacija, očitanje i dodatne snimke. Iznosi su iz sedam objavljenih cjenika ambulanti i klinika, s datumom svakog cjenika.
 
 ## Ukratko
 
-- Klinički pregled: od 18,75 € (Osijek) do 40 € (Rijeka); kontrolni pregled od 5,50 € do 25 € [1][5][7].
+- Klinički pregled: od 18,75 € (Osijek) do 45 € (Veterinarski fakultet); kontrolni pregled od 8 € do 25 € [1][5][6][7].
 - Rendgen se broji različito: po snimku (Rijeka, 50 €), do dvije projekcije (Veterina Branimir, 50 €, dodatna slika 10,34 €) ili po kategoriji regije (Osijek) [1][4][7].
-- Ultrazvuk trbuha stoji od 20 € do 70 €, ultrazvuk srca od 37,50 € do 75 € [1][4][5][6][7].
-- CT objavljuju Rijeka (220 do 300 € po regiji) i Veterinarski fakultet u cjeniku iz 2024. (102,86 do 152,63 € po težini); magnetsku rezonanciju ne navodi nijedan od otvorenih cjenika [5][7].
+- Ultrazvuk trbuha stoji od 25 € do 70 €, ultrazvuk srca od 37,50 € do 75 € [1][4][5][6][7].
+- CT objavljuju Rijeka (220 do 300 € po regiji) i Veterinarski fakultet u cjeniku od 17. 11. 2026. (110 do 160 € po težini); magnetsku rezonanciju ne navodi nijedan od otvorenih cjenika [5][7].
 - Sedacija je posebna stavka u svim cjenicima koji je navode: od 17,50 € u Zelini do 46,09 € za psa iznad 30 kg u Veterini Branimir, a u Pilića pojedine stavke sežu do 150 € [2][4][6].
 
 ## Iz kojih su cjenika iznosi
 
 Ustanove navodimo samo kao izvore cjenika, ne kao preporuku. Veterinarska stanica Osijek [1] i Veterinarska stanica Rijeka [7] na cjeniku nemaju datum. CellulaVet iz Osijeka objavio je cjenik 19. 11. 2026. [8], Veterina Branimir iz Zagreba ažurirala ga je 17. 11. 2026. [3], a Veterinarska stanica Sveti Ivan Zelina [2] i praksa Pilić iz Splita [6] objavile su ga 27. 11. 2026.
 
-Cjenik klinika Veterinarskog fakulteta u Zagrebu je od 14. 11. 2024. i najnoviji je koji smo našli [5]. Da su cijene s PDV-om, izričito pišu samo Veterina Branimir i Pilić [3][6].
+Cjenik klinika Veterinarskog fakulteta u Zagrebu je od 17. 11. 2026. [5]. Da su cijene s PDV-om, izričito pišu samo Veterina Branimir i Pilić [3][6].
 
 > [!BROJKE] Pregled i snimanje u brojkama
-> - **18,75–40 €** opći klinički pregled u otvorenim cjenicima [1][7]
-> - **20–70 €** ultrazvuk trbuha [4][5]
+> - **18,75–45 €** opći klinički pregled u otvorenim cjenicima [1][5]
+> - **25–70 €** ultrazvuk trbuha [4][5]
 > - **50 %** više stoje usluge na klinikama Veterinarskog fakulteta od 18 do 8 sati [5]
 > - **oko 30 minuta** traje ultrazvuk trbuha, prema Veterini Branimir [9]
 
@@ -94,7 +94,7 @@ Cjenik klinika Veterinarskog fakulteta u Zagrebu je od 14. 11. 2024. i najnoviji
 | CellulaVet, Osijek [8] | 30,00 € | 16,00 € |
 | VS Sveti Ivan Zelina [2] | 35,00 € (psi i mačke) | 18,75 € |
 | Veterina Branimir, Zagreb [3] | 39,00 € | 24,80 € |
-| Klinike VEF-a, Zagreb, 2024. [5] | 30,00 € | 5,50–10,00 € (tri stavke) |
+| Klinike VEF-a, Zagreb, 2026. [5] | 45,00 € | 12,00–20,00 € (dvije stavke) |
 | Pilić, Split [6] | 29,00 € | 8,00–12,00 € |
 | Veterinarska stanica Rijeka [7] | 40,00 € | 25,00 € (ponovljeni pregled) |
 
@@ -115,8 +115,8 @@ Rendgen se ne naplaćuje svugdje na isti način. Neki cjenici imaju cijenu po sn
 | CellulaVet, Osijek [8] | RTG | 50,00 € |
 | Veterina Branimir, Zagreb [4] | RTG do 2 projekcije | 50,00 € |
 | Veterina Branimir, Zagreb [4] | RTG, dodatna slika | 10,34 € |
-| Klinike VEF-a, 2024. [5] | interpretacija rendgenograma + troškovi obrade | 20,00 € + 8,00 € |
-| Klinike VEF-a, 2024. [5] | dodatna regija + obrada | 10,00 € + 4,00 € |
+| Klinike VEF-a, 2026. [5] | interpretacija rendgenograma + troškovi obrade | 21,00 € + 9,00 € |
+| Klinike VEF-a, 2026. [5] | dodatna regija + obrada | 10,00 € + 4,00 € |
 | Pilić, Split [6] | RTG dijagnostika | 34,00 € |
 | Pilić, Split [6] | RTG kontrolni | 30,00 € |
 | Veterinarska stanica Rijeka [7] | RTG snimak (po snimku) | 50,00 € |
@@ -133,7 +133,7 @@ Snimanje s kontrastom posebna je stavka: 46,50 € u Pilića, 75 € u Osijeku i
 | Veterinarska stanica Osijek [1] | 37,50 € | 37,50 € osnovni, 62,50 € prošireni |
 | VS Sveti Ivan Zelina [2] | 27,50 € | — |
 | Veterina Branimir, Zagreb [4] | 70,00 € | 70,00 € |
-| Klinike VEF-a, 2024. [5] | 20,00–60,00 € (stupanj I–III) | 55,00 € |
+| Klinike VEF-a, 2026. [5] | 25,00–70,00 € (stupanj I–III) | 55,00 € |
 | Pilić, Split [6] | 55,00 € | 75,00 € |
 | Veterinarska stanica Rijeka [7] | 50,00 € | 75,00 € |
 
@@ -144,9 +144,9 @@ CellulaVet u cjeniku ima samo stavku „UZV Afast” za 20 € [8]. Veterina Bra
 
 ## Koliko stoje EKG i CT
 
-EKG u otvorenim cjenicima stoji od 8,09 € na klinikama Veterinarskog fakulteta (2024.) do 40 € u Rijeci [5][7]. Između su Osijek sa 16,59 €, Pilić s 24 € i Veterina Branimir s 30 € za EKG s interpretacijom [1][4][6].
+EKG u otvorenim cjenicima stoji od 8,09 € na klinikama Veterinarskog fakulteta (2026.) do 40 € u Rijeci [5][7]. Između su Osijek sa 16,59 €, Pilić s 24 € i Veterina Branimir s 30 € za EKG s interpretacijom [1][4][6].
 
-CT smo našli u dva cjenika. U Rijeci CT pojedine regije stoji od 220 € (glava) do 300 € (prsni koš i trbuh zajedno), uz 70 € zavisnog materijalnog troška [7]. Na klinikama Veterinarskog fakulteta CT je 2024. stajao 102,86 € za mačku i psa do 10 kg, 119,45 € za psa od 10 do 25 kg i 152,63 € za većeg, uz 70,34 € materijalnog troška [5].
+CT smo našli u dva cjenika. U Rijeci CT pojedine regije stoji od 220 € (glava) do 300 € (prsni koš i trbuh zajedno), uz 70 € zavisnog materijalnog troška [7]. Na klinikama Veterinarskog fakulteta CT prema cjeniku od 17. 11. 2026. stoji 110 € za mačku i psa do 10 kg, 130 € za psa od 10 do 25 kg i 160 € za većeg, uz 70,34 € materijalnog troška [5].
 
 Magnetsku rezonanciju ne navodi nijedan od sedam cjenika.
 
@@ -177,7 +177,7 @@ Veterina Branimir za ultrazvuk trbuha traži da ljubimac ne jede barem osam sati
 
 ### Koliko stoji CT za psa?
 
-U Rijeci od 220 € do 300 € po regiji, uz 70 € materijala [7]. Na klinikama Veterinarskog fakulteta 2024. od 102,86 € do 152,63 €, ovisno o težini, uz materijal [5].
+U Rijeci od 220 € do 300 € po regiji, uz 70 € materijala [7]. Na klinikama Veterinarskog fakulteta prema cjeniku od 17. 11. 2026. od 110 € do 160 €, ovisno o težini, uz materijal [5].
 
 ### Je li kontrolni pregled jeftiniji od prvog?
 

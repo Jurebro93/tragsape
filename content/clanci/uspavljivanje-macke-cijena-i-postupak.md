@@ -33,11 +33,11 @@ sources:
     url: "https://vs-zelina.hr/cjenici/"
     publisher: "Veterinarska stanica Sveti Ivan Zelina"
     accessed_on: 2026-11-27
-  - claim: "Cjenik klinika od 14. 11. 2024.: „Eutanazija mačke po usluzi (nakon traume)” 26,54 EUR; „Sedacija psa ili mačke” 25,00 EUR; neškodljivo uklanjanje lešine pasa i mačaka (oko 2–80 kg) 25,00 EUR; u cjeniku je više stavki eutanazije s različitim cijenama po odjelima; usluge od 18 do 8 sati te nedjeljom i praznikom iza 11 sati uvećavaju se za 50 %"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: „Eutanazija mačke po usluzi (nakon traume)” 26,54 EUR; „Sedacija psa ili mačke” 25,00 EUR; neškodljivo uklanjanje lešine pasa i mačaka (oko 2–80 kg), usluga (PAT) 25,00 EUR; u cjeniku je više stavki eutanazije s različitim cijenama po odjelima; usluge od 18 do 8 sati te nedjeljom i praznikom iza 11 sati uvećavaju se za 50 %"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-27
+    accessed_on: 2026-12-14
   - claim: "Potreban je pristanak vlasnika; vlasnik obično bira hoće li biti prisutan; o tijelu se odlučuje prije postupka; neki veterinari prije daju blagi sedativ; mačka gubi svijest u nekoliko sekundi; većina veterinara radije zakazuje eutanaziju u mirno doba dana (Fred Scott, DVM, PhD)"
     title: "Euthanasia: What to Expect and What Questions to Ask First"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/euthanasia-what-expect-and-what-questions-ask-first"
@@ -95,7 +95,7 @@ Ovaj tekst ne zamjenjuje veterinara. Je li vrijeme, koji je način primjeren tvo
 
 ## Ukratko
 
-- Sama stavka eutanazije u pet cjenika: 26,54 € u Osijeku [2], 50,00 € u Veterini Branimir u Zagrebu [3], 50,00 € u zagrebačkoj ambulanti Nera [15], 50,00 € u Svetom Ivanu Zelini [5] i 26,54 € na klinikama Veterinarskog fakulteta (cjenik iz 2024.) [6].
+- Sama stavka eutanazije u pet cjenika: 26,54 € u Osijeku [2], 50,00 € u Veterini Branimir u Zagrebu [3], 50,00 € u zagrebačkoj ambulanti Nera [15], 50,00 € u Svetom Ivanu Zelini [5] i 26,54 € na klinikama Veterinarskog fakulteta (cjenik od 17. 11. 2026.) [6].
 - Uz nju se obično plaćaju pregled, sedacija i zbrinjavanje tijela; zbroj dviju do triju stavki u istim cjenicima iznosi od 73,04 € do 112,04 € [2][3].
 - O uspavljivanju odlučuješ ti, na temelju mišljenja veterinara; provesti ga smije samo veterinar ili tehničar pod njegovim nadzorom [1].
 - Prije završne injekcije veterinari preporučuju duboku sedaciju [8].
@@ -103,7 +103,7 @@ Ovaj tekst ne zamjenjuje veterinara. Je li vrijeme, koji je način primjeren tvo
 
 ## Koliko stoji uspavljivanje mačke
 
-Jedinstvene cijene nema; svaka ambulanta ima svoj cjenik. Ovo su stavke koje smo pročitali 27. studenoga 2026.:
+Jedinstvene cijene nema; svaka ambulanta ima svoj cjenik. Ovo su stavke koje smo pročitali 27. studenoga 2026. (cjenik Veterinarskog fakulteta 14. prosinca 2026.):
 
 | Ambulanta (vlastiti cjenik) | Stavka u cjeniku | Cijena |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ Jedinstvene cijene nema; svaka ambulanta ima svoj cjenik. Ovo su stavke koje smo
 | Veterina Branimir, Zagreb, cjenik od 17. 11. 2026. [3][4] | Eutanazija | 50,00 € |
 | Veterinarska ambulanta Nera, Zagreb, cjenik od 27. 11. 2026. [15] | Eutanazija mačke | 50,00 € |
 | Veterinarska stanica Sveti Ivan Zelina, cjenik od 27. 11. 2026. [5] | Eutanazija | 50,00 € |
-| Klinike Veterinarskog fakulteta u Zagrebu, cjenik od 14. 11. 2024. [6] | Eutanazija mačke po usluzi (nakon traume) | 26,54 € |
+| Klinike Veterinarskog fakulteta u Zagrebu, cjenik od 17. 11. 2026. [6] | Eutanazija mačke po usluzi (nakon traume) | 26,54 € |
 
 To su primjeri, a ne prosjek. Cjenik Veterinarskog fakulteta ima više stavki eutanazije s različitim cijenama po odjelima, pa ondje pitaj koja se primjenjuje [6]. Nera ima i zajedničku stavku „Eutanazija mačke i zbrinjavanje u VHS” za 70,00 € [15].
 
@@ -133,7 +133,7 @@ Za red veličine: u Veterini Branimir eutanazija i sedacija mačke zajedno su 73
 > - **26,54–50,00 €** sama stavka eutanazije mačke [2][3][5][6][15]
 > - **17,50–25,00 €** sedacija [2][3][5][6]
 > - **25,00–37,50 €** zbrinjavanje tijela preko ambulante [2][5][6]
-> - **50 %** skuplje od 18 do 8 sati te nedjeljom i praznikom na klinikama Veterinarskog fakulteta [6]
+> - **50 %** skuplje od 18 do 8 sati te nedjeljom i praznikom iza 11 sati na klinikama Veterinarskog fakulteta [6]
 
 ## Tko odlučuje i tko smije uspavati mačku
 

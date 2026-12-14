@@ -38,11 +38,11 @@ sources:
     url: "https://www.merckvetmanual.com/integumentary-system/atopic-dermatitis/canine-atopic-dermatitis"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-28
-  - claim: "Cjenik od 14. 11. 2024.: pregled pas/mačka 30 €; otoskopiranje 14,60 €; videootoskopija 50 €; citološka pretraga s bojanjem (otisak, obrisak) 10,62 €; parazitološka pretraga vanjskih zvukovoda 15 €; ispiranje zvukovoda 6,64 €; vađenje stranog tijela iz zvukovoda 26,54 €"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: pregled pas/mačka 45 €; otoskopiranje 20 €; videootoskopija 50 €, videootoskopija (INT) 60 €; citološka pretraga s bojanjem (otisak, obrisak) 10,62 €, citološka pretraga otiska/obriska (INT) 20 €; parazitološka pretraga vanjskih zvukovoda 15 €; ispiranje zvukovoda 6,64 € i 10 € (dvije stavke); vađenje stranog tijela iz zvukovoda 26,54 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-28
+    accessed_on: 2026-12-14
   - claim: "Cjenik ažuriran 17. 11. 2026., cijene uključuju PDV: opći klinički pregled 39 €; čišćenje ušiju 13 €; bris uha i pregled pod mikroskopom (citologija) 12,50 €"
     title: "Cjenik veterinarskih usluga u Zagrebu"
     url: "https://www.veterinabranimir.hr/cjenik/"
@@ -130,12 +130,12 @@ Dugotrajna upala može trajno suziti zvukovod, pa lijek ne dopire do dubljeg dij
 
 ## Koliko stoje pregled, bris i čišćenje uha?
 
-Stavke se razlikuju po nazivu i opsegu, pa ih uspoređuj s oprezom. U tablici su iznosi iz šest cjenika otvorenih 28. studenoga 2026.; ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
+Stavke se razlikuju po nazivu i opsegu, pa ih uspoređuj s oprezom. U tablici su iznosi iz šest cjenika otvorenih 28. studenoga 2026., a cjenik Veterinarskog fakulteta 14. prosinca 2026.; ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
 
 | Ustanova (datum cjenika) | Pregled | Otoskopija | Bris i citologija | Čišćenje uha |
 | --- | --- | --- | --- | --- |
 | VS Osijek (bez datuma) [12] | 18,75 € | pregled uha-endoskopija 15 €; endoskopska otoskopija 62,50 € | punkcija za citologiju 12,50 € | 4,98 € |
-| Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [7] | 30 € | 14,60 €; videootoskopija 50 € | 10,62 € | 6,64 € |
+| Klinike Veterinarskog fakulteta, Zagreb (17. 11. 2026.) [7] | 45 € | 20 €; videootoskopija 50–60 € | 10,62–20 € | 6,64–10 € |
 | Veterina Branimir, Zagreb (17. 11. 2026.) [8] | 39 € | nema stavke | 12,50 € | 13 € |
 | Ambulanta Otto, Koprivnica (27. 11. 2026.) [11] | 35 € | 14 € | 35 € (do 6 stakalaca) | 10 € |
 | VS Rijeka (bez datuma) [9] | 40 € | 30 €; otoskopija 80 € | uzorkovanje 30 € | lavaža uha 30 € |
@@ -192,7 +192,7 @@ VCA navodi pse s velikim, visećim ili dlakavim ušima, ali upalu može dobiti s
 
 ### Koliko stoji pregled zbog upale uha?
 
-Opći pregled u šest cjenika stoji od 18,75 € do 40 €, a bris s citologijom i čišćenje uha obično su posebne stavke [9][12]. Ukupan iznos ovisi o sedaciji, broju kontrola i lijekovima.
+Opći pregled u šest cjenika stoji od 18,75 € do 45 €, a bris s citologijom i čišćenje uha obično su posebne stavke [7][9][12]. Ukupan iznos ovisi o sedaciji, broju kontrola i lijekovima.
 
 ## Sljedeći korak
 
