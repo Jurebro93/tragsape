@@ -274,3 +274,7 @@ tugovanje|0|Smrt ljubimca pred blagdane: kako proći Božić i Novu godinu
 tugovanje|0|Kad ljubimac nestane i ne vrati se: kako živjeti s neizvjesnošću
 nakon-smrti|0|Zbrinjavanje uginulog ljubimca preko veterinara: što to znači i koliko košta
 kraj-zivota|1|Iznenadna smrt mačke: mogući uzroci i što učiniti
+tugovanje|0|Otisak šape ljubimca: kako ga napraviti i sačuvati
+nakon-smrti|0|Pepeo ljubimca nakon kremiranja: što s njim i što je dopušteno
+nakon-smrti|0|Našao si mrtvu životinju na cesti: koga zvati i što učiniti
+zdravlje|0|Klinike Veterinarskog fakulteta u Zagrebu: hitna služba, radno vrijeme i cjenik
