@@ -38,11 +38,11 @@ sources:
     url: "https://www.veterinabranimir.hr/cjenik/"
     publisher: "Veterina Branimir"
     accessed_on: 2026-11-30
-  - claim: "Cjenik od 14. 11. 2024.: ekscizijska artroplastika glave i vrata bedrene kosti, pas 265 €; DPO/TPO 530 €; interpretacija rendgenograma kukova za uzgojnu dozvolu 26,54 €; ortopedski pregled 40 €; usluge od 18 do 8 sati te nedjeljom i praznikom iza 11 sati skuplje za 50 %"
-    title: "Cjenik, Sveučilište u Zagrebu Veterinarski fakultet, Odjel klinika"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: ekscizijska artroplastika glave i vrata bedrene kosti, pas 300 €; DPO/TPO 530 €; interpretacija rendgenograma kukova za uzgojnu dozvolu 26,54 €; ortopedski pregled 50 €; usluge od 18 do 8 sati te nedjeljom i praznikom iza 11 sati skuplje za 50 %"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-30
+    accessed_on: 2026-12-14
   - claim: "Cjenik usluga bez datuma: triple pelvic osteotomy 1.200 €; FHO resekcija glave bedrene kosti u mačke 400 €; RTG pretraga na displaziju kukova 150 €"
     title: "Cjenik"
     url: "https://veterinarska.hr/cjenik/"
@@ -143,7 +143,7 @@ Javni cjenici navode samo cijenu zahvata; pregled, snimanje, sedacija ili aneste
 | Ustanova i datum cjenika | Uklanjanje glave bedrene kosti (FHO), pas | Osteotomija zdjelice | Snimanje ili očitanje kukova |
 | --- | --- | --- | --- |
 | Veterina Branimir, Lanište, Zagreb (17. 11. 2026.) | 375 € [5][6] | nije navedena; JPS 312,50 € [5] | RTG 50 €, očitanje na VEF-u 54 € [5] |
-| Veterinarski fakultet, Zagreb (14. 11. 2024.) | 265 € [7] | DPO/TPO 530 € [7] | očitanje za uzgojnu dozvolu 26,54 € [7] |
+| Veterinarski fakultet, Zagreb (17. 11. 2026.) | 300 € [7] | DPO/TPO 530 € [7] | očitanje za uzgojnu dozvolu 26,54 € [7] |
 | Veterinarska stanica Rijeka (bez datuma) | za psa nije navedena [8] | TPO 1.200 € [8] | RTG na displaziju 150 € [8] |
 | Veterinarska stanica Osijek (datum nije naveden) | 162,50 € [9] | nije navedena | nije zasebno navedeno |
 | Cellula, Osijek (bez datuma) | 500 € [10] | nije navedena | nije zasebno navedeno |

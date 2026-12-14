@@ -175,7 +175,7 @@ Nazivi su skraćeni, a za neke usluge cjenik ima više stavki za različite klin
 > - **60 €** pregled hitnog pacijenta [13]
 > - **+50 %** od 18 do 8 sati te nedjeljom i praznikom iza 11 sati [13]
 
-Usporedbu s drugim ambulantama donosi [Cjenik veterinarskih usluga u Hrvatskoj](/vodic/cjenik-veterinarskih-usluga-u-hrvatskoj-pregled-po-zahvatima), a rendgen i ultrazvuk [Veterinarski pregled, rendgen i ultrazvuk: cijene](/vodic/veterinarski-pregled-rendgen-i-ultrazvuk-cijene). U oba su fakultetski iznosi iz cjenika iz 2024., pa za fakultet vrijedi tablica iznad.
+Usporedbu s drugim ambulantama donosi [Cjenik veterinarskih usluga u Hrvatskoj](/vodic/cjenik-veterinarskih-usluga-u-hrvatskoj-pregled-po-zahvatima), a rendgen i ultrazvuk [Veterinarski pregled, rendgen i ultrazvuk: cijene](/vodic/veterinarski-pregled-rendgen-i-ultrazvuk-cijene). I u njima su fakultetski iznosi iz cjenika od 17. studenoga 2026.
 
 ## Česta pitanja
 

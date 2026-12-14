@@ -48,11 +48,11 @@ sources:
     url: "https://www.vet.cornell.edu/news/20231005/multi-disciplinary-team-cvm-gains-new-insights-chronic-feline-oral-disease"
     publisher: "Cornell University College of Veterinary Medicine"
     accessed_on: 2026-11-29
-  - claim: "Cjenik od 14. 11. 2024.: ekstrakcija svih zubi u mačke 240 €; ekstrakcija pretkutnjaka i kutnjaka u mačke 170 €; ekstrakcija očnjaka u mačke 90 €; RTG gornje i donje čeljusti dentalnim RTG uređajem 20 € i 30 €; inhalacijska anestezija pasa/mačaka do 30 min 40 €, 60 min do 15 kg 60 €; biopsija i uzimanje bioptata 18 €"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: ekstrakcija svih zubi u mačke 240 €; ekstrakcija pretkutnjaka i kutnjaka u mačke 170 €; ekstrakcija očnjaka u mačke 90 €; RTG gornje i donje čeljusti dentalnim RTG uređajem 20 € i 30 €; inhalacijska anestezija pasa/mačaka do 30 min 40 €, 60 min do 15 kg 60 €; biopsija i uzimanje bioptata 50 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-29
+    accessed_on: 2026-12-14
   - claim: "Cjenik usluga (stupac MPC, sidrena cijena na dan 10. 9. 2026., datum cjenika nije naveden): ekstrakcija svih zubi u mačke 112,50 €; ekstrakcija pretkutnjaka i kutnjaka u mačke 37,50 €; ekstrakcija očnjaka u mačke 31,25 €; RTG mačke 18,58 €; inhalacijska anestezija pas/mačka 20 €; biopsija pas/mačka 37,50 €"
     title: "Cjenik"
     url: "https://vetos.hr/cjenik/"
@@ -157,12 +157,12 @@ Prema Cornellu oporavak nakon vađenja svih zubi traje pet do deset dana; usta v
 
 ## Koliko stoji vađenje zubi kod mačke u Hrvatskoj
 
-U tablici su stavke za mačku iz tri cjenika otvorena 29. studenoga 2026.; ustanove navodimo samo kao izvore cjenika.
+U tablici su stavke za mačku iz tri cjenika otvorena 29. studenoga 2026. (cjenik Veterinarskog fakulteta 14. prosinca 2026.); ustanove navodimo samo kao izvore cjenika.
 
 | Ustanova (datum cjenika) | Svi zubi | Pretkutnjaci i kutnjaci | Očnjak | Rendgen zubi |
 | --- | --- | --- | --- | --- |
 | VS Osijek (bez datuma) [10] | 112,50 € | 37,50 € | 31,25 € | 18,58 € (nije posebno za zube) |
-| Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [9] | 240,00 € | 170,00 € | 90,00 € | 20,00 € i 30,00 € |
+| Klinike Veterinarskog fakulteta, Zagreb (17. 11. 2026.) [9] | 240,00 € | 170,00 € | 90,00 € | 20,00 € i 30,00 € |
 | VS Rijeka (bez datuma) [11] | 500,00 € | 90,00 € | 100,00 € | 50,00 € po snimku |
 
 To su samo stavke zahvata. Inhalacijska anestezija u istim cjenicima stoji 20 € u Osijeku, 40 € do 30 minuta ili 60 € za sat na Fakultetu (mačka do 15 kg) i 100 € po satu u Rijeci [9][10][11]. Iz naziva se ne vidi je li stavka za pretkutnjake i kutnjake po zubu ili za sve, pa zatraži ukupnu procjenu; ostale cijene su u članku [Cjenik veterinarskih usluga u Hrvatskoj](/vodic/cjenik-veterinarskih-usluga-u-hrvatskoj-pregled-po-zahvatima).

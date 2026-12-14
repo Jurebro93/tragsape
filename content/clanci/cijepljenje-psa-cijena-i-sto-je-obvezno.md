@@ -63,11 +63,11 @@ sources:
     url: "https://vs-zelina.hr/cjenici/"
     publisher: "Veterinarska stanica Sveti Ivan Zelina"
     accessed_on: 2026-11-27
-  - claim: "Cjenik klinika od 14. 11. 2024.: cijepljenje pasa protiv zaraznih bolesti 30,00 EUR; cijepljenje protiv bjesnoće i dehelmintizacija 31,25 EUR; obilježavanje životinje mikročipom 16,12 EUR; izdavanje putovnice 12,58 EUR"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik klinika od 17. 11. 2026.: cijepljenje pasa protiv zaraznih bolesti (ZAR) 35,00 EUR; cijepljenje protiv bjesnoće i dehelmintizacija 31,25 EUR; obilježavanje životinje mikročipom 16,12 EUR; izdavanje putovnice za kućnog ljubimca 12,58 EUR"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-27
+    accessed_on: 2026-12-14
   - claim: "Cjenik usluga za Ivanec, Lepoglavu i Maruševec, zadnje ažuriranje 18. 11. 2026.: preventivno cijepljenje pasa 16,25 €; vakcinacija pasa protiv bjesnoće 31,25 €; označavanje pasa mikročipom 28,70 €; izdavanje putovnice 12,57 €"
     title: "Cjenik veterinarskih usluga"
     url: "https://vsi.hr/cjenik"
@@ -104,7 +104,7 @@ sources:
     publisher: "Ministarstvo poljoprivrede, šumarstva i ribarstva – Uprava za veterinarstvo i sigurnost hrane"
     accessed_on: 2026-11-27
 ---
-U Hrvatskoj je za psa obvezno samo cijepljenje protiv bjesnoće, i to za svakog psa starog 90 dana ili više [1]. Ostala cjepiva preporučuju veterinarske smjernice, ne propis. U cjenicima koje smo otvorili 27. studenoga 2026. cijepljenje protiv bjesnoće stoji 31,25 € ili 32,00 €, a cijepljenje protiv zaraznih bolesti od 12,50 do 31,00 €.
+U Hrvatskoj je za psa obvezno samo cijepljenje protiv bjesnoće, i to za svakog psa starog 90 dana ili više [1]. Ostala cjepiva preporučuju veterinarske smjernice, ne propis. U cjenicima koje smo otvorili 27. studenoga i 14. prosinca 2026. cijepljenje protiv bjesnoće stoji 31,25 € ili 32,00 €, a cijepljenje protiv zaraznih bolesti od 12,50 do 35,00 €.
 
 Ovaj tekst ne zamjenjuje veterinara. Koja cjepiva tvoj pas treba i kada, procjenjuje veterinar koji ga je pregledao, pa se za raspored obrati najbližoj veterinarskoj ambulanti.
 
@@ -114,7 +114,7 @@ Ovaj tekst ne zamjenjuje veterinara. Koja cjepiva tvoj pas treba i kada, procjen
 - Pas mora biti čipiran najkasnije 90 dana nakon štenjenja ili prije cijepljenja, a pri cijepljenju protiv bjesnoće tretira se i protiv trakavice [1].
 - Cijenu cijepljenja protiv bjesnoće s dehelmintizacijom i upisom određuje ministar: 25,00 € bez PDV-a [18], odnosno 31,25 € s PDV-om [15]. Tako piše u sedam cjenika, u jednom 32,00 € [17].
 - Osnovna cjepiva prema smjernicama WSAVA-e iz 2024. štite od štenećaka, zaraznog hepatitisa (adenovirus tip 1) i parvoviroze [6].
-- Cijepljenje protiv zaraznih bolesti stoji od 12,50 € [9] do 31,00 € [17], a negdje se cjepivo naplaćuje zasebno [14].
+- Cijepljenje protiv zaraznih bolesti stoji od 12,50 € [9] do 35,00 € [12], a negdje se cjepivo naplaćuje zasebno [14].
 
 > [!BROJKE] Cijepljenje psa u brojkama
 > - **90 dana** starosti: od tada je cijepljenje protiv bjesnoće obvezno [1]
@@ -190,7 +190,7 @@ Ova stavka najviše se razlikuje od mjesta do mjesta:
 | Veterina Branimir, Zagreb [10] | 17. 11. 2026. | 27,00 € | 31,25 € |
 | Specijalistička veterinarska praksa Pilić, Split [17] | 27. 11. 2026. | 29,50 € ili 31,00 € | 32,00 € |
 | Veterinarska stanica Rijeka [16] | bez datuma | 30,00 € | 31,25 € |
-| Klinike Veterinarskog fakulteta u Zagrebu [12] | 14. 11. 2024. | 30,00 € | 31,25 € |
+| Klinike Veterinarskog fakulteta u Zagrebu [12] | 17. 11. 2026. | 35,00 € | 31,25 € |
 
 To su primjeri, a ne prosjek ni preporuka; stranice bez datuma pročitali smo 27. 11. 2026. Daruvar izričito piše da je cjepivo uključeno i da štiti od hepatitisa, štenećaka i leptospiroze [15]. Đakovo u cjeniku robe zasebno navodi doze kombiniranih cjepiva za pse, od 6,64 do 8,00 € [14]; za ostale cjenike ne piše je li cjepivo u cijeni.
 

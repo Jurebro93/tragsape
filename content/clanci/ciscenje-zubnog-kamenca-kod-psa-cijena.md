@@ -33,11 +33,11 @@ sources:
     url: "https://www.veterinabranimir.hr/wp-content/uploads/2026/11/primjer-stvarnog-racuna-06-ciscenje-zubnog-kamenca-i-vadenje-zuba-pas.webp"
     publisher: "Veterina Branimir"
     accessed_on: 2026-11-27
-  - claim: "Cjenik od 14. 11. 2024.: ultrazvučno čišćenje kamenca I. st. (pas) 65 €, II. st. u narkozi 80 €; ekstrakcija sjekutića 50 €, I.–III. pretkutnjaka 90 €, IV. pretkutnjaka, kutnjaka i očnjaka u psa po 105 €, dva ili više očnjaka 160 €; inhalacijska anestezija 60 min 60–70 € po težini; dentalni RTG čeljusti 20 € i 30 €"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: ultrazvučno čišćenje kamenca I. st. (pas) 100 €, II. st. (KIR) 120 €; ekstrakcija sjekutića 50 €, I.–III. pretkutnjaka 90 €, IV. pretkutnjaka, kutnjaka i očnjaka u psa po 105 €, dva ili više očnjaka 160 €; inhalacijska anestezija 60 min 60–70 € po težini; dentalni RTG čeljusti 20 € i 30 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-27
+    accessed_on: 2026-12-14
   - claim: "Cjenik objavljen 27. 11. 2026., sve cijene uključuju PDV: stomatološka obrada – uzv odstranjivanje kamenca 170 €; skidanje zubnog plaka i poliranje 110 €; ekstrakcija zuba 47 €, ekstrakcija zuba II 50 €; inhalacijska anestezija pas 27 €; RTG dijagnostika 34 €"
     title: "Cjenik"
     url: "https://veterina-ivana-pilic.hr/cjenik/"
@@ -119,14 +119,14 @@ Ovaj tekst ne zamjenjuje veterinara. Treba li tvom psu čišćenje, koje zube tr
 
 ## Koliko stoji čišćenje zubnog kamenca u cjenicima
 
-Jedinstvene cijene nema. U tablici su stavke za psa iz cjenika koje smo otvorili 27. studenoga 2026.; ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
+Jedinstvene cijene nema. U tablici su stavke za psa iz cjenika koje smo otvorili 27. studenoga 2026. (cjenik Veterinarskog fakulteta 14. prosinca 2026.); ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
 
 | Ustanova (datum cjenika) | Čišćenje kamenca | Vađenje zuba | Anestezija | Rendgen |
 | --- | --- | --- | --- | --- |
 | VS Osijek (bez datuma) [1] | 31,25 €; s poliranjem 43,75 € | 25,00–56,25 € po zubu; dva ili više očnjaka 68,75 € | opća s nadzorom 50,00 €; inhalacijska 20,00 € | 18,58 € (nije posebno za zube) |
 | VS Sveti Ivan Zelina (27. 11. 2026.) [2] | 56,25 € | 15,00 € po zubu | samo sedacija, 17,50 € | nema stavke |
 | Veterina Branimir, Zagreb (17. 11. 2026.) [3][4] | 27,88–55,74 € (st. I–III) | 13,94–62,75 € | 63,00 € (do 15 kg) i 69,30 € (iznad 15 kg) za 1 sat | 50,00 € do 2 projekcije |
-| Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [6] | 65,00 € (I. st.); 80,00 € (II. st.) | 50,00–105,00 €; dva ili više očnjaka 160,00 € | 60,00–70,00 € za 60 min, po težini | dentalni RTG čeljusti 20,00 € i 30,00 € |
+| Klinike Veterinarskog fakulteta, Zagreb (17. 11. 2026.) [6] | 100,00 € (I. st.); 120,00 € (II. st.) | 50,00–105,00 €; dva ili više očnjaka 160,00 € | 60,00–70,00 € za 60 min, po težini | dentalni RTG čeljusti 20,00 € i 30,00 € |
 | Praksa Pilić, Split (27. 11. 2026.) [7] | 170,00 €; plak i poliranje 110,00 € | 47,00–50,00 € | inhalacijska 27,00 € | 34,00 € |
 | VS Rijeka (bez datuma) [8] | 100,00 € (1. st.); 150,00 € (2. st.) | 65,00–120,00 € | inhalacijska 100,00 € po satu | dentalni RTG 50,00 € po snimku |
 | Ambulanta Otto, Koprivnica (27. 11. 2026.) [9] | „kompletna oralna higijena” 90,00 € | 10,00 € | 20,00 €; inhalacijska 40,00 € | 35,00 € jedna projekcija |

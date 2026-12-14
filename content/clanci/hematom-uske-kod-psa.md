@@ -33,11 +33,11 @@ sources:
     url: "https://www.merckvetmanual.com/dog-owners/ear-disorders-of-dogs/otitis-media-and-interna-in-dogs"
     publisher: "Merck Veterinary Manual"
     accessed_on: 2026-11-29
-  - claim: "Cjenik od 14. 11. 2024.: liječenje hematoma uške i postavljanje fiksacije 45 €; konzervativno liječenje hematoma uške i postavljanje fiksacije 65 €; operacijsko liječenje hematoma uške I. stupanj 185 €, II. stupanj 265 €"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: liječenje hematoma uške i postavljanje fiksacije 55 €; konzervativno liječenje hematoma uške i postavljanje fiksacije 65 €; operacijsko liječenje hematoma uške I. stupanj 185 €, II. stupanj 265 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-29
+    accessed_on: 2026-12-14
   - claim: "Strojno čitljiv cjenik usluga ordinacije Lanište (stranica cjenika ažurirana 17. 11. 2026., cijene s PDV-om): konzervativno liječenje hematoma uške 29,28 €; operacija hematoma uške 71,06 €; operacijsko liječenje hematoma uške I. stupanj 112,88 €, II. stupanj 168,63 €"
     title: "Cjenik usluga, VB Lanište (CSV)"
     url: "https://www.veterinabranimir.hr/wp-content/uploads/vb-cjenik/cjenik-laniste.csv"
@@ -124,12 +124,12 @@ Iscjedak s mjesta reza VCA savjetuje čistiti blagim sapunom, kako ti pokaže ve
 
 ## Koliko stoji liječenje hematoma uške?
 
-Hematom uške kao zasebnu stavku ima manje cjenika od običnih zahvata, pa su u tablici četiri koja je imaju, otvorena 29. studenoga 2026. Ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
+Hematom uške kao zasebnu stavku ima manje cjenika od običnih zahvata, pa su u tablici četiri koja je imaju, otvorena 29. studenoga 2026. (cjenik Veterinarskog fakulteta 14. prosinca 2026.). Ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
 
 | Ustanova (datum cjenika) | Pražnjenje ili liječenje bez operacije | Operacija |
 | --- | --- | --- |
 | Veterina Branimir, Lanište, Zagreb (17. 11. 2026.) [7] | 29,28 € | 71,06 €; 112,88 € (I. stupanj); 168,63 € (II. stupanj) |
-| Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [6] | 45 € i 65 € (s fiksacijom) | 185 € (I. stupanj); 265 € (II. stupanj) |
+| Klinike Veterinarskog fakulteta, Zagreb (17. 11. 2026.) [6] | 55 € i 65 € (s fiksacijom) | 185 € (I. stupanj); 265 € (II. stupanj) |
 | Ambulanta Nera, Zagreb (28. 11. 2026.) [8] | nema stavke | 100 € (1. kategorija); 200 € (2. kategorija) |
 | VS Rijeka (bez datuma) [9] | nema stavke | 250 € |
 

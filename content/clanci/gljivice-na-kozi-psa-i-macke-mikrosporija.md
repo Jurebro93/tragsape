@@ -38,11 +38,11 @@ sources:
     url: "https://vcahospitals.com/know-your-pet/ringworm-in-dogs"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-11-29
-  - claim: "Cjenik od 14. 11. 2024.: pregled Woodovom lampom 8,30 €; mikološka pretraga (MikLab) 25 €; Laboklin mikološki (dermatofiti i kvasci), koža i dlaka 30,22 €; subspecijalistički dermatološki pregled 45 €"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: pregled Woodovom lampom 8,30 €; mikološka pretraga (MikLab) 30 €; Laboklin mikološki (dermatofiti i kvasci), koža i dlaka 30,22 €; subspecijalistički dermatološki pregled 45 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-29
+    accessed_on: 2026-12-14
   - claim: "Cjenik ordinacije Lanište (CSV; na stranici cjenika: ažuriran 17. 11. 2026.): pregled Woodovom lampom 11 €; VEF mikološka pretraga 35,84 €; dermatološki pregled 30 €"
     title: "Cjenik usluga, VB Lanište (CSV)"
     url: "https://www.veterinabranimir.hr/wp-content/uploads/vb-cjenik/cjenik-laniste.csv"
@@ -157,11 +157,11 @@ Izbjeljivač nagriza većinu materijala i nadražuje dišne putove, a ne smije s
 
 ## Koliko stoje pretrage na gljivice?
 
-Nazivi stavki se razlikuju, a neke kombinirane pretrage uključuju i bakterije i nametnike. Iznosi su iz cjenika otvorenih 29. studenoga 2026.; ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
+Nazivi stavki se razlikuju, a neke kombinirane pretrage uključuju i bakterije i nametnike. Iznosi su iz cjenika otvorenih 29. studenoga 2026. (cjenik Veterinarskog fakulteta 14. prosinca 2026.); ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
 
 | Ustanova (datum cjenika) | Woodova svjetiljka | Mikološka pretraga |
 | --- | --- | --- |
-| Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [7] | 8,30 € | 25 € (MikLab); 30,22 € (vanjski laboratorij) |
+| Klinike Veterinarskog fakulteta, Zagreb (17. 11. 2026.) [7] | 8,30 € | 30 € (MikLab); 30,22 € (vanjski laboratorij) |
 | Veterina Branimir, Lanište, Zagreb (17. 11. 2026.) [8] | 11 € | 35,84 € |
 | VS Rijeka (bez datuma) [9] | 25 € | uzorkovanje 30 € |
 | Praksa Pilić, Split (10. 9. 2026.) [10] | 8 € | s bakteriološkom i pretragom na nametnike 68,50 € do 93,75 € |

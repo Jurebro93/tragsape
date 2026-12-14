@@ -53,11 +53,11 @@ sources:
     url: "https://veterina-ivana-pilic.hr/cjenik/"
     publisher: "PILIĆ - Specijalistička veterinarska praksa, Split"
     accessed_on: 2026-11-28
-  - claim: "Cjenik klinika od 14. 11. 2024.: parazitološka pretraga krvnog razmaza 17,00 EUR; panel vanjskog laboratorija „Psi južna Europa” (protutijela na lišmaniju, erlihiju, babeziju i dr.) 148,98 EUR"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik klinika od 17. 11. 2026.: parazitološka pretraga krvnog razmaza 17,00 EUR; panel vanjskog laboratorija „Psi južna Europa” (protutijela na lišmaniju, erlihiju, babeziju i dr.) 148,98 EUR"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-28
+    accessed_on: 2026-12-14
   - claim: "Cjenik usluga bez datuma: pretraga krvnog razmaza 30,00 € po uzorku"
     title: "Cjenik"
     url: "https://veterinarska.hr/cjenik/"
@@ -140,10 +140,10 @@ Cijene su iz objavljenih cjenika i odnose se samo na pretragu; pregled se plaća
 | Ustanova i datum cjenika | Pretraga | Cijena |
 | --- | --- | --- |
 | Specijalistička veterinarska praksa Pilić, Split (28. 11. 2026., s PDV-om) | krvni razmaz | 13,00 € [9] |
-| Veterinarski fakultet, Zagreb (14. 11. 2024.) | parazitološka pretraga krvnog razmaza | 17,00 € [10] |
+| Veterinarski fakultet, Zagreb (17. 11. 2026.) | parazitološka pretraga krvnog razmaza | 17,00 € [10] |
 | Veterinarska stanica Rijeka (cjenik bez datuma) | pretraga krvnog razmaza | 30,00 € [11] |
 | Veterina Branimir, Zagreb (cijena 10. 9. 2026., s PDV-om) | kompletna krvna slika | 28,50 € [12] |
-| Veterinarski fakultet, Zagreb (14. 11. 2024.) | panel „Psi južna Europa” u vanjskom laboratoriju, uključuje protutijela na babeziju | 148,98 € [10] |
+| Veterinarski fakultet, Zagreb (17. 11. 2026.) | panel „Psi južna Europa” u vanjskom laboratoriju, uključuje protutijela na babeziju | 148,98 € [10] |
 
 Ostale pretrage usporedi u članku [Veterinarski pregled, rendgen i ultrazvuk: cijene](/vodic/veterinarski-pregled-rendgen-i-ultrazvuk-cijene).
 

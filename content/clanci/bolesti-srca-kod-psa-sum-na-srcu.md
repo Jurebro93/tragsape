@@ -58,11 +58,11 @@ sources:
     url: "https://vetos.hr/cjenik/"
     publisher: "Veterinarska stanica Osijek"
     accessed_on: 2026-11-30
-  - claim: "Cjenik od 14. 11. 2024.: ehokardiografska pretraga 55 €; snimanje EKG (INT) 8,09 €; kardiološka obrada (klinička, EKG i ECHO) 79,63 €; NT proBNP brzi kvantitativni test (pas) 26,54 €; Vcheck Canine NT-proBNP 16,25 €; Synlab pseći NT-proBNP 56,54 €"
-    title: "Cjenik, Sveučilište u Zagrebu Veterinarski fakultet, Odjel klinika"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: ehokardiografska pretraga 55 €; snimanje EKG (INT) 8,09 €; kardiološka obrada (klinička, EKG i ECHO) 105 €; Vcheck Canine NT-proBNP 16,25 €; Synlab pseći NT-proBNP 56,54 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-30
+    accessed_on: 2026-12-14
   - claim: "Cjenik usluga bez datuma: UTZ ehokardiografska pretraga 75 €; EKG pretraga 40 €; kardiološka obrada 150 €"
     title: "Cjenik"
     url: "https://veterinarska.hr/cjenik/"
@@ -138,7 +138,7 @@ Najkorisnija je ultrazvučna pretraga srca s doplerom; obično ne traži anestez
 | Veterina Branimir, Lanište, Zagreb (17. 11. 2026.) | 70 € [7][8] | nije naveden | 30 € [7] |
 | Praksa Pilić, Split (30. 11. 2026.) | 75 € [9] | 67 € [9] | 24 € [9] |
 | Veterinarska stanica Osijek (datum nije naveden) | 37,50 €, prošireni 62,50 € [10] | 22,95 € (brzi test) [10] | 16,59 € [10] |
-| Veterinarski fakultet, Zagreb (14. 11. 2024.) | 55 € [11] | 16,25 do 56,54 € [11] | 8,09 €; kardiološka obrada s EKG-om i ultrazvukom 79,63 € [11] |
+| Veterinarski fakultet, Zagreb (17. 11. 2026.) | 55 € [11] | 16,25 do 56,54 € [11] | 8,09 €; kardiološka obrada s EKG-om i ultrazvukom 105 € [11] |
 | Veterinarska stanica Rijeka (bez datuma) | 75 € [12] | nije naveden | 40 € [12] |
 
 Konačan račun ovisi o tome koje pretrage pas treba, a to veterinar procijeni nakon pregleda [8]. Ostale cijene snimanja su u članku [Veterinarski pregled, rendgen i ultrazvuk: cijene](/vodic/veterinarski-pregled-rendgen-i-ultrazvuk-cijene).

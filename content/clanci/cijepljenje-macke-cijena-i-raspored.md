@@ -93,18 +93,18 @@ sources:
     url: "https://veterina-ivana-pilic.hr/cjenik/"
     publisher: "Specijalistička veterinarska praksa Pilić, Split"
     accessed_on: 2026-11-27
-  - claim: "Cjenik klinika od 14. 11. 2024.: cijepljenje mačaka protiv zaraznih bolesti 35,00 EUR; cijepljenje mačaka protiv mačje leukemije (FeLV) 40,00 EUR"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik klinika od 17. 11. 2026.: cijepljenje mačaka protiv zaraznih bolesti (ZAR) 40,00 EUR; cijepljenje mačaka protiv mačje leukemije (ZAR) 45,00 EUR; cijepljenje protiv bjesnoće i dehelmintizacija bez navođenja vrste"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-27
+    accessed_on: 2026-12-14
   - claim: "Odluka ministra od 20. 2. 2025., na snazi od 1. 3. 2025.: određuje naknade za troškove propisanih mjera (točka I.); točka 20. Priloga, stupac „Cijena bez PDV-a”: cijepljenje protiv bjesnoće, dehelmintizacija i upis u registar i putovnicu 25,00 € po životinji, bez navođenja vrste; promjena vlasnika i odjava navodi „psa”"
     title: "Odluka o visini i opsegu naknada za troškove provedbe propisanih mjera iz područja veterinarstva, evidencija i dokumentacije (20. 2. 2025.)"
     url: "https://veterinarstvo.mps.hr/UserDocsImages/AHL/Odluka%20o%20visini%20i%20opsegu%20naknade%20za%20tro%C5%A1kove%20provedbe%20propisanih%20mjera%20iz%20podru%C4%8Dja%20veterinarstva%2020.02.2025.pdf"
     publisher: "Ministarstvo poljoprivrede, šumarstva i ribarstva"
     accessed_on: 2026-11-27
 ---
-Za mačku u Hrvatskoj nijedno cjepivo nije obvezno: Naredba cijepljenje protiv bjesnoće mački samo preporučuje [1]. Obvezno postaje kad mačka putuje u drugu državu EU-a, i to uz čip [2][3]. Osnovno cjepivo protiv zaraznih bolesti u cjenicima koje smo otvorili 27. studenoga 2026. stoji od 12,50 do 35,00 €.
+Za mačku u Hrvatskoj nijedno cjepivo nije obvezno: Naredba cijepljenje protiv bjesnoće mački samo preporučuje [1]. Obvezno postaje kad mačka putuje u drugu državu EU-a, i to uz čip [2][3]. Osnovno cjepivo protiv zaraznih bolesti u cjenicima koje smo otvorili 27. studenoga i 14. prosinca 2026. stoji od 12,50 do 40,00 €.
 
 Ovaj tekst ne zamjenjuje veterinara. Koja cjepiva tvoja mačka treba i kada, procjenjuje veterinar koji ju je pregledao, pa se za raspored obrati najbližoj veterinarskoj ambulanti.
 
@@ -114,13 +114,13 @@ Ovaj tekst ne zamjenjuje veterinara. Koja cjepiva tvoja mačka treba i kada, pro
 - Osnovna cjepiva prema WSAVA-i (2024.) štite od panleukopenije, mačjeg herpesvirusa i kalicivirusa; preporučuju se i mačkama koje ne izlaze [4][7].
 - Mačić se prema WSAVA-i počinje cijepiti sa 6 do 8 tjedana, a serija traje do 16 tjedana ili dulje [4].
 - Odrasla mačka niskog rizika osnovna cjepiva dobiva svake tri godine ili rjeđe [4][6].
-- Cijene: osnovno cjepivo od 12,50 € [10] do 35,00 € [18], leukemija od 12,50 € [10] do 40,00 € [18], bjesnoća od 19,91 € [10] do 32,00 € [17].
+- Cijene: osnovno cjepivo od 12,50 € [10] do 40,00 € [18], leukemija od 12,50 € [10] do 45,00 € [18], bjesnoća od 19,91 € [10] do 32,00 € [17].
 
 > [!BROJKE] Cijepljenje mačke u brojkama
 > - **6–8 tjedana** prvo cijepljenje mačića prema WSAVA-i [4]
 > - **3 godine** ili rjeđe: osnovna cjepiva odrasle mačke niskog rizika [4][6]
 > - **21 dan** čekanja nakon prvog cijepljenja protiv bjesnoće prije puta u EU [3]
-> - **12,50–35,00 €** osnovno cjepivo u cjenicima koje smo otvorili [10][18]
+> - **12,50–40,00 €** osnovno cjepivo u cjenicima koje smo otvorili [10][18]
 
 ## Je li išta obvezno u Hrvatskoj
 
@@ -178,7 +178,7 @@ U cjenicima koje smo otvorili stavke izgledaju ovako:
 | Veterina Branimir, Zagreb [15] | 17. 11. 2026. | 27,00 € | 20,66 € | 31,25 €* |
 | Veterinarska stanica Rijeka [16] | bez datuma | 25,00 € ili 30,00 € | 30,00 € | 31,25 €* |
 | Specijalistička veterinarska praksa Pilić, Split [17] | 27. 11. 2026. | 25,00–29,50 € | 28,00 € | 32,00 €* |
-| Klinike Veterinarskog fakulteta u Zagrebu [18] | 14. 11. 2024. | 35,00 € | 40,00 € | nema zasebne stavke za mačku |
+| Klinike Veterinarskog fakulteta u Zagrebu [18] | 17. 11. 2026. | 40,00 € | 45,00 € | nema zasebne stavke za mačku |
 
 Zvjezdica znači da stavka ne navodi vrstu životinje. Stranice bez datuma pročitali smo 27. 11. 2026. Ovo su primjeri, a ne prosjek ni preporuka.
 

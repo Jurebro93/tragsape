@@ -53,11 +53,11 @@ sources:
     url: "https://vetos.hr/cjenik/"
     publisher: "Veterinarska stanica Osijek"
     accessed_on: 2026-11-30
-  - claim: "Cjenik od 14. 11. 2024.: Synlab ACTH test stimulacije (2x kortizol) 40,30 €; Laboklin ACTH test stimulacije 45,81 €; Synlab deksametazon test supresije 40,05 € (2x kortizol) i 57,43 € (3x kortizol); Synlab omjer kortizola i kreatinina 26,01 €"
-    title: "Cjenik, Sveučilište u Zagrebu Veterinarski fakultet, Odjel klinika"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: Synlab ACTH test stimulacije (2x kortizol) 40,30 €; Laboklin ACTH test stimulacije (2x kortizol) 51,12 €; Synlab deksametazon test supresije 40,05 € (2x kortizol) i 57,43 € (3x kortizol); Synlab omjer kortizola i kreatinina 26,01 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-30
+    accessed_on: 2026-12-14
 ---
 Cushingova bolest (hiperadrenokorticizam) stanje je u kojem tijelo psa dulje vrijeme proizvodi previše hormona kortizola [1]. Pas obično pije i mokri više, stalno je gladan, dahće i dobije viseći trbuh, a bolest se razvija polako i često se zamijeni sa starenjem [1][2]. Liječi se lijekovima, rjeđe operacijom ili zračenjem, i uz redovite kontrole mnogi psi godinama žive dobro [1][3].
 
@@ -127,7 +127,7 @@ Cijene iz javnih cjenika razlikuju se i po tome uključuju li lijek za stimulaci
 | Veterina Branimir, Lanište, Zagreb (17. 11. 2026.) | 130 € i 151,25 €, sa stimulacijom i vađenjem krvi [6][7] | 68,75 €, 87,50 € i 181,25 € [6] | 44 € [6] |
 | Praksa Pilić, Split (30. 11. 2026.) | 55 €; ampula za stimulaciju zasebno 28,50 € [8] | 60 € [8] | nije naveden |
 | Veterinarska stanica Osijek (datum nije naveden) | 60,75 € [9] | 60,75 € [9] | nije naveden |
-| Veterinarski fakultet, Zagreb (14. 11. 2024.) | 40,30 € i 45,81 € [10] | 40,05 € i 57,43 € [10] | 26,01 € [10] |
+| Veterinarski fakultet, Zagreb (17. 11. 2026.) | 40,30 € i 51,12 € [10] | 40,05 € i 57,43 € [10] | 26,01 € [10] |
 
 Uz test se obično plaćaju pregled i osnovne krvne pretrage, a konačni iznos veterinar može procijeniti tek nakon pregleda [7]. Cijene ultrazvuka trbuha su u članku [Veterinarski pregled, rendgen i ultrazvuk: cijene](/vodic/veterinarski-pregled-rendgen-i-ultrazvuk-cijene).
 

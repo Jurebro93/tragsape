@@ -43,11 +43,11 @@ sources:
     url: "https://www.vetvoice.com.au/ec/pet-ownership/dog-anal-gland-care/"
     publisher: "Australian Veterinary Association (Vet Voice)"
     accessed_on: 2026-11-29
-  - claim: "Cjenik od 14. 11. 2024.: dermatologija, pražnjenje analnih vrećica 6,64 €; pražnjenje i ispiranje analnih vrećica 13,27 €; konzervativno liječenje analnih vrećica 20 €; operacijsko liječenje analnih vrećica I. stupanj 200 €, II. stupanj 450 €"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: dermatologija, pražnjenje analnih vrećica 6,64 €; pražnjenje i ispiranje analnih vrećica 15 €; konzervativno liječenje analnih vrećica 20 €; operacijsko liječenje analnih vrećica I. stupanj 200 €, II. stupanj 450 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-29
+    accessed_on: 2026-12-14
   - claim: "Cjenik objavljen 28. 11. 2026., Avenija Dubrava 149, Zagreb: evakuacija perianalnih vrećica 9 €; evakuacija i ispiranje perianalnih vrećica 25 €"
     title: "Cjenik"
     url: "https://nera-vet.hr/cjenik/"
@@ -157,11 +157,11 @@ Nakon operacije pas jedan do tri tjedna može imati mekši izmet ili slabije kon
 
 ## Koliko stoji pražnjenje analnih žlijezda?
 
-Stavke se razlikuju po nazivu i opsegu, pa ih uspoređuj s oprezom. U tablici su iznosi iz šest cjenika otvorenih 29. studenoga 2026.; ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
+Stavke se razlikuju po nazivu i opsegu, pa ih uspoređuj s oprezom. U tablici su iznosi iz šest cjenika otvorenih 29. studenoga 2026. (cjenik Veterinarskog fakulteta 14. prosinca 2026.); ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
 
 | Ustanova (datum cjenika) | Pražnjenje | Pražnjenje s ispiranjem ili lijekom | Operacija |
 | --- | --- | --- | --- |
-| Klinike Veterinarskog fakulteta, Zagreb (14. 11. 2024.) [8] | 6,64 € (dermatologija) | 13,27 € | 200 € i 450 € |
+| Klinike Veterinarskog fakulteta, Zagreb (17. 11. 2026.) [8] | 6,64 € (dermatologija) | 15 € | 200 € i 450 € |
 | VS Osijek (bez datuma) [12] | 8,30 € | 16,59 € | nema stavke |
 | Praksa Pilić, Split (29. 11. 2026.) [11] | 8 € (toaleta) | 20 € (ispiranje) | nema stavke |
 | Ambulanta Nera, Zagreb (28. 11. 2026.) [9] | 9 € | 25 € | nema stavke |

@@ -28,11 +28,11 @@ sources:
     url: "https://www.veterinabranimir.hr/wp-content/uploads/vb-cjenik/cjenik-laniste.csv"
     publisher: "Veterina Branimir"
     accessed_on: 2026-11-27
-  - claim: "Cjenik od 14. 11. 2024.: pregled pas/mačka 30 €; cijepljenje pasa 30 €; bjesnoća i dehelmintizacija 31,25 €; mikročip 16,12 €; ovarijohisterektomija mačke I–II 40,46–66,36 €, kuje I–III 79,63–146 €; zubni kamenac I st. (pas) 65 €; interpretacija rendgenograma 20 € i obrada 8 €; UZV abdomena I–III 20–60 €; hemogram 25 €; eutanazija psa (nakon traume) 39,82 €; od 18 do 8 h +50 %"
-    title: "Cjenik – svi odjeli (14. 11. 2024.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: pregled pas/mačka 45 €; cijepljenje pasa 35 €; bjesnoća i dehelmintizacija 31,25 €; mikročip 16,12 €; OHE mačke I–II 60–80 €, kuje I–III 79,63–225 €; kastracija mačka 35 €, psa 99 €; kamenac I st. (pas) 100 €; RTG interpretacija 21 €, obrada 9 €; UZV abdomena I–III 25–70 €; hemogram 27 €; eutanazija psa (nakon traume) 40 €; 18–8 h te nedjeljom i praznikom iza 11 h +50 %"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-27
+    accessed_on: 2026-12-14
   - claim: "Cjenik objavljen 27. 11. 2026., cijene s PDV-om: opći klinički pregled 29 €; cjepivo za pse protiv zaraznih bolesti 29,50–31 €; bjesnoća 32 €; mikročipiranje 16 €; sterilizacija mačke 65 €, kuje 200–400 €; kastracija mačora 35 €, psa 200 €; uzv odstranjivanje kamenca 170 €, plak i poliranje 110 €; RTG 34 €; UZV abdomena 55 €; hematologija 24 €; eutanazija 75–150 € po težini; hitni prijem 40 €"
     title: "Cjenik"
     url: "https://veterina-ivana-pilic.hr/cjenik/"
@@ -89,18 +89,18 @@ sources:
     publisher: "Zakon.hr"
     accessed_on: 2026-11-27
 ---
-Jedinstvenog cjenika veterinarskih usluga u Hrvatskoj nema: svaka ambulanta sama određuje cijene. Ovdje su iznosi iz šest objavljenih cjenika iz Osijeka, Svetog Ivana Zeline, Zagreba, Splita i Rijeke, onako kako stoje u cjenicima koje smo otvorili 27. studenoga 2026.
+Jedinstvenog cjenika veterinarskih usluga u Hrvatskoj nema: svaka ambulanta sama određuje cijene. Ovdje su iznosi iz šest objavljenih cjenika iz Osijeka, Svetog Ivana Zeline, Zagreba, Splita i Rijeke, onako kako stoje u cjenicima koje smo otvorili 27. studenoga 2026. (cjenik Veterinarskog fakulteta 14. prosinca 2026.).
 
 ## Ukratko
 
-- Opći klinički pregled psa ili mačke stoji od 18,75 € u Osijeku do 40 € u Rijeci [1][7].
+- Opći klinički pregled psa ili mačke stoji od 18,75 € u Osijeku do 45 € na klinikama Veterinarskog fakulteta u Zagrebu [1][5].
 - Cijepljenje protiv bjesnoće u pet od šest cjenika stoji točno 31,25 €, a čipiranje psa uglavnom 16,12 do 16,13 € [1][2][4][5][7]. Te naknade određuje ministar: 25,00 € i 12,90 € bez PDV-a [14].
 - Najveće su razlike kod sterilizacije kuje: od 74,66 € u Osijeku do 200–400 € u Splitu i 250–350 € u Rijeci, ovisno o stavci i težini [1][6][7].
 - Anestezija, lijekovi i materijal često se naplaćuju posebno, pa je račun veći od jedne stavke iz cjenika [3].
 - Da su cijene s PDV-om, izričito piše samo u dva cjenika [3][6].
 
 > [!BROJKE] Cjenici u brojkama
-> - **18,75–40 €** opći klinički pregled psa ili mačke [1][7]
+> - **18,75–45 €** opći klinički pregled psa ili mačke [1][5]
 > - **31,25 €** cijepljenje protiv bjesnoće u pet od šest cjenika [1][2][4][5][7]
 > - **25,00 €** bez PDV-a: naknada za to cijepljenje prema Odluci ministra [14]
 > - **+50 %** na klinikama Veterinarskog fakulteta od 18 do 8 h te nedjeljom i praznikom iza 11 h [5]
@@ -112,7 +112,7 @@ Ustanove navodimo samo kao izvore cjenika, ne kao preporuku:
 1. Veterinarska stanica Osijek: cjenik na stranici bez datuma, uz svaku cijenu stoji i cijena na dan 10. 9. 2026. [1].
 2. Veterinarska stanica Sveti Ivan Zelina: cjenik usluga objavljen 27. 11. 2026. [2].
 3. Veterina Branimir, Zagreb: cjenik ažuriran 17. 11. 2026., stranica i datoteka ordinacije Lanište [3][4].
-4. Klinike Veterinarskog fakulteta u Zagrebu: cjenik od 14. 11. 2024., najnoviji koji smo našli na stranici fakulteta [5].
+4. Klinike Veterinarskog fakulteta u Zagrebu: cjenik od 17. 11. 2026., objavljen kao CSV datoteka [5].
 5. Specijalistička veterinarska praksa Pilić, Split: cjenik objavljen 27. 11. 2026. [6].
 6. Veterinarska stanica Rijeka: cjenik na stranici bez datuma [7].
 
@@ -122,22 +122,22 @@ Za Zadar i Varaždin objavljen cjenik nismo pronašli.
 
 Nazivi stavki razlikuju se od cjenika do cjenika. Gdje cjenik ima više kategorija (težina, stupanj zahvata), navodimo raspon; crtica znači da stavku nismo našli.
 
-| Zahvat | Osijek [1] | Sv. Ivan Zelina [2] | Zagreb, Branimir [3][4] | Zagreb, VEF 2024. [5] | Split, Pilić [6] | Rijeka [7] |
+| Zahvat | Osijek [1] | Sv. Ivan Zelina [2] | Zagreb, Branimir [3][4] | Zagreb, VEF [5] | Split, Pilić [6] | Rijeka [7] |
 | --- | --- | --- | --- | --- | --- | --- |
-| Opći klinički pregled | 18,75 € (pas) | 35,00 € | 39,00 € | 30,00 € | 29,00 € | 40,00 € |
-| Cijepljenje psa protiv zaraznih bolesti | 12,50 € | 18,75 € | 27,00 € | 30,00 € | 29,50–31,00 € (cjepivo) | 30,00 € |
+| Opći klinički pregled | 18,75 € (pas) | 35,00 € | 39,00 € | 45,00 € | 29,00 € | 40,00 € |
+| Cijepljenje psa protiv zaraznih bolesti | 12,50 € | 18,75 € | 27,00 € | 35,00 € | 29,50–31,00 € (cjepivo) | 30,00 € |
 | Cijepljenje protiv bjesnoće | 31,25 € (s dehelmintizacijom) | 31,25 € | 31,25 € | 31,25 € (s dehelmintizacijom) | 32,00 € | 31,25 € |
 | Čipiranje psa | 12,15 € | 16,13 € | 16,13 € | 16,12 € | 16,00 € | 16,13 € |
-| Sterilizacija mačke | 58,07 € | 50,00 € | 65,49 € | 40,46–66,36 € | 65,00 € | 85,00–115,00 € |
-| Sterilizacija kuje | 74,66 € | 100,00 € | 103,11–130,99 € | 79,63–146,00 € | 200,00–400,00 € | 250,00–350,00 € |
-| Kastracija mačka | 34,84 € | 31,25 € | 48,76 € | — | 35,00 € | 60,00 € |
-| Kastracija psa | 50,00 € | 75,00 € | — | — | 200,00 € | 170,00 € |
-| Čišćenje zubnog kamenca | 31,25 € (pas) | 56,25 € | 27,88–55,74 € | 65,00 € (pas, I. stupanj) | 110,00–170,00 € | 100,00–150,00 € |
-| Rendgen | 18,58 € | — | 50,00 € (do 2 projekcije) | 20,00 € očitanje + 8,00 € obrada | 34,00 € | 50,00 € po snimku |
-| Ultrazvuk trbuha | 37,50 € | 27,50 € | 70,00 € | 20,00–60,00 € | 55,00 € | 50,00 € |
-| Krvna slika (hematologija) | 13,27 € | 20,00 € | 28,50 € | 25,00 € | 24,00 € | 30,00 € (pretraga uzorka) |
-| Eutanazija psa | 29,86 € | 50,00 € | 50,00 € | 39,82 € (nakon traume) | 75,00–150,00 € (po težini) | 40,00–65,00 € |
-| Datum cjenika | nije naveden | 27. 11. 2026. | 17. 11. 2026. | 14. 11. 2024. | 27. 11. 2026. | nije naveden |
+| Sterilizacija mačke | 58,07 € | 50,00 € | 65,49 € | 60,00–80,00 € | 65,00 € | 85,00–115,00 € |
+| Sterilizacija kuje | 74,66 € | 100,00 € | 103,11–130,99 € | 79,63–225,00 € | 200,00–400,00 € | 250,00–350,00 € |
+| Kastracija mačka | 34,84 € | 31,25 € | 48,76 € | 35,00 € | 35,00 € | 60,00 € |
+| Kastracija psa | 50,00 € | 75,00 € | — | 99,00 € | 200,00 € | 170,00 € |
+| Čišćenje zubnog kamenca | 31,25 € (pas) | 56,25 € | 27,88–55,74 € | 100,00 € (pas, I. stupanj) | 110,00–170,00 € | 100,00–150,00 € |
+| Rendgen | 18,58 € | — | 50,00 € (do 2 projekcije) | 21,00 € očitanje + 9,00 € obrada | 34,00 € | 50,00 € po snimku |
+| Ultrazvuk trbuha | 37,50 € | 27,50 € | 70,00 € | 25,00–70,00 € | 55,00 € | 50,00 € |
+| Krvna slika (hematologija) | 13,27 € | 20,00 € | 28,50 € | 27,00 € | 24,00 € | 30,00 € (pretraga uzorka) |
+| Eutanazija psa | 29,86 € | 50,00 € | 50,00 € | 40,00 € (nakon traume) | 75,00–150,00 € (po težini) | 40,00–65,00 € |
+| Datum cjenika | nije naveden | 27. 11. 2026. | 17. 11. 2026. | 17. 11. 2026. | 27. 11. 2026. | nije naveden |
 | PDV | ne navodi | ne navodi | uključen | ne navodi | uključen | ne navodi |
 
 To nisu prosjeci ni preporuke, nego stavke kako pišu u cjenicima. Pregled, rendgen i ultrazvuk detaljnije su razloženi u članku [Veterinarski pregled, rendgen i ultrazvuk: cijene](/vodic/veterinarski-pregled-rendgen-i-ultrazvuk-cijene).
@@ -154,7 +154,7 @@ Razlike postoje i unutar istog grada. U Osijeku kastracija mačka stoji 34,84 �
 
 Treći je razlog vrijeme. Na klinikama Veterinarskog fakulteta usluge od 18 do 8 sati te nedjeljom i praznikom iza 11 sati skuplje su za 50 % [5]. Veterina Branimir dolazak dežurnog veterinara naplaćuje 100 € uz pregled [3], Rijeka hitnu intervenciju izvan radnog vremena 100 € [7], a Pilić hitni prijem van radnog vremena 40 € [6].
 
-Četvrti je starost cjenika. Cjenik Veterinarskog fakulteta je iz 2024., pa su današnje cijene ondje možda drukčije [5].
+Četvrti je starost cjenika. Osijek i Rijeka ne navode datum cjenika, pa su današnje cijene ondje možda drukčije [1][7].
 
 ## Uključuje li cijena PDV
 

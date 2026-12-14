@@ -28,11 +28,11 @@ sources:
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11132203/"
     publisher: "American Association of Feline Practitioners, Journal of Feline Medicine and Surgery"
     accessed_on: 2026-11-30
-  - claim: "Cjenik od 14. 11. 2024.: Synlab T4 ukupni 17,38 €; Laboklin Thyroxin T4 20,22 €; Laboklin T4+TSH 40,85 €; tireoidektomija I. stupanj 330 €, II. stupanj 465 €"
-    title: "Cjenik, Sveučilište u Zagrebu Veterinarski fakultet, Odjel klinika"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2021/01/cjenik-klinike-zavodi-2024.pdf"
+  - claim: "Cjenik od 17. 11. 2026.: Mylav tT4 16,50 €; Synlab T4 ukupni 17,38 €; Laboklin Thyroxin T4 27,75 €; Laboklin T4+TSH 46,12 €; tireoidektomija I. stupanj 330 €, II. stupanj 465 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-30
+    accessed_on: 2026-12-14
   - claim: "Cjenik objavljen 30. 11. 2026., sve cijene uključuju PDV: T4 24 €; Laboklin fT4+TSH (psi, mačke) 55 €"
     title: "Cjenik"
     url: "https://veterina-ivana-pilic.hr/cjenik/"
@@ -62,7 +62,7 @@ Ovaj tekst ne zamjenjuje veterinara. Ima li mačka hipertireozu i koje joj lije�
 
 - Prosječna mačka s hipertireozom ima oko 12 godina, a mlađih od 10 je između 5 i 30 % [2].
 - Glavni znakovi su mršavljenje uz veći apetit, žeđ, više mokrenja, nemir, povraćanje i noćno glasanje [1][2].
-- Dijagnoza se obično potvrđuje krvnom pretragom ukupnog T4, koja u hrvatskim cjenicima stoji od 17,38 do 39 € [2][5][6][7][9].
+- Dijagnoza se obično potvrđuje krvnom pretragom ukupnog T4, koja u hrvatskim cjenicima stoji od 16,50 do 39 € [2][5][6][7][9].
 - Postoje četiri načina liječenja: lijek, radioaktivni jod, operacija i posebna dijeta [1][3].
 - Neliječena bolest napreduje i opterećuje srce, krvni tlak i bubrege [2][4].
 
@@ -97,7 +97,7 @@ Cijene iz javnih cjenika u Hrvatskoj; laboratorijske stavke često se šalju u v
 
 | Ustanova i datum cjenika | Ukupni T4 | T4 i TSH ili fT4 i TSH | Operacija štitnjače |
 | --- | --- | --- | --- |
-| Veterinarski fakultet, Zagreb (14. 11. 2024.) | 17,38–20,22 € [5] | 40,85 € [5] | 330–465 € po stupnju [5] |
+| Veterinarski fakultet, Zagreb (17. 11. 2026.) | 16,50–27,75 € [5] | 46,12 € [5] | 330–465 € po stupnju [5] |
 | Praksa Pilić, Split (30. 11. 2026.) | 24 € [6] | 55 € [6] | nije navedena |
 | Veterinarska stanica Osijek (datum nije naveden) | 20,09–26,25 € [9] | 54,75 € [9] | nije navedena |
 | Veterina Branimir, Lanište, Zagreb (17. 11. 2026.) | 39 € [7][8] | nije navedeno | 320–475 € [7] |
