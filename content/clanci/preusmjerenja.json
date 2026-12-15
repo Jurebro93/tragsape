@@ -1,0 +1,31 @@
+{
+  "_opis": "Članci spojeni u jedan jer su pokrivali istu temu i istu namjeru čitatelja (15. 12. 2026.). Stara adresa /vodic/{ključ} trajno preusmjerava na /vodic/{vrijednost} (next.config.ts). Ključ ne smije imati datoteku u content/clanci, a vrijednost mora postojati. Preusmjeravanja vrijede tek kad je \"aktivno\" true, tj. kad su spojeni članci uneseni u bazu.",
+  "aktivno": false,
+  "map": {
+    "apifood-puppy-i-mini-hrana-za-stence-i-male-pse": "apifood-hrana-za-pse-sastav-vrste-i-kome-odgovara",
+    "dijete-i-smrt-ljubimca-po-dobi": "kako-djetetu-objasniti-smrt-ljubimca",
+    "kako-napraviti-spomen-za-macku-ideje-koje-traju": "spomen-za-psa-ideje",
+    "kalendar-cijepljenja-macke-po-dobi": "cijepljenje-macke-cijena-i-raspored",
+    "kalendar-cijepljenja-psa-po-dobi": "cijepljenje-psa-cijena-i-sto-je-obvezno",
+    "kastracija-macka-kada-i-oporavak": "sterilizacija-macke-kada-i-oporavak",
+    "koliko-cesto-cistiti-psa-od-glista": "crijevni-paraziti-kod-psa-gliste-i-giardija",
+    "kremiranje-kucnih-ljubimaca-cijena": "kremiranje-psa-cijena",
+    "kremiranje-macke-cijena": "kremiranje-psa-cijena",
+    "krivnja-nakon-uspavljivanja-ljubimca": "tuga-i-krivnja-nakon-gubitka-ljubimca",
+    "pojedinacno-ili-skupno-kremiranje-ljubimca-razlika": "kremiranje-psa-cijena",
+    "poruka-sucuti-za-macku-30-primjera": "sto-reci-nekome-kome-je-uginuo-ljubimac",
+    "poruka-sucuti-za-psa": "sto-reci-nekome-kome-je-uginuo-ljubimac",
+    "posveta-za-macku-40-primjera": "posveta-za-psa-primjeri",
+    "stara-macka-znakovi-da-pati": "znakovi-da-macka-umire",
+    "stari-pas-znakovi-da-pati": "znakovi-da-pas-umire",
+    "sterilizacija-kuje-kada-i-zasto": "kastracija-psa-prednosti-i-rizici",
+    "sto-napisati-kolegi-kojem-je-uginuo-ljubimac": "sto-reci-nekome-kome-je-uginuo-ljubimac",
+    "sto-poslati-umjesto-cvijeca-kad-ugine-ljubimac": "poklon-kad-ugine-ljubimac",
+    "sto-s-cipom-i-putovnicom-nakon-smrti-ljubimca": "odjava-psa-nakon-uginuca-rok-i-postupak",
+    "uginula-mi-je-macka-sto-uciniti": "sto-uciniti-kad-ljubimac-ugine",
+    "uginuo-kunic-hrcak-ili-papiga-sto-uciniti": "sto-uciniti-kad-ljubimac-ugine",
+    "uspavljivanje-macke-cijena-i-postupak": "uspavljivanje-ljubimca-kod-kuce-u-hrvatskoj",
+    "uspavljivanje-psa-cijena": "uspavljivanje-ljubimca-kod-kuce-u-hrvatskoj",
+    "zbrinjavanje-uginulog-ljubimca-preko-veterinara-sto-to-znaci": "sto-uciniti-kad-ljubimac-ugine"
+  }
+}

@@ -1,4 +1,12 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { NextConfig } from "next";
+
+// Spojeni članci Vodiča: stara adresa trajno vodi na članak u koji je spojena (content/clanci/preusmjerenja.json).
+const mergedFile: { aktivno: boolean; map: Record<string, string> } = JSON.parse(
+  readFileSync(join(process.cwd(), "content", "clanci", "preusmjerenja.json"), "utf8"),
+);
+const mergedArticles = mergedFile.aktivno ? mergedFile.map : {};
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -19,6 +27,13 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
+  },
+  async redirects() {
+    return Object.entries(mergedArticles).map(([from, to]) => ({
+      source: `/vodic/${from}`,
+      destination: `/vodic/${to}`,
+      permanent: true,
+    }));
   },
   partialPrefetching: true,
   experimental: {
