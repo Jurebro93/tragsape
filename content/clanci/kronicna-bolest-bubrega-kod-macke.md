@@ -84,7 +84,7 @@ U ranim stadijima mačka često ne pokazuje ništa [2][5]. Prvi znak obično je 
 - blijede desni zbog slabokrvnosti
 - nagle promjene vida zbog povišenog krvnog tlaka
 
-Mršavljenje i neuredna dlaka česti su kod starih mačaka i iz drugih razloga. Više o tome piše u članku [Stara mačka: znakovi da pati](/vodic/stara-macka-znakovi-da-pati).
+Mršavljenje i neuredna dlaka česti su kod starih mačaka i iz drugih razloga. Više o tome piše u članku [Stara mačka: znakovi da pati](/vodic/znakovi-da-macka-umire).
 
 ## Kako veterinar postavlja dijagnozu?
 

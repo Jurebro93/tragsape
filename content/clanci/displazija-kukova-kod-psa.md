@@ -101,7 +101,7 @@ Najčešći znakovi su hromost, teško ustajanje, nevoljkost za skakanje i stube
 
 ACVS razlikuje dvije skupine: mlade pse s jako labavim kukovima, još bez artroze, i starije pse kod kojih bol dolazi od artroze [1]. VCA-ovi veterinari pišu da hromost ne prati uvijek snimku: neki psi s jakim promjenama hodaju dobro, a neki s blagima jako šepaju [2].
 
-Kako prepoznati bol kod starijeg psa, opisali smo u članku [Stari pas: znakovi da pati](/vodic/stari-pas-znakovi-da-pati).
+Kako prepoznati bol kod starijeg psa, opisali smo u članku [Stari pas: znakovi da pati](/vodic/znakovi-da-pas-umire).
 
 ## Kako veterinar postavlja dijagnozu?
 

@@ -98,7 +98,7 @@ Zato je pomoć popis. Ono što zapišeš danas ne moraš se sjetiti sutra, kad t
 - [ ] **Uspomene.** Pitaj rade li otisak šape i mogu li odrezati pramen dlake [3].
 - [ ] **Hitni slučaj.** Pitaj koga zvati ako se stanje pogorša prije termina [3][4].
 
-Cijene postupka i dolaska na adresu iz objavljenih cjenika nalaze se u članku [Uspavljivanje psa: cijena, postupak i što slijedi nakon toga](/vodic/uspavljivanje-psa-cijena). Razlike među načinima kremiranja opisuje [Pojedinačno ili skupno kremiranje ljubimca: razlika](/vodic/pojedinacno-ili-skupno-kremiranje-ljubimca-razlika).
+Cijene postupka i dolaska na adresu iz objavljenih cjenika nalaze se u članku [Uspavljivanje psa: cijena, postupak i što slijedi nakon toga](/vodic/uspavljivanje-ljubimca-kod-kuce-u-hrvatskoj). Razlike među načinima kremiranja opisuje [Pojedinačno ili skupno kremiranje ljubimca: razlika](/vodic/kremiranje-psa-cijena).
 
 ## Kod kuće ili u ambulanti?
 

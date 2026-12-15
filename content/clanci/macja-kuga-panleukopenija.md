@@ -125,7 +125,7 @@ Mačić koji tek kreće s cijepljenjem najosjetljiviji je. International Cat Car
 
 Da, cijepljenje je glavna zaštita, a cjepivo protiv panleukopenije osnovno je za sve mačke, i one koje ne izlaze [1][2]. ABCD preporučuje prvu dozu s 8 do 9 tjedana, ponavljanje svakih 3 do 4 tjedna do najmanje 16. tjedna i docjepljivanje sa 10 do 16 mjeseci [1].
 
-Raspored po dobi je u članku [Kalendar cijepljenja mačke po dobi](/vodic/kalendar-cijepljenja-macke-po-dobi), a cijene u članku [Cijepljenje mačke: cijena i raspored](/vodic/cijepljenje-macke-cijena-i-raspored).
+Raspored po dobi je u članku [Kalendar cijepljenja mačke po dobi](/vodic/cijepljenje-macke-cijena-i-raspored), a cijene u članku [Cijepljenje mačke: cijena i raspored](/vodic/cijepljenje-macke-cijena-i-raspored).
 
 > [!VAZNO] Necijepljen mačić s vrućicom ne čeka jutro
 > Kod mačića mlađeg od pet mjeseci bolest može završiti smrću bez gotovo ikakvog upozorenja [2][3]. Ako je klonuo, ne jede ili povraća, vodi ga veterinaru isti dan.

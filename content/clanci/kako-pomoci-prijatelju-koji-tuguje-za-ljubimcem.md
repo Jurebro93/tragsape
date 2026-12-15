@@ -186,4 +186,4 @@ Kada se tuga ili krivnja ne smanjuju ni nakon nekoliko tjedana ili kad ometaju p
 
 ## Sljedeći korak
 
-Pošalji danas jednu poruku i dogovori jednu konkretnu stvar za ovaj tjedan. Ako ne znaš kako početi, isprobaj [alat za poruku sućuti](/alati/sucut). Ako se radi o nekome s posla, pročitaj [Što napisati kolegi kojem je uginuo ljubimac](/vodic/sto-napisati-kolegi-kojem-je-uginuo-ljubimac).
+Pošalji danas jednu poruku i dogovori jednu konkretnu stvar za ovaj tjedan. Ako ne znaš kako početi, isprobaj [alat za poruku sućuti](/alati/sucut). Ako se radi o nekome s posla, pročitaj [Što napisati kolegi kojem je uginuo ljubimac](/vodic/sto-reci-nekome-kome-je-uginuo-ljubimac).

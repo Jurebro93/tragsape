@@ -113,7 +113,7 @@ Lap of Love upozorava i da podloga sama ne drži psa suhim te da zatvaranje psa 
 > [!SAVJET] Vodu ne smanjuj
 > Kad pas curi, prirodno je pomisliti da će manje vode značiti manje mrlja. Lap of Love savjetuje da se voda ne ograničava bez dogovora s veterinarom [5]; pojačanu žeđ radije zapiši i reci veterinaru.
 
-Briga o psu koji curi traži strpljenje i zna biti iscrpljujuća, osobito kod velikog psa [5]. To je razumljivo i ne znači da nešto radiš krivo. Ako se uz curenje mijenja i njegovo opće stanje, pročitaj [Stari pas: znakovi da pati](/vodic/stari-pas-znakovi-da-pati).
+Briga o psu koji curi traži strpljenje i zna biti iscrpljujuća, osobito kod velikog psa [5]. To je razumljivo i ne znači da nešto radiš krivo. Ako se uz curenje mijenja i njegovo opće stanje, pročitaj [Stari pas: znakovi da pati](/vodic/znakovi-da-pas-umire).
 
 ## Kada odmah veterinaru
 

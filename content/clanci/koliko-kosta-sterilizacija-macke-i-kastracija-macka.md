@@ -221,4 +221,4 @@ International Cat Care navodi da kastracija može spriječiti spolno markiranje 
 
 ## Sljedeći korak
 
-Nazovi dvije ili tri ambulante i pitaj cijenu zahvata, anestezije, pretraga i ovratnika zajedno. Ambulante u svom mjestu nađi u [imeniku veterinara](https://tragsape.com/imenik/veterinari), a ako imaš i psa, cijene su u članku [Koliko košta sterilizacija kuje i kastracija psa](/vodic/koliko-kosta-sterilizacija-kuje-i-kastracija-psa).
+Nazovi dvije ili tri ambulante i pitaj cijenu zahvata, anestezije, pretraga i ovratnika zajedno. Ambulante u svom mjestu nađi u [imeniku veterinara](/imenik/veterinari), a ako imaš i psa, cijene su u članku [Koliko košta sterilizacija kuje i kastracija psa](/vodic/koliko-kosta-sterilizacija-kuje-i-kastracija-psa).

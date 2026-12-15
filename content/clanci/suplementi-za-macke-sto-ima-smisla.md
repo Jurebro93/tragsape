@@ -120,7 +120,7 @@ Kod domaće prehrane stvar je drukčija. Veterinarke Villaverde i Chandler pišu
 
 ## Zglobovi stare mačke
 
-Artroza je mnogo češća i teža kod starijih mačaka, a vidi se po tome što mačka nevoljko skače, ukočena je nakon odmora ili teško ulazi u posudu za pijesak [7]. Druge znakove opisali smo u članku [Stara mačka: znakovi da pati](/vodic/stara-macka-znakovi-da-pati).
+Artroza je mnogo češća i teža kod starijih mačaka, a vidi se po tome što mačka nevoljko skače, ukočena je nakon odmora ili teško ulazi u posudu za pijesak [7]. Druge znakove opisali smo u članku [Stara mačka: znakovi da pati](/vodic/znakovi-da-macka-umire).
 
 Dokaza je malo. Metaanaliza iz 2022. imala je od 72 ispitivanja samo tri na mačkama; ona s omega-3 pokazala su učinak na bol [5]. Pregled iz 2025. kaže da o artrozi mačaka postoji 29 radova, mnogi bez rigorozne metodologije, a o dodacima samo sedam studija [6].
 
@@ -132,7 +132,7 @@ Riblje ulje nije bez rizika. Veterinari VCA bolnica među ozbiljnim nuspojavama 
 
 Lizin se godinama preporučivao mačkama s herpesvirusom, uzročnikom kihanja i upale očiju. Sustavni pregled Bol i Bunnik iz 2015. zaključuje da ne djeluje: kod mačaka ne potiskuje arginin, a u nekim su studijama mačke na lizinu imale češću i težu bolest [9]. Autori preporučuju da se s lizinom odmah prestane [9].
 
-O cijepljenju protiv tog virusa piše u članku [Kalendar cijepljenja mačke po dobi](/vodic/kalendar-cijepljenja-macke-po-dobi).
+O cijepljenju protiv tog virusa piše u članku [Kalendar cijepljenja mačke po dobi](/vodic/cijepljenje-macke-cijena-i-raspored).
 
 ## Probiotici i bolesni bubrezi
 

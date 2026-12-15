@@ -179,6 +179,6 @@ VCA savjetuje pregled zubi barem dvaput godišnje, a smjernice AAHA-e pregled us
 
 ## Sljedeći korak
 
-Kad je pas miran, podigni mu usnu, pogledaj desni i zube i zapiši što primjećuješ s gornjeg popisa; s tim naruči pregled. Ako ti je pas stariji, koliko ima u ljudskim godinama provjeri u [kalkulatoru pasjih godina](/alati/psece-godine), a o znakovima starosti piše u članku [Stari pas: znakovi da pati](/vodic/stari-pas-znakovi-da-pati).
+Kad je pas miran, podigni mu usnu, pogledaj desni i zube i zapiši što primjećuješ s gornjeg popisa; s tim naruči pregled. Ako ti je pas stariji, koliko ima u ljudskim godinama provjeri u [kalkulatoru pasjih godina](/alati/psece-godine), a o znakovima starosti piše u članku [Stari pas: znakovi da pati](/vodic/znakovi-da-pas-umire).
 
 S pitanjima o zadahu svog psa obrati se najbližoj veterinarskoj ambulanti.

@@ -190,6 +190,6 @@ Cornell savjetuje brz pregled ako mačka odbija hranu dulje od dan ili dva [4]. 
 
 ## Sljedeći korak
 
-Ako mačka povraća češće od jednom tjedno, naruči pregled i ponesi zapis epizoda [1]. Ako uz povraćanje ima i rijetku stolicu, pogledaj [Proljev kod mačke: što učiniti](/vodic/proljev-kod-macke-sto-uciniti), a za stariju mačku [Stara mačka: znakovi da pati](/vodic/stara-macka-znakovi-da-pati). Koliko ima ljudskih godina, provjeri u [kalkulatoru mačjih godina](/alati/macje-godine).
+Ako mačka povraća češće od jednom tjedno, naruči pregled i ponesi zapis epizoda [1]. Ako uz povraćanje ima i rijetku stolicu, pogledaj [Proljev kod mačke: što učiniti](/vodic/proljev-kod-macke-sto-uciniti), a za stariju mačku [Stara mačka: znakovi da pati](/vodic/znakovi-da-macka-umire). Koliko ima ljudskih godina, provjeri u [kalkulatoru mačjih godina](/alati/macje-godine).
 
 Sa svime što si primijetio obrati se najbližoj veterinarskoj ambulanti.

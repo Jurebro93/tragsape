@@ -165,6 +165,6 @@ International Cat Care savjetuje pregled barem jednom godišnje, a starije mačk
 
 ## Sljedeći korak
 
-Ako tvoja mačka ima dijagnozu, ovaj tjedan izbroji udahe u snu tri puta i zapiši ih, pa listu ponesi na kontrolu [3]. Ako mačka izlazi i susreće druge mačke, pročitaj i [FIV i FeLV kod mačaka](/vodic/fiv-i-felv-kod-macaka), a o tome kako prepoznati da stara mačka pati, piše u članku [Stara mačka: znakovi da pati](/vodic/stara-macka-znakovi-da-pati).
+Ako tvoja mačka ima dijagnozu, ovaj tjedan izbroji udahe u snu tri puta i zapiši ih, pa listu ponesi na kontrolu [3]. Ako mačka izlazi i susreće druge mačke, pročitaj i [FIV i FeLV kod mačaka](/vodic/fiv-i-felv-kod-macaka), a o tome kako prepoznati da stara mačka pati, piše u članku [Stara mačka: znakovi da pati](/vodic/znakovi-da-macka-umire).
 
 Sa sumnjom na bolest srca obrati se najbližoj veterinarskoj ambulanti.

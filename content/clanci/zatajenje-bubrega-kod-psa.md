@@ -111,7 +111,7 @@ VCA-ovi veterinari preporučuju cijepljenje svih pasa svake godine [8]. Kako se 
 
 Kod akutne ozljede znakovi dolaze naglo: pas ne jede, klonuo je, povraća ili ima proljev, ponekad s krvlju, ima neugodan zadah ili ranice u ustima [1][2]. Neki psi mokre više, a neki vrlo malo ili nimalo; mogu se javiti i napadaji [1].
 
-Kronična bolest dugo ne pokazuje ništa [3]. Prvi znak obično je da pas više pije i više mokri, a kasnije dolaze povraćanje, umor, slabiji apetit, mršavljenje, dehidracija, ranice u ustima i proljev [3]. Kako razlikovati takve znakove od uobičajenog starenja, piše u članku [Stari pas: znakovi da pati](/vodic/stari-pas-znakovi-da-pati).
+Kronična bolest dugo ne pokazuje ništa [3]. Prvi znak obično je da pas više pije i više mokri, a kasnije dolaze povraćanje, umor, slabiji apetit, mršavljenje, dehidracija, ranice u ustima i proljev [3]. Kako razlikovati takve znakove od uobičajenog starenja, piše u članku [Stari pas: znakovi da pati](/vodic/znakovi-da-pas-umire).
 
 ## Kako veterinar postavlja dijagnozu?
 

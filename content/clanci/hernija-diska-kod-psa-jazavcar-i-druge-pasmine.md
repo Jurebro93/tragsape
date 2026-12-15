@@ -163,6 +163,6 @@ Nije; uzroka je više, a razliku utvrđuje veterinar pregledom i snimanjem [1]. 
 
 ## Sljedeći korak
 
-Ako tvoj pas pripada ugroženoj pasmini, provjeri dom: stube, kauč i krevet te ogrlicu na šetnji, i dogovori s veterinarom što učiniti na prvi znak boli. Ostale tekstove o zdravlju psa nađi u [Vodiču o zdravlju](/vodic/tema/zdravlje), a o bolovima u starosti u članku [Stari pas: znakovi da pati](/vodic/stari-pas-znakovi-da-pati).
+Ako tvoj pas pripada ugroženoj pasmini, provjeri dom: stube, kauč i krevet te ogrlicu na šetnji, i dogovori s veterinarom što učiniti na prvi znak boli. Ostale tekstove o zdravlju psa nađi u [Vodiču o zdravlju](/vodic/tema/zdravlje), a o bolovima u starosti u članku [Stari pas: znakovi da pati](/vodic/znakovi-da-pas-umire).
 
 S boli u leđima, slabošću nogu ili paralizom obrati se najbližoj veterinarskoj ambulanti.

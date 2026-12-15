@@ -113,7 +113,7 @@ Djecu ESCCAP posebno spominje: savjetuje da se smanji njihov dodir s mogućim on
 
 Najveći rizik od parazita su obli crvi Toxocara [2]. Ako čovjek proguta jajašca, ličinke putuju tijelom, a ako zastanu u oku, živcima ili mozgu, posljedice mogu biti ozbiljne [2].
 
-Trakavice roda Echinococcus kod čovjeka stvaraju ciste u jetri i drugim organima, što može biti smrtonosno [2]. Glavni izvor u okolišu je lisica, ali jajašca mogu biti i u izmetu ili na dlaci psa [2]. Koliko često psa tretirati, piše u [Koliko često čistiti psa od glista](/vodic/koliko-cesto-cistiti-psa-od-glista), a o simptomima u [Crijevni paraziti kod psa: gliste i giardija](/vodic/crijevni-paraziti-kod-psa-gliste-i-giardija).
+Trakavice roda Echinococcus kod čovjeka stvaraju ciste u jetri i drugim organima, što može biti smrtonosno [2]. Glavni izvor u okolišu je lisica, ali jajašca mogu biti i u izmetu ili na dlaci psa [2]. Koliko često psa tretirati, piše u [Koliko često čistiti psa od glista](/vodic/crijevni-paraziti-kod-psa-gliste-i-giardija), a o simptomima u [Crijevni paraziti kod psa: gliste i giardija](/vodic/crijevni-paraziti-kod-psa-gliste-i-giardija).
 
 Toksoplazmu izlučuju mačke, a trudnica koja se zarazi može je prenijeti na plod, i kad sama nema simptoma [3]. Ljudi se ipak češće zaraze sirovim mesom i neopranim povrćem nego mačjim izmetom, a mačka u stanu koja ne lovi i ne jede sirovo meso vjerojatno nije zaražena [4].
 

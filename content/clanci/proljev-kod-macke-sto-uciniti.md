@@ -160,6 +160,6 @@ Nekim mačkama mogu pomoći, ali VCA savjetuje da se prije toga posavjetuješ s 
 
 ## Sljedeći korak
 
-Ako proljev traje dulje od dva dana ili vidiš bilo koji znak s popisa, nazovi ambulantu i pitaj treba li donijeti svjež uzorak stolice [2][3]. Za stariju mačku pogledaj i [Stara mačka: znakovi da pati](/vodic/stara-macka-znakovi-da-pati), a koliko ima ljudskih godina, provjeri u [kalkulatoru mačjih godina](/alati/macje-godine).
+Ako proljev traje dulje od dva dana ili vidiš bilo koji znak s popisa, nazovi ambulantu i pitaj treba li donijeti svjež uzorak stolice [2][3]. Za stariju mačku pogledaj i [Stara mačka: znakovi da pati](/vodic/znakovi-da-macka-umire), a koliko ima ljudskih godina, provjeri u [kalkulatoru mačjih godina](/alati/macje-godine).
 
 Sa svime što si primijetio obrati se najbližoj veterinarskoj ambulanti.

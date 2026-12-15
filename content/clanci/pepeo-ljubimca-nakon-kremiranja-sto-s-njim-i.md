@@ -124,7 +124,7 @@ Kod Pet Mema je osnovna urna uključena u cijenu individualnog kremiranja, a u Z
 
 Spomengajevu urnu preuzimaš sam ili je odmah položiš na njihovu groblju [3]. Dostava unutar Zagreba ili pošiljka urne stoji 15,00 € [4].
 
-Ako vrstu kremiranja još biraš, razliku objašnjava članak [Pojedinačno ili skupno kremiranje ljubimca: razlika](/vodic/pojedinacno-ili-skupno-kremiranje-ljubimca-razlika).
+Ako vrstu kremiranja još biraš, razliku objašnjava članak [Pojedinačno ili skupno kremiranje ljubimca: razlika](/vodic/kremiranje-psa-cijena).
 
 > [!BROJKE] Pepeo u brojkama
 > - **4 %** težine ljubimca ostaje kao pepeo [1]

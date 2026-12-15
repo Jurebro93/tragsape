@@ -183,6 +183,6 @@ Uzročnici mačje prehlade uglavnom ne prelaze na ljude [3]. VCA navodi iznimke:
 
 ## Sljedeći korak
 
-Zapiši kako iscjedak izgleda, s koje strane curi i koliko dugo traje pa s tim podacima naruči pregled [1]. Ako je mačka prehlađena, u članku [Mačja prehlada (herpes i kalicivirus)](/vodic/macja-prehlada-herpes-i-kalicivirus) pročitaj kako zaštititi druge mačke u kući, a je li cijepljena prema preporukama, provjeri u [Kalendar cijepljenja mačke po dobi](/vodic/kalendar-cijepljenja-macke-po-dobi). Koliko starija mačka ima ljudskih godina, izračunaj u [kalkulatoru mačjih godina](/alati/macje-godine).
+Zapiši kako iscjedak izgleda, s koje strane curi i koliko dugo traje pa s tim podacima naruči pregled [1]. Ako je mačka prehlađena, u članku [Mačja prehlada (herpes i kalicivirus)](/vodic/macja-prehlada-herpes-i-kalicivirus) pročitaj kako zaštititi druge mačke u kući, a je li cijepljena prema preporukama, provjeri u [Kalendar cijepljenja mačke po dobi](/vodic/cijepljenje-macke-cijena-i-raspored). Koliko starija mačka ima ljudskih godina, izračunaj u [kalkulatoru mačjih godina](/alati/macje-godine).
 
 Sa svime što si primijetio obrati se najbližoj veterinarskoj ambulanti.

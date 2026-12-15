@@ -200,7 +200,7 @@ Može. Otisak tintom može poslužiti kao predložak za privjesak ili tetovažu 
 
 ### Što ako otisak nisam stigao napraviti?
 
-Onda ga ne moraš nadoknađivati. Fotografije, ogrlica i druge stvari također su uspomene koje veterinarske ustanove navode [4][5], a više ideja je u člancima [Spomen za psa: ideje koje traju](/vodic/spomen-za-psa-ideje) i [Kako napraviti spomen za mačku](/vodic/kako-napraviti-spomen-za-macku-ideje-koje-traju).
+Onda ga ne moraš nadoknađivati. Fotografije, ogrlica i druge stvari također su uspomene koje veterinarske ustanove navode [4][5], a više ideja je u člancima [Spomen za psa: ideje koje traju](/vodic/spomen-za-psa-ideje) i [Kako napraviti spomen za mačku](/vodic/spomen-za-psa-ideje).
 
 ## Sljedeći korak
 

@@ -201,6 +201,6 @@ Ovisi o stupnju na svakom koljenu, jer stupnjevi mogu biti različiti [2]. O red
 
 ## Sljedeći korak
 
-Ako primijetiš da pas preskakuje na stražnju nogu, snimi to mobitelom i pokaži veterinaru na sljedećem pregledu. Kako izgleda bol kod starijeg psa, opisano je u članku [Stari pas: znakovi da pati](/vodic/stari-pas-znakovi-da-pati), a dodaci za zglobove u članku [Suplementi za zglobove kod starijih pasa](/vodic/suplementi-za-zglobove-kod-starijih-pasa-sto-kazu). Koliko ljudskih godina ima tvoj pas, provjeri u [kalkulatoru psećih godina](/alati/psece-godine).
+Ako primijetiš da pas preskakuje na stražnju nogu, snimi to mobitelom i pokaži veterinaru na sljedećem pregledu. Kako izgleda bol kod starijeg psa, opisano je u članku [Stari pas: znakovi da pati](/vodic/znakovi-da-pas-umire), a dodaci za zglobove u članku [Suplementi za zglobove kod starijih pasa](/vodic/suplementi-za-zglobove-kod-starijih-pasa-sto-kazu). Koliko ljudskih godina ima tvoj pas, provjeri u [kalkulatoru psećih godina](/alati/psece-godine).
 
 Sa svime što si primijetio obrati se najbližoj veterinarskoj ambulanti.

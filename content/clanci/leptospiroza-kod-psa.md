@@ -138,7 +138,7 @@ Ljudi se leptospirozom najčešće zaraze vodom ili tlom onečišćenim mokraćo
 
 Glavna zaštita je cjepivo, uz manje dodira sa stajaćom vodom i glodavcima [5][7]. WSAVA ga smatra osnovnim ondje gdje je bolest raširena, gdje se zna koje skupine leptospira je uzrokuju i gdje postoji odgovarajuće cjepivo [5].
 
-Cjepivo se daje u dvije početne doze, a zatim svake godine, jer zaštita traje najmanje 12 do 14 mjeseci, ali kraće od 18 [3][5]. Ako je razmak predug, počinje se ispočetka s dvije doze [5]. Raspored po dobi šteneta piše u članku [Kalendar cijepljenja psa po dobi](/vodic/kalendar-cijepljenja-psa-po-dobi), a cijene u članku [Cijepljenje psa: cijena i što je obvezno](/vodic/cijepljenje-psa-cijena-i-sto-je-obvezno).
+Cjepivo se daje u dvije početne doze, a zatim svake godine, jer zaštita traje najmanje 12 do 14 mjeseci, ali kraće od 18 [3][5]. Ako je razmak predug, počinje se ispočetka s dvije doze [5]. Raspored po dobi šteneta piše u članku [Kalendar cijepljenja psa po dobi](/vodic/cijepljenje-psa-cijena-i-sto-je-obvezno), a cijene u članku [Cijepljenje psa: cijena i što je obvezno](/vodic/cijepljenje-psa-cijena-i-sto-je-obvezno).
 
 Cjepivo ne štiti od svih vrsta leptospira, nego samo od skupina koje sadrži [1][7]. VCA i CDC savjetuju cijepiti i psa koji je leptospirozu prebolio, jer nije poznato koliko dugo traje prirodna zaštita i jer ga cjepivo može zaštititi od drugih skupina [4][7].
 

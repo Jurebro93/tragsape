@@ -78,7 +78,7 @@ Pet Memo u cijenu individualnog kremiranja uključuje osnovnu urnu, a druge se b
 
 Spomengaj urne vodi u zasebnom cjeniku artikala [1]. U cjeniku kremiranja ne piše je li neka posuda za pepeo uključena, pa to pitaj prije dogovora. Kako se cijene kremiranja razlikuju, opisano je u članku [Kremiranje psa: cijena po težini](/vodic/kremiranje-psa-cijena).
 
-Ako si odabrao skupno kremiranje, urna ti ne treba, jer se pepeo ne vraća [4]. Razliku objašnjava članak [Pojedinačno ili skupno kremiranje ljubimca](/vodic/pojedinacno-ili-skupno-kremiranje-ljubimca-razlika).
+Ako si odabrao skupno kremiranje, urna ti ne treba, jer se pepeo ne vraća [4]. Razliku objašnjava članak [Pojedinačno ili skupno kremiranje ljubimca](/vodic/kremiranje-psa-cijena).
 
 ## Koje vrste urni postoje?
 
@@ -141,7 +141,7 @@ Brojčane oznake uz porculanske, metalne i mramorne urne te tube cjenik ne obja�
 > - **4 %** težine ljubimca ostaje kao pepeo [6]
 > - **oko 36 ml** volumena urne po kilogramu težine, prema pravilu ICCFA u našem preračunu [7]
 
-Dostava urne unutar Zagreba ili pošiljka urne u istom je cjeniku 15,00 € [2]. Ukupne iznose kremiranja za mačku naći ćeš u članku [Kremiranje mačke: cijena](/vodic/kremiranje-macke-cijena).
+Dostava urne unutar Zagreba ili pošiljka urne u istom je cjeniku 15,00 € [2]. Ukupne iznose kremiranja za mačku naći ćeš u članku [Kremiranje mačke: cijena](/vodic/kremiranje-psa-cijena).
 
 ## Što ako želiš samo dio pepela ili uspomenu?
 

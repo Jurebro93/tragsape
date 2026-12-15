@@ -166,7 +166,7 @@ Promjenu prijavljuješ najkasnije u roku od sedam dana [1]. Prijava služi izmje
 
 To vrijedi i za udomljavanje. Dok podaci nisu prepisani, čip vodi do prethodnog vlasnika ili skloništa. Ako predaš ili udomiš životinju, idite zajedno u ambulantu ili se dogovorite tko će prijaviti promjenu.
 
-Za propuštenu prijavu kazna je od 260 do 660 eura [1][2]. Isti rok od sedam dana vrijedi i za uginuće; postupak je opisan u članku [Odjava psa nakon uginuća: rok i postupak](/vodic/odjava-psa-nakon-uginuca-rok-i-postupak). Što se s čipom i putovnicom događa tada, piše u članku [Što s čipom i putovnicom nakon smrti ljubimca](/vodic/sto-s-cipom-i-putovnicom-nakon-smrti-ljubimca).
+Za propuštenu prijavu kazna je od 260 do 660 eura [1][2]. Isti rok od sedam dana vrijedi i za uginuće; postupak je opisan u članku [Odjava psa nakon uginuća: rok i postupak](/vodic/odjava-psa-nakon-uginuca-rok-i-postupak). Što se s čipom i putovnicom događa tada, piše u članku [Što s čipom i putovnicom nakon smrti ljubimca](/vodic/odjava-psa-nakon-uginuca-rok-i-postupak).
 
 > [!SAVJET] Uzimaš štene?
 > Prije predaje pitaj ima li čip i ispis iz Upisnika na ime prodavatelja ili uzgajivača [1].

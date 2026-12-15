@@ -103,7 +103,7 @@ Sam postupak Zakon prepušta pravilniku ministra iz članka 58. stavka 7. [1]. S
 
 ## Kako izgleda odjava, korak po korak
 
-1. **Nazovi ambulantu.** Pitaj mogu li odjavu obaviti i što trebaš donijeti; veterinara u svom mjestu nađeš u [imeniku veterinara](https://tragsape.com/imenik/veterinari).
+1. **Nazovi ambulantu.** Pitaj mogu li odjavu obaviti i što trebaš donijeti; veterinara u svom mjestu nađeš u [imeniku veterinara](/imenik/veterinari).
 2. **Ponesi putovnicu psa.** Uginuće se prijavljuje i radi izmjene podataka u identifikacijskom dokumentu [1].
 3. **Pripremi podatke.** Broj čipa je u putovnici; reci točan datum uginuća, jer se rok računa od njega [1]. Stari upisnik vodio je ime i prezime vlasnika, broj osobne iskaznice i OIB te datum i razlog odjave [11], pa ponesi osobnu iskaznicu.
 4. **Zatraži ispis iz Upisnika.** Zakon kaže da se o prijavi izdaje ispis [1]; to je tvoj dokaz da je rok ispoštovan.

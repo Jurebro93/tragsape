@@ -248,4 +248,4 @@ Za kuje VCA navodi da zamjene za operaciju zasad nema [13]. Za pse postoje vazek
 
 ## Sljedeći korak
 
-Procijeni koliko pas teži, pa nazovi dvije ili tri ambulante s pitanjima s popisa iznad. Ambulante u svom mjestu nađi u [imeniku veterinara](https://tragsape.com/imenik/veterinari), a ako imaš i mačku, cijene su u članku [Koliko košta sterilizacija mačke i kastracija mačka](/vodic/koliko-kosta-sterilizacija-macke-i-kastracija-macka).
+Procijeni koliko pas teži, pa nazovi dvije ili tri ambulante s pitanjima s popisa iznad. Ambulante u svom mjestu nađi u [imeniku veterinara](/imenik/veterinari), a ako imaš i mačku, cijene su u članku [Koliko košta sterilizacija mačke i kastracija mačka](/vodic/koliko-kosta-sterilizacija-macke-i-kastracija-macka).

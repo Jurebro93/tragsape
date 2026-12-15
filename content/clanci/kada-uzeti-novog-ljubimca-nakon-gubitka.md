@@ -158,4 +158,4 @@ Možeš. Skloništa poput onoga u zagrebačkom Dumovcu primaju volontere za šet
 
 ## Sljedeći korak
 
-Prije novog poglavlja mnogi žele zapisati sjećanje na ljubimca koji je otišao. Kako to može izgledati, vidi na [primjeru spomen-stranice](/primjer), a ako te još muči odluka s kraja njegova života, pročitaj [Krivnja nakon uspavljivanja ljubimca](/vodic/krivnja-nakon-uspavljivanja-ljubimca).
+Prije novog poglavlja mnogi žele zapisati sjećanje na ljubimca koji je otišao. Kako to može izgledati, vidi na [primjeru spomen-stranice](/primjer), a ako te još muči odluka s kraja njegova života, pročitaj [Krivnja nakon uspavljivanja ljubimca](/vodic/tuga-i-krivnja-nakon-gubitka-ljubimca).

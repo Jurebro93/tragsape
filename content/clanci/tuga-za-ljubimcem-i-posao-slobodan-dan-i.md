@@ -167,7 +167,7 @@ Ponudi i rješenje za posao koji ostaje.
 
 Postupno, ako možeš. RSPCA predlaže da zaostatke rješavaš polako i u kalendaru ostaviš malo mirnog vremena [5]. Tuga utječe na koncentraciju, san i energiju; to je česta reakcija, ne slabost [5].
 
-U anketi RSPCA-a 92 % zaposlenih ispitanika reklo je da im je tuga utjecala na rad, a više od polovice osjećalo je da se od njih očekuje raditi kao inače [5]. Poslodavac može pomoći rasporedom, a kolega kratkom porukom [5]. Primjeri su u članku [Što napisati kolegi kojem je uginuo ljubimac](/vodic/sto-napisati-kolegi-kojem-je-uginuo-ljubimac).
+U anketi RSPCA-a 92 % zaposlenih ispitanika reklo je da im je tuga utjecala na rad, a više od polovice osjećalo je da se od njih očekuje raditi kao inače [5]. Poslodavac može pomoći rasporedom, a kolega kratkom porukom [5]. Primjeri su u članku [Što napisati kolegi kojem je uginuo ljubimac](/vodic/sto-reci-nekome-kome-je-uginuo-ljubimac).
 
 ## Česta pitanja
 
@@ -193,4 +193,4 @@ Pitaj kadrovsku službu ili sindikalnog povjerenika. Poslodavac s najmanje dvade
 
 ## Sljedeći korak
 
-Danas ili sutra pogledaj što o plaćenom dopustu piše u tvom pravilniku o radu ili kolektivnom ugovoru, pa pošalji nadređenom kratku poruku. Za tugu koja ne staje kad zatvoriš laptop, pročitaj [Tuga i krivnja nakon gubitka ljubimca](/vodic/tuga-i-krivnja-nakon-gubitka-ljubimca). Ako imaš djecu, pomoći će [Dijete i smrt ljubimca po dobi](/vodic/dijete-i-smrt-ljubimca-po-dobi), a praktični koraci prvih dana su u vodiču [Što učiniti kad ljubimac ugine](/vodic/sto-uciniti-kad-ljubimac-ugine). Kad budeš spreman nešto zapisati, tu je [alat za oproštajno pismo](/alati/oprostaj).
+Danas ili sutra pogledaj što o plaćenom dopustu piše u tvom pravilniku o radu ili kolektivnom ugovoru, pa pošalji nadređenom kratku poruku. Za tugu koja ne staje kad zatvoriš laptop, pročitaj [Tuga i krivnja nakon gubitka ljubimca](/vodic/tuga-i-krivnja-nakon-gubitka-ljubimca). Ako imaš djecu, pomoći će [Dijete i smrt ljubimca po dobi](/vodic/kako-djetetu-objasniti-smrt-ljubimca), a praktični koraci prvih dana su u vodiču [Što učiniti kad ljubimac ugine](/vodic/sto-uciniti-kad-ljubimac-ugine). Kad budeš spreman nešto zapisati, tu je [alat za oproštajno pismo](/alati/oprostaj).

@@ -142,7 +142,7 @@ Ostale mogućnosti:
 
 - **Kremiranje i urna kod kuće.** Krematorije s kontaktima skupili smo u [imeniku krematorija i groblja](/imenik/krematoriji), a cijene po težini u članku [Kremiranje psa: cijena](/vodic/kremiranje-psa-cijena). Što s urnom, piše u članku [Pepeo ljubimca nakon kremiranja](/vodic/pepeo-ljubimca-nakon-kremiranja-sto-s-njim-i).
 - **Ukop na vlastitom zemljištu.** Vlasnik smije sam zakopati ljubimca, uz uvjete iz pravilnika [10]. Koji su to uvjeti i koliko duboko kopati, piše u članku [Smije li se ljubimac zakopati u vrtu](/vodic/smije-li-se-ljubimac-zakopati-u-vrtu).
-- **Zbrinjavanje preko veterinara.** Što se tada događa s tijelom, objašnjava članak [Zbrinjavanje uginulog ljubimca preko veterinara](/vodic/zbrinjavanje-uginulog-ljubimca-preko-veterinara-sto-to-znaci).
+- **Zbrinjavanje preko veterinara.** Što se tada događa s tijelom, objašnjava članak [Zbrinjavanje uginulog ljubimca preko veterinara](/vodic/sto-uciniti-kad-ljubimac-ugine).
 
 ## Što propis traži od groblja za ljubimce?
 

@@ -159,7 +159,7 @@ To je češće nego što misliš. Na klinikama Veterinarskog fakulteta u Zagrebu
 
 Za ritual ti mjesto ne treba. Šetnja, sadnica, oslikani kamen u vrtu ili donacija u njegovo ime ne traže ništa od tijela [7][8]. Neki odaberu stalno mjesto, primjerice klupu ili drvo, kao zamjenu za grob.
 
-Ako još biraš, razlike su opisane u članku [Pojedinačno ili skupno kremiranje ljubimca: razlika](/vodic/pojedinacno-ili-skupno-kremiranje-ljubimca-razlika).
+Ako još biraš, razlike su opisane u članku [Pojedinačno ili skupno kremiranje ljubimca: razlika](/vodic/kremiranje-psa-cijena).
 
 ## Je li normalno razgovarati s njim i ne dirati njegove stvari?
 

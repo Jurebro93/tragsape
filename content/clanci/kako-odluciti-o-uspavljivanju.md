@@ -126,7 +126,7 @@ Isti izvor dodaje još jedno: o kvaliteti života dobro je razgovarati mnogo pri
 - Možete li procijeniti koliko mu je vremena ostalo? [1]
 - Ako nastavimo s njegom kod kuće, možemo li bol i tjeskobu držati pod kontrolom i što ja pritom moram raditi? [1]
 - Po kojim ću znakovima znati da je vrijeme? Dogovor unaprijed kasnije služi kao oslonac [4].
-- Kako izgleda sam postupak i koliko stoji? O tome više u članku [Uspavljivanje psa: cijena, postupak i što slijedi nakon toga](/vodic/uspavljivanje-psa-cijena).
+- Kako izgleda sam postupak i koliko stoji? O tome više u članku [Uspavljivanje psa: cijena, postupak i što slijedi nakon toga](/vodic/uspavljivanje-ljubimca-kod-kuce-u-hrvatskoj).
 
 > [!SAVJET] Ponesi zapise
 > Na pregled ponesi kalendar dobrih i loših dana i ljestvice koje su ukućani ispunili. Pitanja zapiši unaprijed: u takvom razgovoru lako je zaboraviti što si htio pitati.
@@ -142,4 +142,4 @@ Ako te krivnja ne pušta, o tome smo pisali u članku [Tuga i krivnja nakon gubi
 ## Sljedeći korak
 
 - Nisi siguran što gledaš? Pročitaj [Znakovi da pas umire](/vodic/znakovi-da-pas-umire) ili [Znakovi da mačka umire](/vodic/znakovi-da-macka-umire).
-- Kad odluka sazrije, praktične pojedinosti su u članku [Uspavljivanje psa: cijena, postupak i što slijedi nakon toga](/vodic/uspavljivanje-psa-cijena).
+- Kad odluka sazrije, praktične pojedinosti su u članku [Uspavljivanje psa: cijena, postupak i što slijedi nakon toga](/vodic/uspavljivanje-ljubimca-kod-kuce-u-hrvatskoj).

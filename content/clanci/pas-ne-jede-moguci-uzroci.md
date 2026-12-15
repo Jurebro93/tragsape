@@ -104,7 +104,7 @@ Centar za zdravlje pasa Sveučilišta Cornell kao znakove navodi neuspješno pov
 
 Štene nema rezervu. Dr. Emily Gould s Texas A&M piše da štenad brzo dehidrira i da više od jednog ili dva povraćanja ili proljeva kod mladog psa traži veterinara [3].
 
-Stari pas koji sve slabije jede ne gubi apetit samo zbog godina. Bolest zubi, bol i bolesti organa nalaze se među uzrocima koje VCA navodi za svakog psa [1]. Kako prepoznati bol kod starijeg psa, pišemo u članku [Stari pas: znakovi da pati](/vodic/stari-pas-znakovi-da-pati).
+Stari pas koji sve slabije jede ne gubi apetit samo zbog godina. Bolest zubi, bol i bolesti organa nalaze se među uzrocima koje VCA navodi za svakog psa [1]. Kako prepoznati bol kod starijeg psa, pišemo u članku [Stari pas: znakovi da pati](/vodic/znakovi-da-pas-umire).
 
 ## Što veterinar radi kad pas ne jede
 

@@ -110,7 +110,7 @@ ABCD preporučuje cijepljenje protiv herpesvirusa i kalicivirusa za sve mačke [
 
 Kalicivirus se brzo mijenja, a cjepivo ne pokriva sve sojeve [2]. Zato se cijepe i mačke koje su bolest preboljele: prirodni imunitet nije doživotan i ne štiti od svih sojeva [2]. Ako obole i potpuno cijepljene mačke, ABCD navodi da može pomoći prijelaz na cjepivo s drugim sojem [2].
 
-Prema ABCD-u osnovno cijepljenje obično počinje oko 9. tjedna, druga doza slijedi 2 do 4 tjedna kasnije, ne prije 12. tjedna, a prvo docjepljivanje sa 10 do 16 mjeseci [1]. Mački niskog rizika dalje je dovoljno svake tri godine, a u skloništu, uzgoju, hotelu za mačke i kući s više mačaka razmatra se godišnje docjepljivanje [1][2]. Raspored po dobi je u članku [Kalendar cijepljenja mačke po dobi](/vodic/kalendar-cijepljenja-macke-po-dobi), a cijene u članku [Cijepljenje mačke: cijena i raspored](/vodic/cijepljenje-macke-cijena-i-raspored).
+Prema ABCD-u osnovno cijepljenje obično počinje oko 9. tjedna, druga doza slijedi 2 do 4 tjedna kasnije, ne prije 12. tjedna, a prvo docjepljivanje sa 10 do 16 mjeseci [1]. Mački niskog rizika dalje je dovoljno svake tri godine, a u skloništu, uzgoju, hotelu za mačke i kući s više mačaka razmatra se godišnje docjepljivanje [1][2]. Raspored po dobi je u članku [Kalendar cijepljenja mačke po dobi](/vodic/cijepljenje-macke-cijena-i-raspored), a cijene u članku [Cijepljenje mačke: cijena i raspored](/vodic/cijepljenje-macke-cijena-i-raspored).
 
 > [!BROJKE] Mačja prehlada u brojkama
 > - **90 %** slučajeva uzrokuju herpesvirus i kalicivirus [5]

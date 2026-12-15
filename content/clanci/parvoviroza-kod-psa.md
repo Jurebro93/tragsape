@@ -110,7 +110,7 @@ Ako je noć ili vikend, pogledaj [Hitna veterinarska pomoć noću i vikendom: do
 
 Propis ga ne nalaže. Naredba iz [Narodnih novina 1/2023](https://narodne-novine.nn.hr/clanci/sluzbeni/2023_01_1_10.html) u članku 7. obvezuje sve pse od 90 dana na cijepljenje protiv bjesnoće, a parvovirozu ne spominje [5]. Isto stoji u pročišćenom tekstu s izmjenom iz NN 107/2025 [6].
 
-Struka je ipak jasna: WSAVA cjepivo protiv parvoviroze ubraja u osnovna, koja trebaju svi psi na svijetu [4]. Štene se počinje cijepiti ne ranije od 6 tjedana i dobiva dozu svaka 3 do 4 tjedna do 16. tjedna, zatim još jednu oko šestog mjeseca [4]. Cijeli raspored je u članku [Kalendar cijepljenja psa po dobi](/vodic/kalendar-cijepljenja-psa-po-dobi), a cijene u članku [Cijepljenje psa: cijena i što je obvezno](/vodic/cijepljenje-psa-cijena-i-sto-je-obvezno).
+Struka je ipak jasna: WSAVA cjepivo protiv parvoviroze ubraja u osnovna, koja trebaju svi psi na svijetu [4]. Štene se počinje cijepiti ne ranije od 6 tjedana i dobiva dozu svaka 3 do 4 tjedna do 16. tjedna, zatim još jednu oko šestog mjeseca [4]. Cijeli raspored je u članku [Kalendar cijepljenja psa po dobi](/vodic/cijepljenje-psa-cijena-i-sto-je-obvezno), a cijene u članku [Cijepljenje psa: cijena i što je obvezno](/vodic/cijepljenje-psa-cijena-i-sto-je-obvezno).
 
 Dok serija nije gotova, WSAVA podržava socijalizaciju u kontroliranim uvjetima: samo sa zdravom štenadi i potpuno cijepljenim psima, bez mjesta koja mogu biti zagađena [4]. Cornell kao takva mjesta navodi parkove za pse i trgovine za ljubimce [2].
 

@@ -190,6 +190,6 @@ Ne nužno. Veterinari savjetuju da ne žuriš i da odluku doneseš s obzirom na 
 
 ## Sljedeći korak
 
-Prvih tjedana bilježi jede li, pije li i kako se ponaša životinja koja je ostala; s takvim zapisom veterinaru je lakše procijeniti treba li pregled. Ako u kući ima i djece, pomoći će [Kako djetetu objasniti smrt ljubimca](/vodic/kako-djetetu-objasniti-smrt-ljubimca), a za kuniće koji su ostali bez para [Uginuo kunić, hrčak ili papiga: što učiniti](/vodic/uginuo-kunic-hrcak-ili-papiga-sto-uciniti).
+Prvih tjedana bilježi jede li, pije li i kako se ponaša životinja koja je ostala; s takvim zapisom veterinaru je lakše procijeniti treba li pregled. Ako u kući ima i djece, pomoći će [Kako djetetu objasniti smrt ljubimca](/vodic/kako-djetetu-objasniti-smrt-ljubimca), a za kuniće koji su ostali bez para [Uginuo kunić, hrčak ili papiga: što učiniti](/vodic/sto-uciniti-kad-ljubimac-ugine).
 
 Ako želiš sačuvati uspomenu na ljubimca kojeg više nema, pogledaj kako izgleda [primjer spomena](/primjer).

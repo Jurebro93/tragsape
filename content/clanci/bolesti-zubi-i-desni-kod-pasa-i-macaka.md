@@ -182,6 +182,6 @@ Nisu: VCA i VOHC svakodnevno četkanje navode kao najbolju zaštitu, a grickalic
 
 ## Sljedeći korak
 
-Kad je ljubimac miran, podigni mu usnu i pogledaj zube i desni; ako vidiš crvene desni ili naslage ili osjetiš zadah, naruči pregled zubi. Za stariju mačku pogledaj i [Stara mačka: znakovi da pati](/vodic/stara-macka-znakovi-da-pati), a koliko ima ljudskih godina, provjeri u [kalkulatoru mačjih godina](/alati/macje-godine). Ako mačka izlazi, o redovitoj zaštiti od parazita piše u članku [Crijevni paraziti kod mačke](/vodic/crijevni-paraziti-kod-macke).
+Kad je ljubimac miran, podigni mu usnu i pogledaj zube i desni; ako vidiš crvene desni ili naslage ili osjetiš zadah, naruči pregled zubi. Za stariju mačku pogledaj i [Stara mačka: znakovi da pati](/vodic/znakovi-da-macka-umire), a koliko ima ljudskih godina, provjeri u [kalkulatoru mačjih godina](/alati/macje-godine). Ako mačka izlazi, o redovitoj zaštiti od parazita piše u članku [Crijevni paraziti kod mačke](/vodic/crijevni-paraziti-kod-macke).
 
 S pitanjima o zubima svog ljubimca obrati se najbližoj veterinarskoj ambulanti.

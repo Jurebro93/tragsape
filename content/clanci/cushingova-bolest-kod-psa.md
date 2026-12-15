@@ -94,7 +94,7 @@ Kod oko 15 % pasa s tumorom hipofize tumor naraste toliko da pritišće mozak i 
 > [!CINJENICA] Bolest koja se skriva iza starosti
 > Žeđ, deblji trbuh, rjeđa dlaka i manje volje za šetnju lako se pripišu godinama. Prema MSD-ovu priručniku bolest najčešće počinje između 7. i 12. godine, upravo kad vlasnici takve promjene očekuju [3].
 
-Gubitak dlake ima i mnoge druge uzroke, opisane u članku [Otpadanje dlake kod psa: uzroci](/vodic/otpadanje-dlake-kod-psa-uzroci). Kako prepoznati da stari pas pati, piše u članku [Stari pas: znakovi da pati](/vodic/stari-pas-znakovi-da-pati).
+Gubitak dlake ima i mnoge druge uzroke, opisane u članku [Otpadanje dlake kod psa: uzroci](/vodic/otpadanje-dlake-kod-psa-uzroci). Kako prepoznati da stari pas pati, piše u članku [Stari pas: znakovi da pati](/vodic/znakovi-da-pas-umire).
 
 ## Koji su psi skloniji bolesti?
 

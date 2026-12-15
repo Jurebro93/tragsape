@@ -187,7 +187,7 @@ Europska pravila odnose se na premještanje u drugu državu [2]. Za psa ipak vri
 
 ### Što s putovnicom kad ljubimac promijeni vlasnika?
 
-Promjena se prijavljuje u roku od sedam dana radi izmjene podataka u putovnici i Upisniku [7]. Isti rok vrijedi za uginuće, o čemu pišu članci [Odjava psa nakon uginuća: rok i postupak](/vodic/odjava-psa-nakon-uginuca-rok-i-postupak) i [Što s čipom i putovnicom nakon smrti ljubimca](/vodic/sto-s-cipom-i-putovnicom-nakon-smrti-ljubimca).
+Promjena se prijavljuje u roku od sedam dana radi izmjene podataka u putovnici i Upisniku [7]. Isti rok vrijedi za uginuće, o čemu pišu članci [Odjava psa nakon uginuća: rok i postupak](/vodic/odjava-psa-nakon-uginuca-rok-i-postupak) i [Što s čipom i putovnicom nakon smrti ljubimca](/vodic/odjava-psa-nakon-uginuca-rok-i-postupak).
 
 ## Sljedeći korak
 

@@ -90,7 +90,7 @@ Artroza se rijetko javlja glasnim cviljenjem; češće je to promjena u kretanju
 - pas ne voli da ga se dira na nekim mjestima
 - neočekivana razdražljivost ili agresivnost prema ljudima i psima
 
-Američki koledž veterinarskih kirurga (ACVS) dodaje skakutanje stražnjim nogama, sjedenje s ispruženom nogom ili na jednom boku i teškoće pri skoku u auto [4]. Kako razlikovati kroničnu bol od obične starosti, opisali smo u članku [Stari pas: znakovi da pati](/vodic/stari-pas-znakovi-da-pati).
+Američki koledž veterinarskih kirurga (ACVS) dodaje skakutanje stražnjim nogama, sjedenje s ispruženom nogom ili na jednom boku i teškoće pri skoku u auto [4]. Kako razlikovati kroničnu bol od obične starosti, opisali smo u članku [Stari pas: znakovi da pati](/vodic/znakovi-da-pas-umire).
 
 ## Kako veterinar postavlja dijagnozu
 

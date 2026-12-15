@@ -85,7 +85,7 @@ Demencija se dijagnosticira isključivanjem. Cornell navodi da veterinar pregled
 
 Sigurnog testa za života nema. VCA piše da se dijagnoza postavlja prema znakovima, a potvrda je moguća tek nakon smrti [3]. Zato su tvoje bilješke i kratke snimke noćnog ponašanja važne.
 
-Ako pas i šepa ili sporo ustaje, pogledaj članak [Stari pas: znakovi da pati](/vodic/stari-pas-znakovi-da-pati). Kad mu se zamute oči i počne udarati u stvari, uzrok može biti vid, o čemu piše članak [Katarakta i sljepoća kod starijih pasa](/vodic/katarakta-i-sljepoca-kod-starijih-pasa).
+Ako pas i šepa ili sporo ustaje, pogledaj članak [Stari pas: znakovi da pati](/vodic/znakovi-da-pas-umire). Kad mu se zamute oči i počne udarati u stvari, uzrok može biti vid, o čemu piše članak [Katarakta i sljepoća kod starijih pasa](/vodic/katarakta-i-sljepoca-kod-starijih-pasa).
 
 ## Kako prilagoditi dom
 

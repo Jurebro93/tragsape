@@ -133,7 +133,7 @@ Odluku olakšava redoslijed. Ovi koraci vrijede bez obzira na to što na kraju o
 3. **Procijeni koliko snage imaš sada.** Odabir stotinu fotografija u prvim je tjednima mnogima pretežak. Portret i spomen-stranica traže jednu.
 4. **Kreni od manjeg.** Jedno ne isključuje drugo, pa knjigu možeš složiti i za pola godine.
 
-Druge ideje, od otiska šape do stabla, nalaze se u člancima [Kako napraviti spomen za psa](/vodic/spomen-za-psa-ideje) i [Kako napraviti spomen za mačku](/vodic/kako-napraviti-spomen-za-macku-ideje-koje-traju).
+Druge ideje, od otiska šape do stabla, nalaze se u člancima [Kako napraviti spomen za psa](/vodic/spomen-za-psa-ideje) i [Kako napraviti spomen za mačku](/vodic/spomen-za-psa-ideje).
 
 ## Česta pitanja
 

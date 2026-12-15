@@ -137,7 +137,7 @@ Mačka s FIV-om može živjeti s drugim mačkama ako se ne tuku, uz dogovor s ve
 
 ## Što cjepivo može, a što ne
 
-Cjepivo protiv FeLV-a smanjuje rizik, ali nijedno ne štiti potpuno [2][4]. ABCD preporučuje cijepiti sve mačke u riziku, prvu dozu s 8 do 9 tjedana i drugu s 12 tjedana, uz test prije cijepljenja jer zaraženoj mački cjepivo ne koristi [4]. Raspored i cijene su u člancima [Kalendar cijepljenja mačke po dobi](/vodic/kalendar-cijepljenja-macke-po-dobi) i [Cijepljenje mačke: cijena i raspored](/vodic/cijepljenje-macke-cijena-i-raspored).
+Cjepivo protiv FeLV-a smanjuje rizik, ali nijedno ne štiti potpuno [2][4]. ABCD preporučuje cijepiti sve mačke u riziku, prvu dozu s 8 do 9 tjedana i drugu s 12 tjedana, uz test prije cijepljenja jer zaraženoj mački cjepivo ne koristi [4]. Raspored i cijene su u člancima [Kalendar cijepljenja mačke po dobi](/vodic/cijepljenje-macke-cijena-i-raspored) i [Cijepljenje mačke: cijena i raspored](/vodic/cijepljenje-macke-cijena-i-raspored).
 
 Protiv FIV-a cjepivo u Europi nije dostupno [3]. Mačke cijepljene izvan Europe mogu zbog cjepiva imati pozitivan test na FIV, pa veterinaru reci odakle je mačka došla [3][5].
 

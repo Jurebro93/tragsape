@@ -159,7 +159,7 @@ Ostale opasne biljke i namirnice nabrojane su u članku [Otrovne biljke za pse i
 4. **Ohladi tijelo, ali ga ne zamrzavaj**, ako možda želiš obdukciju. Veterinarska komora Britanske Kolumbije savjetuje hladnjak barem 24 sata, jer smrzavanje otežava nalaz [12].
 5. **Nazovi veterinara.** Reci što si zatekao i pitaj ima li smisla obdukcija.
 
-Praktične korake s tijelom, prijevozom i troškovima opisuje članak [Uginula mi je mačka: što učiniti](/vodic/uginula-mi-je-macka-sto-uciniti).
+Praktične korake s tijelom, prijevozom i troškovima opisuje članak [Uginula mi je mačka: što učiniti](/vodic/sto-uciniti-kad-ljubimac-ugine).
 
 > [!SAVJET] Odluka o obdukciji može pričekati dan
 > Ne moraš odmah odlučiti. Ako je tijelo u hladnjaku, a ne zamrznuto, obdukcija je moguća i sutra [12].

@@ -129,7 +129,7 @@ Ovdje su samo rasponi; cijene po težini, razlika između pojedinačnog i skupno
 | Pet4Ever, Varaždin (28. 11. 2026.) [9] | 40–100 €, do 20 kg | 60–275 € | prijevoz 0,50 € po km |
 | Vet Memoria, Rijeka (bez datuma) [5][10] | nije u cjeniku | 180–500 € | dogovor u ambulantama |
 
-Ostali krematoriji, s adresama i provjerenim cijenama, nalaze se u [imeniku krematorija](https://tragsape.com/imenik/krematoriji).
+Ostali krematoriji, s adresama i provjerenim cijenama, nalaze se u [imeniku krematorija](/imenik/krematoriji).
 
 ## Koliko to ukupno iznosi?
 
@@ -193,4 +193,4 @@ U tri cjenika koja smo otvorili 5,60 € [1][2][3]. Postupak opisuje [Odjava psa
 
 ## Sljedeći korak
 
-Odluke koje nose rok, tijelo i odjava, dolaze prve; sve ostalo može pričekati. Redoslijed koraka je u članku [Što učiniti kad ljubimac ugine](/vodic/sto-uciniti-kad-ljubimac-ugine). Ako tražiš vlastitog veterinara, pogledaj [imenik veterinara](https://tragsape.com/imenik/veterinari), a kad budeš htio mjesto za sjećanje, [primjer spomen-stranice](/primjer).
+Odluke koje nose rok, tijelo i odjava, dolaze prve; sve ostalo može pričekati. Redoslijed koraka je u članku [Što učiniti kad ljubimac ugine](/vodic/sto-uciniti-kad-ljubimac-ugine). Ako tražiš vlastitog veterinara, pogledaj [imenik veterinara](/imenik/veterinari), a kad budeš htio mjesto za sjećanje, [primjer spomen-stranice](/primjer).

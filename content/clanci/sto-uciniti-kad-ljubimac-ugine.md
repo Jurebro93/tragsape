@@ -185,9 +185,9 @@ Mjehur i crijeva mogu se isprazniti, a mogući su i sitni pokreti i izlazak zrak
 
 ## Koga zvati kad ugine pas, mačka ili drugi ljubimac
 
-1. **Svog veterinara.** Može preuzeti tijelo na zbrinjavanje ili ga proslijediti krematoriju. Ambulantu u svom mjestu nađeš u [imeniku veterinara](https://tragsape.com/imenik/veterinari).
+1. **Svog veterinara.** Može preuzeti tijelo na zbrinjavanje ili ga proslijediti krematoriju. Ambulantu u svom mjestu nađeš u [imeniku veterinara](/imenik/veterinari).
 2. **Dežurnog veterinara, noću i vikendom.** Tijelo do preuzimanja može čuvati tvoj ili dežurni veterinar, a Pet Memo izvan radnog vremena prima zahtjev putem obrasca [2].
-3. **Krematorij za ljubimce, ako želiš pepeo.** Spomengaj iz Zagreba preuzima tijelo prema dogovoru u cijeloj Hrvatskoj [17], a Pet4Ever iz Varaždina u domu ili ambulanti, za 0,50 € po povratnom kilometru [11]. Ostale, s adresama i cjenicima, nađeš u [imeniku krematorija](https://tragsape.com/imenik/krematoriji).
+3. **Krematorij za ljubimce, ako želiš pepeo.** Spomengaj iz Zagreba preuzima tijelo prema dogovoru u cijeloj Hrvatskoj [17], a Pet4Ever iz Varaždina u domu ili ambulanti, za 0,50 € po povratnom kilometru [11]. Ostale, s adresama i cjenicima, nađeš u [imeniku krematorija](/imenik/krematoriji).
 4. **Grad ili općinu, ako je životinja uginula na javnoj površini.** Sakupljanje i zbrinjavanje takvih lešina dužni su osigurati gradovi i općine, o svom trošku [3]. U cjeniku Veterinarske stanice Osijek „odvoz lešina sa javnih površina” stoji 0 € [7].
 
 ## Što znači zbrinjavanje preko veterinara

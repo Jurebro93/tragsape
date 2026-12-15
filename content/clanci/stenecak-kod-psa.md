@@ -114,7 +114,7 @@ Ishod ovisi o tome kako se psov imunosni sustav nosi s virusom, a neki psi ne pr
 
 Propis ga ne nalaže. Naredba iz [Narodnih novina 1/2023](https://narodne-novine.nn.hr/clanci/sluzbeni/2023_01_1_10.html) u članku 7. obvezuje pse od 90 dana na cijepljenje protiv bjesnoće, a štenećak ne spominje [6].
 
-WSAVA cjepivo protiv štenećaka ubraja u osnovna, koja trebaju svi psi, i poručuje da cilj treba biti cijepiti što veći dio cijele populacije pasa [5]. Raspored je isti kao za parvovirozu, jer su obje u istom cjepivu; detalji su u člancima [Kalendar cijepljenja psa po dobi](/vodic/kalendar-cijepljenja-psa-po-dobi) i [Cijepljenje psa: cijena i što je obvezno](/vodic/cijepljenje-psa-cijena-i-sto-je-obvezno).
+WSAVA cjepivo protiv štenećaka ubraja u osnovna, koja trebaju svi psi, i poručuje da cilj treba biti cijepiti što veći dio cijele populacije pasa [5]. Raspored je isti kao za parvovirozu, jer su obje u istom cjepivu; detalji su u člancima [Kalendar cijepljenja psa po dobi](/vodic/cijepljenje-psa-cijena-i-sto-je-obvezno) i [Cijepljenje psa: cijena i što je obvezno](/vodic/cijepljenje-psa-cijena-i-sto-je-obvezno).
 
 > [!BROJKE] Štenećak u brojkama
 > - **3 do 6 dana** od zaraze do prve vrućice [1]

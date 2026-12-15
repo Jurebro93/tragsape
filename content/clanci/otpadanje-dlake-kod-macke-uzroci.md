@@ -131,7 +131,7 @@ VCA navodi da spore na češljevima, posteljini i tepisima ostaju do 18 mjeseci 
 
 Često zato što se manje njeguje. Veterinari VCA navode da je smanjena njega jedna od najčešćih promjena ponašanja zbog boli kod starijih mačaka: kad boli njega leđa i stražnjih nogu, ta se mjesta zamrse [10]. Isti izvor kao znak boli navodi i pojačano lizanje iznad zglobova, koje često ostavlja ćelava mjesta [10].
 
-Zapuštena, zamršena ili masna dlaka znak je i pojačanog rada štitnjače, koji Cornell opisuje uglavnom kod sredovječnih i starijih mačaka, uz mršavljenje i pojačan apetit [9]. Koliko tvoja mačka ima godina u ljudskim, provjeri ispod; o ostalim znakovima pročitaj [Stara mačka: znakovi da pati](/vodic/stara-macka-znakovi-da-pati).
+Zapuštena, zamršena ili masna dlaka znak je i pojačanog rada štitnjače, koji Cornell opisuje uglavnom kod sredovječnih i starijih mačaka, uz mršavljenje i pojačan apetit [9]. Koliko tvoja mačka ima godina u ljudskim, provjeri ispod; o ostalim znakovima pročitaj [Stara mačka: znakovi da pati](/vodic/znakovi-da-macka-umire).
 
 > [!ALAT] macje-godine
 

@@ -134,9 +134,9 @@ Za strogo zaštićene vrste vrijedi i Zakon o zaštiti prirode: mrtve jedinke iz
 
 ## Što ako je to tvoj ljubimac?
 
-Najprije se pobrini za vlastitu sigurnost na cesti, pa tek onda za tijelo [1]. Kao vlasnik dužan si tijelo predati ovlaštenom sakupljaču i do tada s njim postupati na propisani način [3]; to najčešće organizira veterinar, a opisano je u članku [Zbrinjavanje uginulog ljubimca preko veterinara](/vodic/zbrinjavanje-uginulog-ljubimca-preko-veterinara-sto-to-znaci).
+Najprije se pobrini za vlastitu sigurnost na cesti, pa tek onda za tijelo [1]. Kao vlasnik dužan si tijelo predati ovlaštenom sakupljaču i do tada s njim postupati na propisani način [3]; to najčešće organizira veterinar, a opisano je u članku [Zbrinjavanje uginulog ljubimca preko veterinara](/vodic/sto-uciniti-kad-ljubimac-ugine).
 
-Što učiniti prvi dan, korak po korak, piše u člancima [Uginuo mi je pas](/vodic/uginuo-mi-je-pas-sto-sada) i [Uginula mi je mačka](/vodic/uginula-mi-je-macka-sto-uciniti). Uginuće psa, mačke ili pitome vretice s čipom prijavi u roku od sedam dana [6]; postupak je u članku [Što s čipom i putovnicom nakon smrti ljubimca](/vodic/sto-s-cipom-i-putovnicom-nakon-smrti-ljubimca).
+Što učiniti prvi dan, korak po korak, piše u člancima [Uginuo mi je pas](/vodic/uginuo-mi-je-pas-sto-sada) i [Uginula mi je mačka](/vodic/sto-uciniti-kad-ljubimac-ugine). Uginuće psa, mačke ili pitome vretice s čipom prijavi u roku od sedam dana [6]; postupak je u članku [Što s čipom i putovnicom nakon smrti ljubimca](/vodic/odjava-psa-nakon-uginuca-rok-i-postupak).
 
 Ako ti je ljubimac nestao, a bojiš se da je stradao, pitaj grad ili općinu tko u tvom kraju sakuplja lešine [3]. O životu s neizvjesnošću piše članak [Kad ljubimac nestane i ne vrati se](/vodic/kad-ljubimac-nestane-i-ne-vrati-se-kako), a o krivnji koja često dođe nakon nesreće [Tuga i krivnja nakon gubitka ljubimca](/vodic/tuga-i-krivnja-nakon-gubitka-ljubimca).
 

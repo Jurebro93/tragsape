@@ -127,7 +127,7 @@ Oporavak traži vremena i discipline. Cornell opisuje tri do četiri dana u boln
 | Opće zdravlje i narkoza | Uz pregled oka radi se i pregled prije anestezije [4] |
 | Možeš li davati kapi i kontrolirati psa | Njega nakon operacije traje tjednima, a neki lijek doživotno [4] |
 
-Kod starijeg psa o operaciji odlučuješ zajedno s veterinarom, a uz pregled oka radi se i procjena prije anestezije [4]. O tome kako pratiti bol i kvalitetu života u starosti piše članak [Stari pas: znakovi da pati](/vodic/stari-pas-znakovi-da-pati).
+Kod starijeg psa o operaciji odlučuješ zajedno s veterinarom, a uz pregled oka radi se i procjena prije anestezije [4]. O tome kako pratiti bol i kvalitetu života u starosti piše članak [Stari pas: znakovi da pati](/vodic/znakovi-da-pas-umire).
 
 Ako nisi siguran ubraja li se tvoj pas već u starije, izračunaj koliko bi imao u ljudskim godinama.
 

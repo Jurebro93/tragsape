@@ -82,7 +82,7 @@ Najjači dokazi nisu za dodatke. Protokol Svjetske veterinarske udruge za male �
 
 Smjernice Američke udruge bolnica za male životinje (AAHA) iz 2022. dodaju da dugoročna istraživanja snažno podupiru vitkost psa tijekom života: tako artroza sporije napreduje, a pas živi dulje [2]. Ako pas ima koji kilogram viška, to je vjerojatno veći korak od bilo koje kapsule.
 
-Kako prepoznati da starog psa boli, opisali smo u članku [Stari pas: znakovi da pati](/vodic/stari-pas-znakovi-da-pati).
+Kako prepoznati da starog psa boli, opisali smo u članku [Stari pas: znakovi da pati](/vodic/znakovi-da-pas-umire).
 
 ## Omega-3 masne kiseline: najviše dokaza
 

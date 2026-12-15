@@ -2,10 +2,10 @@
 slug: hitna-veterinarska-pomoc-nocu-i-vikendom-doplate
 cluster: zdravlje
 animals: pas, macka
-title: "Hitna veterinarska pomoć noću i vikendom: Veterinarski fakultet u Zagrebu i doplate u osam cjenika"
+title: "Hitna veterinarska pomoć noću i vikendom: koliko stoji i gdje je dežurni veterinar"
 excerpt: "Hitni prijem Veterinarskog fakulteta u Zagrebu radi 0–24 bez najave, a od 18 do 8 sati i nedjeljom iza 11 sati usluge su 50 % skuplje. Koliko se noću, nedjeljom i za dolazak na adresu doplaćuje u osam objavljenih cjenika iz Zagreba, Osijeka, Splita, Rijeke, Koprivnice i Svetog Ivana Zeline, što propisi traže od ambulante i kada se ne čeka jutro."
-seo_title: "Veterinarski fakultet Zagreb hitna: noćne doplate 2026."
-seo_description: "Hitni prijem Veterinarskog fakulteta Zagreb 0–24 bez najave, 50 % noćne doplate i doplate za hitnog veterinara noću i vikendom iz osam cjenika."
+seo_title: "Hitni veterinar noću i vikendom: doplate 2026."
+seo_description: "Koliko stoji hitni veterinar noću, vikendom i blagdanom: doplate iz osam hrvatskih cjenika, tko radi 0–24 i kada se ne čeka jutro."
 needs_vet_review: false
 sources:
   - claim: "CSV od 17. 11. 2026.: cijene pregleda i drugih usluga od 18 do 8 sati te nedjeljom i praznikom iza 11 sati uvećavaju se za 50 % (umnožak 1,5); pregled hitnog pacijenta 60 €; pregled pas/mačka 45 €; sat anesteziologa radnim danom 8–16 h 20 €, u dežurstvu (radni dan 16–8 h, vikend i blagdan) 30 €, za hitne uslužne anestezije 50 €"
@@ -177,7 +177,7 @@ Stavke nisu usporedive jedna s drugom: negdje je to dolazak, negdje prijem ili i
 
 Doplata je samo prvi dio računa. Veterina Branimir uz dolazak dežurnog veterinara od 100 € naplaćuje i opći pregled od 39 €, dakle 139 € prije pretraga, lijekova i zahvata [3]. Ako zatreba operacija, stavka za operacijski zahvat izvan radnog vremena stoji 400 € [4].
 
-Po istom pravilu na Veterinarskom fakultetu u to je vrijeme skuplje i uspavljivanje [1]. Što ulazi u taj račun, piše u članku [Uspavljivanje psa: cijena, postupak i što slijedi](/vodic/uspavljivanje-psa-cijena), a cijene redovnih pregleda i zahvata u [Cjeniku veterinarskih usluga 2026](/vodic/cjenik-veterinarskih-usluga-u-hrvatskoj-pregled-po-zahvatima).
+Po istom pravilu na Veterinarskom fakultetu u to je vrijeme skuplje i uspavljivanje [1]. Što ulazi u taj račun, piše u članku [Uspavljivanje psa: cijena, postupak i što slijedi](/vodic/uspavljivanje-ljubimca-kod-kuce-u-hrvatskoj), a cijene redovnih pregleda i zahvata u [Cjeniku veterinarskih usluga 2026](/vodic/cjenik-veterinarskih-usluga-u-hrvatskoj-pregled-po-zahvatima).
 
 ## Dolazak veterinara na adresu
 

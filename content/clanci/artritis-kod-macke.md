@@ -114,7 +114,7 @@ Mačke vješto skrivaju bol, pa su znakovi u navikama, a ne u šepanju [1]. Ovo 
 | Narav | Ne voli da je se dira ili mazi, više je sama, razdražljivija prema drugim životinjama |
 | Ostalo | Jede manje, nerado spušta glavu do zdjele, leži zgrbljeno umjesto sklupčano |
 
-ACVS dodaje da se mačka s artritisom nerado propinje na grebalicu [6]. Kako razlikovati bol od obične starosti, opisali smo u članku [Stara mačka: znakovi da pati](/vodic/stara-macka-znakovi-da-pati).
+ACVS dodaje da se mačka s artritisom nerado propinje na grebalicu [6]. Kako razlikovati bol od obične starosti, opisali smo u članku [Stara mačka: znakovi da pati](/vodic/znakovi-da-macka-umire).
 
 > [!SAVJET] Popis i snimka za veterinara
 > Međunarodno društvo za mačju medicinu (ISFM) i iCatCare nude besplatan [popis za pokretljivost](https://icatcare.org/resources/cat-friendly-clinic/cat-friendly-clinic-mobility-checklist.pdf) s 15 pitanja na engleskom [3]. Mačka se u ambulanti često kreće drukčije nego doma, pa veterinaru pomaže snimka mobitelom kako skače ili se penje stubama [2].

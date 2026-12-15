@@ -148,7 +148,7 @@ U Zagrebu kastracija psa na Veterinarskom fakultetu stoji 99 € [6]. Veterina B
 | Pilić, Split [7] | 36,00 € | 55,00 € | 26,00 € | 170,00 € (plak i poliranje 110,00 €) |
 | VS Rijeka [8] | 50,00 € po snimku | 50,00 € | 30,00 € (pretraga uzorka) | 100,00–150,00 € (s poliranjem) |
 
-Veterina Branimir kamenac čisti u anesteziji, pa je stavka samo dio računa: njezin primjer stvarnog računa za čišćenje kamenca i vađenje zuba psa iznosi 349,63 € [4]. Više u člancima [Čišćenje zubnog kamenca kod psa: cijena](/vodic/ciscenje-zubnog-kamenca-kod-psa-cijena) i [Veterinarski pregled, rendgen i ultrazvuk: cijene](/vodic/veterinarski-pregled-rendgen-i-ultrazvuk-cijene). Uspavljivanje je u istim cjenicima, a o njemu pišemo zasebno: [psi](/vodic/uspavljivanje-psa-cijena) i [mačke](/vodic/uspavljivanje-macke-cijena-i-postupak).
+Veterina Branimir kamenac čisti u anesteziji, pa je stavka samo dio računa: njezin primjer stvarnog računa za čišćenje kamenca i vađenje zuba psa iznosi 349,63 € [4]. Više u člancima [Čišćenje zubnog kamenca kod psa: cijena](/vodic/ciscenje-zubnog-kamenca-kod-psa-cijena) i [Veterinarski pregled, rendgen i ultrazvuk: cijene](/vodic/veterinarski-pregled-rendgen-i-ultrazvuk-cijene). Uspavljivanje je u istim cjenicima, a o njemu pišemo zasebno: [psi](/vodic/uspavljivanje-ljubimca-kod-kuce-u-hrvatskoj) i [mačke](/vodic/uspavljivanje-ljubimca-kod-kuce-u-hrvatskoj).
 
 ## Rendgen i CT na Veterinarskom fakultetu u Zagrebu
 

@@ -164,4 +164,4 @@ Jest. Nagli gubitak apetita osobito je opasan upravo kod mačaka s viškom kilog
 
 ## Sljedeći korak
 
-Ako tvoja mačka danas nije jela, nazovi svog veterinara ili najbližu veterinarsku ambulantu i reci kad je zadnji put jela. Ako je mačka starija, pomoći će ti i [Stara mačka: znakovi da pati](/vodic/stara-macka-znakovi-da-pati), a koliko ima ljudskih godina provjeri u [kalkulatoru mačjih godina](/alati/macje-godine). Za psa pogledaj [Pas ne jede: mogući uzroci](/vodic/pas-ne-jede-moguci-uzroci).
+Ako tvoja mačka danas nije jela, nazovi svog veterinara ili najbližu veterinarsku ambulantu i reci kad je zadnji put jela. Ako je mačka starija, pomoći će ti i [Stara mačka: znakovi da pati](/vodic/znakovi-da-macka-umire), a koliko ima ljudskih godina provjeri u [kalkulatoru mačjih godina](/alati/macje-godine). Za psa pogledaj [Pas ne jede: mogući uzroci](/vodic/pas-ne-jede-moguci-uzroci).

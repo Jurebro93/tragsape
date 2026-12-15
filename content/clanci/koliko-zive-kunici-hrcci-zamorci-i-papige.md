@@ -234,4 +234,4 @@ U veterinarskim izvorima koje smo pročitali takvu tablicu nismo našli, pa je n
 
 ## Sljedeći korak
 
-Zapiši datum rođenja ili udomljenja svog ljubimca i dogovori pregled kod veterinara koji liječi male sisavce ili ptice, prije nego što zatreba hitno. Ako je tvoj mali ljubimac već uginuo, korake za prve sate opisuje članak [Uginuo kunić, hrčak ili papiga: što učiniti](/vodic/uginuo-kunic-hrcak-ili-papiga-sto-uciniti).
+Zapiši datum rođenja ili udomljenja svog ljubimca i dogovori pregled kod veterinara koji liječi male sisavce ili ptice, prije nego što zatreba hitno. Ako je tvoj mali ljubimac već uginuo, korake za prve sate opisuje članak [Uginuo kunić, hrčak ili papiga: što učiniti](/vodic/sto-uciniti-kad-ljubimac-ugine).

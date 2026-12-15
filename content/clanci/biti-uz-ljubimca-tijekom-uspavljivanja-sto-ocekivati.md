@@ -148,7 +148,7 @@ Ovo su pitanja koja ti mogu poštedjeti iznenađenja na sam dan:
 - [ ] Smijem li ostati s tijelom koliko želim? PetMD piše da se poslije ne treba žuriti [3].
 - [ ] Što će biti s tijelom? O tome je bolje odlučiti prije, a ne u prvim minutama nakon [1].
 
-Cijene sedacije, pregleda i zbrinjavanja tijela, iz objavljenih cjenika, skupili smo u članku [Uspavljivanje psa: cijena, postupak i što slijedi nakon toga](/vodic/uspavljivanje-psa-cijena).
+Cijene sedacije, pregleda i zbrinjavanja tijela, iz objavljenih cjenika, skupili smo u članku [Uspavljivanje psa: cijena, postupak i što slijedi nakon toga](/vodic/uspavljivanje-ljubimca-kod-kuce-u-hrvatskoj).
 
 ## Posljednji dan i posljednji obrok
 

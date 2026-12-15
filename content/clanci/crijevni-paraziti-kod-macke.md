@@ -117,7 +117,7 @@ ESCCAP u smjernici GL1 (7. izdanje, lipanj 2025.) odrasle mačke dijeli prema to
 
 Zašto ne jednom godišnje? ESCCAP piše da jedan do tri tretmana godišnje ne štite dovoljno, a ni tretman svaka tri mjeseca ne sprječava uvijek da mačka izlučuje jajašca [1]. Gdje u tom rasponu stoji tvoja mačka, procijenit će veterinar [1].
 
-Ako u kući imaš i psa, njegov raspored je drukčiji; piše u članku [Koliko često čistiti psa od glista](/vodic/koliko-cesto-cistiti-psa-od-glista).
+Ako u kući imaš i psa, njegov raspored je drukčiji; piše u članku [Koliko često čistiti psa od glista](/vodic/crijevni-paraziti-kod-psa-gliste-i-giardija).
 
 > [!VAZNO] Pripravak bira veterinar
 > ESCCAP piše da se o tretiranju protiv parazita uvijek odlučuje uz savjet veterinara [1]. Ne daj mački pripravak namijenjen psu ili drugoj životinji: pripravci na bazi piretroida, kakvi su neka sredstva protiv buha i krpelja za pse, za mačke su vrlo otrovni [13].
@@ -128,7 +128,7 @@ Mačić se ne zarazi oblim crvima u maternici, nego preko mlijeka, pa se tretira
 
 Majka se tretira zajedno s prvim tretmanom mačića, a ESCCAP opisuje i tretman skotne mačke oko sedam dana prije okota, koji sprječava prijenos mlijekom [2]. VCA piše da su obli crvi najopasniji za mačiće: jaka zaraza usporava rast, a u teškim slučajevima začepi crijeva [11].
 
-VCA piše da se mačići najbolje tretiraju protiv glista na pregledima za docjepljivanje [11]; raspored cijepljenja po tjednima je u članku [Kalendar cijepljenja mačke po dobi](/vodic/kalendar-cijepljenja-macke-po-dobi).
+VCA piše da se mačići najbolje tretiraju protiv glista na pregledima za docjepljivanje [11]; raspored cijepljenja po tjednima je u članku [Kalendar cijepljenja mačke po dobi](/vodic/cijepljenje-macke-cijena-i-raspored).
 
 ## Kako se paraziti otkrivaju
 

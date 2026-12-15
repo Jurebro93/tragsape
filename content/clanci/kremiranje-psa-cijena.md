@@ -183,10 +183,10 @@ Uz nazive gradova u istom cjeniku stoje iznosi, primjerice Karlovac 30 €, Rije
 
 **Rijeka.** Vet Memoria kremiranje dogovara preko ambulanti Veterinarske stanice Rijeka: Rijeka, Opatija, Buje, Krk, Mali Lošinj i Buzet [14][15].
 
-**Ostatak Hrvatske.** Spomengaj preuzima prema dogovoru u cijeloj Hrvatskoj i naplaćuje kilometre [1][3]. Ostale krematorije, i u Dalmaciji, s adresama i provjerenim cijenama nađeš u [imeniku krematorija](https://tragsape.com/imenik/krematoriji).
+**Ostatak Hrvatske.** Spomengaj preuzima prema dogovoru u cijeloj Hrvatskoj i naplaćuje kilometre [1][3]. Ostale krematorije, i u Dalmaciji, s adresama i provjerenim cijenama nađeš u [imeniku krematorija](/imenik/krematoriji).
 
 > [!VAZNO] Ako ljubimac ugine u subotu navečer ili na blagdan
-> Spomengaj nedjeljom i praznicima ne radi, a Pet Memo zahtjeve iz nedjelje i blagdana obrađuje prvi sljedeći radni dan [5][11]. Do preuzimanja tijelo može čuvati tvoj ili dežurni veterinar [10]; najbližu ambulantu nađeš u [imeniku veterinara](https://tragsape.com/imenik/veterinari).
+> Spomengaj nedjeljom i praznicima ne radi, a Pet Memo zahtjeve iz nedjelje i blagdana obrađuje prvi sljedeći radni dan [5][11]. Do preuzimanja tijelo može čuvati tvoj ili dežurni veterinar [10]; najbližu ambulantu nađeš u [imeniku veterinara](/imenik/veterinari).
 
 ## Kako ide dogovor, korak po korak
 

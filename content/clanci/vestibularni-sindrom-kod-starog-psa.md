@@ -155,7 +155,7 @@ Kod većine pasa ne. Nekima ostane blago nagnuta glava, ali se obično dobro pri
 
 ### Znači li to da je kraj?
 
-Kod idiopatskog oblika obično ne, jer se većina pasa oporavi [1][5]. Kako procijeniti kvalitetu života starog psa piše u članku [Stari pas: znakovi da pati](/vodic/stari-pas-znakovi-da-pati).
+Kod idiopatskog oblika obično ne, jer se većina pasa oporavi [1][5]. Kako procijeniti kvalitetu života starog psa piše u članku [Stari pas: znakovi da pati](/vodic/znakovi-da-pas-umire).
 
 ## Sljedeći korak
 
