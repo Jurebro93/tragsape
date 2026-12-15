@@ -198,7 +198,7 @@ export function PhotoUploader({
       <input
         ref={input}
         type="file"
-        accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+        accept="image/*"
         multiple
         className="sr-only"
         id="photo-input"

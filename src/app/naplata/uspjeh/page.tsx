@@ -11,6 +11,7 @@ import { getViewer } from "@/server/auth";
 import { listMyMemorials } from "@/server/memorials/access";
 import { createSessionClient } from "@/server/supabase/session";
 import { PendingRefresher } from "./pending-refresher";
+import { PurchaseTracker } from "@/components/consent/purchase-tracker";
 
 export const metadata: Metadata = {
   title: checkout.success.metaTitle,
@@ -100,6 +101,7 @@ async function OrderStatus({ searchParams }: { searchParams: SearchParams }) {
 
   return (
     <StatusCard title={order.total_cents === 0 ? t.free.title : t.paid.title}>
+      {order.total_cents > 0 ? <PurchaseTracker orderId={order.id} totalCents={order.total_cents} /> : null}
       <p>{order.total_cents === 0 ? t.free.body : t.paid.body}</p>
       {order.total_cents > 0 ? (
         <p className="font-bold">{fill(t.paid.total, { amount: formatEuro(order.total_cents) })}</p>

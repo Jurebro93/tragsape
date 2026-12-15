@@ -17,7 +17,8 @@ export function parseConsent(value: string | null): Consent | null {
  * poveznice „samo s linkom”, nacrti, račun, prijava, plaćanje, tragovi na Livadi ni admin:
  * ondje su tuđa tuga, ključevi za dijeljenje i osobni podaci.
  */
-const ALLOWED_EXACT = new Set(["/", "/cjenik", "/primjer", "/livada", "/donacije", "/izradi", "/alati", "/vodic", "/imenik"]);
+// Stranica zahvale nakon plaćanja (odluka vlasnika 15. 12. 2026.) prima samo događaj kupnje, bez podataka o kupcu.
+const ALLOWED_EXACT = new Set(["/", "/cjenik", "/primjer", "/livada", "/donacije", "/izradi", "/alati", "/vodic", "/imenik", "/naplata/uspjeh"]);
 const ALLOWED_PREFIXES = ["/vodic/", "/alati/", "/imenik/"];
 
 export function trackingAllowedPath(path: string): boolean {

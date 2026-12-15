@@ -12,6 +12,7 @@ import { DEDICATION_MAX, type Photo } from "@/lib/memorial";
 import { fill } from "@/lib/text";
 import { storyHelper } from "@/messages/hr/story-helper";
 import { wizard } from "@/messages/hr/wizard";
+import { InAppBrowserNote } from "@/components/wizard/in-app-browser-note";
 
 export type StoryInitial = {
   dedication: string;
@@ -107,8 +108,18 @@ export function StoryForm({
 
   return (
     <div className="flex flex-col gap-5" onBlur={() => void save()}>
+      {/* Fotografija i posveta nisu obavezne; tko zapne, ide dalje bez njih. */}
+      <button
+        type="button"
+        onClick={next}
+        disabled={leaving}
+        className="min-h-11 self-start text-[15px] font-bold text-teal underline underline-offset-4 disabled:opacity-60"
+      >
+        {text.skip}
+      </button>
       <Card className="flex flex-col gap-4">
         <h2 className="text-2xl font-extrabold">{text.photos.title}</h2>
+        <InAppBrowserNote variant="photos" />
         <PhotoUploader
           memorialId={memorialId}
           initialPhotos={photos}

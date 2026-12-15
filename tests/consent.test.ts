@@ -17,7 +17,7 @@ describe("Meta Pixel: privola i stranice", () => {
       "/prijava",
       "/prijava/lozinka",
       "/auth/potvrda",
-      "/naplata/uspjeh",
+      "/naplata/odustanak",
       "/admin",
       "/livada/trag/4",
       "/livada/potvrda",
@@ -28,6 +28,12 @@ describe("Meta Pixel: privola i stranice", () => {
     ]) {
       expect(trackingAllowedPath(path), path).toBe(false);
     }
+  });
+
+  it("stranica zahvale nakon plaćanja prima samo kupnju (odluka vlasnika 15. 12. 2026.)", () => {
+    expect(trackingAllowedPath("/naplata/uspjeh")).toBe(true);
+    expect(trackingAllowedPath("/naplata/uspjeh?n=abc")).toBe(true);
+    expect(trackingAllowedPath("/naplata/odustanak")).toBe(false);
   });
 
   it("bez valjane privole nema Pixela", () => {

@@ -33,3 +33,21 @@ export function trackEvent(event: keyof typeof TRACKED_EVENTS, email?: string): 
   window.fbq?.("trackCustom", names.pixel);
   window.gtag?.("event", names.ga);
 }
+
+/**
+ * Kupnja na stranici zahvale (odluka vlasnika 15. 12. 2026.): Meti standardni događaj Purchase, a
+ * GA4 `purchase`, s iznosom i oznakom narudžbe, bez ikakvih podataka o kupcu. Samo uz privolu.
+ * Pixel se učitava u istom trenutku, pa se kratko pričeka da bude spreman.
+ */
+export function trackPurchase(orderId: string, totalCents: number, attempt = 0): void {
+  if (readConsent() !== "granted" || !trackingAllowedPath(window.location.pathname)) {
+    return;
+  }
+  if (!window.fbq && !window.gtag) {
+    if (attempt < 10) window.setTimeout(() => trackPurchase(orderId, totalCents, attempt + 1), 500);
+    return;
+  }
+  const value = Math.round(totalCents) / 100;
+  window.fbq?.("track", "Purchase", { value, currency: "EUR" }, { eventID: orderId });
+  window.gtag?.("event", "purchase", { transaction_id: orderId, value, currency: "EUR" });
+}

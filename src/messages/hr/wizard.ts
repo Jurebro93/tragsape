@@ -54,7 +54,15 @@ export const wizard = {
     "studeni",
     "prosinac",
   ],
+  inApp: {
+    title: "Otvorio si Trag šape unutar Facebooka ili Instagrama",
+    body: "Fotografije se puno lakše dodaju u pravom pregledniku (Chrome ili Safari). Otvori stranicu ondje pa kreni s izradom.",
+    button: "Otvori u pregledniku",
+    manual: "Ako gumb ne radi: dodirni ⋯ gore desno i odaberi „Otvori u pregledniku”.",
+    photos: "Ako dodavanje fotografije ovdje ne radi, preskoči ovaj korak: fotografiju možeš dodati i poslije, s bilo kojeg uređaja.",
+  },
   story: {
+    skip: "Preskoči, fotografiju i posvetu dodat ću poslije",
     heading: "Fotografija i posveta",
     photos: {
       title: "Fotografije",
