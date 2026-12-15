@@ -19,7 +19,7 @@ sources:
     url: "https://petmemo.hr/cesta-pitanja/"
     publisher: "Pet Memo d.o.o., Samobor"
     accessed_on: 2026-12-15
-  - claim: "Članak 101. stavak 3.: posjednik životinje dužan je predati lešinu kao nusproizvod Kategorije 1 ili 2 koncesionaru ili ovlaštenim sakupljačima, a do predaje s njom postupati na propisani način; stavak 4.: veterinarski inspektor može odobriti zakapanje i spaljivanje nusproizvoda; članak 102. stavci 1. i 2.: lokalna samouprava i Grad Zagreb osiguravaju sakupljanje lešina s javnih površina i snose troškove"
+  - claim: "Članak 101. stavak 3.: posjednik životinje dužan je predati lešinu kao nusproizvod Kategorije 1 ili 2 koncesionaru ili ovlaštenim sakupljačima i do predaje s njom postupati na propisani način; stavak 4.: veterinarski inspektor može odobriti zakapanje i spaljivanje nusproizvoda; članak 102.: lokalna samouprava i Grad Zagreb osiguravaju sakupljanje lešina s javnih površina i snose troškove"
     title: "Zakon o veterinarstvu (NN 82/2013), članci 101. i 102."
     url: "https://narodne-novine.nn.hr/clanci/sluzbeni/2013_06_82_1734.html"
     publisher: "Narodne novine"
@@ -74,7 +74,7 @@ sources:
     url: "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_12_152_2373.html"
     publisher: "Narodne novine"
     accessed_on: 2026-12-15
-  - claim: "Hrčak može pasti u torpor, najčešće na temperaturi nižoj od 41 °F (5 °C); izgleda kao da duboko spava i hladan je; zagrijava se postupno u dlanu ili blago toploj tkanini, bez grijalica; ako se ne probudi kad se zagrije ili je ukočen, odmah veterinaru (pregledala dr. vet. med. Melissa Witherell, ažurirano 5. 4. 2024.)"
+  - claim: "Hrčak može pasti u torpor, najčešće ispod 41 °F (5 °C); izgleda kao da duboko spava i hladan je; zagrijava se postupno u dlanu ili blago toploj tkanini, bez grijalica; ako se ne probudi ili je ukočen, odmah veterinaru (pregledala dr. vet. med. Melissa Witherell, ažurirano 5. 4. 2024.)"
     title: "Do Hamsters Hibernate?"
     url: "https://www.petmd.com/exotic/do-hamsters-hibernate"
     publisher: "PetMD"

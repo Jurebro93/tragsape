@@ -10,7 +10,7 @@ needs_vet_review: false
 cta:
   end: pogledaj-primjer
 sources:
-  - claim: "Članak 58. stavci 2. točka a), 3., 5. i 7.: ovlaštene veterinarske organizacije, prakse i veterinari označavaju i registriraju kućne ljubimce i izdaju identifikacijske dokumente, troškove snose subjekti, postupak uređuje pravilnik ministra; članak 59. stavak 3.: raniji upisnici dio su računalne baze; članak 66.: označavanje, Upisnik, prijava uginuća u roku od sedam dana uz ispis; članak 108. stavak 1. točke 9. i 17., stavci 5. i 6.: kazne; članak 113. stavak 2.; članak 115. stavak 3. točka 21."
+  - claim: "Čl. 58. st. 2. t. a), 3., 5. i 7.: veterinarske organizacije, prakse i ovlašteni veterinari označavaju i registriraju kućne ljubimce i izdaju identifikacijske dokumente, troškove snose subjekti, postupak uređuje pravilnik; čl. 59. st. 3.: raniji upisnici dio su baze; čl. 66.: Upisnik, prijava uginuća u sedam dana uz ispis; čl. 108. st. 1. t. 9. i 17., st. 5. i 6.: kazne; čl. 115. st. 3. t. 21."
     title: "Zakon o zdravlju životinja (NN 152/2022)"
     url: "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_12_152_2373.html"
     publisher: "Narodne novine"
