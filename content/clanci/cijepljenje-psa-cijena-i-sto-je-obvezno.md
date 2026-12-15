@@ -8,7 +8,7 @@ seo_title: "Cijepljenje psa: obveze, raspored i cijene (2026.)"
 seo_description: "Cijepljenje psa protiv bjesnoće obvezno je od 90. dana. Raspored po dobi prema WSAVA-i (2024.), propisi s NN brojem i cijene iz devet cjenika."
 needs_vet_review: true
 sources:
-  - claim: "Članak 7.: svi psi od 90 dana moraju biti cijepljeni protiv bjesnoće prema uputi proizvođača; čip prije promjene vlasnika, najkasnije 90 dana od štenjenja ili prije cijepljenja; revakcinacija do datuma u putovnici, inače primovakcinacija; za mačke i vretice preporuka; upis u Lysacan; samo monovalentno cjepivo od umrtvljenih sojeva; troškove snosi držatelj. Članak 9.: tretman protiv trakavice Echinococcus pri cijepljenju. Članak 16. stavak 5.: cijene određuje ministar"
+  - claim: "Čl. 7.: psi od 90 dana moraju biti cijepljeni protiv bjesnoće; čip najkasnije 90 dana od štenjenja ili prije cijepljenja; revakcinacija do datuma u putovnici, inače primovakcinacija; za mačke preporuka; upis u Lysacan; samo monovalentno inaktivirano cjepivo; trošak snosi držatelj. Čl. 9.: tretman protiv trakavice pri cijepljenju. Čl. 16. st. 5.: cijene određuje ministar"
     title: "Naredba o provedbi i financiranju mjera sprječavanja, kontrole i nadziranja bolesti životinja na području Republike Hrvatske (NN 1/2023), članci 7., 9. i 16."
     url: "https://narodne-novine.nn.hr/clanci/sluzbeni/2023_01_1_10.html"
     publisher: "Narodne novine"
@@ -38,7 +38,7 @@ sources:
     url: "https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_hr.htm"
     publisher: "Europska unija, Your Europe"
     accessed_on: 2026-12-15
-  - claim: "Osnovna cjepiva CDV, CAV, CPV; bjesnoća i leptospiroza osnovne gdje su endemske; dodatna Bordetella, CPiV i druga; štenad od 6–8 tjedana svaka 2–4 tjedna (ne češće od 2) do 16+ tjedana, zatim sa 26+ tjedana ili test od 20 tjedana; serija ne završava prije 16 tjedana; odrasli ne češće od svake 3 godine, leptospiroza godišnje, ispočetka nakon 18+ mjeseci ili bez druge doze u 6 tjedana; stari pas svake 3 godine ili možda češće; nepoznata povijest; reakcije unutar minuta do sat vremena; socijalizacija (Squires i sur.)"
+  - claim: "Osnovna CDV, CAV, CPV; bjesnoća i leptospiroza gdje su endemske; štenad od 6–8 tjedana svaka 2–4 tjedna do 16+ tjedana, zatim 26+ tjedana ili test od 20 tjedana; odrasli ne češće od 3 godine, leptospiroza godišnje, ispočetka nakon 18+ mjeseci ili bez druge doze u 6 tjedana; stari svake 3 godine ili češće; nepoznata povijest; reakcije unutar sat vremena (Squires i sur.)"
     title: "2024 guidelines for the vaccination of dogs and cats (WSAVA Vaccination Guidelines Group; Journal of Small Animal Practice, 2024.)"
     url: "https://wsava.org/wp-content/uploads/2024/04/WSAVA-Vaccination-guidelines-2024.pdf"
     publisher: "World Small Animal Veterinary Association (WSAVA)"

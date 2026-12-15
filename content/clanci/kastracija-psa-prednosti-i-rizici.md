@@ -104,7 +104,7 @@ sources:
     publisher: "Cummings School of Veterinary Medicine, Tufts University"
     accessed_on: 2026-12-15
 ---
-Sterilizacija kuje i kastracija mužjaka trajno sprječavaju potomstvo i dio bolesti spolnih organa: kod kuje gnojnu upalu maternice, kod mužjaka rak testisa i većinu bolesti prostate. AAHA ih zato preporučuje za svakog psa koji se ne uzgaja, a WSAVA traži da se odluka donese za pojedinog psa, jer kod nekih pasmina rani zahvat nosi više bolesti zglobova i nekih tumora [1][2][3].
+Sterilizacija kuje i kastracija mužjaka trajno sprječavaju potomstvo i dio bolesti spolnih organa: kod kuje gnojnu upalu maternice, kod mužjaka rak testisa i dobroćudno povećanje prostate. AAHA ih zato preporučuje za svakog psa koji se ne uzgaja, a WSAVA traži da se odluka donese za pojedinog psa, jer kod nekih pasmina rani zahvat nosi više bolesti zglobova i nekih tumora [1][2][3].
 
 Ovaj tekst ne zamjenjuje veterinara. Treba li tvoj pas zahvat i kada, procjenjuje veterinar koji ga je pregledao i zna njegovu pasminu, težinu i zdravlje. Cijene su u članku [Koliko košta sterilizacija kuje i kastracija psa](/vodic/koliko-kosta-sterilizacija-kuje-i-kastracija-psa).
 
@@ -120,7 +120,7 @@ Ovaj tekst ne zamjenjuje veterinara. Treba li tvoj pas zahvat i kada, procjenjuj
 
 Kod kuje se uklanjaju jajnici (ovariektomija) ili jajnici i maternica (ovariohisterektomija). ACVS, američko udruženje veterinarskih kirurga, navodi da dugoročno nema razlike u ishodu [15], a WSAVA za zdravu maternicu preporučuje ovariektomiju jer je brža i traži manji rez [1]. Laparoskopski zahvat manje boli i ima manje komplikacija na rani [1].
 
-Kod mužjaka se u općoj anesteziji kroz mali rez uklanjaju oba testisa [6]. Prognoza za rutinsku kastraciju je izvrsna [14].
+Kod mužjaka se u općoj anesteziji kroz male rezove uklanjaju oba testisa [6]. Prognoza za rutinsku kastraciju je izvrsna [14].
 
 Postoje i zamjene. Vazektomija sprječava oplodnju, ali ostavlja hormone, a implantat neplodnost izaziva privremeno [6]. WSAVA prije trajne kastracije preporučuje „pokus kastracije” takvim dugodjelujućim hormonskim pripravkom, a za kuju navodi da uklanjanje samo maternice zasad nema dovoljno dokaza [1].
 
