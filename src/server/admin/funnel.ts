@@ -61,13 +61,20 @@ export type MeadowFunnel = { opened: number; trails: number; confirmed: number; 
 
 export type FunnelReport = { steps: FunnelStepCount[]; attribution: AttributionRow[]; meadow: MeadowFunnel };
 
+/** Brojka iz odgovora `admin_meadow_funnel`; greška ili prazan odgovor daju nulu, ne rušeći stranicu. */
+function meadowCount(result: { data: unknown; error: unknown }, key: "trails" | "confirmed"): number {
+  const data = result.error ? null : (result.data as Record<string, unknown> | null);
+  const value = Number(data?.[key] ?? 0);
+  return Number.isFinite(value) ? value : 0;
+}
+
 export async function loadFunnel(days: FunnelPeriod): Promise<FunnelReport> {
   const supabase = await createSessionClient();
   const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
   const sinceDay = since.slice(0, 10);
 
   const eventSteps = FUNNEL_STEPS.filter((step) => step !== "opened");
-  const [counts, attribution, views, trails, confirmed, meadowDrafts] = await Promise.all([
+  const [counts, attribution, views, trails, , meadowDrafts] = await Promise.all([
     Promise.all(
       eventSteps.map(async (step) =>
         mustCount(
@@ -82,8 +89,8 @@ export async function loadFunnel(days: FunnelPeriod): Promise<FunnelReport> {
     ),
     supabase.rpc("admin_attribution_report", { p_since: since }),
     supabase.from("page_views_daily").select("page, views").gte("day", sinceDay),
-    supabase.from("meadow_flowers").select("id", { count: "exact", head: true }).gte("created_at", since),
-    supabase.from("meadow_flowers").select("id", { count: "exact", head: true }).gte("email_confirmed_at", since),
+    supabase.rpc("admin_meadow_funnel", { p_since: since }),
+    Promise.resolve(null),
     supabase
       .from("funnel_events")
       .select("id", { count: "exact", head: true })
@@ -108,8 +115,8 @@ export async function loadFunnel(days: FunnelPeriod): Promise<FunnelReport> {
     }),
     meadow: {
       opened: opened("/livada"),
-      trails: mustCount(trails, "tragovi"),
-      confirmed: mustCount(confirmed, "potvrđeni tragovi"),
+      trails: meadowCount(trails, "trails"),
+      confirmed: meadowCount(trails, "confirmed"),
       drafts: mustCount(meadowDrafts, "izrade s Livade"),
     },
     attribution: must(attribution, "atribucija").map((row) => ({

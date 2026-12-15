@@ -1863,6 +1863,7 @@ export type Database = {
           number: number
         }[]
       }
+      admin_meadow_funnel: { Args: { p_since: string }; Returns: Json }
       admin_memorial_counts: {
         Args: Record<PropertyKey, never>
         Returns: {
