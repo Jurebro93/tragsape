@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Jednokratni obrazac za tajne koje postoje samo kod vlasnika (Stripe).
+"""Jednokratni obrazac za tajne (Stripe, Resend, tajni ključ Supabasea).
 
 Radi na 127.0.0.1:8099 iza Caddyja, samo na privremenoj adresi i samo pod nasumičnom
 putanjom iz /etc/tragsape/postavke-token. Vrijednosti idu iz vlasnikova preglednika
@@ -15,6 +15,8 @@ FIELDS = {
     "STRIPE_SECRET_KEY": re.compile(r"^(sk|rk)_(live|test)_[A-Za-z0-9]+$"),
     "STRIPE_WEBHOOK_SECRET": re.compile(r"^whsec_[A-Za-z0-9]+$"),
     "RESEND_API_KEY": re.compile(r"^re_[A-Za-z0-9_]+$"),
+    # Novi tajni ključ Supabasea (sb_secret_); stari JWT prolazi samo da se promjena može vratiti.
+    "SUPABASE_SECRET_KEY": re.compile(r"^(sb_secret_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$"),
 }
 PAGE = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>Trag šape – postavke</title><body style="font-family:sans-serif;max-width:32rem;margin:2rem auto;padding:0 1rem">
