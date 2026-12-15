@@ -9,7 +9,7 @@ needs_vet_review: false
 cta:
   end: besplatni-spomen
 sources:
-  - claim: "Znakovi smrti (nema disanja ni pomicanja prsnog koša, nema otkucaja srca, zjenice nepomične i ne reagiraju); tijelo se hladi i koči unutar jednog do dva sata; sitni pokreti i izlazak zraka nisu znakovi života; mjehur i crijeva mogu se isprazniti; deka ili ručnik, prirodan položaj, zatvoriti oči; hladno mjesto; ukop ili prijevoz unutar 12 do 24 sata"
+  - claim: "Znakovi smrti (nema disanja ni pomicanja prsnog koša, nema otkucaja srca, zjenice nepomične); tijelo se hladi i koči unutar jednog do dva sata; sitni pokreti i izlazak zraka nisu znakovi života; mjehur i crijeva mogu se isprazniti; deka ili ručnik, prirodan položaj, zatvoriti oči; ukop ili prijevoz unutar 12 do 24 sata; kod kuće do 24 sata na hladnom, na toplom kraće"
     title: "What Happens If My Pet Passes Away at Home Before Euthanasia?"
     url: "https://www.lapoflove.com/blog/end-of-life-care-and-euthanasia/what-to-do-if-pet-passes-away-home-before-euthanasia"
     publisher: "Lap of Love Veterinary Hospice"
@@ -188,13 +188,13 @@ Mjehur i crijeva mogu se isprazniti, a mogući su i sitni pokreti i izlazak zrak
 1. **Svog veterinara.** Može preuzeti tijelo na zbrinjavanje ili ga proslijediti krematoriju. Ambulantu u svom mjestu nađeš u [imeniku veterinara](https://tragsape.com/imenik/veterinari).
 2. **Dežurnog veterinara, noću i vikendom.** Tijelo do preuzimanja može čuvati tvoj ili dežurni veterinar, a Pet Memo izvan radnog vremena prima zahtjev putem obrasca [2].
 3. **Krematorij za ljubimce, ako želiš pepeo.** Spomengaj iz Zagreba preuzima tijelo prema dogovoru u cijeloj Hrvatskoj [17], a Pet4Ever iz Varaždina u domu ili ambulanti, za 0,50 € po povratnom kilometru [11]. Ostale, s adresama i cjenicima, nađeš u [imeniku krematorija](https://tragsape.com/imenik/krematoriji).
-4. **Grad ili općinu, ako je životinja uginula na javnoj površini.** Sakupljanje i zbrinjavanje takvih lešina dužni su osigurati gradovi i općine, o svom trošku [3]. U cjeniku Veterinarske stanice Osijek „odvoz lešina sa javnih površina” zato stoji 0 € [7].
+4. **Grad ili općinu, ako je životinja uginula na javnoj površini.** Sakupljanje i zbrinjavanje takvih lešina dužni su osigurati gradovi i općine, o svom trošku [3]. U cjeniku Veterinarske stanice Osijek „odvoz lešina sa javnih površina” stoji 0 € [7].
 
 ## Što znači zbrinjavanje preko veterinara
 
 Po europskoj uredbi tijelo kućnog ljubimca spada u nusproizvode kategorije 1, za koje vrijede najstroža pravila uklanjanja [18]. Zakon o veterinarstvu traži da ga posjednik preda koncesionaru ili ovlaštenom sakupljaču, a do predaje s njim postupa na propisani način [3]. Odredba je ista i u pročišćenom tekstu koji vrijedi danas [19].
 
-Koncesiju za kategorije 1 i 2 za cijelu Hrvatsku ima Agroproteinka d.d. [20]. Kad tijelo ostaviš veterinaru, ono završava ondje i termički se obrađuje zajedno s drugim životinjama, pa pepela nema [2].
+Koncesiju za kategorije 1 i 2 za cijelu Hrvatsku ima Agroproteinka d.d. [20]. Kad tijelo ostaviš veterinaru, ono u pravilu završava kod tog sakupljača i termički se obrađuje zajedno s drugim životinjama, pa pepela nema [2].
 
 Cijenu ne propisuje država. Pravilnik kaže da je naknada za lešine kućnih ljubimaca „regulirana tržišnim odnosima” i da mora biti u javno dostupnom cjeniku [21].
 
@@ -226,7 +226,7 @@ Cijene su iz cjenika koje smo otvorili 15. prosinca 2026.; uz svaki je datum koj
 | Individualna kremacija, Pet4Ever [11] | 60,00 € | 110,00 € | da |
 | Kremiranje, Vet Memoria, VS Rijeka [12] | 180,00 € | 200,00 € | da [23] |
 
-Cijene nisu izravno usporedive. Paket Pet Mema uključuje hladnjaču i osnovnu urnu [10], Spomengaj prijevoz u krugu 20 km naplaćuje 10,62 € [9], a Pet4Ever 0,50 € po kilometru [11]. Što je sve na računu nakon smrti ljubimca, zbrojeno je u članku [Koliko košta sve nakon smrti ljubimca](/vodic/koliko-kosta-sve-nakon-smrti-ljubimca-pregled-troskova).
+Cijene nisu izravno usporedive. Paket Pet Mema uključuje hladnjaču i osnovnu urnu [10], Spomengaj prijevoz u krugu 20 km naplaćuje 10,62 € [9], a Pet4Ever preuzimanje 0,50 € po povratnom kilometru [11]. Što je sve na računu nakon smrti ljubimca, zbrojeno je u članku [Koliko košta sve nakon smrti ljubimca](/vodic/koliko-kosta-sve-nakon-smrti-ljubimca-pregled-troskova).
 
 ## Sahranjivanje kućnih ljubimaca: groblje ili vlastito zemljište
 
@@ -270,7 +270,7 @@ Svog veterinara, a noću i vikendom dežurnog, koji tijelo može čuvati do preu
 
 ### Koliko dugo tijelo može ostati kod kuće?
 
-Dobro ohlađeno do 24 sata, a na toplom kraće [5]. Ukop ili predaju planiraj unutar 12 do 24 sata [1].
+Dobro ohlađeno do 24 sata, a na toplom kraće [1][5]. Ukop ili predaju planiraj unutar 12 do 24 sata [1].
 
 ### Smijem li ljubimca zakopati u vrtu?
 

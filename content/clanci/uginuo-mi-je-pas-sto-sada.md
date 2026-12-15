@@ -126,7 +126,7 @@ Dobro ohlađeno tijelo može čekati do 24 sata, ali što prije bude preuzeto, t
 
 ## Koga nazvati
 
-1. **Svog veterinara.** Tijelo zbrinjava uz naknadu iz cjenika; neke ambulante odvoz s adrese naplaćuju posebno, primjerice Zelina 50,00 € [7], a Veterinarska stanica Rijeka ga ima u cijeni stavke „preuzimanje i zbrinjavanje” [9]. Ambulantu u svom mjestu nađeš u [imeniku veterinara](https://tragsape.com/imenik/veterinari).
+1. **Svog veterinara.** Tijelo zbrinjava uz naknadu iz cjenika; neke ambulante odvoz s adrese naplaćuju posebno, primjerice Zelina 50,00 € [7], a Veterinarska stanica Rijeka ima zajedničku stavku „preuzimanje i zbrinjavanje tijela” [9]. Ambulantu u svom mjestu nađeš u [imeniku veterinara](https://tragsape.com/imenik/veterinari).
 2. **Krematorij, ako želiš urnu.** Spomengaj preuzima tijelo prema dogovoru u cijeloj Hrvatskoj [13], Pet Memo iz doma ili ambulante, na širem zagrebačkom području unutar 24 sata [14], a Pet4Ever za 0,50 € po povratnom kilometru [12]. Popis s adresama je u [imeniku krematorija](https://tragsape.com/imenik/krematoriji).
 
 Zakon traži da tijelo predaš ovlaštenima ili ga zakopaš uz propisane uvjete [15][11]. Ako je pas uginuo na cesti, a ne možeš ga uzeti, sakupljanje s javne površine dužan je osigurati grad ili općina [15].
