@@ -1,6 +1,6 @@
 {
   "_opis": "Članci spojeni u jedan jer su pokrivali istu temu i istu namjeru čitatelja (15. 12. 2026.). Stara adresa /vodic/{ključ} trajno preusmjerava na /vodic/{vrijednost} (next.config.ts). Ključ ne smije imati datoteku u content/clanci, a vrijednost mora postojati. Preusmjeravanja vrijede tek kad je \"aktivno\" true, tj. kad su spojeni članci uneseni u bazu.",
-  "aktivno": false,
+  "aktivno": true,
   "map": {
     "apifood-puppy-i-mini-hrana-za-stence-i-male-pse": "apifood-hrana-za-pse-sastav-vrste-i-kome-odgovara",
     "dijete-i-smrt-ljubimca-po-dobi": "kako-djetetu-objasniti-smrt-ljubimca",
