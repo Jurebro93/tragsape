@@ -38,6 +38,10 @@ const TOOL_PATHS = [
   "/poklon",
   "/alati",
   "/vodic",
+  // Imenik veterinarskih ambulanti i krematorija.
+  "/imenik",
+  "/imenik/veterinari",
+  "/imenik/krematoriji",
 ];
 const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const LIMITS = {
