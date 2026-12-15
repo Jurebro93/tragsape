@@ -1,0 +1,70 @@
+{
+  "_opis": "Parovi članaka koje provjera „jedna tema, jedan članak” javlja kao sličnu temu, a namjerno su odvojeni. Svaki par ima razlog. Sve ostalo što provjera javi spaja se u jedan članak (odluka vlasnika 15. 12. 2026.).",
+  "pairs": [
+    {
+      "a": "buhe-kod-macke-kako-ih-se-rijesiti",
+      "b": "buhe-kod-psa-kako-ih-se-rijesiti",
+      "razlog": "Pripravci protiv buha razlikuju se po vrsti; neki pripravci za pse otrovni su za mačke."
+    },
+    {
+      "a": "crijevni-paraziti-kod-macke",
+      "b": "crijevni-paraziti-kod-psa-gliste-i-giardija",
+      "razlog": "Ista bolest ili stanje kod psa i mačke ima različite uzroke, znakove i liječenje (i različite upite), pa su to dvije namjere."
+    },
+    {
+      "a": "dijabetes-kod-macke",
+      "b": "dijabetes-kod-psa",
+      "razlog": "Ista bolest ili stanje kod psa i mačke ima različite uzroke, znakove i liječenje (i različite upite), pa su to dvije namjere."
+    },
+    {
+      "a": "koliko-kosta-sterilizacija-kuje-i-kastracija-psa",
+      "b": "koliko-kosta-sterilizacija-macke-i-kastracija-macka",
+      "razlog": "Različit zahvat i cjenici (kod psa po težini); oba članka imaju vlastite česte upite u Search Consoleu."
+    },
+    {
+      "a": "koliko-zive-macke",
+      "b": "koliko-zive-psi-po-pasminama",
+      "razlog": "Životni vijek i pasmine različiti su po vrsti; različiti upiti."
+    },
+    {
+      "a": "krpelj-na-macki-sto-uciniti",
+      "b": "krpelj-na-psu-sto-uciniti-i-kada-veterinaru",
+      "razlog": "Ista bolest ili stanje kod psa i mačke ima različite uzroke, znakove i liječenje (i različite upite), pa su to dvije namjere."
+    },
+    {
+      "a": "macka-povraca-uzroci-i-kada-veterinaru",
+      "b": "pas-povraca-uzroci-i-kada-veterinaru",
+      "razlog": "Ista bolest ili stanje kod psa i mačke ima različite uzroke, znakove i liječenje (i različite upite), pa su to dvije namjere."
+    },
+    {
+      "a": "otpadanje-dlake-kod-macke-uzroci",
+      "b": "otpadanje-dlake-kod-psa-uzroci",
+      "razlog": "Ista bolest ili stanje kod psa i mačke ima različite uzroke, znakove i liječenje (i različite upite), pa su to dvije namjere."
+    },
+    {
+      "a": "pretilost-kod-macke",
+      "b": "pretilost-kod-psa-kako-smrsavjeti",
+      "razlog": "Ista bolest ili stanje kod psa i mačke ima različite uzroke, znakove i liječenje (i različite upite), pa su to dvije namjere."
+    },
+    {
+      "a": "proljev-kod-macke-sto-uciniti",
+      "b": "proljev-kod-psa-sto-uciniti",
+      "razlog": "Ista bolest ili stanje kod psa i mačke ima različite uzroke, znakove i liječenje (i različite upite), pa su to dvije namjere."
+    },
+    {
+      "a": "suzenje-i-upala-oka-kod-macke",
+      "b": "upala-oka-kod-psa-konjunktivitis",
+      "razlog": "Ista bolest ili stanje kod psa i mačke ima različite uzroke, znakove i liječenje (i različite upite), pa su to dvije namjere."
+    },
+    {
+      "a": "upala-uha-kod-macke",
+      "b": "upala-uha-kod-psa-znakovi-i-lijecenje",
+      "razlog": "Ista bolest ili stanje kod psa i mačke ima različite uzroke, znakove i liječenje (i različite upite), pa su to dvije namjere."
+    },
+    {
+      "a": "znakovi-da-macka-umire",
+      "b": "znakovi-da-pas-umire",
+      "razlog": "Mačke skrivaju bolest drukčije od pasa; veterinarski izvori opisuju različite znakove; upit „kako mačke umiru” ima vlastitu potražnju."
+    }
+  ]
+}

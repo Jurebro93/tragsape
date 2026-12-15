@@ -446,6 +446,82 @@ function validateArticle(article, allSlugs) {
   return { errors, warnings, words: countWords(body), notes };
 }
 
+// ---------------------------------------------------------------------------------------------
+// Jedna tema, jedan članak (odluka vlasnika 15. 12. 2026.)
+// ---------------------------------------------------------------------------------------------
+
+const REDIRECTS_FILE = join(CONTENT_DIR, "preusmjerenja.json");
+const DISTINCT_FILE = join(CONTENT_DIR, "razlicite-teme.json");
+
+/** Spojeni članci: stara adresa nema datoteku, nova postoji i nije i sama preusmjerena. */
+function checkRedirects(allSlugs) {
+  if (!existsSync(REDIRECTS_FILE)) return [];
+  const map = JSON.parse(readFileSync(REDIRECTS_FILE, "utf8")).map ?? {};
+  const errors = [];
+  for (const [from, to] of Object.entries(map)) {
+    if (allSlugs.has(from)) errors.push(`${from} je spojen u ${to} (preusmjerenja.json), a datoteka mu još postoji`);
+    if (!allSlugs.has(to)) errors.push(`preusmjerenje ${from} → ${to}: odredište ne postoji u content/clanci`);
+    if (to in map) errors.push(`preusmjerenje ${from} → ${to}: odredište je i samo preusmjereno; vodi izravno na konačni članak`);
+  }
+  return errors;
+}
+
+const OVERLAP_STOP = new Set(
+  ("i u na za od do s sa se je su da li kad kada sto kako koji koja koje ili a te to ti tvoj tvog po pri kod nakon prije bez " +
+    "vise sve svoj svog nekome kome mu joj ga moj moja mi sada kojeg kojem primjera primjeri ideje cijena cijene cijenu postupak znaci").split(" "),
+);
+// Vrsta ljubimca ne čini novu temu: „kremiranje psa” i „kremiranje mačke” su ista namjera.
+const OVERLAP_SPECIES = new Set(
+  ("pas psa psu pse pasa psi kuja kuje kuji macka macke macku macak macaka mace mackom ljubimac ljubimca ljubimcu ljubimce " +
+    "ljubimci ljubimcem ljubimaca kucni kucnih kucnog kucne zivotinja zivotinje kunic hrcak papiga").split(" "),
+);
+
+function topicKey(article) {
+  const text = `${article.meta.slug.replaceAll("-", " ")} ${String(article.meta.title ?? "").split(":")[0]}`
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .replaceAll("đ", "d");
+  return new Set(
+    (text.match(/[a-z]+/g) ?? [])
+      .filter((word) => word.length > 2 && !OVERLAP_STOP.has(word) && !OVERLAP_SPECIES.has(word))
+      .map((word) => word.slice(0, 6)),
+  );
+}
+
+/**
+ * Dva članka sa skoro istim ključnim riječima naslova (bez vrste ljubimca) vjerojatno odgovaraju na isto pitanje.
+ * Takav par se spaja; ako je namjera stvarno različita (npr. bolest koja se kod psa i mačke liječi drukčije),
+ * par se s razlogom upisuje u content/clanci/razlicite-teme.json.
+ */
+function checkOverlap(articles) {
+  const allowed = new Set();
+  if (existsSync(DISTINCT_FILE)) {
+    for (const pair of JSON.parse(readFileSync(DISTINCT_FILE, "utf8")).pairs ?? []) {
+      if (!pair.razlog) throw new Error(`razlicite-teme.json: par ${pair.a} / ${pair.b} nema razlog`);
+      allowed.add([pair.a, pair.b].sort().join(" "));
+    }
+  }
+  const keyed = articles
+    .filter((article) => typeof article.meta.slug === "string")
+    .map((article) => ({ slug: article.meta.slug, key: topicKey(article) }));
+  const errors = [];
+  for (let i = 0; i < keyed.length; i++) {
+    for (let j = i + 1; j < keyed.length; j++) {
+      const a = keyed[i], b = keyed[j];
+      if (a.key.size === 0 || b.key.size === 0) continue;
+      const shared = [...a.key].filter((word) => b.key.has(word));
+      const similarity = shared.length / new Set([...a.key, ...b.key]).size;
+      if (similarity >= 0.5 && !allowed.has([a.slug, b.slug].sort().join(" "))) {
+        errors.push(
+          `${a.slug} i ${b.slug} izgledaju kao ista tema (zajedničko: ${shared.join(", ")}). Spoji ih ili par s razlogom upiši u content/clanci/razlicite-teme.json`,
+        );
+      }
+    }
+  }
+  return errors;
+}
+
 function loadArticles() {
   if (!existsSync(CONTENT_DIR)) {
     throw new Error(`Mapa ${CONTENT_DIR} ne postoji.`);
@@ -616,6 +692,13 @@ async function main() {
   if (duplicates.length > 0) {
     errorCount += duplicates.length;
     console.log(`\n✗ Isti slug u više datoteka: ${[...new Set(duplicates)].join(", ")}`);
+  }
+
+  const topicErrors = [...checkRedirects(allSlugs), ...checkOverlap(articles)];
+  if (topicErrors.length > 0) {
+    errorCount += topicErrors.length;
+    console.log("\n✗ Jedna tema, jedan članak:");
+    for (const error of topicErrors) console.log(`       ✗ ${error}`);
   }
 
   if (errorCount > 0) {

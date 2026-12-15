@@ -2,6 +2,11 @@
 
 Vrijede za svaki novi članak u `content/clanci/`. Plan tema je u `docs/plan-sadrzaja.md`, a pravila projekta u `AGENTS.md`.
 
+## Jedna tema, jedan članak
+- Prije pisanja provjeri `content/clanci/` i `content/clanci/preusmjerenja.json`: ako postoji članak koji odgovara na isto pitanje čitatelja, novi se ne piše, nego se dorađuje postojeći (odluka vlasnika 15. 12. 2026.).
+- Vrsta ljubimca nije nova tema kad je odgovor isti (kremiranje, uspavljivanje, poruke sućuti, posvete, ideje za spomen): jedan članak pokriva psa i mačku. Zaseban članak po vrsti samo kad se sadržaj stvarno razlikuje (bolesti, liječenje, ponašanje), i tada se par s razlogom upisuje u `content/clanci/razlicite-teme.json`.
+- `node scripts/seed-articles.mjs --check` javlja grešku za članke vrlo sličnih naslova i za spojene članke kojima datoteka još postoji. Spojeni članak se briše, a stara adresa upisuje u `preusmjerenja.json` (trajno preusmjeravanje na članak u koji je spojen).
+
 ## Čitatelj i ton
 - Čitatelj je vlasnik ljubimca u Hrvatskoj, često u prvim danima nakon gubitka. Obraćanje s „ti”, mirno i izravno, bez patetike i bez lažne utjehe.
 - Ime ljubimca se ne sklanja i ne izmišlja. AI nikad ne piše u ime ljubimca.

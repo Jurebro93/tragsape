@@ -123,9 +123,9 @@ export const directory = {
     guides: "Što učiniti i koliko stoji",
     guideLinks: [
       { slug: "uginuo-mi-je-pas-sto-sada", title: "Uginuo mi je pas: što sada" },
-      { slug: "uginula-mi-je-macka-sto-uciniti", title: "Uginula mi je mačka: što učiniti" },
-      { slug: "kremiranje-kucnih-ljubimaca-cijena", title: "Kremiranje kućnih ljubimaca: cijena" },
-      { slug: "pojedinacno-ili-skupno-kremiranje-ljubimca-razlika", title: "Pojedinačno ili skupno kremiranje" },
+      { slug: "sto-uciniti-kad-ljubimac-ugine", title: "Što učiniti kad ljubimac ugine" },
+      { slug: "kremiranje-psa-cijena", title: "Kremiranje psa i mačke: cijene" },
+      { slug: "koliko-kosta-sve-nakon-smrti-ljubimca-pregled-troskova", title: "Koliko košta sve nakon smrti ljubimca" },
     ],
   },
 } as const;
