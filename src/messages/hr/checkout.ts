@@ -90,6 +90,21 @@ export const checkout = {
     myPets: "Moji ljubimci",
   },
 
+  /** Obavijest vlasniku servisa o plaćenoj narudžbi; ide samo na info@tragsape.com. */
+  ownerNotice: {
+    subject: "Nova plaćena narudžba: {amount}",
+    heading: "Nova plaćena narudžba",
+    amount: "Iznos: {amount}",
+    amountWithCode: "Iznos: {amount} (kod {code}, popust {discount})",
+    items: "Stavke: {items}",
+    itemForMemorial: "{item} (spomen „{name}”)",
+    buyer: "Kupac: {email}",
+    noBuyer: "Kupac: adresa nije zabilježena",
+    paidAt: "Plaćeno: {time}",
+    cta: "Otvori narudžbe u adminu",
+    footnote: "Ova obavijest stiže za svaku plaćenu narudžbu. Iznos je naplaćen preko Stripea.",
+  },
+
   giftEmail: {
     subject: "Stigao ti je poklon: spomen-stranica za ljubimca",
     subjectWithBuyer: "{buyer} ti poklanja spomen-stranicu za ljubimca",

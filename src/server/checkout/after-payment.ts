@@ -1,5 +1,6 @@
 import "server-only";
 import { revalidateTag } from "next/cache";
+import { buildOrderNotice } from "@/lib/order-notice";
 import { fill } from "@/lib/text";
 import { checkout } from "@/messages/hr/checkout";
 import { renderEmail, sendEmail, type EmailInput } from "@/server/email/send";
@@ -115,10 +116,70 @@ function giftEmail(gift: FulfilledGift): EmailInput {
 }
 
 /**
- * Radnje nakon što je narudžba ispunjena: zasad e-mail primatelju poklona.
+ * Obavijest na info@tragsape.com (ORDER_NOTIFY_EMAIL) o plaćenoj narudžbi. Zove se jednom, kad je
+ * narudžba prvi put ispunjena; narudžba od 0 € (kod od 100 %) nije naplaćena, pa se o njoj ne javlja.
+ * Nikad ne baca grešku.
+ */
+export async function notifyOwnerOfPaidOrder(orderId: string): Promise<void> {
+  try {
+    const admin = createAdminClient();
+    const { data: order, error } = await admin
+      .from("orders")
+      .select("email, status, total_cents, discount_cents, promo_code_id, paid_at")
+      .eq("id", orderId)
+      .maybeSingle();
+    if (error) {
+      throw new Error(error.message);
+    }
+    if (!order || order.status !== "paid" || order.total_cents <= 0) {
+      return;
+    }
+    const [{ data: lines }, { data: promo }] = await Promise.all([
+      admin.from("order_lines").select("kind, product_key, memorial_id, meta").eq("order_id", orderId).order("position"),
+      order.promo_code_id
+        ? admin.from("promo_codes").select("code").eq("id", order.promo_code_id).maybeSingle()
+        : Promise.resolve({ data: null }),
+    ]);
+    const memorialIds = Array.from(new Set((lines ?? []).flatMap((line) => (line.memorial_id ? [line.memorial_id] : []))));
+    const { data: memorials } = memorialIds.length
+      ? await admin.from("memorials").select("id, name").in("id", memorialIds)
+      : { data: [] as Array<{ id: string; name: string | null }> };
+    const names = new Map((memorials ?? []).map((memorial) => [memorial.id, memorial.name]));
+
+    const notice = buildOrderNotice(
+      {
+        email: order.email,
+        totalCents: order.total_cents,
+        discountCents: order.discount_cents,
+        promoCode: promo?.code ?? null,
+        paidAt: order.paid_at,
+      },
+      (lines ?? []).map((line) => ({
+        kind: line.kind,
+        productKey: line.product_key,
+        meta: line.meta,
+        memorialName: line.memorial_id ? (names.get(line.memorial_id) ?? null) : null,
+      })),
+    );
+    const t = checkout.ownerNotice;
+    const { html, text } = renderEmail({
+      heading: t.heading,
+      paragraphs: notice.paragraphs,
+      button: { label: t.cta, url: `${env.siteUrl}/admin/narudzbe` },
+      footnote: t.footnote,
+    });
+    await sendEmail({ to: env.orderNotifyEmail, subject: notice.subject, html, text });
+  } catch (error) {
+    console.error(`[checkout] obavijest o plaćenoj narudžbi nije poslana (narudžba ${orderId})`, error);
+  }
+}
+
+/**
+ * Radnje nakon što je narudžba ispunjena: obavijest o plaćenoj narudžbi i e-mail primatelju poklona.
  * Nikad ne baca grešku, jer neuspjela obavijest ne smije poništiti ispunjenu narudžbu.
  */
 export async function afterOrderFulfilled(result: OrderEffects, orderId: string): Promise<void> {
+  await notifyOwnerOfPaidOrder(orderId);
   if (result.gifts.length === 0) {
     return;
   }

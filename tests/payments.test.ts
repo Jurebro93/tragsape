@@ -26,11 +26,17 @@ vi.mock("next/navigation", () => ({
 import { revalidateTag } from "next/cache";
 import { checkMemorialPromoAction, startMemorialCheckoutAction } from "@/app/izradi/checkout-actions";
 import { POST } from "@/app/api/stripe/webhook/route";
+import { formatEuro } from "@/lib/format";
 import { percentOf } from "@/lib/pricing";
 import type { Viewer } from "@/server/auth";
 import { createCheckout, isCheckoutConfigured, quoteCart } from "@/server/checkout/create";
 import type { CheckoutItem } from "@/server/checkout/types";
 import { sendEmail } from "@/server/email/send";
+
+/** Obavijesti o plaćenoj narudžbi poslane na adresu servisa (info@tragsape.com). */
+function ownerNotices() {
+  return vi.mocked(sendEmail).mock.calls.map(([input]) => input).filter((input) => input.to === "info@tragsape.com");
+}
 import { getStripe } from "@/server/stripe/client";
 import { createAdminClient } from "@/server/supabase/admin";
 
@@ -728,6 +734,16 @@ describe("webhook: potpis i idempotentnost", () => {
     expect(event?.processed_at).not.toBeNull();
     expect(revalidateTag).toHaveBeenCalledWith(`memorial:${memorialId}`, "max");
     expect(revalidateTag).toHaveBeenCalledWith("donations", "max");
+
+    // Vlasnik servisa dobiva jednu obavijest s iznosom, stavkom i adresom kupca.
+    const notices = ownerNotices();
+    expect(notices).toHaveLength(1);
+    expect(notices[0].subject).toContain(formatEuro(paid.total_cents));
+    for (const body of [notices[0].text, notices[0].html]) {
+      expect(body).toContain("Memorijal + Portret");
+      expect(body).toContain("kupac-sa-stripea@example.com");
+      expect(body).toContain(`${SITE_URL}/admin/narudzbe`);
+    }
   });
 
   it("isti događaj isporučen dvaput ispunjava jednom, kao i drugi događaj za istu sesiju", async () => {
@@ -738,6 +754,7 @@ describe("webhook: potpis i idempotentnost", () => {
     const session = paidSession(order);
     const eventId = `evt_test_${randomUUID().replaceAll("-", "")}`;
 
+    vi.mocked(sendEmail).mockClear();
     const first = await deliver({ id: eventId, type: "checkout.session.completed", object: session });
     const slug = (await getMemorial(memorialId)).slug;
     vi.mocked(revalidateTag).mockClear();
@@ -753,6 +770,10 @@ describe("webhook: potpis i idempotentnost", () => {
     expect(await getMemorial(memorialId)).toMatchObject({ tier: "memorial", status: "draft", slug });
     // Ponovljena isporuka smije samo osvježiti predmemoriju (ako je prvi pokušaj prekinut prije toga).
     expect(revalidateTag).toHaveBeenCalledWith(`memorial:${memorialId}`, "max");
+    // Obavijest o plaćenoj narudžbi stiže jednom, s kodom koji je dao popust.
+    const notices = ownerNotices();
+    expect(notices).toHaveLength(1);
+    expect(notices[0].text).toContain(`kod ${code.code}`);
   });
 
   it("dvije plaćene narudžbe za isti spomen: druga ne puca, kupac dobiva pravo za drugi spomen", async () => {
@@ -1025,8 +1046,11 @@ describe("webhook: geste, pokloni, kodovi", () => {
     expect((await donationsOf(order.id)).map((entry) => entry.amount_cents)).toEqual([donationCents, donationCents]);
 
     // Odmah se šalje samo poklon bez zakazanog datuma; zakazani ostaje neposlan.
-    expect(sendEmail).toHaveBeenCalledTimes(1);
-    const email = vi.mocked(sendEmail).mock.calls[0][0];
+    // (Uz to ide i obavijest o plaćenoj narudžbi na adresu servisa.)
+    const giftEmails = vi.mocked(sendEmail).mock.calls.filter(([input]) => input.to !== "info@tragsape.com");
+    expect(giftEmails).toHaveLength(1);
+    expect(ownerNotices()).toHaveLength(1);
+    const email = giftEmails[0][0];
     expect(email.to).toBe("primateljica@example.com");
     expect(email.subject).toContain("Teta Ljubica");
     for (const body of [email.text, email.html]) {
@@ -1187,6 +1211,8 @@ describe("webhook: geste, pokloni, kodovi", () => {
     ]);
     expect(await redeemedCount(full.id)).toBe(1);
     expect(revalidateTag).toHaveBeenCalledWith(`memorial:${memorialId}`, "max");
+    // Ništa nije naplaćeno, pa obavijesti o plaćenoj narudžbi nema.
+    expect(ownerNotices()).toHaveLength(0);
   });
 });
 
