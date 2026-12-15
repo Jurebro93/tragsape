@@ -59,7 +59,7 @@ export const wizard = {
     photos: {
       title: "Fotografije",
       hintFree:
-        "Besplatni spomen prikazuje jednu, naslovnu fotografiju. Ovdje ih možeš dodati do {n}; ostale se prikazuju uz Memorijal.",
+        "Besplatni spomen ima do {n} fotografije, a Memorijal do 50. Fotografije možeš dodati i kasnije.",
       hintPaid: "Možeš dodati do {n} fotografija.",
       add: "Dodaj fotografiju",
       uploading: "Učitavam…",
