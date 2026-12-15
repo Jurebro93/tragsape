@@ -694,6 +694,20 @@ describe("admin i nacrti", () => {
     }
   });
 
+  it("zauzeće prostora i brojke Livade dobiva samo admin, bez imena datoteka i adresa", async () => {
+    expect((await user.client.rpc("admin_storage_usage")).error?.message).toContain("forbidden");
+    expect((await anonymous.rpc("admin_storage_usage")).error).not.toBeNull();
+    const usage = must(await adminUser.client.rpc("admin_storage_usage")) as { bytes: number; files: number };
+    expect(Object.keys(usage).sort()).toEqual(["bytes", "files"]);
+    expect(Number(usage.bytes)).toBeGreaterThanOrEqual(0);
+
+    const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    expect((await user.client.rpc("admin_meadow_funnel", { p_since: since })).error?.message).toContain("forbidden");
+    expect((await anonymous.rpc("admin_meadow_funnel", { p_since: since })).error).not.toBeNull();
+    const meadow = must(await adminUser.client.rpc("admin_meadow_funnel", { p_since: since })) as Record<string, number>;
+    expect(Object.keys(meadow).sort()).toEqual(["confirmed", "trails"]);
+  });
+
   it("brojeve spomena dobiva samo admin, i to bez sadržaja", async () => {
     expect((await user.client.rpc("admin_memorial_counts")).error?.message).toContain("forbidden");
     expect((await anonymous.rpc("admin_memorial_counts")).error).not.toBeNull();

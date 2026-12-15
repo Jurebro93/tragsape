@@ -1877,6 +1877,7 @@ export type Database = {
         Args: { p_hidden: boolean; p_id: string }
         Returns: undefined
       }
+      admin_storage_usage: { Args: Record<PropertyKey, never>; Returns: Json }
       apply_entitlement: {
         Args: { p_entitlement_id: string; p_memorial_id: string }
         Returns: undefined

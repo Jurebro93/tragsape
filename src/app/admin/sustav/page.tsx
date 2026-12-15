@@ -5,6 +5,7 @@ import { TestEmailForm } from "@/app/admin/sustav/test-email-form";
 import { Card, Chip } from "@/components/ui/card";
 import { requireAdmin } from "@/server/auth";
 import { stripeKeyMode } from "@/lib/secret-keys";
+import { formatBytes, STORAGE_PLAN_BYTES, STORAGE_WARN_BYTES, usedPercent } from "@/lib/storage-usage";
 import { env } from "@/server/env";
 import { clientIp } from "@/server/public/visitor";
 import { createSessionClient } from "@/server/supabase/session";
@@ -24,11 +25,14 @@ function has(name: string): boolean {
 async function Status() {
   await requireAdmin("/admin/sustav");
   const supabase = await createSessionClient();
-  const [{ data: products, error: productsError }, { data: settings }, { data: events }] = await Promise.all([
+  const [{ data: products, error: productsError }, { data: settings }, { data: events }, storage] = await Promise.all([
     supabase.from("products").select("key, active, offered_on").order("key"),
     supabase.from("settings").select("donation_per_memorial_cents, active_shelter_id").maybeSingle(),
     supabase.from("stripe_events").select("event_id, error").not("error", "is", null).limit(1),
+    supabase.rpc("admin_storage_usage"),
   ]);
+  const usage = storage.data as { bytes?: number; files?: number } | null;
+  const usedBytes = Number(usage?.bytes ?? 0);
   const siteUrl = env.siteUrl;
   const requestHeaders = await headers();
   const ipHeader = env.clientIpHeader;
@@ -132,6 +136,18 @@ async function Status() {
       detail: settings?.active_shelter_id
         ? "Azil je odabran i prikazuje se javno."
         : "Azil još nije odabran: iznosi se bilježe, a javna stranica kaže da će azil biti objavljen.",
+    },
+    {
+      name: "Prostor za fotografije",
+      ok: !storage.error && usedBytes < STORAGE_WARN_BYTES,
+      detail: storage.error
+        ? `Zauzeće se ne može pročitati: ${storage.error.message}`
+        : [
+            `Zauzeto ${formatBytes(usedBytes)} od ${formatBytes(STORAGE_PLAN_BYTES)} (${usedPercent(usedBytes)} %), datoteka: ${Number(usage?.files ?? 0)}.`,
+            usedBytes < STORAGE_WARN_BYTES
+              ? `Besplatni Supabase ima 1 GB. Kad zauzeće prijeđe ${formatBytes(STORAGE_WARN_BYTES)}, vrijeme je za Supabase Pro (25 USD mjesečno, 100 GB).`
+              : "Prešli smo 700 MB: prijeđi na Supabase Pro (25 USD mjesečno, 100 GB) prije nego se popuni besplatnih 1 GB.",
+          ].join(" "),
     },
     {
       name: "Plaćanja koja traže pažnju",
