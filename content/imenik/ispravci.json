@@ -36,6 +36,12 @@
       "reason": "Dr. Pezo radi samo na adresi Ede Murtića 2 (zaseban zapis); Stonska 1f više nije njihova adresa. I Google karte vode samo Ede Murtića.",
       "reportedBy": "poruka Vet. amb. Peroković",
       "reportedOn": "2026-12-14"
+    },
+    {
+      "id": "veterinarska-stanica-zapresic",
+      "reason": "Ambulanta na Bana Josipa Jelačića 77 je zatvorena i preselila se na adresu Pavla Lončara 53a, gdje radi Vetti Zaprešić (zaseban zapis). Google karte su je 13. 12. 2026. još vodile kao otvorenu.",
+      "reportedBy": "prijava netočnog podatka na stranici",
+      "reportedOn": "2026-12-15"
     }
   ],
   "fields": {
@@ -338,6 +344,11 @@
     "veterinarske-ambulante-mustac-za-djelatnost-zadar": {
       "website": "http://www.mustac-vet.hr/index.html#",
       "reason": "stranica radi samo preko http (provjereno 13. 12. 2026.)"
+    },
+    "zapresicanka-trgovina-opca-veterinarska-praksa-zapresic": {
+      "name": "Vetti Zaprešić, veterinarska praksa (bivši ProVet)",
+      "website": "https://provet.com.hr/",
+      "reason": "Ambulanta je članica Vetti grupe, ne Zaprešičanke (prijava 15. 12. 2026.); naziv i adresa potvrđeni na provet.com.hr i Google kartama 15. 12. 2026."
     }
   }
 }
