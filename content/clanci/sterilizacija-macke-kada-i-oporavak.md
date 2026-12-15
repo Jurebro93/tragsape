@@ -33,7 +33,7 @@ sources:
     url: "https://vcahospitals.com/know-your-pet/estrus-cycles-in-cats"
     publisher: "VCA Animal Hospitals (LifeLearn)"
     accessed_on: 2026-12-15
-  - claim: "Sterilizacija sprječava bolesti jajnika i maternice; kastracija mačka sprječava bolesti testisa i smanjuje agresivnost prema drugim mačkama, a markiranje ne prestaje uvijek; oba spola s 3–4 mjeseca bez štete za zdravlje, životni vijek i ponašanje, uz dobru kondiciju i cijepljenje; veći rizik debljine i dijabetesa tipa 2, osobito kod mužjaka; moguće više bolesti donjeg mokraćnog sustava; istražuju se neki tumori"
+  - claim: "Sterilizacija sprječava bolesti jajnika i maternice; kastracija mačka sprječava bolesti testisa i smanjuje agresivnost prema drugim mačkama, a markiranje ne prestaje uvijek; oba spola s 3–4 mjeseca bez štete za zdravlje, životni vijek i ponašanje, uz kondiciju i cijepljenje; veći rizik debljine i dijabetesa tipa 2, osobito kod mužjaka; moguće više bolesti mokraćnog sustava; tumori se istražuju"
     title: "WSAVA Guidelines for the Control of Reproduction in Dogs and Cats – Executive Summary"
     url: "https://wsava.org/wp-content/uploads/2024/06/Executive-Summary.pdf"
     publisher: "World Small Animal Veterinary Association"
@@ -48,7 +48,7 @@ sources:
     url: "https://www.merckvetmanual.com/cat-owners/reproductive-disorders-of-cats/management-of-reproduction-of-cats"
     publisher: "MSD Veterinary Manual"
     accessed_on: 2026-12-15
-  - claim: "Mačka u maloj mirnoj prostoriji; posuda niskog ruba i privremeno pijesak koji se ne grudva; neke životinje prva 24 h ne jedu; rez provjeravati svaki dan: blago crvenilo, modrica, mala oteklina i malo bistre ili krvave tekućine odmah nakon zahvata su očekivani, gnoj i miris nisu; bez krema osim po uputi; fotografije pomažu; javiti se zbog iscjetka, otvaranja reza, lizanja, povraćanja i otežanog mokrenja"
+  - claim: "Mačka u maloj mirnoj prostoriji; posuda niskog ruba i privremeno pijesak koji se ne grudva; neke životinje prva 24 h ne jedu; rez provjeravati svaki dan: blago crvenilo, modrica, mala oteklina i malo bistre ili krvave tekućine odmah nakon zahvata su očekivani, gnoj i miris nisu; bez krema; fotografije pomažu; javiti se zbog iscjetka, otvaranja reza, lizanja, povraćanja i otežanog mokrenja"
     title: "Postoperative Care After Surgery: What Animal Owners Should Expect"
     url: "https://www.acvs.org/small-animal/postoperative-care/"
     publisher: "American College of Veterinary Surgeons"
@@ -58,7 +58,7 @@ sources:
     url: "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/how-to-care-for-your-cat-after-surgery"
     publisher: "PDSA"
     accessed_on: 2026-12-15
-  - claim: "Klinika ASPCA: oporavak 7–10 dana; rez gledati dvaput dnevno; mačak dva reza na mošnji, bez šavova; mošnja izgleda kao da su testisi tu; kod skotnosti, upale maternice ili nespuštenih testisa veći rezovi; malo krvi u mokraći prva 24 h; bez kupanja 10 dana; mačak plodan do 30 dana; mačka 7 dana odvojeno; zvati zbog blijedih desni, teturanja, teškog disanja, povraćanja, proljeva, krvarenja, bezvoljnosti >24 h"
+  - claim: "Klinika ASPCA: rez gledati dvaput dnevno; mačak dva reza na mošnji, bez šavova; mošnja izgleda kao da su testisi tu; kod skotnosti, upale maternice ili nespuštenih testisa veći rezovi; malo krvi u mokraći prva 24 h; bez kupanja 10 dana; mačak plodan do 30 dana; mačka 7 dana odvojeno; zvati zbog blijedih desni, teturanja, teškog disanja, povraćanja, proljeva, krvarenja, bezvoljnosti >24 h"
     title: "After Surgery: How to Care for Your Pet"
     url: "https://www.aspca.org/aspca-spay-neuter-alliance/after-surgery-instructions"
     publisher: "ASPCA Spay/Neuter Alliance"
@@ -71,14 +71,14 @@ sources:
 ---
 Veterinari savjetuju sterilizirati mačku i kastrirati mačka prije spolne zrelosti: International Cat Care navodi da se zahvat rutinski radi oko četvrtog mjeseca, a Cornell savjetuje tri do šest mjeseci [1][2]. Većina mačaka ide kući isti dan i sutradan je opet živahna, ali rezu treba oko tjedan dana mira [1][2].
 
-Ovaj tekst ne zamjenjuje veterinara. Kada je tvoja mačka ili tvoj mačak spreman za zahvat i kako ga njegovati poslije, reći će ti veterinar koji ga je pregledao. Cijene su u zasebnom članku [Koliko košta sterilizacija mačke i kastracija mačka](/vodic/koliko-kosta-sterilizacija-macke-i-kastracija-macka).
+Ovaj tekst ne zamjenjuje veterinara. Kada je tvoja mačka ili tvoj mačak spreman za zahvat i kako ih njegovati poslije, reći će ti veterinar nakon pregleda. Cijene su u zasebnom članku [Koliko košta sterilizacija mačke i kastracija mačka](/vodic/koliko-kosta-sterilizacija-macke-i-kastracija-macka).
 
 ## Ukratko
 
 - **Dob:** oko četvrtog mjeseca prema International Cat Careu, tri do šest mjeseci prema Cornellu; WSAVA navodi da zahvat s tri do četiri mjeseca ne šteti [1][2][6].
 - **Mačka:** sterilizacija sprječava gnojnu upalu maternice, a rizik tumora mliječne žlijezde prije prvog tjeranja spušta ispod 0,5 % [3].
 - **Mačak:** kastracija smanjuje lutanje, tučnjave i markiranje, ali markiranje ne prestaje kod svakog mačka [4][6].
-- **Oporavak:** sutradan je obično opet svoja; ovratnik prvi tjedan, bez kupanja deset dana [1][11][12].
+- **Oporavak:** većina je sutradan opet živahna; ovratnik prvi tjedan, bez kupanja deset dana [1][11][12].
 - **Oprez:** kastrirani mačak može oploditi mačku još do 30 dana nakon zahvata [11].
 
 ## U kojoj dobi sterilizirati mačku i kastrirati mačka
@@ -127,7 +127,7 @@ Zato prati težinu i s veterinarom prilagodi obroke i igru; zašto je to važno,
 
 Može. VCA navodi da se mačka može sterilizirati i dok se tjera, uz tek nešto veći rizik krvarenja [3]. MSD-ov veterinarski priručnik navodi da se sterilizacijom skotnost može spriječiti ili prekinuti [8]; je li to za tvoju mačku pravi izbor, procjenjuje veterinar nakon pregleda. Kako izgleda skotnost, piše u članku [Trudnoća mačke: što očekivati](/vodic/trudnoca-macke-sto-ocekivati).
 
-## Što ako mačku testis nije spušten
+## Što ako mačak ima nespušten testis
 
 Testisi se obično spuste do drugog mjeseca, a nakon šestog rijetko; ako se ne mogu napipati nakon drugog do četvrtog mjeseca, mačak možda ima nespušten testis (kriptorhizam) [7]. Prema VCA to ima manje od 2 % mačaka [7].
 
