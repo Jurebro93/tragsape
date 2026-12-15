@@ -2,128 +2,223 @@
 slug: znakovi-da-pas-umire
 cluster: kraj-zivota
 animals: pas
-title: "Znakovi da pas umire: što veterinari opisuju i kada odmah zvati"
-excerpt: "Promjene koje veterinarski izvori opisuju kod pasa na kraju života, stanja koja izgledaju slično, a liječe se, znakovi zbog kojih treba odmah zvati veterinara i načini da psu olakšaš posljednje dane."
-seo_title: "Znakovi da pas umire i što tada učiniti"
-seo_description: "Kako znati da pas umire: znakovi koje opisuju veterinari, što izgleda slično, kada odmah zvati veterinara i kako psu olakšati posljednje dane."
+title: "Znakovi da pas umire ili pati: što veterinari opisuju i kada odmah zvati"
+excerpt: "Promjene koje veterinarski izvori opisuju kod pasa na kraju života, tihi znakovi kronične boli kod starog psa, stanja koja izgledaju slično, a liječe se, kako procijeniti kvalitetu života i kada odmah zvati veterinara."
+seo_title: "Znakovi da pas umire ili pati i što tada učiniti"
+seo_description: "Kako znati da pas umire ili da stari pas pati: znakovi koje opisuju veterinari, ljestvice kvalitete života, kada odmah veterinaru i kako mu olakšati."
 needs_vet_review: true
 sources:
-  - claim: "Znakovi kraja života kod pasa (ponašanje, disanje, apetit, pokretljivost, mršavljenje, inkontinencija), mogu se javiti i tri mjeseca prije smrti; isti znakovi mogu značiti i bolest koja nije smrtonosna; prirodna smrt obično nije mirna; savjeti za udobnost; što se vidi nakon smrti"
-    title: "7 Signs a Dog Is Dying and What To Do (Leslie Gillette, DVM; pregledala Barri J. Morrison, DVM; ažurirano 17. 10. 2024.)"
+  - claim: "Znakovi kraja života kod pasa (ponašanje, disanje, apetit, pokretljivost, mršavljenje, inkontinencija, agresivnost zbog boli), mogu se javiti tri mjeseca prije smrti; isti znakovi mogu značiti i bolest koja nije smrtonosna; prirodna smrt obično nije mirna; mjere za udobnost; što se vidi nakon smrti; 30 minuta bez disanja i otkucaja (L. Gillette, DVM; pregledala B. J. Morrison, DVM; 17. 10. 2024.)"
+    title: "7 Signs a Dog Is Dying and What To Do"
     url: "https://www.petmd.com/dog/general-health/signs-dog-dying"
     publisher: "PetMD"
-    accessed_on: 2026-11-25
-  - claim: "Ponašanja na kraju života kod pasa i mačaka; samo veterinar može utvrditi umire li životinja ili ima stanje koje se liječi; hladnoća i blijede ili plavkaste sluznice znače da je kraj vrlo blizu; mjere za udobnost"
+    accessed_on: 2026-12-15
+  - claim: "Ponašanja na kraju života kod pasa i mačaka; samo veterinar može utvrditi umire li životinja ili ima stanje koje se liječi; kontekst dobi i bolesti; zbunjenost, pojačana žeđ, znakovi boli; hladnoća i blijede ili plavkaste sluznice znače da je kraj vrlo blizu; mjere za udobnost"
     title: "Signs Your Dog or Cat Is Dying: End-of-Life Behaviors to Watch For"
     url: "https://www.lapoflove.com/blog/end-of-life-care-and-euthanasia/signs-dog-or-cat-is-dying-end-of-life-behaviors"
     publisher: "Lap of Love Veterinary Hospice"
-    accessed_on: 2026-11-25
-  - claim: "Hitna stanja kod pasa: otežano disanje, kolaps, napadaj dulji od pet minuta ili više napadaja zaredom, ponavljani bezuspješni pokušaji povraćanja, povraćanje ili proljev dulji od 6–12 sati ili s krvlju, jako krvarenje, trovanje; ne davati lijekove za ljude bez savjeta veterinara"
-    title: "Emergencies in Dogs (Tammy Hunter, DVM; Krista Williams, DVM; Ryan Llera, DVM; Ernest Ward, DVM)"
+    accessed_on: 2026-12-15
+  - claim: "Hitna stanja kod pasa: otežano disanje, kolaps, napadaj dulji od pet minuta ili više zaredom, napuhnut trbuh i bezuspješni pokušaji povraćanja, povraćanje ili proljev dulji od 6–12 sati ili s krvlju, krvarenje, trovanje; znakovi zatajenja srca i šoka; ne davati lijekove za ljude bez savjeta veterinara (T. Hunter, K. Williams, R. Llera, E. Ward, DVM)"
+    title: "Emergencies in Dogs"
     url: "https://vcahospitals.com/know-your-pet/emergencies-in-dogs"
     publisher: "VCA Animal Hospitals"
-    accessed_on: 2026-11-25
-  - claim: "Tek mali dio ljubimaca doživi „dobru” smrt bez pomoći; u umiranju se mogu javiti tjeskoba, otežano disanje, jaka mučnina i napadaji"
-    title: "Assessing Quality of Life and Making Difficult Decisions for Your Pet"
+    accessed_on: 2026-12-15
+  - claim: "Tek mali dio ljubimaca doživi „dobru” smrt bez pomoći; u umiranju se mogu javiti tjeskoba, otežano disanje, jaka mučnina i napadaji; neublaživa bol ili izrazito otežano disanje znače vrlo lošu kvalitetu života bez obzira na ostalo"
+    title: "How Will I Know? Assessing Quality of Life and Making Difficult Decisions for Your Pet"
     url: "https://vmc.vet.osu.edu/sites/default/files/documents/how%20will%20i%20know.pdf"
     publisher: "The Ohio State University Veterinary Medical Center, Honoring the Bond Program"
-    accessed_on: 2026-11-25
-  - claim: "Ljestvica kvalitete života psa (HHHHHMM) prilagođena prema veterinarskoj onkologinji Alice Villalobos: bol i disanje, glad, hidracija, higijena, sreća, pokretljivost, više dobrih dana nego loših; svako područje ocjenjuje se od 1 do 9; iznad 5 je prihvatljivo, ispod 5 potrebna je intervencija"
+    accessed_on: 2026-12-15
+  - claim: "Ljestvica kvalitete života psa (HHHHHMM) prilagođena prema veterinarskoj onkologinji Alice Villalobos; kontrola boli i disanja dolazi prije svega; svako od sedam područja ocjenjuje se od 1 do 9; iznad 5 je prihvatljivo, ispod 5 potrebna je intervencija"
     title: "Canine Quality of Life Scale (the HHHHHMM Scale)"
     url: "https://www.dovelewis.org/sites/default/files/resource-files/QualityOfLife_Canine.pdf"
     publisher: "DoveLewis Veterinary Emergency & Specialty Hospital, Portland"
-    accessed_on: 2026-11-27
+    accessed_on: 2026-12-15
+  - claim: "Promjene ponašanja kod kronične boli razvijaju se postupno i suptilno i najlakše ih primijeti osoba koja životinju poznaje (najčešće vlasnik); često se pripišu starenju; kućne snimke pomažu; za pse se u praksi preporučuju upitnici CBPI i LOAD"
+    title: "Guide pour la reconnaissance, l’évaluation et le traitement de la douleur de la WSAVA 2022 (B. P. Monteiro i sur.; francuski prijevod, izvornik J Small Anim Pract 2023; 64: 177–254)"
+    url: "https://wsava.org/wp-content/uploads/2024/09/2022-WSAVA-guidelines-for-the-recognition_final.pdf"
+    publisher: "World Small Animal Veterinary Association (WSAVA), Global Pain Council"
+    accessed_on: 2026-12-15
+  - claim: "Osteoartritis ima blizu 40 % pasa; vlasnici paze na znakove akutne boli, a ne na postupne promjene kronične boli; odstupanje od uobičajenog ponašanja upućuje na bol; ljestvice Colorado State i Glasgow služe za kliniku, alata za vlasnike za akutnu bol nema; kratke snimke kod kuće pomažu (M. E. Gruen, B. D. X. Lascelles i sur.; J Am Anim Hosp Assoc 2022; 58: 55–76)"
+    title: "2022 AAHA Pain Management Guidelines for Dogs and Cats"
+    url: "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2022-pain-management/resources/2022-aaha-pain-management-guidelines-for-dog-and-cats_updated_060622.pdf"
+    publisher: "American Animal Hospital Association (AAHA)"
+    accessed_on: 2026-12-15
+  - claim: "Znakovi boli kod pasa: držanje (pognuta glava, izvijena leđa), ukočenost, nemir, cviljenje i stenjanje, povlačenje ili pojačana potreba za pažnjom, reakcija na dodir, lizanje jednog mjesta, dahtanje u mirovanju, izraz lica, manji apetit, promjene sna, nezgode u kući; strah u ambulanti može prikriti bol (Aly Cohen, DVM; 21. 10. 2025.)"
+    title: "Recognizing pain in dogs"
+    url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/recognizing-pain-dogs"
+    publisher: "Cornell University College of Veterinary Medicine, Richard P. Riney Canine Health Center"
+    accessed_on: 2026-12-15
+  - claim: "Znakovi boli kod starijih pasa (sporo ustajanje, izbjegavanje skliskih podova i stuba, sjedenje na boku, jedenje ležeći, nemir noću, nezgode); manja izdržljivost često se pogrešno tumači kao starost; vlasnici često ne shvate da je pas trpio dok bol ne nestane; probno liječenje boli; mali psi duljih leđa ne daju se podići (C. Barnes, R. Llera, K. Williams, R. Downing, DVM; 19. 1. 2026.)"
+    title: "Behavior Changes and Pain in Aging Dogs"
+    url: "https://vcahospitals.com/know-your-pet/behavior-changes-and-pain-in-aging-dogs"
+    publisher: "VCA Animal Hospitals"
+    accessed_on: 2026-12-15
+  - claim: "Znakovi kognitivne disfunkcije kod pasa (dezorijentiranost, noćno lutanje i više spavanja danju, nemir, nezgode u kući, tjeskoba); veterinar prije dijagnoze isključuje bol, artritis, napadaje, opće bolesti te gubitak vida i sluha (Aly Cohen, DVM; 21. 10. 2025.)"
+    title: "Cognitive dysfunction syndrome"
+    url: "https://www.vet.cornell.edu/departments/riney-canine-health-center/canine-health-information/cognitive-dysfunction-syndrome"
+    publisher: "Cornell University College of Veterinary Medicine, Richard P. Riney Canine Health Center"
+    accessed_on: 2026-12-15
+  - claim: "Degenerativna mijelopatija: teško ustajanje, slabost i nekoordiniranost stražnjih nogu, gubitak mišića, istrošeni nokti stražnjih nogu; obično od osme godine; za života nema testa koji je potvrđuje, pa se isključuju druge bolesti kralježnične moždine"
+    title: "Degenerative myelopathy"
+    url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/degenerative-myelopathy"
+    publisher: "Cornell University College of Veterinary Medicine, Richard P. Riney Canine Health Center"
+    accessed_on: 2026-12-15
+  - claim: "Kod degenerativne bolesti zglobova najviše dokaza o učinku imaju kontrola tjelesne težine, nesteroidni protuupalni lijekovi, prilagođena prehrana i tjelovježba; među mjerama bez lijekova su i fizikalna rehabilitacija i prilagodba okoline"
+    title: "Pain Management Protocol: Degenerative joint disease"
+    url: "https://wsava.org/wp-content/uploads/2020/01/Degenerative-joint-disease.pdf"
+    publisher: "World Small Animal Veterinary Association (WSAVA), Global Pain Council"
+    accessed_on: 2026-12-15
+  - claim: "Hitnu veterinarsku pomoć za psa ili mačku treba potražiti kod otežanog disanja ili kolapsa, teške ozljede ili krvarenja, napadaja, nagle slabosti ili oduzetosti, upornog povraćanja ili proljeva, jake boli ili uznemirenosti te sumnje na trovanje; ako nisi siguran, najsigurnije je doći"
+    title: "Signs of a veterinary emergency and FAQs"
+    url: "https://www.sydney.edu.au/vet-hospital/emergency/signs-and-symptoms-faqs.html"
+    publisher: "The University of Sydney, University Veterinary Teaching Hospitals"
+    accessed_on: 2026-12-15
 ---
-Ako ovo čitaš, vjerojatno gledaš psa koji se promijenio i pokušavaš shvatiti što to znači. Popis znakova može pomoći, ali ne može odgovoriti na glavno pitanje: je li ovo kraj ili bolest koja se još može liječiti.
+Veterinari kao znakove da se pas približava kraju opisuju povlačenje, sve manje hrane i vode, mršavljenje, puno spavanja i teško kretanje, promijenjeno disanje i nezadržavanje mokraće ili stolice [1][2]. Stari pas koji pati češće to pokaže tiho: sporo ustaje, izbjegava stube, noću je nemiran i kraće hoda, pa se bol lako pripiše starosti [6][9]. Gotovo svaki od tih znakova može imati i uzrok koji se liječi, a razliku može utvrditi samo veterinar [2].
 
-Ovaj tekst ne zamjenjuje veterinara. Gotovo svaki znak s ovog popisa može imati uzrok koji se liječi, pa je pregled prvi korak, a ne posljednji.
+Ovaj tekst ne zamjenjuje veterinara. Ako primijetiš promjenu, pregled je prvi korak, a ne posljednji, pa se javi najbližoj veterinarskoj ambulanti.
 
-## Najprije: isti znakovi često znače nešto drugo
+## Ukratko
 
-Veterinarski izvori to ponavljaju na više mjesta. Znakovi koji prate kraj života mogu biti i neodređen trag stanja koje nije smrtonosno, zato psa treba pregledati veterinar čim primijetiš promjenu [1].
+- Promjene na kraju života mogu se javiti i tri mjeseca prije smrti, a nijedan pas ne pokazuje sve [1][2].
+- Kronična bol najčešće se vidi u kretanju i navikama; najčešći uzrok je osteoartritis, koji prema AAHA-i ima blizu 40 % pasa [7][9].
+- „Samo je star” nije dijagnoza: vlasnici često tek kad bol nestane nakon liječenja shvate da je pas trpio [9].
+- Bol koju ništa ne ublažava ili izrazito otežano disanje sami po sebi znače vrlo lošu kvalitetu života [4].
+- Otežano disanje, kolaps, napuhnut trbuh s bezuspješnim povraćanjem ili napadaj dulji od pet minuta traže veterinara odmah [3].
 
-Važan je i kontekst. Kod mladog, inače zdravog psa isti znakovi najčešće upućuju na bolest koja se liječi. Kod vrlo starog psa s poznatom teškom bolešću vjerojatnije je da se približava kraj. Umire li životinja doista, može utvrditi samo veterinar [2].
+## Isti znakovi često znače nešto drugo
 
-## Znakovi koje veterinari opisuju
+Znakovi koji prate kraj života mogu biti i neodređen trag bolesti koja nije smrtonosna, zato psa treba pregledati čim primijetiš promjenu [1]. Važan je i kontekst: kod mladog, inače zdravog psa isti znakovi najčešće upućuju na bolest koja se liječi, a kod starog psa s poznatom teškom bolešću vjerojatnije je da se približava kraj [2].
 
-Promjene se mogu javiti i tri mjeseca prije smrti, a mogu biti tjelesne ili u ponašanju [1]. Nijedan pas ne pokazuje sve, i svaki prolazi kroz to na svoj način [2].
+## Znakovi da pas umire
 
-- **Povlačenje.** Pas se odvaja od ljudi i drugih životinja, gubi zanimanje za igru, šetnju i igračke [1]. Neki, obrnuto, postanu privrženiji nego ikad [2].
-- **Manje jede i pije.** Apetit i žeđ postupno slabe [1]. Pas može odbijati zdjelicu, a još uzimati poslastice [2].
-- **Mršavi.** Zato što ne jede ili zato što gubi mišićnu masu [1]. Naglo ili ubrzano mršavljenje ozbiljniji je znak od polaganog [2].
+Promjene mogu biti tjelesne ili u ponašanju, i svaki pas kroz njih prolazi na svoj način [1][2]:
+
+- **Povlačenje.** Odvaja se od ljudi i drugih životinja i gubi zanimanje za igru i šetnju; neki psi, obrnuto, postanu privrženiji nego ikad [1][2].
+- **Manje jede i pije.** Može odbijati zdjelicu, a još uzimati poslastice [2].
+- **Mršavi.** Zato što ne jede ili zato što gubi mišićnu masu [1].
 - **Više spava, teže se kreće.** Umori ga i put do zdjelice; muče ga stube, ustajanje i stajanje [1][2].
-- **Drukčije diše.** Dahće i dok miruje, kašlje ili teško dolazi do zraka [1]. Disanje može biti nepravilno, plitko ili naporno [2].
-- **Ne zadržava mokraću ili stolicu.** Zato što ne može ustati ili zato što mišići popuštaju [1][2].
+- **Drukčije diše.** Dahće i dok miruje, kašlje ili teško dolazi do zraka; disanje može biti nepravilno, plitko ili naporno [1][2].
+- **Ne zadržava mokraću ili stolicu** [1].
 - **Zbunjen je ili nemiran.** Hoda bez cilja, zuri, glasa se, djeluje izgubljeno u poznatom prostoru [2].
-- **Boli ga.** Šepa, drhti, cvili, dahće ili se trza na dodir. Neki psi bol skrivaju tako što se osame [2].
 - **Promjene ćudi.** Može se javiti agresivnost, najčešće zbog trajne boli [1].
 
-U posljednjim satima tijelo se hladi. Udovi su hladniji na dodir, desni mogu biti blijede ili plavkaste, a disanje nepravilno, katkad nalik hvatanju zraka [1][2]. Veterinari hospicijske skrbi pišu da takve promjene znače da je kraj vrlo blizu, katkad pitanje minuta [2].
+U posljednjim satima udovi su hladniji, desni mogu biti blijede ili plavkaste, a disanje nepravilno, katkad nalik hvatanju zraka [1][2]. Veterinari hospicijske skrbi pišu da takve promjene znače da je kraj vrlo blizu, katkad pitanje minuta [2].
 
 > [!BROJKE] Vremena koja treba znati
 > - **do 3 mjeseca** prije smrti mogu se javiti prve promjene [1]
 > - **5 minuta**: napadaj dulji od toga razlog je za hitan poziv veterinaru [3]
-> - **6–12 sati** povraćanja ili proljeva: nakon toga ne čekaj, javi se veterinaru [3]
+> - **6–12 sati** povraćanja ili proljeva: nakon toga ne čekaj [3]
 > - **30 minuta** bez disanja i otkucaja srca znači da je pas uginuo [1]
 
-Kako se mijenja pas koji stari, a još nije na samom kraju, opisali smo u članku [Stari pas: znakovi da pati](/vodic/stari-pas-znakovi-da-pati).
+## Znakovi da stari pas pati
 
-## Što izgleda slično, a nije nužno kraj
+Smjernice Svjetskog udruženja veterinara malih životinja (WSAVA) iz 2022. kažu da se promjene kod kronične boli razvijaju postupno i suptilno, pa ih najlakše primijeti vlasnik, a lako se pripišu starenju [6]. Američka udruga bolnica za male životinje (AAHA) dodaje da vlasnici obično paze na znakove akutne boli, a ne na polagane promjene koje prate kroničnu; odstupanje od psećeg uobičajenog ponašanja upućuje na bol [7].
 
-- **Kašalj, brzo umaranje, plavkast jezik ili desni** mogu biti znakovi zatajenja srca. To traži veterinara odmah, a ne čekanje [3].
-- **Uporno povraćanje ili proljev** mogu značiti trovanje, zapreku u crijevima ili akutnu infekciju [3].
-- **Nemir nakon obroka, napuhnut trbuh i pokušaji povraćanja bez uspjeha** znakovi su zavrnuća želuca, jednog od najhitnijih stanja u pasa [3].
-- **Zbunjenost i noćno lutanje** mogu biti posljedica poremećaja kognitivnih funkcija ili bolesti koja zahvaća mozak; katkad pomažu lijekovi i ustaljena rutina [2].
-- **Pojačana žeđ** može upućivati na ozbiljan problem s bubrezima ili hormonima [2].
-- **Teško kretanje** može imati više uzroka: bol, gubitak mišićne mase, neurološko stanje ili slabost [1].
+Popis prema Centru za zdravlje pasa Sveučilišta Cornell i veterinarima VCA bolnica; nijedan znak sam ne dokazuje bol [8][9]:
 
-Zato pregled dolazi prije zaključka.
+- teško ustaje, polako sjeda i liježe, izbjegava stube, skliske podove i skok u auto [9]
+- šepa, sjedi „na boku” sa stražnjim nogama na jednu stranu, stoji pognute glave ili izvijenih leđa [8][9]
+- jede ležeći ili hoda dok obavlja nuždu umjesto da zastane [9]
+- noću je nemiran i ne može se udobno namjestiti [8][9]
+- dahće dok miruje, liže ili gricka jedno mjesto [8]
+- reži ili škljocne zubima na dodir, ne da se podići [8][9]
+- cvili ili stenje, ima spljoštene uši, napet izraz ili staklast pogled [8]
+- manje jede, ima nezgode u kući [8][9]
+
+> [!CINJENICA] Bol se često vidi tek kad prođe
+> Veterinari VCA bolnica pišu da vlasnici često tek kad bol nakon liječenja nestane shvate da je pas trpio [9].
+
+## Znak, što može značiti i što učiniti
+
+| Znak | Što može značiti | Što učiniti |
+| --- | --- | --- |
+| Sporo ustaje, izbjegava stube i skliske podove | bol u zglobovima, najčešće osteoartritis [7][9] | pregled; snimi kako ustaje i hoda [7] |
+| Slabe, nespretne stražnje noge, istrošeni nokti na njima | bol, ali i bolest kralježnične moždine poput degenerativne mijelopatije [11] | pregled, po potrebi neurološki [11] |
+| Nemir i lutanje noću, zbunjenost | bol ili kognitivna disfunkcija [8][10] | veterinar najprije isključuje bol, artritis i gubitak vida i sluha [10] |
+| Kašalj, brzo umaranje, plavkast jezik ili desni | zatajenje srca [3] | veterinar odmah [3] |
+| Pojačana žeđ | problem s bubrezima ili hormonima [2] | pregled i krvne pretrage |
+| Uporno povraćanje ili proljev | trovanje, zapreka u crijevima, infekcija [3] | veterinar ako traje 6–12 sati ili ima krvi [3] |
+| Reži kad ga diraš, ne da se podići | bol; kod malih pasa duljih leđa često bol u leđima [9] | ne forsiraj dodir, reci veterinaru gdje reagira |
+
+Kad je uzrok noćnog lutanja demencija, pomoć opisujemo u članku [Demencija kod starog psa](/vodic/demencija-kod-starog-psa), a o bolnim zglobovima u članku [Artroza kod psa: znakovi i olakšanje](/vodic/artroza-kod-psa-znakovi-i-olaksanje).
+
+## Kako procijeniti kvalitetu života starog psa
+
+Za kroničnu bol postoje upitnici koje ispunjava vlasnik; WSAVA za pse u praksi preporučuje Canine Brief Pain Inventory (CBPI) i liverpoolski upitnik za osteoartritis (LOAD) [6]. Ljestvice poput Glasgowske i one Sveučilišta Colorado State namijenjene su procjeni akutne boli u klinici, a ne kućnoj upotrebi [7].
+
+Za ukupnu kvalitetu života veterinarska bolnica DoveLewis nudi [ispis ljestvice HHHHHMM za pse](https://www.dovelewis.org/sites/default/files/resource-files/QualityOfLife_Canine.pdf), prilagođene prema veterinarskoj onkologinji Alice Villalobos: sedam područja ocjenjuje se od 1 do 9, kontrola boli i disanja dolazi prva, a ocjena ispod 5 znači da treba nešto poduzeti [5]. Kad bol ne prolazi ni uz liječenje ili pas jedva diše, kvaliteta života je vrlo loša bez obzira na ostale ocjene [4].
+
+Kako ljestvicu ispunjavati kroz tjedne, voditi kalendar dobrih i loših dana i što pitati veterinara, opisali smo u članku [Kako odlučiti o uspavljivanju](/vodic/kako-odluciti-o-uspavljivanju).
+
+> [!SAVJET] Zapiši i snimi
+> Uz svaki znak zapiši kad si ga prvi put primijetio i snimi kako pas ustaje, penje se i liježe. Strah u ambulanti može prikriti bol, a kućne snimke veterinaru pomažu [6][8].
+
+## Što veterinar može učiniti
+
+Bol starog psa često se može ublažiti. Prema protokolu WSAVA-e za degenerativnu bolest zglobova, najviše dokaza o učinku imaju primjerena tjelesna težina, protuupalni lijekovi, prilagođena prehrana i tjelovježba, uz fizikalnu rehabilitaciju i prilagodbu doma [12].
+
+Veterinari VCA bolnica opisuju i probno liječenje boli: ako se pas na terapiji popravi, to govori da ga je boljelo [9]. Lijek i dozu određuje isključivo veterinar, a lijekove za ljude psu ne daji bez njegova savjeta [3].
 
 ## Kada odmah zvati veterinara
 
-Ne čekaj jutro ni ponedjeljak ako vidiš nešto od ovoga [3]:
+Ne čekaj jutro ni redovan termin ako vidiš nešto od ovoga [3][13]:
 
-- pas teško diše, osobito ako je disanje naporno
-- srušio se ili je bez svijesti
-- napadaj traje dulje od pet minuta ili se napadaji nižu jedan za drugim
-- pokušava povratiti, a ne uspijeva, osobito ako mu je trbuh napuhnut
-- povraća ili ima proljev dulje od 6 do 12 sati, u stolici ima krvi ili je sve slabiji
-- jako krvari
-- sumnjaš da je pojeo nešto otrovno
+- [ ] teško, naporno disanje
+- [ ] kolaps ili gubitak svijesti
+- [ ] napadaj dulji od pet minuta ili više napadaja zaredom
+- [ ] napuhnut trbuh i pokušaji povraćanja bez uspjeha
+- [ ] povraćanje ili proljev dulji od 6 do 12 sati, krv u stolici ili sve veća slabost
+- [ ] ubrzano disanje, blijede desni, hladne šape i jaka klonulost, što mogu biti znakovi šoka
+- [ ] jaka bol ili uznemirenost, nagla slabost ili oduzetost
+- [ ] sumnja da je pojeo nešto otrovno
 
-Isto vrijedi ako je hladan, a desni su mu blijede ili plavkaste [2].
-
-Ako pas ima poznatu neizlječivu bolest, s veterinarom se unaprijed dogovori koga zvati noću i vikendom.
+Bolnica Sveučilišta u Sydneyju dodaje: ako nisi siguran, najsigurnije je doći [13]. Ako pas ima poznatu neizlječivu bolest, s veterinarom se unaprijed dogovori koga zvati noću i vikendom; kako rade dežurstva, piše u članku [Hitna veterinarska pomoć noću i vikendom](/vodic/hitna-veterinarska-pomoc-nocu-i-vikendom-doplate).
 
 ## Prirodna smrt često nije mirna
 
-Mnogi se nadaju da će pas jednostavno zaspati. Veterinari upozoravaju da se to rijetko događa. Prirodna smrt obično nije mirna; pas s neizlječivom bolešću može danima trpjeti bol, mučninu i tjeskobu dok mu tijelo otkazuje [1]. Savjetnici veterinarske bolnice Sveučilišta Ohio State pišu da tek mali dio ljubimaca bez pomoći doživi „dobru” smrt [4].
+Mnogi se nadaju da će pas jednostavno zaspati. Veterinari pišu da prirodna smrt obično nije mirna i da pas s neizlječivom bolešću može danima trpjeti bol, mučninu i tjeskobu [1]. Savjetnici veterinarske bolnice Sveučilišta Ohio State dodaju da tek mali dio ljubimaca bez pomoći doživi „dobru” smrt [4].
 
-To nije poziv na žurbu, nego razlog da s veterinarom razgovaraš prije krize. Kako ljudi pristupaju toj odluci, opisali smo u članku [Kako odlučiti o uspavljivanju](/vodic/kako-odluciti-o-uspavljivanju).
+To nije poziv na žurbu, nego razlog da s veterinarom razgovaraš prije krize.
 
-> [!CINJENICA] Sedam pitanja za procjenu
-> Veterinarska bolnica DoveLewis vlasnicima nudi ljestvicu kvalitete života prilagođenu prema veterinarskoj onkologinji Alice Villalobos, poznatu po početnim slovima engleskih riječi kao HHHHHMM. Ocjenjuje se sedam područja: bol i disanje, apetit, hidracija, higijena, raspoloženje, pokretljivost i ima li više dobrih dana nego loših. Svako se ocjenjuje od 1 do 9, a ocjena ispod 5 prema toj ljestvici znači da treba nešto poduzeti [5].
+## Kako mu olakšati posljednje dane
 
-## Kako mu olakšati
+Ovo su opće mjere udobnosti iz veterinarskih izvora; lijekove i doze određuje veterinar.
 
-Ovo su opće mjere udobnosti iz veterinarskih izvora. Lijekove i doze određuje isključivo veterinar.
+- **Ležaj.** Mekan, podložen i lako dostupan, s upijajućim podlošcima ako ne zadržava mokraću; pelenu mijenjaj često da se koža ne nadraži [1][2].
+- **Sve nadohvat.** Hrana i voda uz mjesto na kojem leži, noćno svjetlo i staze po kojima se ne kliže [2].
+- **Hrana bez prisile.** Ugrij je ili ponudi iz ruke, ali ne tjeraj [2].
+- **Poznati mirisi i tvoja blizina.** Njegova deka ili tvoja odjeća uz ležaj; ako se povlači, ne nameći mu se, ali ostani blizu [1][2].
+- **Propisani lijekovi.** Nastavi ih ako ih podnosi; ako ne jede, pitaj veterinara kako prilagoditi terapiju, jer neki lijekovi na prazan želudac izazivaju mučninu [1].
 
-- **Ležaj.** Čist, mekan i dobro podložen, s upijajućim podlošcima ako ne zadržava mokraću [1].
-- **Čistoća.** Ako nosi pelenu, mijenjaj je često, a kožu i dlaku drži čistima i suhima da se koža ne nadraži [1].
-- **Sve nadohvat.** Hrana i voda uz mjesto na kojem leži; noćno svjetlo i tepisi ili staze po kojima se ne kliže [2].
-- **Hrana bez prisile.** Ugrij je, ponudi iz ruke, ali ne tjeraj [2].
-- **Poznati mirisi.** Njegova deka, igračka ili komad tvoje odjeće uz ležaj [1].
-- **Tvoja blizina.** Ako se povlači, ne nameći mu se, ali ostani u blizini [2]. Vrijeme uz njega ujedno ti pokazuje je li mu neugodno ili ga nešto boli [1]. Ideje za zajedničke posljednje trenutke skupili smo u članku [Posljednji dan s ljubimcem: kako ga provesti](/vodic/posljednji-dan-s-ljubimcem-kako-ga-provesti).
-- **Propisani lijekovi.** Nastavi ih davati ako ih podnosi. Ako ne jede, pitaj veterinara kako prilagoditi terapiju; neki lijekovi na prazan želudac izazivaju mučninu [1].
-- **Bez lijekova za ljude.** Ne daji ih bez savjeta veterinara [3].
+Ideje za zajedničko vrijeme skupili smo u članku [Posljednji dan s ljubimcem: kako ga provesti](/vodic/posljednji-dan-s-ljubimcem-kako-ga-provesti).
 
 ## Ako ugine kod kuće
 
-Nakon smrti mišići mogu kratko zatitrati, pas može još jednom duboko izdahnuti, a mjehur i crijeva mogu se isprazniti. To je dio umiranja, ne znak da je još živ [1]. Prema istom izvoru, kad disanja i otkucaja srca nema trideset minuta, možeš biti siguran da je uginuo [1].
+Nakon smrti mišići mogu kratko zatitrati, pas može još jednom duboko izdahnuti, a mjehur i crijeva mogu se isprazniti. To je dio umiranja, ne znak da je još živ; kad disanja i otkucaja srca nema trideset minuta, možeš biti siguran da je uginuo [1]. Što učiniti u prvim satima, opisali smo u vodiču [Što učiniti kad ljubimac ugine](/vodic/sto-uciniti-kad-ljubimac-ugine).
 
-Što učiniti u prvim satima i koje su mogućnosti, opisali smo u vodiču [Što učiniti kad ljubimac ugine](/vodic/sto-uciniti-kad-ljubimac-ugine).
+## Česta pitanja
+
+### Kako znati umire li pas ili je bolestan?
+
+Iz samih znakova ne možeš, jer isti znakovi mogu značiti i bolest koja se liječi [1]. Umire li pas doista, može utvrditi samo veterinar [2].
+
+### Ako jede i maše repom, znači li to da ga ne boli?
+
+Ne nužno. Kronična bol mijenja ponašanje postupno i suptilno [6], a jedna stavka poput neublažive boli znači lošu kvalitetu života i kad je sve ostalo dobro [4].
+
+### Cvili noću: je li to bol ili demencija?
+
+Može biti oboje. Kognitivna disfunkcija uključuje noćno lutanje i više spavanja danju, ali dijagnoza se postavlja tek kad veterinar isključi bol, artritis i gubitak vida i sluha [10].
+
+### Može li pas trpjeti bol koja se ne vidi?
+
+Može. Veterinari VCA bolnica pišu da vlasnici često ne shvate da je pas trpio dok bol nakon liječenja ne nestane [9].
+
+### Znači li bol da je vrijeme za uspavljivanje?
+
+Ne sama po sebi, jer se bol često može ublažiti [12]. Ako se ne može držati pod kontrolom, kvaliteta života je vrlo loša [4], pa o tome razgovaraj s veterinarom.
 
 ## Sljedeći korak
 
-- Ako se pitaš je li vrijeme: [Kako odlučiti o uspavljivanju](/vodic/kako-odluciti-o-uspavljivanju).
-- Ako se već dogodilo: [Što učiniti kad ljubimac ugine](/vodic/sto-uciniti-kad-ljubimac-ugine).
+Ovaj tjedan snimi kako tvoj pas ustaje i penje se, zapiši promjene koje si primijetio i ponesi to na pregled u najbližu veterinarsku ambulantu [7][8]. Koliko mu je godina u ljudskim mjerilima, pokazuje [kalkulator pasjih godina](/alati/psece-godine), a ako se pitaš je li vrijeme, pročitaj [Kako odlučiti o uspavljivanju](/vodic/kako-odluciti-o-uspavljivanju).
