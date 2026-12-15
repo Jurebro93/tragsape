@@ -124,7 +124,7 @@ sources:
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-12-15
 ---
-Sama eutanazija psa u objavljenim cjenicima hrvatskih ambulanti stoji od 29,86 € do 50 €, a mačke od 26,54 € do 50 € [3][5][6][7][8]. Uz sedaciju i zbrinjavanje tijela zbroj je od 76,54 € do 130 €, ovisno o ambulanti i težini psa [5][6][7]. Ako veterinar dolazi kući, dodaje se izlazak, u istim cjenicima od 12,50 € do 30 € [5][6][7][8].
+Stavka za uspavljivanje (eutanaziju) psa u objavljenim cjenicima hrvatskih ambulanti stoji od 29,86 € do 50 €, a za mačku od 26,54 € do 50 € [3][5][6][7][8]. Uz sedaciju i zbrinjavanje tijela zbroj je od 76,54 € do 130 €, ovisno o ambulanti i težini psa [5][6][7]. Ako veterinar dolazi kući, dodaje se izlazak, u istim cjenicima od 12,50 € do 30 € [5][6][7][8].
 
 Ovaj tekst ne zamjenjuje veterinara. Je li vrijeme, koji je postupak primjeren i koliko će točno stajati, može reći samo veterinar koji je pregledao tvoju životinju, pa se obrati najbližoj veterinarskoj ambulanti.
 
@@ -172,7 +172,7 @@ Izvan radnog vremena račun raste. Na klinikama Veterinarskog fakulteta usluge o
 > - **26,54–50 €** sama eutanazija u cjenicima [3][5][6][7][8]
 > - **76,54–130 €** eutanazija, sedacija i zbrinjavanje tijela zajedno [5][6][7]
 > - **12,50–30 €** izlazak veterinara [5][6][7][8]
-> - **50 %** skuplje noću te nedjeljom i praznikom iza 11 sati na klinikama Veterinarskog fakulteta [5]
+> - **50 %** skuplje od 18 do 8 sati te nedjeljom i praznikom iza 11 sati na klinikama Veterinarskog fakulteta [5]
 
 ## Koliko stoji uspavljivanje kod kuće
 
@@ -253,7 +253,7 @@ Uginuće čipiranog psa ili mačke prijavi u roku od sedam dana [21]; u Veterini
 
 Kućni termin čeka se samo dok životinja ne pati jako: vlasnik mora bez odgađanja osigurati usmrćivanje životinje koja trpi jaku i neotklonjivu bol [1]. Ne čekaj i javi se najbližoj dežurnoj ambulanti ako:
 
-- pas ili mačka teško diše, a mačka diše otvorenih usta ili dahće [22][23],
+- pas ili mačka teško diše, osobito ako mačka diše otvorenih usta ili dahće [22][23],
 - mačka ima napadaj dulji od pet minuta ili više napadaja zaredom [23],
 - životinja izgubi svijest ili se sruši [22][23],
 - mačka često odlazi u posudu za nuždu, a mokraće nema ili su tek kapi [23].

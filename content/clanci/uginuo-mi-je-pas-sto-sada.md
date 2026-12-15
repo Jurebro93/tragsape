@@ -2,224 +2,206 @@
 slug: uginuo-mi-je-pas-sto-sada
 cluster: nakon-smrti
 animals: pas
-title: "Uginuo mi je pas: što sada, korak po korak"
-excerpt: "Redoslijed za dan kad pas ugine kod kuće: kako provjeriti i zbrinuti tijelo, koliko može čekati, koga nazvati, što stoji kremiranje i zbrinjavanje prema objavljenim cjenicima te kako u roku od sedam dana odjaviti psa."
-seo_title: "Uginuo mi je pas: što sada, korak po korak"
-seo_description: "Pas je uginuo kod kuće: što s tijelom, koga zvati, kremiranje ili ukop, cijene iz objavljenih cjenika i odjava psa u roku od sedam dana."
+title: "Uginuo mi je pas: što sada, kako odjaviti čipiranog psa i koliko stoji zbrinjavanje"
+excerpt: "Što je posebno kad ugine pas: kako ohladiti tijelo velikog psa, koga nazvati, kako u roku od sedam dana odjaviti čipiranog psa i koliko stoje zbrinjavanje preko veterinara i kremiranje psa od 8, 25 i 45 kg prema imenovanim cjenicima."
+seo_title: "Uginuo pas: što sada, odjava čipa i cijena zbrinjavanja"
+seo_description: "Uginuo je čipirani pas: koga zvati, odjava u 7 dana i zbrinjavanje uginulog psa - cijene po težini iz cjenika veterinara i krematorija."
 needs_vet_review: false
 cta:
   end: besplatni-spomen
 sources:
-  - claim: "Znakovi smrti (nema disanja, otkucaja srca, zjenice nepomične); tijelo se hladi i koči unutar jednog do dva sata; opuštanje mjehura i crijeva, sitni pokreti i izlazak zraka nisu znakovi života; deka ili ručnik, prirodan položaj, hladno mjesto; prijevoz ili ukop unutar 12 do 24 sata"
-    title: "What Happens If My Pet Passes Away at Home Before Euthanasia?"
-    url: "https://www.lapoflove.com/blog/end-of-life-care-and-euthanasia/what-to-do-if-pet-passes-away-home-before-euthanasia"
-    publisher: "Lap of Love Veterinary Hospice"
-    accessed_on: 2026-11-26
-  - claim: "Dobro ohlađeno tijelo može se čuvati do 24 sata; tijelo koje ne stane u hladnjak polaže se na betonski pod, bez pokrivanja i umatanja; u krajnjem slučaju najhladnija prostorija i vrećice leda, uz tijelo u plastičnoj vreći; ako se želi razudba, tijelo se ne zamrzava"
+  - claim: "Dobro ohlađeno tijelo može se čuvati do 24 sata, ali što prije to bolje; umotano tijelo u hladnjak ili zamrzivač; tijelo koje ne stane polaže se na betonski pod, bez pokrivanja i umatanja; u krajnjem slučaju najhladnija prostorija i vrećice leda, uz tijelo u plastičnoj vreći; ako se želi razudba, tijelo se ne zamrzava"
     title: "End of Life Care"
     url: "https://www.aspca.org/pet-care/pet-loss"
     publisher: "American Society for the Prevention of Cruelty to Animals (ASPCA)"
-    accessed_on: 2026-11-26
-  - claim: "Članak 101. stavak 3.: posjednik životinje dužan je predati lešinu koncesionaru ili osobama koje obavljaju sakupljanje nusproizvoda, a do predaje s njom postupati na propisani način"
-    title: "Zakon o veterinarstvu (NN 82/2013), članak 101."
-    url: "https://narodne-novine.nn.hr/clanci/sluzbeni/2013_06_82_1734.html"
-    publisher: "Narodne novine"
-    accessed_on: 2026-11-26
-  - claim: "Članak 43. stavak 3.: vlasnik može zakopati lešinu kućnog ljubimca ako nema sumnje na bolest koja se obvezno prijavljuje; članak 43. stavak 1. točke c) i f) i članak 42. stavak 2.: suglasnost vlasnika zemljišta, sprečavanje rizika, lokalni propisi i propisi o vodama i okolišu, najmanje 50 cm zemlje"
-    title: "Pravilnik o registraciji i odobravanju objekata i subjekata u poslovanju s nusproizvodima životinjskog podrijetla koji nisu za prehranu ljudi (NN 129/2022)"
-    url: "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_11_129_1954.html"
-    publisher: "Narodne novine"
-    accessed_on: 2026-11-26
-  - claim: "Članak 66. stavak 1.: svi psi moraju biti označeni najkasnije 90 dana od štenjenja; stavak 6.: uginuće se prijavljuje u roku od sedam dana radi izmjene podataka u identifikacijskom dokumentu i Upisniku kućnih ljubimaca; članak 108. stavci 3., 5. i 6.: kazna od 260 do 660 eura, odnosno 60 eura na mjestu počinjenja"
+    accessed_on: 2026-12-15
+  - claim: "Članak 66. stavak 1.: svi psi označavaju se najkasnije 90 dana od štenjenja; stavak 3.: upis u Upisnik kućnih ljubimaca; stavak 6.: uginuće se prijavljuje najkasnije u roku od sedam dana radi izmjene podataka u identifikacijskom dokumentu i Upisniku, o čemu se izdaje ispis; članak 108. stavak 1. točka 17. i stavci 5. i 6.: kazna 260 do 660 eura, odnosno 60 eura na mjestu počinjenja"
     title: "Zakon o zdravlju životinja (NN 152/2022), članci 66. i 108."
     url: "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_12_152_2373.html"
     publisher: "Narodne novine"
-    accessed_on: 2026-11-26
-  - claim: "Cjenik s oznakom 16. 11. 2026.: pojedinačno kremiranje 7–10 kg 112,81 €, 20–30 kg 171,21 €, 40–50 kg 225,63 €, od 50 kg 331,81 €; skupno 5–10 kg 78,31 €, 20–30 kg 146,00 €; prijevoz u krugu 20 km 10,62 €; čuvanje tijela u hladnjači 3,05 € po danu"
+    accessed_on: 2026-12-15
+  - claim: "Cjenik od 17. 11. 2026. (bazne cijene na dan 10. 9. 2026.): neškodljivo uklanjanje lešine, psi i mačke (oko 2–80 kg) 25,00 EUR"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
+    publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
+    accessed_on: 2026-12-15
+  - claim: "Cjenik objavljen 15. 12. 2026., cijene s PDV-om, bazna cijena od 10. 9. 2026.: zbrinjavanje lešine 5 do 10 kg 90,00 €, 20 do 30 kg 120,00 €, iznad 40 kg 160,00 €; zbrinjavanje lešine – krematorij 100,00 €"
+    title: "Cjenik"
+    url: "https://veterina-ivana-pilic.hr/cjenik/"
+    publisher: "Specijalistička veterinarska praksa Pilić (Veterina Ivana Pilić d.o.o.), Split"
+    accessed_on: 2026-12-15
+  - claim: "Tijelo se hladi i koči unutar jednog do dva sata nakon smrti; ukop ili prijevoz planirati unutar 12 do 24 sata"
+    title: "What Happens If My Pet Passes Away at Home Before Euthanasia?"
+    url: "https://www.lapoflove.com/blog/end-of-life-care-and-euthanasia/what-to-do-if-pet-passes-away-home-before-euthanasia"
+    publisher: "Lap of Love Veterinary Hospice"
+    accessed_on: 2026-12-15
+  - claim: "Cjenik (MPC, sidrena cijena od 10. 9. 2026.): zbrinjavanje lešina pasa 37,50 €; zbrinjavanje lešine po kg preko 50 kg 1,25 €; zbrinjavanje za kremaciju 18,75 €; promjena i odjava vlasnika psa Lysacan 5,60 €"
+    title: "Cjenik"
+    url: "https://vetos.hr/cjenik/"
+    publisher: "Veterinarska stanica Osijek"
+    accessed_on: 2026-12-15
+  - claim: "Cjenik usluga ambulante objavljen 15. 12. 2026. (sidrena cijena od 10. 9. 2026.): zbrinjavanje životinja do 10 kg 37,50 €, od 11 do 30 kg 50,00 €, težih od 30 kg 62,50 €; odvoz lešina 50,00 €; promjena vlasnika i odjava psa u računalnoj aplikaciji 5,60 €"
+    title: "Cjenici proizvoda i usluga (usluge ambulante, CSV od 15. 12. 2026.)"
+    url: "https://vs-zelina.hr/cjenici/"
+    publisher: "Veterinarska stanica Sveti Ivan Zelina"
+    accessed_on: 2026-12-15
+  - claim: "Cjenik ažuriran 17. 11. 2026., cijene s PDV-om: promjena vlasnika i odjava u računalnoj aplikaciji „Središnji upisnik kućnih ljubimaca” i putovnici 5,60 €"
+    title: "Cjenik veterinarskih usluga"
+    url: "https://www.veterinabranimir.hr/cjenik/"
+    publisher: "Veterina Branimir, Zagreb"
+    accessed_on: 2026-12-15
+  - claim: "Cjenik usluga, bez datuma: preuzimanje i zbrinjavanje tijela – ljubimci do 10 kg 35,00 €, 20–30 kg 50,00 €, 40–50 kg 65,00 €; kremiranje životinje 7–10 kg 220,00 €, 20–30 kg 280,00 €, 40–50 kg 350,00 €, 50–60 kg 450,00 €, preko 60 kg 500,00 €; pohrana tijela do zbrinjavanja 35,00 € po danu; upis/odjava vlasnika pasa Lysacan 5,60 €"
+    title: "Cjenik"
+    url: "https://veterinarska.hr/cjenik/"
+    publisher: "Veterinarska stanica Rijeka d.o.o."
+    accessed_on: 2026-12-15
+  - claim: "Cjenik s oznakom 16. 11. 2026.: pojedinačno kremiranje 7–10 kg 112,81 €, 20–30 kg 171,21 €, 40–50 kg 225,63 €, od 50 kg 331,81 €; skupno 5–10 kg 78,31 €, 20–30 kg 146,00 € (najveći razred); prijevoz u krugu 20 km 10,62 €, dodatno 0,53 € po km; čuvanje tijela u hladnjači 3,05 € po danu"
     title: "Cjenik"
     url: "https://spomengaj.hr/cjenik-2/"
     publisher: "Spomengaj – gradsko groblje i krematorij za kućne ljubimce, Zagreb"
-    accessed_on: 2026-11-26
-  - claim: "Preuzimanje tijela prema dogovoru na području cijele Hrvatske; urna se preuzima ili polaže na groblju; kod skupnog kremiranja pepeo se ne isporučuje vlasniku"
+    accessed_on: 2026-12-15
+  - claim: "Članak 43. stavak 3.: vlasnik smije zakopati lešinu kućnog ljubimca ako nema sumnje na bolest koja se obvezno prijavljuje, uz uvjete iz članka 43. stavka 1. točaka c) i f) i članka 42. stavka 2. (suglasnost vlasnika zemljišta, sprečavanje rizika, lokalni propisi i propisi o vodama i okolišu, najmanje 50 cm zemlje iznad tijela)"
+    title: "Pravilnik o registraciji i odobravanju objekata i subjekata u poslovanju s nusproizvodima životinjskog podrijetla koji nisu za prehranu ljudi (NN 129/2022)"
+    url: "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_11_129_1954.html"
+    publisher: "Narodne novine"
+    accessed_on: 2026-12-15
+  - claim: "Cjenik (CSV od 28. 11. 2026.), cijene s PDV-om: individualna kremacija 6–10 kg 140 €, 21–30 kg 200 €, 41–50 kg 275 €, iznad 50 kg na upit; grupna 6–10 kg 80 €, samo do 20 kg; preuzimanje u domu ili ambulanti 0,50 € po povratnom kilometru"
+    title: "Cjenik usluga"
+    url: "https://www.pet4ever.hr/cjenik-usluga/"
+    publisher: "PET 4EVER d.o.o., Varaždin"
+    accessed_on: 2026-12-15
+  - claim: "Preuzimanje tijela prema dogovoru na području cijele Hrvatske; kod skupnog kremiranja pepeo se ne isporučuje vlasniku; tijelo ljubimca ukopava se u grobno mjesto na određeno razdoblje, a cijenu određuju veličina grobnog mjesta i lijesa"
     title: "Naše usluge"
     url: "https://spomengaj.hr/nase-usluge/"
     publisher: "Spomengaj – gradsko groblje i krematorij za kućne ljubimce, Zagreb"
-    accessed_on: 2026-11-26
-  - claim: "Paketi s PDV-om: individualno kremiranje do 10 kg 165 €, do 30 kg 250 €, do 50 kg 325 € (hladnjača, kremiranje, osnovna urna); grupno do 10 kg 140 €, najveći objavljeni razred do 20 kg 185 €; u Zagrebu, Samoboru, Zaprešiću, Velikoj Gorici i Sesvetama prijevoz je uključen"
-    title: "Cijene i plaćanje"
-    url: "https://petmemo.hr/cijene/"
-    publisher: "Pet Memo d.o.o., Samobor"
-    accessed_on: 2026-11-26
-  - claim: "Izvan radnog vremena ispunjava se obrazac za preuzimanje; do preuzimanja tijelo može čuvati vlastiti ili dežurni veterinar"
-    title: "Česta pitanja"
-    url: "https://petmemo.hr/cesta-pitanja/"
-    publisher: "Pet Memo d.o.o., Samobor"
-    accessed_on: 2026-11-26
+    accessed_on: 2026-12-15
   - claim: "Preuzimanje iz doma ili iz veterinarske ambulante; na širem području Zagreba unutar 24 sata, u ostalim dijelovima Hrvatske nešto dulje"
     title: "Naše usluge"
     url: "https://petmemo.hr/nase-usluge/"
     publisher: "Pet Memo d.o.o., Samobor"
-    accessed_on: 2026-11-26
-  - claim: "Cjenik usluga (stupac MPC, sidrena cijena od 10. 9. 2026.): zbrinjavanje lešina pasa 37,50 €; zbrinjavanje za kremaciju 18,75 €; promjena i odjava vlasnika psa (Lysacan) 5,60 €"
-    title: "Cjenik"
-    url: "https://vetos.hr/cjenik/"
-    publisher: "Veterinarska stanica Osijek"
-    accessed_on: 2026-11-26
-  - claim: "Cjenik usluga ambulante objavljen 26. 11. 2026.: zbrinjavanje životinja do 10 kg 37,50 €, od 11 do 30 kg 50,00 €, težih od 30 kg 62,50 €; odvoz lešina 50,00 €; promjena vlasnika i odjava psa u računalnoj aplikaciji 5,60 €"
-    title: "Cjenici proizvoda i usluga"
-    url: "https://vs-zelina.hr/cjenici/"
-    publisher: "Veterinarska stanica Sveti Ivan Zelina"
-    accessed_on: 2026-11-26
-  - claim: "Cjenik od 17. 11. 2026.: neškodljivo uklanjanje lešine, psi i mačke (oko 2–80 kg), usluga (PAT), 25,00 EUR"
-    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
-    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
-    publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-12-14
-  - claim: "Cjenik ažuriran 17. 11. 2026., cijene s PDV-om: promjena vlasnika i odjava u aplikaciji „Središnji upisnik kućnih ljubimaca” i putovnici 5,60 €"
-    title: "Cjenik veterinarskih usluga u Zagrebu"
-    url: "https://www.veterinabranimir.hr/cjenik/"
-    publisher: "Veterina Branimir"
-    accessed_on: 2026-11-26
-  - claim: "Djeca od 3 do 5 godina smrt vide kao privremenu; maloj djeci treba reći da se ljubimac više ne miče, ne vidi i ne čuje i da se neće probuditi; nejasna objašnjenja stvaraju tjeskobu, zbunjenost i nepovjerenje"
-    title: "When a Pet Dies (Facts for Families br. 78)"
-    url: "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/When-A-Pet-Dies-078.aspx"
-    publisher: "American Academy of Child and Adolescent Psychiatry"
-    accessed_on: 2026-11-26
-  - claim: "Preživjele životinje mogu se držati uz ukućane, djelovati tjeskobno ili potišteno i izgubiti zanimanje za igru, san ili hranu; ne kažnjavati, pustiti ih da sami urede odnose; ako promjene brinu, javiti se veterinaru"
-    title: "Coping with the Loss of a Pet: A Guide for Adults, Children and Surviving Animals (2024.)"
-    url: "https://vmc.vet.osu.edu/sites/default/files/documents/coping_with_loss_brochure_2024_web.pdf"
-    publisher: "The Ohio State University Veterinary Medical Center, Honoring the Bond Program"
-    accessed_on: 2026-11-26
+    accessed_on: 2026-12-15
+  - claim: "Članak 101. stavak 3.: posjednik životinje dužan je predati lešinu koncesionaru ili ovlaštenim sakupljačima, a do predaje s njom postupati na propisani način; članak 102.: lešine s javnih površina sakuplja lokalna samouprava o svom trošku"
+    title: "Zakon o veterinarstvu (NN 82/2013), članci 101. i 102."
+    url: "https://narodne-novine.nn.hr/clanci/sluzbeni/2013_06_82_1734.html"
+    publisher: "Narodne novine"
+    accessed_on: 2026-12-15
+  - claim: "Paketi s PDV-om, bazna cijena 10. 9. 2026.: individualno kremiranje do 10 kg 165 €, do 30 kg 250 €, do 50 kg 325 € (hladnjača, kremiranje, osnovna urna); grupno do 10 kg 140 €, najveći razred do 20 kg 185 €; u Zagrebu, Samoboru, Zaprešiću, Velikoj Gorici i Sesvetama prijevoz je uključen"
+    title: "Cijene i plaćanje"
+    url: "https://petmemo.hr/cijene/"
+    publisher: "Pet Memo d.o.o., Samobor"
+    accessed_on: 2026-12-15
+  - claim: "Nakon eutanazije veterinar posmrtne ostatke predaje u kafileriju, gdje se termički obrađuju zajedno s drugim životinjama i ostacima iz klaonica, pa se pepeo ne vraća"
+    title: "Česta pitanja"
+    url: "https://petmemo.hr/cesta-pitanja/"
+    publisher: "Pet Memo d.o.o., Samobor"
+    accessed_on: 2026-12-15
+  - claim: "Kremiranje uginulih pasa, mačaka i manjih ljubimaca; nakon postupka i spremanja u urnu ili privjesak ostaci pripadaju vlasniku; usluga se traži u ambulantama Veterinarske stanice Rijeka"
+    title: "Vet Memoria"
+    url: "https://veterinarska.hr/vet-memoria/"
+    publisher: "Veterinarska stanica Rijeka d.o.o."
+    accessed_on: 2026-12-15
 ---
-Ako je tvoj pas upravo uginuo, danas trebaš napraviti tri stvari: provjeriti da je doista uginuo, položiti tijelo na hladno i nazvati veterinara ili krematorij. Sve ostalo može pričekati do sutra, a odjava iz upisnika i do sedam dana.
+Ako ti je pas uginuo, danas nazovi veterinara ili krematorij za ljubimce i ohladi tijelo; veći pas ne stane u hladnjak, pa ga položi na betonski pod [1]. Svaki pas u Hrvatskoj mora biti čipiran, pa uginuće u roku od sedam dana prijavljuješ u veterinarskoj ambulanti, koja ga upisuje u Upisnik kućnih ljubimaca [2]. Zbrinjavanje uginulog psa preko veterinara u cjenicima koje smo otvorili 15. prosinca 2026. stoji od 25 do 160 €, ovisno o ambulanti i težini [3][4].
 
 ## Ukratko
 
-- Tijelo se počinje hladiti i kočiti unutar jednog do dva sata, pa ga namjesti što prije [1].
-- Na hladnom može čekati do 24 sata; kad je toplo, kraće [1][2].
-- Nazovi svog veterinara ili krematorij za ljubimce; najbliži nađeš na [karti krematorija za ljubimce](https://www.google.com/maps/search/krematorij+za+ljubimce). Oba krematorija koja smo provjerili, [Spomengaj](https://spomengaj.hr/nase-usluge/) i [Pet Memo](https://petmemo.hr/nase-usluge/), dolaze po tijelo [7][10].
-- U cjenicima koje smo otvorili zbrinjavanje preko ambulante stoji od 25 do 62,50 € [12][13], a pojedinačno kremiranje psa od 8 kg 112,81 ili 165 €, ovisno o krematoriju [6][8].
-- Uginuće psa prijavljuje se u roku od sedam dana [5].
+- Opći koraci za prvi sat, od provjere znakova do položaja tijela, opisani su u vodiču [Što učiniti kad ljubimac ugine](/vodic/sto-uciniti-kad-ljubimac-ugine); ovdje je ono što je posebno za psa.
+- Tijelo se počinje kočiti unutar jednog do dva sata, a dobro ohlađeno može čekati do 24 sata [5][1].
+- Odjava čipiranog psa: najkasnije sedam dana, u ambulanti; u četiri objavljena cjenika stoji 5,60 € [2][6][7][8][9].
+- Pojedinačno kremiranje psa od 25 kg stoji od 171,21 do 280 €, a od 45 kg od 225,63 do 350 € [10][9].
+- U dvorištu ga smiješ zakopati ako nema sumnje na bolest koja se obvezno prijavljuje, uz poštivanje lokalnih propisa i najmanje 50 cm zemlje iznad tijela [11].
 
-## Prvi sat: što učiniti redom
+## Kako ohladiti tijelo velikog psa
 
-1. **Provjeri znakove.** Nema disanja ni pomicanja prsnog koša, nema otkucaja srca, zjenice su nepomične i ne reagiraju [1]. Ako nisi siguran, nazovi veterinara.
-2. **Ostani malo uz njega.** Veterinari hospicijske skrbi oproštaj navode kao prvi korak, prije svega praktičnog [1].
-3. **Podmetni deku ili ručnik.** Tijelo se nakon smrti opusti pa se mjehur i crijeva mogu isprazniti [1].
-4. **Namjesti ga u prirodan ležeći položaj.** Ako želiš, zatvori mu oči [1]. Kad nastupi ukočenost, tijelo postaje kruto, pa je to lakše učiniti ranije [1].
-5. **Ohladi prostor ili premjesti tijelo.** Vidi sljedeće poglavlje.
-6. **Nazovi veterinara ili krematorij.**
+Kod psa je glavna poteškoća veličina. Američka udruga ASPCA daje ovaj redoslijed [1]:
 
-Sitni trzaji mišića i izlazak zraka mogući su i nakon smrti. To nisu znakovi života [1].
+1. **Mali pas:** umotano tijelo stavi u hladnjak ili zamrzivač.
+2. **Veći pas:** položi ga na betonski pod, primjerice u garaži ili podrumu, jer beton najbolje odvodi toplinu. Tijelo tada ne pokrivaj i ne umataj, da ne zadržava toplinu.
+3. **Ako nemaš ni jedno ni drugo:** najhladnija prostorija, bez sunca, i vrećice leda oko tijela, uz tijelo u plastičnoj vreći.
 
-> [!BROJKE] Prvi dan u brojkama
-> - **1–2 sata** nakon smrti tijelo se počinje hladiti i kočiti [1]
-> - **24 sata** može čekati dobro ohlađeno tijelo [2]
-> - **12–24 sata** okvir je za prijevoz ili ukop [1]
-> - **7 dana** rok je za prijavu uginuća psa [5]
+Dobro ohlađeno tijelo može čekati do 24 sata, ali što prije bude preuzeto, to bolje [1]. Ako je pas uginuo naglo i želiš znati uzrok, odmah to reci veterinaru: tijelo se tada hladi, ali ne zamrzava [1].
 
-## Kako ohladiti tijelo i koliko može čekati
-
-Kod psa je glavna poteškoća veličina. Američka udruga ASPCA daje ovaj redoslijed [2]:
-
-- **Mali pas:** umotano tijelo najbolje je držati u hladnjaku ili zamrzivaču.
-- **Veći pas:** položi tijelo na betonski pod, primjerice u garaži ili podrumu, jer beton najbolje odvodi toplinu. U tom slučaju tijelo ne pokrivaj i ne umataj, da ne zadržava toplinu.
-- **Ako nemaš ni jedno ni drugo:** najhladnija prostorija, bez sunca, i vrećice leda oko tijela. Tijelo tada stavi u plastičnu vreću da se ne smoči.
-
-Dobro ohlađeno tijelo može čekati do 24 sata, ali što prije bude preuzeto, to bolje [2]. Hospicijski veterinari savjetuju prijevoz ili ukop unutar 12 do 24 sata [1].
-
-Ako je pas uginuo naglo i želiš znati uzrok, odmah to reci veterinaru. Tijelo se u tom slučaju smije hladiti, ali ne i zamrzavati [2].
+> [!SAVJET] Prije poziva
+> Procijeni težinu psa i pripremi adresu na kojoj je tijelo. Cijene zbrinjavanja i kremiranja računaju se po težinskim razredima, a prijevoz često po kilometru [10][12].
 
 ## Koga nazvati
 
-- **Svog veterinara.** Reći će ti što je moguće u tvom mjestu i može preuzeti tijelo.
-- **Krematorij za ljubimce.** Spomengaj u Zagrebu navodi da tijelo preuzima prema dogovoru na području cijele Hrvatske [7]. Pet Memo iz Samobora preuzima iz doma ili iz ambulante, na širem području Zagreba unutar 24 sata, drugdje nešto dulje [10].
-- **Noću i vikendom.** Pet Memo izvan radnog vremena prima zahtjev putem obrasca na stranici, a tijelo do preuzimanja može čuvati tvoj ili dežurni veterinar [9].
+1. **Svog veterinara.** Tijelo zbrinjava uz naknadu iz cjenika; neke ambulante odvoz s adrese naplaćuju posebno, primjerice Zelina 50,00 € [7], a Veterinarska stanica Rijeka ga ima u cijeni stavke „preuzimanje i zbrinjavanje” [9]. Ambulantu u svom mjestu nađeš u [imeniku veterinara](https://tragsape.com/imenik/veterinari).
+2. **Krematorij, ako želiš urnu.** Spomengaj preuzima tijelo prema dogovoru u cijeloj Hrvatskoj [13], Pet Memo iz doma ili ambulante, na širem zagrebačkom području unutar 24 sata [14], a Pet4Ever za 0,50 € po povratnom kilometru [12]. Popis s adresama je u [imeniku krematorija](https://tragsape.com/imenik/krematoriji).
 
-To su primjeri pružatelja koji objavljuju cjenik, ne preporuka.
+Zakon traži da tijelo predaš ovlaštenima ili ga zakopaš uz propisane uvjete [15][11]. Ako je pas uginuo na cesti, a ne možeš ga uzeti, sakupljanje s javne površine dužan je osigurati grad ili općina [15].
 
-> [!SAVJET] Prije poziva
-> Pripremi približnu težinu psa i adresu na kojoj je tijelo. Cijene kremiranja i zbrinjavanja računaju se po težinskim razredima, pa ćeš tako odmah dobiti točniji iznos [6][12].
+## Što kad ugine čipirani pas: odjava u sedam dana
 
-## Što možeš odabrati
+Svi psi moraju biti čipirani najkasnije 90 dana od štenjenja i upisani u Upisnik kućnih ljubimaca [2]. Vlasnik je dužan prijaviti uginuće najkasnije u roku od sedam dana, radi izmjene podataka u putovnici i Upisniku, o čemu dobiva ispis [2]. Za propust je predviđena kazna od 260 do 660 €, odnosno 60 € na mjestu počinjenja prekršaja [2].
 
-Zakon o veterinarstvu kaže da je posjednik dužan predati tijelo uginule životinje ovlaštenima [3]. U praksi su to veterinarska ambulanta ili krematorij.
+Ponesi putovnicu u ambulantu. Ako je pas uspavan kod veterinara, obveza je i dalje tvoja, pa pitaj je li odjava obavljena i zatraži ispis [2]. Tko upisuje odjavu, s kojim podacima i što je s čipom i putovnicom, piše u članku [Odjava psa nakon uginuća: rok, postupak, čip i putovnica](/vodic/odjava-psa-nakon-uginuca-rok-i-postupak).
 
-- **Zbrinjavanje preko ambulante.** Ambulanta preuzima tijelo, a pepeo se ne vraća.
-- **Skupno kremiranje.** Kremira se više životinja zajedno i pepeo se ne isporučuje vlasniku [7].
-- **Pojedinačno kremiranje.** Dobivaš urnu, koju možeš uzeti kući ili položiti na groblju [7]. Više u članku [Kremiranje kućnih ljubimaca: cijena i postupak](/vodic/kremiranje-kucnih-ljubimaca-cijena).
-- **Groblje za ljubimce.** Što nude zagrebačko i riječko groblje, piše u članku [Groblje za kućne ljubimce](/vodic/groblje-za-kucne-ljubimce).
-- **Ukop na vlastitom zemljištu.** Pravilnik ga vlasniku dopušta uz uvjete [4].
+> [!BROJKE] Uginuće psa u brojkama
+> - **7 dana** rok je za prijavu uginuća čipiranog psa [2]
+> - **5,60 €** stoji odjava u četiri objavljena cjenika ambulanti [6][7][8][9]
+> - **25–160 €** zbrinjavanje psa preko veterinara, ovisno o ambulanti i težini [3][4]
+> - **171,21–280 €** pojedinačno kremiranje psa od 25 kg [10][9]
 
-Uvjeti za ukop jesu [4]:
+## Zbrinjavanje uginulog psa i kremiranje: cijene po težini
 
-- [ ] nema sumnje na bolest koja se obvezno prijavljuje
-- [ ] zemljište je tvoje ili imaš pisanu suglasnost vlasnika
-- [ ] ukop je u skladu s propisima tvog grada ili općine te propisima o zaštiti voda i okoliša
-- [ ] iznad tijela je najmanje 50 cm zemlje, dovoljno da ga druge životinje ne otkopaju
+Cijene su iz cjenika koje smo otvorili 15. prosinca 2026.; uz pružatelja je datum koji cjenik navodi. Uzeli smo tri primjera težine, a svoj razred provjeri u samom cjeniku.
 
-Grad ili općina mogu imati vlastita pravila, pa prije kopanja nazovi komunalni odjel. Same odredbe i ono što u njima nije jasno prenijeli smo u općem vodiču [Što učiniti kad ljubimac ugine](/vodic/sto-uciniti-kad-ljubimac-ugine).
-
-## Koliko to stoji
-
-Cijene su iz cjenika koje smo otvorili 26. studenoga 2026., a cjenik Veterinarskog fakulteta 14. prosinca 2026. Uzeli smo tri primjera težine; tvoj razred provjeri u samom cjeniku.
-
-| Usluga i pružatelj | Pas od 8 kg | Pas od 25 kg | Pas od 45 kg |
+| Usluga, pružatelj (datum cjenika) | Pas od 8 kg | Pas od 25 kg | Pas od 45 kg |
 | --- | --- | --- | --- |
-| Zbrinjavanje, VS Sveti Ivan Zelina [12] | 37,50 € | 50,00 € | 62,50 € |
-| Zbrinjavanje lešina pasa, VS Osijek [11] | 37,50 € | 37,50 € | 37,50 € |
-| Neškodljivo uklanjanje, Veterinarski fakultet (cjenik od 17. 11. 2026.) [13] | 25,00 € | 25,00 € | 25,00 € |
-| Skupno kremiranje, Spomengaj [6] | 78,31 € | 146,00 € | nije u cjeniku |
-| Grupno kremiranje, Pet Memo [8] | 140 € | nije u cjeniku | nije u cjeniku |
-| Pojedinačno kremiranje, Spomengaj [6] | 112,81 € | 171,21 € | 225,63 € |
-| Individualno kremiranje, Pet Memo [8] | 165 € | 250 € | 325 € |
+| Zbrinjavanje, Veterinarski fakultet Zagreb (17. 11. 2026.) [3] | 25,00 € | 25,00 € | 25,00 € |
+| Zbrinjavanje, VS Osijek (10. 9. 2026.) [6] | 37,50 € | 37,50 € | 37,50 € |
+| Zbrinjavanje, VS Sveti Ivan Zelina (15. 12. 2026.) [7] | 37,50 € | 50,00 € | 62,50 € |
+| Preuzimanje i zbrinjavanje, VS Rijeka (bez datuma) [9] | 35,00 € | 50,00 € | 65,00 € |
+| Zbrinjavanje, praksa Pilić, Split (15. 12. 2026.) [4] | 90,00 € | 120,00 € | 160,00 € |
+| Skupno kremiranje, Spomengaj (16. 11. 2026.) [10] | 78,31 € | 146,00 € | nije u cjeniku |
+| Grupno kremiranje, Pet Memo (10. 9. 2026.) [16] | 140,00 € | nije u cjeniku | nije u cjeniku |
+| Grupna kremacija, Pet4Ever (28. 11. 2026.) [12] | 80,00 € | nije u cjeniku | nije u cjeniku |
+| Pojedinačno kremiranje, Spomengaj [10] | 112,81 € | 171,21 € | 225,63 € |
+| Individualno kremiranje, Pet Memo [16] | 165,00 € | 250,00 € | 325,00 € |
+| Individualna kremacija, Pet4Ever [12] | 140,00 € | 200,00 € | 275,00 € |
+| Kremiranje, Vet Memoria, VS Rijeka [9] | 220,00 € | 280,00 € | 350,00 € |
 
-Više o tome u članku [Kremiranje psa: cijena](/vodic/kremiranje-psa-cijena).
+Kod zbrinjavanja preko veterinara i skupnog kremiranja pepeo se ne vraća [17][13]; urnu dobivaš kod pojedinačnog kremiranja [13][16] i u Vet Memoriji [18]. Paket Pet Mema uključuje hladnjaču i osnovnu urnu, a u Zagrebu, Samoboru, Zaprešiću, Velikoj Gorici i Sesvetama i prijevoz [16]. Spomengaj prijevoz u krugu 20 km naplaćuje 10,62 € i 0,53 € za svaki dodatni kilometar, a hladnjaču 3,05 € po danu [10].
 
-Cijene nisu izravno usporedive. Paket Pet Mema uključuje hladnjaču i osnovnu urnu, a u Zagrebu i okolnim gradovima i prijevoz [8]. Spomengaj prijevoz u krugu 20 km naplaćuje 10,62 €, a čuvanje u hladnjači 3,05 € po danu [6].
+Za pse teže od 50 kg Spomengaj navodi 331,81 € [10], Vet Memoria 450 € do 60 kg i 500 € iznad toga [9], a Pet4Ever cijenu daje na upit [12]. Osijek iznad 50 kg dodaje 1,25 € po kilogramu [6]. Neke ambulante posreduju i kod kremiranja: Osijek ima stavku „Zbrinjavanje za kremaciju” od 18,75 € [6], a praksa Pilić „Zbrinjavanje lešine – krematorij” od 100 € [4].
 
-Za pse teže od 50 kg Spomengaj navodi 331,81 € [6]. Veterinarska stanica Osijek ima i stavku „Zbrinjavanje za kremaciju” od 18,75 € [11]. Ambulanta u Zelini odvoz lešina naplaćuje 50,00 € [12].
+Više o razlici između skupnog i pojedinačnog kremiranja piše u članku [Kremiranje psa: cijena po težini](/vodic/kremiranje-psa-cijena).
 
-## Odjava psa: rok je sedam dana
+## Ukop psa u dvorištu ili na groblju
 
-Svi psi u Hrvatskoj moraju biti čipirani najkasnije 90 dana od štenjenja, pa ova obveza vrijedi gotovo za svakog psa [5]. Vlasnik je dužan prijaviti uginuće najkasnije u roku od sedam dana, radi izmjene podataka u putovnici i Upisniku kućnih ljubimaca [5].
+Pravilnik vlasniku dopušta ukop ako nema sumnje na bolest koja se obvezno prijavljuje, uz suglasnost vlasnika zemljišta i poštivanje lokalnih propisa i propisa o vodama [11]. Sloj zemlje iznad tijela mora biti najmanje 50 cm [11], pa za velikog psa jama mora biti barem pola metra dublja od visine tijela. Cijeli popis uvjeta i ono što u propisima nije jasno navodi opći vodič [Što učiniti kad ljubimac ugine](/vodic/sto-uciniti-kad-ljubimac-ugine).
 
-Za propust je predviđena kazna od 260 do 660 eura, odnosno 60 eura na mjestu počinjenja [5]. Odjavu u cjeniku imaju veterinarske ambulante: u tri cjenika koja smo otvorili stoji 5,60 € [11][12][14]. Ponesi putovnicu psa. Postupak korak po korak opisan je u članku [Odjava psa nakon uginuća: rok i postupak](/vodic/odjava-psa-nakon-uginuca-rok-i-postupak).
-
-## Djeca i drugi ljubimci
-
-Djeci reci istinu, jednostavnim riječima. Djeca od tri do pet godina smrt doživljavaju kao privremenu, pa im treba reći da se pas više ne miče, ne vidi i ne čuje i da se neće probuditi [15]. Nejasna objašnjenja stvaraju tjeskobu, zbunjenost i nepovjerenje [15]. Kako razgovarati po dobi, piše u članku [Kako djetetu objasniti smrt ljubimca](/vodic/kako-djetetu-objasniti-smrt-ljubimca).
-
-Drugi pas ili mačka u kući mogu se više držati uz tebe, djelovati tjeskobno ili potišteno i izgubiti zanimanje za igru, san ili hranu [16]. Ako imaš više životinja, pusti ih da same urede odnose i ne kažnjavaj ih [16]. Ako te promjene brinu, javi se veterinaru [16].
+Na zagrebačkom groblju Spomengaj tijelo se ukapa u grobno mjesto na određeno razdoblje, a cijenu određuju veličina mjesta i lijesa [13]. Ostala groblja i cijene opisuje članak [Groblje za kućne ljubimce](/vodic/groblje-za-kucne-ljubimce).
 
 ## Česta pitanja
 
+### Što kad ugine čipirani pas?
+
+Ohladi tijelo, nazovi veterinara ili krematorij i u roku od sedam dana prijavi uginuće u veterinarskoj ambulanti, uz putovnicu [2]. O odjavi dobivaš ispis iz Upisnika kućnih ljubimaca [2].
+
+### Koliko stoji zbrinjavanje uginulog psa?
+
+U cjenicima koje smo otvorili od 25 € na Veterinarskom fakultetu u Zagrebu do 160 € za psa težeg od 40 kg u splitskoj praksi Pilić [3][4]. Pepeo se pritom ne vraća [17].
+
+### Koliko stoji kremiranje velikog psa?
+
+Za psa od 45 kg pojedinačno kremiranje stoji od 225,63 € u Spomengaju do 350 € u Vet Memoriji [10][9]. Skupno kremiranje za tako velikog psa ni jedan od tih cjenika ne navodi [10][16][12].
+
 ### Koliko dugo pas može ostati kod kuće nakon što ugine?
 
-Na hladnom do 24 sata, a kad je toplo kraće [1][2]. Prijevoz ili ukop planiraj unutar 12 do 24 sata [1].
+Dobro ohlađen do 24 sata, a na toplom kraće [1]. Prijevoz ili ukop planiraj unutar 12 do 24 sata [5].
 
-### Smijem li psa zakopati u svom dvorištu?
+### Smijem li psa zakopati u dvorištu?
 
-Pravilnik to vlasniku dopušta ako nema sumnje na bolest koja se obvezno prijavljuje, uz najmanje 50 cm zemlje iznad tijela i poštivanje lokalnih propisa te propisa o vodama i okolišu [4]. Prije ukopa provjeri pravila svog grada ili općine.
+Da, ako nema sumnje na bolest koja se obvezno prijavljuje, uz najmanje 50 cm zemlje iznad tijela, suglasnost vlasnika zemljišta i poštivanje lokalnih propisa i propisa o vodama [11].
 
-### Što ako pas ugine noću ili vikendom?
+### Tko odjavljuje psa koji je uspavan kod veterinara?
 
-Položi tijelo na hladno i nazovi ujutro. Tijelo do preuzimanja može čuvati i dežurni veterinar, a Pet Memo izvan radnog vremena prima zahtjev putem obrasca [9].
-
-### Moram li odjaviti psa i gdje?
-
-Da, uginuće se prijavljuje u roku od sedam dana [5]. Veterinarske ambulante tu uslugu imaju u cjeniku, u tri cjenika po 5,60 € [11][12][14].
-
-### Koliko stoji kremiranje psa?
-
-Prema cjenicima dvaju krematorija pojedinačno kremiranje psa od 8 kg stoji 112,81 ili 165 €, a psa od 45 kg 225,63 ili 325 € [6][8]. Skupno je jeftinije, ali se pepeo ne vraća [7].
-
-### Što ako je pas uginuo naglo i želim znati zašto?
-
-Reci to veterinaru prije nego što odlučiš što s tijelom. Ako želiš razudbu, tijelo hladi, ali ga ne zamrzavaj [2].
+Obveza je vlasnikova [2]. Ambulanta je može obaviti odmah, ali pitaj i zatraži ispis iz Upisnika.
 
 ## Sljedeći korak
 
-Kad praktično bude iza tebe, možeš mu otvoriti spomen-stranicu s fotografijama i nekoliko rečenica; počinje se na [/izradi](/izradi). Ako ne znaš kako početi pisati, pomoći će [alat za posvetu](/alati/posveta).
+Kad praktično bude iza tebe, možeš mu otvoriti spomen-stranicu s fotografijama i nekoliko rečenica; počinje se na [/izradi](/izradi). Ako ne znaš kako početi pisati, pomoći će alat za posvetu.
 
 > [!ALAT] posveta

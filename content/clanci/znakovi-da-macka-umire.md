@@ -8,12 +8,12 @@ seo_title: "Kako mačke umiru: znakovi i što tada učiniti"
 seo_description: "Kako mačke umiru prema veterinarskim izvorima: znakovi u posljednjim danima i satima, zašto se skrivaju, bol stare mačke i kada odmah veterinaru."
 needs_vet_review: true
 sources:
-  - claim: "Znakovi kraja života kod pasa i mačaka: manje jela i pića jer organi popuštaju, više spavanja i manje kretanja, povlačenje ili veća privrženost, gubitak kontrole mjehura i crijeva danima prije smrti, dezorijentiranost; agonalni udisaji u posljednjim satima; hladnoća i blijede ili plavkaste sluznice znače da je kraj vrlo blizu, možda za nekoliko minuta; naglo mršavljenje daje mački upalo lice; samo veterinar može utvrditi umire li životinja"
+  - claim: "Znakovi kraja života: manje jela jer organi popuštaju, više spavanja, povlačenje ili veća privrženost, gubitak kontrole mjehura i crijeva danima prije smrti, dezorijentiranost; agonalni udisaji u posljednjim satima; hladnoća i blijede ili plavkaste sluznice: kraj je vrlo blizu, možda za nekoliko minuta; naglo mršavljenje daje mački upalo lice; samo veterinar može utvrditi umire li životinja"
     title: "Signs Your Dog or Cat Is Dying: End-of-Life Behaviors to Watch For"
     url: "https://www.lapoflove.com/blog/end-of-life-care-and-euthanasia/signs-dog-or-cat-is-dying-end-of-life-behaviors"
     publisher: "Lap of Love Veterinary Hospice"
     accessed_on: 2026-12-15
-  - claim: "Znakovi u ponašanju i tjelesni znakovi kod mačke na kraju života; bez eutanazije umiranje može uključivati otežano disanje, nisku tjelesnu temperaturu i nepokretnost i biti dugo i mučno; posljednji trenuci: duboki udisaji, trzaji, pražnjenje mjehura; mačka ne bi trebala prolaziti kroz umiranje bez veterinarske skrbi (Heather Loenser, DVM); nema dokaza da mačke razumiju smrt (Michael Kearley, DVM); pregledala Teresa Manucy, DVM"
+  - claim: "Znakovi kraja života kod mačke; bez eutanazije umiranje može uključivati otežano disanje, nisku temperaturu i nepokretnost i biti dugo i mučno; posljednji trenuci: duboki udisaji, trzaji, pražnjenje mjehura; mačka ne bi trebala proći umiranje bez veterinarske skrbi (Heather Loenser, DVM); nema dokaza da mačke razumiju smrt (Michael Kearley, DVM); pregledala Teresa Manucy, DVM"
     title: "9 Signs Your Cat Is Dying and What To Do (ažurirano 24. 7. 2024.)"
     url: "https://www.petmd.com/cat/general-health/signs-cat-dying"
     publisher: "PetMD"
@@ -23,7 +23,7 @@ sources:
     url: "https://vmc.vet.osu.edu/sites/default/files/documents/how%20will%20i%20know.pdf"
     publisher: "The Ohio State University Veterinary Medical Center, Honoring the Bond Program"
     accessed_on: 2026-12-15
-  - claim: "Eutanazija i prirodna smrt uz hospicijsku skrb obje su prihvatljive; o tome što životinja doživljava dok umire bez eutanazije malo je znanstvenih podataka; nema dokaza da bol naglo raste tijekom aktivnog umiranja; hropac je kod životinja rjeđi nego kod ljudi; načela hospicijske skrbi ne prihvaćaju umiranje pod skrbi veterinara bez eutanazije i bez djelotvornih palijativnih mjera"
+  - claim: "Eutanazija i prirodna smrt uz hospicijsku skrb obje su prihvatljive; o doživljaju umiranja bez eutanazije malo je znanstvenih podataka; nema dokaza da bol naglo raste tijekom umiranja; u posljednjim satima ublažavanje boli je prvi prioritet; hropac je kod životinja rjeđi nego kod ljudi; ne prihvaća se umiranje pod skrbi veterinara bez eutanazije i bez djelotvornih palijativnih mjera"
     title: "2016 AAHA/IAAHPC End-of-Life Care Guidelines: The end-of-life event"
     url: "https://www.aaha.org/resources/2016-aaha-iaahpc-end-of-life-care-guidelines/end-of-life-event/"
     publisher: "American Animal Hospital Association i International Association for Animal Hospice and Palliative Care"
@@ -68,19 +68,19 @@ sources:
     url: "https://catvets.com/end-of-life-toolkit/decision-making"
     publisher: "Feline Veterinary Medical Association (FelineVMA)"
     accessed_on: 2026-12-15
-  - claim: "Hitna stanja kod mačaka: otežano disanje, osobito otvorenih usta ili dahtanjem; napadaj dulji od pet minuta ili više napadaja zaredom; gubitak svijesti ili kolaps; začepljenje mokraćnih putova (česti odlasci u posudu bez mokraće ili s nekoliko kapi), češće kod mužjaka (Malcolm Weir, DVM i sur.)"
+  - claim: "Hitna stanja kod mačaka: otežano disanje, osobito otvorenih usta ili dahtanjem; napadaj dulji od pet minuta ili više napadaja zaredom; gubitak svijesti ili kolaps; začepljenje mokraćnih putova (česti odlasci u posudu bez mokraće ili s nekoliko kapi), češće kod mužjaka; lijekove za ljude ne davati mački bez savjeta veterinara (Malcolm Weir, DVM i sur.)"
     title: "Emergencies in Cats"
     url: "https://vcahospitals.com/know-your-pet/emergencies-in-cats"
     publisher: "VCA Animal Hospitals"
     accessed_on: 2026-12-15
 ---
-Kad mačka umire od dugotrajne bolesti ili starosti, veterinarski izvori opisuju niz promjena: jede sve manje, mršavi, više spava, skriva se i slabi, a u posljednjim satima diše plitko i isprekidano, hladi se i desni joj blijede [1][2]. Takva smrt rijetko je mirno uspavljivanje: veterinari Sveučilišta Ohio State pišu da samo malen dio ljubimaca doživi „dobru” smrt bez pomoći, a česti su tjeskoba, otežano disanje, jaka mučnina i napadaji [3]. Što mačka pritom doživljava, slabo je istraženo [4].
+Kad mačka umire od dugotrajne bolesti ili starosti, veterinarski izvori opisuju niz promjena: jede sve manje, mršavi, više spava, skriva se i slabi, a pred sam kraj diše plitko i isprekidano, hladi se i desni joj blijede [1][2]. Takva smrt rijetko je miran san: veterinari Sveučilišta Ohio State pišu da samo malen dio ljubimaca doživi „dobru” smrt bez pomoći, a česti su tjeskoba, otežano disanje, jaka mučnina i napadaji [3]. Što mačka pritom doživljava, slabo je istraženo [4].
 
 Ovaj tekst ne zamjenjuje veterinara. Isti znakovi često imaju uzrok koji se liječi, a umire li mačka doista, može utvrditi samo veterinar [1], pa se s promjenama javi najbližoj veterinarskoj ambulanti.
 
 ## Ukratko
 
-- Kraj se najčešće najavljuje gubitkom apetita, mršavljenjem, skrivanjem i slabošću; u posljednjim satima disanje postaje isprekidano, a tijelo hladno [1][2].
+- Kraj najavljuju gubitak apetita, mršavljenje, skrivanje i slabost; u posljednjim satima disanje postaje isprekidano, a tijelo hladno [1][2].
 - Bez veterinarske pomoći umiranje može biti dugo i mučno; veterinari kažu da mačka kroz njega ne bi trebala prolaziti bez skrbi, a to može biti palijativna njega ili eutanazija [2][4].
 - Mačke bolest i bol skrivaju, pa je promjena navika često prvi znak [6][7].
 - Stara mačka koja pati često samo izgleda mirnije: manje skače, ne njeguje se, obavlja nuždu izvan posude [7][9].
@@ -88,14 +88,14 @@ Ovaj tekst ne zamjenjuje veterinara. Isti znakovi često imaju uzrok koji se lij
 
 ## Kako izgleda umiranje mačke, od tjedana do posljednjih minuta
 
-Posljednji dani razlikuju se od mačke do mačke, ovisno o bolesti [2]. Ovo je redoslijed koji opisuju veterinari hospicijske skrbi i PetMD:
+Posljednji dani razlikuju se od mačke do mačke, ovisno o bolesti [2]. Redoslijed u tablici je okviran; složili smo ga prema opisima veterinara hospicijske skrbi i PetMD-a:
 
-| Razdoblje | Što se može vidjeti |
+| Kada | Što se može vidjeti |
 | --- | --- |
-| Posljednji tjedni i dani | jede sve manje ili samo poslastice, mršavi pa joj lice postaje upalo, više spava i manje se kreće, skriva se ili traži više blizine, ne njeguje dlaku [1][2] |
-| Posljednji dani | slaba je i dehidrirana, oči su upale, gubi kontrolu nad mokrenjem i stolicom, može biti dezorijentirana, lutati ili se glasati [1][2] |
-| Posljednji sati | disanje je plitko, nepravilno ili isprekidano, uz povremene duboke udisaje (agonalno disanje); ne miče se, tjelesna temperatura pada [1][2] |
-| Posljednje minute | hladna je, a desni i sluznice blijede ili plavkaste [1] |
+| Kroz tjedne i dane | jede sve manje ili samo poslastice, mršavi pa joj lice postaje upalo, više spava i manje se kreće, skriva se ili traži više blizine, ne njeguje dlaku, slaba je i dehidrirana, oči su upale, može biti dezorijentirana [1][2] |
+| Danima prije smrti | gubi kontrolu nad mokrenjem i stolicom [1] |
+| U samom umiranju | otežano, plitko ili isprekidano disanje s povremenim dubokim udisajima (agonalno disanje), pad tjelesne temperature, nepokretnost [1][2] |
+| Kad je kraj vrlo blizu | hladna je, a desni i sluznice blijede ili plavkaste [1] |
 | Trenutak smrti | nekoliko dubokih udisaja, trzaji, pražnjenje mjehura [2] |
 | Nakon smrti | oči ostaju otvorene; mokrenje i stolica su česti [5] |
 
@@ -120,7 +120,7 @@ Nema dokaza da mačke razumiju smrt, kaže veterinar Michael Kearley za PetMD [2
 
 ## Stara mačka koja pati: znakovi prije kraja
 
-Cornellov centar za zdravlje mačaka piše da mačka često ima ozbiljan zdravstveni problem, a ne pokazuje znak dok stanje ne uznapreduje [6]. Kod stare mačke zato prati navike, ne samo očite simptome [6][7]. Smjernice američke udruge veterinara za mačke AAFP navode da degenerativna bolest zglobova pogađa do 74 % mačaka od 12 i više godina [9].
+Cornellov centar za zdravlje mačaka piše da mačka često ima ozbiljan zdravstveni problem, a ne pokazuje znak dok stanje ne uznapreduje [6]. Kod stare mačke zato prati navike, ne samo očite simptome [6][7]. Smjernice američke udruge veterinara za mačke AAFP navode da degenerativna bolest zglobova pogađa do 74 % mačaka od 12 i više godina [9]. Najčešće bolesti starih mačaka opisali smo u člancima [Artritis kod mačke](/vodic/artritis-kod-macke) i [Kronična bolest bubrega kod mačke](/vodic/kronicna-bolest-bubrega-kod-macke).
 
 | Znak | Što može značiti | Što učiniti |
 | --- | --- | --- |
@@ -143,7 +143,7 @@ Pomaže i kalendar: svaki dan označi kao dobar, loš ili prosječan [12]. S vet
 
 ## Kako joj olakšati posljednje dane
 
-Lijekove protiv boli i mučnine određuje isključivo veterinar. Kod kuće možeš prilagoditi prostor:
+Lijekove protiv boli i mučnine određuje isključivo veterinar; lijekove za ljude mački ne daji bez njegova savjeta [13]. Kod kuće možeš prilagoditi prostor:
 
 - [ ] posuda za pijesak s niskim rubom, da u nju ulazi bez penjanja [2][6]
 - [ ] povišene zdjelice i rampe do mjesta na koja se voli popeti [2]
@@ -157,7 +157,7 @@ Lijekove protiv boli i mučnine određuje isključivo veterinar. Kod kuće može
 Javi se svom veterinaru ili najbližoj dežurnoj ambulanti odmah ako mačka:
 
 - teško diše, osobito ako diše otvorenih usta ili dahće [13],
-- često odlazi u posudu, a mokraće nema ili izlazi tek nekoliko kapi; začepljenje, češće kod mužjaka, bez brze pomoći završava zatajenjem bubrega i smrću [13],
+- često odlazi u posudu, a mokraće nema ili izlazi tek nekoliko kapi; začepljenje mokraćnih putova, češće kod mužjaka, može dovesti do akutnog zatajenja bubrega i smrti ako se odmah ne zbrine [13] (više u članku [Mačak ne može mokriti](/vodic/macak-ne-moze-mokriti-hitno-stanje)),
 - ima napadaj dulji od pet minuta ili više napadaja zaredom [13],
 - se sruši ili izgubi svijest [13],
 - je hladna, a desni su joj blijede ili plavkaste [1],
@@ -169,7 +169,7 @@ Ako je mačka uginula naglo, bez ikakvih znakova, moguće uzroke opisuje članak
 
 ### Kako mačke umiru prirodnom smrću?
 
-Kod bolesti ili starosti obično postupno: prestaju jesti, slabe i skrivaju se, a pred kraj dišu isprekidano i hlade se [1][2]. Veterinari opisuju da takvo umiranje može biti dugo i uznemirujuće [2][3].
+Veterinarski izvori opisuju postupan tijek: mačka prestaje jesti, slabi i skriva se, a pred kraj diše isprekidano i hladi se [1][2]. Veterinari opisuju da takvo umiranje može biti dugo i uznemirujuće [2][3].
 
 ### Koliko traje umiranje mačke?
 
@@ -181,7 +181,7 @@ Skrivanjem se štiti, štedi energiju i izbjegava bol [7]. Neke mačke pred kraj
 
 ### Zna li mačka da umire?
 
-Nema dokaza da mačke razumiju smrt, ali bol i nelagodu osjećaju [2]. Zato je važnije ublažiti bol nego čekati da „sama ode”.
+Nema dokaza da mačke razumiju smrt, ali bol i nelagodu osjećaju [2]. Smjernice AAHA-e navode da je u posljednjim satima ublažavanje boli prvi prioritet [4].
 
 ### Je li normalno da stara mačka manje skače?
 
