@@ -149,7 +149,7 @@ Pregled Royal Veterinary Collegea ocijenio je 13 radova i nijedan nije imao niza
 
 ## Zašto se mužjaci kastriraju: testisi i prostata
 
-VCA navodi da kastracija uklanja rizik raka testisa, drugog najčešćeg raka nekastriranih pasaa, te smanjuje bolesti prostate i perianalne tumore [6]. Kastrirani pas manje luta, pa je manje izložen prometu i ozljedama [6].
+VCA navodi da kastracija uklanja rizik raka testisa, drugog najčešćeg raka nekastriranih pasa, te smanjuje bolesti prostate i perianalne tumore [6]. Kastrirani pas manje luta, pa je manje izložen prometu i ozljedama [6].
 
 Benigno povećanje prostate najčešća je bolest prostate nekastriranih pasa i može početi već oko druge i pol godine [9]. Mnogi psi nemaju znakova, a kod drugih se javlja krv u mokraći ili krvav iscjedak; Merckov veterinarski priručnik kastraciju navodi kao liječenje izbora, nakon kojeg se prostata smanjuje kroz nekoliko tjedana do mjeseci [9].
 
@@ -202,9 +202,11 @@ Istraživači UC Davisa pregledali su zapise svoje bolnice i 2024. objavili prij
 | rotvajler | nakon 1. godine | nakon 6. mjeseca |
 | jorkširski terijer, malteški psić, patuljasta pudla | dob bira vlasnik | dob bira vlasnik |
 
-Kod mužjaka mastifa rani zahvat bio je povezan s više puknuća križnog ligamenta i limfoma [4]. To su podaci jedne američke bolnice, psi su u prosjeku praćeni do oko pete i pol godine, a autori naglašavaju da odluka mora biti osobna [3][4].
+Kod mužjaka mastifa rani zahvat bio je povezan s više puknuća križnog ligamenta i limfoma [4]. To su podaci jedne američke bolnice, psi su u prosjeku praćeni do oko pete godine, a autori naglašavaju da odluka mora biti osobna [3][4].
 
 ## Pitanja za veterinara prije odluke
+
+WSAVA piše da zdrava kuja smije ostati neoperirana ako je vlasnik prati i na prvi znak problema vodi veterinaru, a za mužjaka odgovornog vlasnika predlaže da ostane neoperiran ili da se napravi vazektomija [1]. Odluku donosiš ti s veterinarom; na pregled ponesi ova pitanja:
 
 - [ ] Kolika će biti odrasla težina psa i kad kod njegove pasmine završava rast [2]?
 - [ ] Ima li pasmina poznatu sklonost bolestima zglobova, tumorima ili inkontinenciji [3]?

@@ -129,7 +129,7 @@ Prijava uginuća vrijedi i kad ljubimca pokopaš sam [4]. Postupak je opisan u �
 
 ## Što ako ukop u vrtu nije moguć?
 
-Ostaju groblje za ljubimce, kremiranje i zbrinjavanje preko veterinara. Gdje u Hrvatskoj postoje groblja i koliko stoji mjesto, piše u članku [Groblje za kućne ljubimce](/vodic/groblje-za-kucne-ljubimce), a cijene kremiranja po težini u članku [Kremiranje psa: cijena](/vodic/kremiranje-psa-cijena). Krematorije s kontaktima skupili smo u [imeniku krematorija i groblja](https://tragsape.com/imenik/krematoriji).
+Ostaju groblje za ljubimce, kremiranje i zbrinjavanje preko veterinara. Gdje u Hrvatskoj postoje groblja i koliko stoji mjesto, piše u članku [Groblje za kućne ljubimce](/vodic/groblje-za-kucne-ljubimce), a cijene kremiranja po težini u članku [Kremiranje psa: cijena](/vodic/kremiranje-psa-cijena). Krematorije s kontaktima skupili smo u [imeniku krematorija i groblja](/imenik/krematoriji).
 
 Ako se obitelj ne može dogovoriti koji je oproštaj pravi, pomoći može kratak upitnik.
 

@@ -150,12 +150,6 @@ Grad Zagreb u 2026. plaća 75 € za sterilizaciju kuje i 50 € za kastraciju p
 
 Uz subvenciju vlasnik plaća razliku: kuja do 10 kg kod najjeftinije ugovorne ambulante tako izlazi 65 € (140 − 75), a pas do 10 kg 50 € (100 − 50). Termin dogovori unaprijed i pitaj ima li Grad još sredstava [10]. Što treba za čip i cijepljenje, piše u članku [Čipiranje psa i mačke: cijena i postupak](/vodic/cipiranje-psa-i-macke-cijena-i-postupak).
 
-> [!BROJKE] Sterilizacija i kastracija psa u brojkama
-> - **70–400 €** sterilizacija kuje, sam zahvat, u cjenicima iz tablice [1][9]
-> - **50–220 €** kastracija psa, sam zahvat [2][10]
-> - **75 € i 50 €** subvencija Grada Zagreba za kuju i psa u 2026. [10]
-> - **663,59 €** stvarni račun za laparoskopsku sterilizaciju, prema 423,75 € za klasičnu [5]
-
 ## Što se plaća uz zahvat
 
 Veterina Branimir piše da cijena ovisi o spolu i težini psa, metodi i pretragama prije anestezije, da cijena zahvata obično uključuje anesteziju, materijal i lijekove te da je na računu svaka stavka posebno [5]. U drugim cjenicima to se vidi po zasebnim stavkama: u Splitu „potrošni materijal (sterilizacija kuja)” stoji 50 €, a u Đakovu otvaranje kirurškog seta 18 € [1][9].

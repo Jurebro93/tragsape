@@ -186,7 +186,7 @@ Od 17. studenoga 2026. ambulanta s mrežnom stranicom na njoj objavljuje cjenik 
 > [!CINJENICA] Poskupljenje se vidi u cjeniku
 > U Veterinarskoj stanici Osijek klinički pregled psa sada stoji 18,75 €, a 10. rujna 2026. stajao je 12,21 €; ultrazvuk trbuha 37,50 €, a tada 18,75 € [1].
 
-Ambulante u svom kraju nađi u [imeniku veterinara](https://tragsape.com/imenik/veterinari), sa svim ustanovama iz službenog upisnika, a cjenik zatim potraži na stranici ambulante. Koji je zahvat potreban, procjenjuje veterinar koji je životinju pregledao.
+Ambulante u svom kraju nađi u [imeniku veterinara](/imenik/veterinari), sa svim ustanovama iz službenog upisnika, a cjenik zatim potraži na stranici ambulante. Koji je zahvat potreban, procjenjuje veterinar koji je životinju pregledao.
 
 ## Česta pitanja
 
@@ -216,4 +216,4 @@ Ne nužno: to su stavke navedenih ustanova na dan 15. prosinca 2026. Cjenik svoj
 
 ## Sljedeći korak
 
-Nađi svoju ambulantu u [imeniku veterinara](https://tragsape.com/imenik/veterinari), otvori njezin cjenik i nazovi za ukupan iznos sa svim stavkama. Ostale tekstove o brizi za ljubimca nađi u [Vodiču](/vodic).
+Nađi svoju ambulantu u [imeniku veterinara](/imenik/veterinari), otvori njezin cjenik i nazovi za ukupan iznos sa svim stavkama. Ostale tekstove o brizi za ljubimca nađi u [Vodiču](/vodic).
