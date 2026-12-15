@@ -14,6 +14,9 @@ import { EXAMPLE_PETS } from "@/lib/examples";
 import { SPECIES } from "@/lib/species";
 import { livada } from "@/messages/hr/livada";
 import { listLivada, listLivadaBreeds } from "@/server/memorials/livada";
+import { PageBeacon } from "@/components/page-beacon";
+import { ShareSheet } from "@/components/share-sheet";
+import { share } from "@/messages/hr/share";
 
 export const metadata: Metadata = {
   title: livada.title,
@@ -122,11 +125,13 @@ export default function LivadaPage(props: PageProps<"/livada">) {
   return (
     <>
       <SiteHeader tone="butter" />
+      <PageBeacon page="/livada" />
       <div className="relative overflow-hidden rounded-b-[40px] bg-butter">
         <TrailBackdrop />
         <div className="relative mx-auto flex w-full max-w-5xl flex-col gap-3 px-5 pb-28 pt-6 sm:pb-32">
           <h1 className="text-5xl font-extrabold">{livada.title}</h1>
           <p className="max-w-xl text-lg">{livada.intro}</p>
+          <ShareSheet path="/livada" title={livada.title} text={share.texts.meadow} variant="secondary" className="self-start" />
         </div>
       </div>
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-5 pb-16 pt-7">

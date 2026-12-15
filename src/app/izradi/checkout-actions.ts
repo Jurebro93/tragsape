@@ -51,6 +51,12 @@ export async function startMemorialCheckoutAction(
   if (!attached.ok) {
     return "existing" in attached ? { error: null, existingEmail: attached.existing } : { error: attached.error };
   }
+  // Lijevak: klik na Plati; bilježenje nikad ne smije zaustaviti plaćanje.
+  try {
+    await (await createSessionClient()).rpc("track_funnel", { p_name: "email_entered", p_memorial_id: memorialId });
+  } catch {
+    // ništa
+  }
   if (formData.get("reminders") === "on" && viewer) {
     // Podsjetnici stižu tek kad je paket plaćen i adresa potvrđena; ovdje se samo pamti pristanak.
     const supabase = await createSessionClient();

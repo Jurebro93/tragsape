@@ -66,6 +66,8 @@ export async function POST(request: Request) {
     const limit = insertError.message.includes("photo_limit");
     return NextResponse.json({ error: limit ? "limit" : "forbidden" }, { status: limit ? 409 : 403 });
   }
+  // Lijevak: prva fotografija; baza bilježi korak jednom po spomenu.
+  await supabase.rpc("track_funnel", { p_name: "photo_added", p_memorial_id: memorialId });
 
   for (const item of processed.files) {
     const { error } = await supabase.storage

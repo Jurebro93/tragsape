@@ -39,6 +39,8 @@ import { meadow as t } from "@/messages/hr/meadow";
 import { FitIcon } from "@/components/icons";
 import { trackEvent } from "@/components/consent/track-event";
 import { readMine, rememberMine } from "./mine";
+import { ShareSheet } from "@/components/share-sheet";
+import { share } from "@/messages/hr/share";
 
 type Flower = {
   number: number;
@@ -1357,16 +1359,6 @@ export function BigMeadow() {
   const realByNumber = useMemo(() => new Map((realFlowers ?? []).map((flower) => [flower.number, flower])), [realFlowers]);
   const myLatest = [...mine].reverse().map((number) => realByNumber.get(number)).find(Boolean);
 
-  const copyLink = async (flower: Flower) => {
-    const url = `${window.location.origin}/livada/trag/${flower.number}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setToast(t.card.copied);
-    } catch {
-      setToast(fill(t.card.copyFailed, { url }));
-    }
-  };
-
   useEffect(() => {
     if (!toast) return;
     const timer = window.setTimeout(() => setToast(null), 3500);
@@ -1704,13 +1696,12 @@ export function BigMeadow() {
                 >
                   {t.card.page}
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => copyLink(selected)}
-                  className="min-h-11 cursor-pointer rounded-full border-2 border-plum bg-white px-4 text-sm font-bold text-plum hover:bg-butter"
-                >
-                  {t.card.copyLink}
-                </button>
+                <ShareSheet
+                  path={`/livada/trag/${selected.number}`}
+                  title={selected.name}
+                  text={fill(share.texts.trail, { name: selected.name })}
+                  variant="secondary"
+                />
               </div>
             ) : null}
           </div>
@@ -2032,6 +2023,15 @@ function ClaimSheet({ onClose }: { onClose: () => void }) {
             <a href={`/livada?trag=${placed ?? ""}`} className={`${primary} no-underline`}>
               {t.claim.sentClose}
             </a>
+            {placed ? (
+              <ShareSheet
+                path={`/livada/trag/${placed}`}
+                title={name}
+                text={fill(share.texts.trail, { name })}
+                label={share.trailPrompt}
+                variant="secondary"
+              />
+            ) : null}
             <div className="flex flex-col gap-2 rounded-2xl bg-butter p-4">
               <p className="font-display text-lg font-extrabold">{t.claim.memorialTitle}</p>
               <p className="text-[15px] leading-relaxed [overflow-wrap:anywhere]">{fill(t.claim.memorialBody, { name })}</p>

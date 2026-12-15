@@ -9,6 +9,7 @@ import { WizardFrame } from "@/components/wizard/frame";
 import { PetBasicsForm } from "@/components/wizard/pet-basics-form";
 import { wizard } from "@/messages/hr/wizard";
 import { listMyMemorials } from "@/server/memorials/access";
+import { PageBeacon } from "@/components/page-beacon";
 
 export const metadata: Metadata = {
   title: wizard.title,
@@ -49,6 +50,7 @@ async function ExistingDrafts() {
 export default function CreatePage() {
   return (
     <WizardFrame step={1} heading={wizard.pet.heading}>
+      <PageBeacon page="/izradi" />
       <p className="-mt-2 text-plum-soft">{wizard.intro}</p>
       <Suspense fallback={null}>
         <ExistingDrafts />

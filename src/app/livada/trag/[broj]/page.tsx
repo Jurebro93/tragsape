@@ -1,6 +1,5 @@
 import type { Metadata, Route } from "next";
 import { Suspense } from "react";
-import { CopyTrailLink } from "@/components/livada/copy-trail-link";
 import { TrailPaw } from "@/components/livada/trail-paw";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ButtonLink } from "@/components/ui/button";
@@ -10,6 +9,8 @@ import { placeText } from "@/lib/meadow-text";
 import { fill } from "@/lib/text";
 import { meadow } from "@/messages/hr/meadow";
 import { getPublicTrail } from "@/server/meadow";
+import { ShareSheet } from "@/components/share-sheet";
+import { share } from "@/messages/hr/share";
 
 const t = meadow.trail;
 
@@ -70,7 +71,7 @@ async function Content({ params }: Pick<PageProps<"/livada/trag/[broj]">, "param
               {t.memorial}
             </ButtonLink>
           ) : null}
-          <CopyTrailLink />
+          <ShareSheet path={`/livada/trag/${trail.number}`} title={trail.name} text={fill(share.texts.trail, { name: trail.name })} variant="secondary" />
         </div>
         <ButtonLink href={"/livada" as Route} variant="quiet">
           {t.leave}

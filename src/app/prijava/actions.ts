@@ -91,6 +91,18 @@ export async function requestCodeAction(_previous: EmailCodeState, formData: For
   return { step: "code", email, mode: "email", error: null };
 }
 
+/** Lijevak: adresa upisana uz objavu je potvrđena; korak se bilježi za vlasnikove spomene. */
+async function trackEmailConfirmed(): Promise<void> {
+  const viewer = await getViewer();
+  if (!viewer || viewer.isAnonymous) return;
+  const supabase = await createSessionClient();
+  // Javni tuđi spomeni su također čitljivi, pa se izričito traže samo vlastiti.
+  const { data } = await supabase.from("memorials").select("id").eq("owner_id", viewer.id).neq("status", "draft").limit(20);
+  for (const row of data ?? []) {
+    await supabase.rpc("track_funnel", { p_name: "email_confirmed", p_memorial_id: row.id });
+  }
+}
+
 /** Prenosi nacrte anonimnog korisnika ako postoji token; tiho preskače ako ga nema. */
 async function claimDrafts(token: string | null | undefined) {
   const cookieStore = await cookies();
@@ -121,6 +133,9 @@ export async function verifyCodeAction(_previous: EmailCodeState, formData: Form
   if (error) {
     return { step: "code", email, mode, error: messages.errors.code };
   }
+  if (mode === "email_change") {
+    await trackEmailConfirmed();
+  }
   await claimDrafts(null);
   redirect(next);
 }
@@ -136,6 +151,9 @@ export async function confirmLinkAction(formData: FormData): Promise<void> {
   const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
   if (error) {
     redirect("/prijava?greska=poveznica");
+  }
+  if (type === "email_change") {
+    await trackEmailConfirmed();
   }
   await claimDrafts(claim);
   redirect(next);

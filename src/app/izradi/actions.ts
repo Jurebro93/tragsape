@@ -144,6 +144,7 @@ export async function saveStoryAction(id: string, patch: unknown): Promise<SaveR
     return { ok: false, error: wizard.story.saveError };
   }
   await refreshIfPublished(id);
+  await supabase.rpc("track_funnel", { p_name: "story_saved", p_memorial_id: id });
   return { ok: true };
 }
 
@@ -246,6 +247,7 @@ export async function publishFreeAction(id: string, _previous: PublishState, for
     return "existing" in attached ? { error: null, existingEmail: attached.existing } : { error: attached.error };
   }
   const supabase = await createSessionClient();
+  await supabase.rpc("track_funnel", { p_name: "email_entered", p_memorial_id: id });
   const { data: slug, error } = await supabase.rpc("publish_memorial", { p_id: id });
   if (error || !slug) {
     const message = error?.message ?? "";

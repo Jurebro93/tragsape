@@ -15,6 +15,8 @@ import { formatDateTime, formatPetDate } from "@/lib/format";
 import { fill } from "@/lib/text";
 import { content } from "@/messages/hr/content";
 import { CORRECTION_DISCOUNT_PCT } from "@/server/corrections";
+import { ShareSheet } from "@/components/share-sheet";
+import { share } from "@/messages/hr/share";
 
 /**
  * Članak onako kako ga vidi čitatelj: naslov, uvod, tekst s prodajnim sekcijama, izvori i povezani
@@ -226,6 +228,7 @@ export function ArticleView({
       <Related articles={related} />
       <More />
       <Sources sources={article.sources} />
+      <ShareSheet path={`/vodic/${article.slug}`} title={article.title} text={fill(share.texts.article, { title: article.title })} variant="secondary" className="self-start" />
       <CorrectionReport percent={CORRECTION_DISCOUNT_PCT} subject={article.title} />
     </article>
   );

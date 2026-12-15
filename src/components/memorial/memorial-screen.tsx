@@ -6,7 +6,6 @@ import { CandleWidget } from "@/components/memorial/candle-widget";
 import { GuestbookForm } from "@/components/memorial/guestbook-form";
 import { PetPortrait } from "@/components/memorial/pet-portrait";
 import { ReportButton } from "@/components/memorial/report-button";
-import { ShareButton } from "@/components/memorial/share-button";
 import { VideoEmbed } from "@/components/memorial/video-embed";
 import { Logo, SiteMenu, SiteMiniLinks } from "@/components/site-chrome";
 import { ButtonLink, buttonClass } from "@/components/ui/button";
@@ -19,6 +18,8 @@ import { fill } from "@/lib/text";
 import { common } from "@/messages/hr/common";
 import { gesture as gestureMessages } from "@/messages/hr/gesture";
 import { memorial as messages } from "@/messages/hr/memorial";
+import { ShareSheet } from "@/components/share-sheet";
+import { share as shareText } from "@/messages/hr/share";
 
 const gestureIcons: Record<GestureKind, ReactNode> = {
   svijeca: <CandleIcon size={22} />,
@@ -90,7 +91,13 @@ export function MemorialScreen({
             <header className="flex items-center justify-between px-5 py-3">
               <Logo />
               <div className="flex items-center gap-1">
-                {interactive ? <ShareButton name={name} /> : null}
+                {interactive && memorial.visibility !== "private" ? (
+                  <ShareSheet
+                    title={name}
+                    text={fill(shareText.texts.memorial, { name })}
+                    imagePath={memorial.visibility === "public" ? `/kartica/${memorial.slug}/story` : undefined}
+                  />
+                ) : null}
                 <SiteMenu />
               </div>
             </header>

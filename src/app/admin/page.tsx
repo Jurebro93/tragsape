@@ -2,7 +2,7 @@ import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { FilterTabs, LoadingBlock, PageHeader, Stat } from "@/components/admin/ui";
-import { attentionItems, percent, recentItems } from "@/lib/admin-dashboard";
+import { attentionItems, recentItems } from "@/lib/admin-dashboard";
 import { formatEuro } from "@/lib/format";
 import { speciesLabel } from "@/lib/species";
 import { fill, plural } from "@/lib/text";
@@ -178,8 +178,8 @@ async function DashboardData({ searchParams }: { searchParams: SearchParams }) {
             <p className="text-plum-soft">{t.funnel.empty}</p>
           ) : (
             <ol className="flex flex-col gap-3">
-              {funnel.steps.map((step, index) => {
-                const share = index > 0 ? percent(step.count, funnel.steps[index - 1].count) : null;
+              {funnel.steps.map((step) => {
+                const share = step.conversion === null ? null : Math.round(step.conversion * 100);
                 return (
                   <Bar
                     key={step.step}

@@ -29,7 +29,7 @@ const count = new Intl.NumberFormat("hr-HR");
 async function FunnelData({ searchParams }: { searchParams: SearchParams }) {
   await requireAdmin("/admin/lijevak");
   const days = parseFunnelPeriod(firstParam((await searchParams).dana));
-  const { steps, attribution } = await loadFunnel(days);
+  const { steps, attribution, meadow } = await loadFunnel(days);
   const hasEvents = steps.some((step) => step.count > 0);
 
   return (
@@ -66,6 +66,35 @@ async function FunnelData({ searchParams }: { searchParams: SearchParams }) {
         ) : (
           <EmptyState>{t.empty}</EmptyState>
         )}
+        <p className="text-sm text-plum-soft">{t.branchNote}</p>
+      </Section>
+
+      <Section title={t.meadow.title} description={t.meadow.description}>
+        <DataTable className="min-w-[480px]">
+          <thead>
+            <tr>
+              <Th>{t.columns.step}</Th>
+              <NumTh>{t.columns.count}</NumTh>
+              <NumTh>{t.columns.conversion}</NumTh>
+            </tr>
+          </thead>
+          <tbody>
+            {(
+              [
+                ["opened", meadow.opened, 0],
+                ["trails", meadow.trails, meadow.opened],
+                ["confirmed", meadow.confirmed, meadow.trails],
+                ["drafts", meadow.drafts, meadow.trails],
+              ] as const
+            ).map(([key, value, parent]) => (
+              <tr key={key}>
+                <Td>{t.meadow[key]}</Td>
+                <NumTd>{count.format(value)}</NumTd>
+                <NumTd>{parent > 0 ? percent.format(value / parent) : common.none}</NumTd>
+              </tr>
+            ))}
+          </tbody>
+        </DataTable>
       </Section>
 
       <Section title={t.attribution.title} description={t.attribution.explanation}>

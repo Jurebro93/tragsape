@@ -1247,6 +1247,25 @@ export type Database = {
           },
         ]
       }
+      page_views_daily: {
+        Row: {
+          day: string
+          page: string
+          views: number
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          page: string
+          views?: number
+        }
+        Update: {
+          day?: string
+          page?: string
+          views?: number
+        }
+        Relationships: []
+      }
       partner_commissions: {
         Row: {
           base_cents: number
@@ -1906,6 +1925,7 @@ export type Database = {
           zone_index: number
         }[]
       }
+      count_page_view: { Args: { p_page: string }; Returns: undefined }
       create_draft_claim: { Args: Record<PropertyKey, never>; Returns: string }
       create_memorial_draft: { Args: { p_attribution?: Json }; Returns: string }
       create_order: { Args: { p_lines: Json; p_order: Json }; Returns: string }

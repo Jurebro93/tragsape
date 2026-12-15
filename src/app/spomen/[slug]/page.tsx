@@ -60,7 +60,7 @@ async function Content({ params }: Pick<PageProps<"/spomen/[slug]">, "params">) 
     <MemorialScreen
       view={view}
       mode={view.memorial.status === "published" ? "public" : "preview"}
-      notice={<PublishedNotice />}
+      notice={<PublishedNotice name={view.memorial.name} slug={view.memorial.slug} isPublic={view.memorial.visibility === "public"} />}
       ownerBar={
         <Suspense fallback={null}>
           <OwnerBar memorial={view.memorial} />
