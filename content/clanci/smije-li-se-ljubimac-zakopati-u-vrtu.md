@@ -1,204 +1,162 @@
 ---
 slug: smije-li-se-ljubimac-zakopati-u-vrtu
 cluster: nakon-smrti
-title: "Smije li se ljubimac zakopati u vrtu"
-excerpt: "Što hrvatski propisi kažu o ukopu psa ili mačke na vlastitom zemljištu: koji pravilnik to dopušta, pod kojim uvjetima, koliko zemlje mora biti iznad tijela, gdje propisi nisu jednoznačni i koga pitati prije nego što počneš kopati."
-seo_title: "Smije li se ljubimac zakopati u vrtu? Što kažu propisi"
-seo_description: "Ukop psa ili mačke u vlastitom vrtu: što dopušta Pravilnik NN 129/2022, uvjeti, najmanje 50 cm zemlje, lokalni propisi i koga pitati."
+title: "Smije li se ljubimac zakopati u vrtu i koliko duboko"
+excerpt: "Što hrvatski propisi kažu o ukopu psa ili mačke na vlastitom zemljištu: koji članak Pravilnika NN 129/2022 to dopušta, kako izračunati dubinu jame uz najmanje 50 cm zemlje iznad tijela, kada ukop nije dopušten i koga pitati prije kopanja. Propisi provjereni 15. prosinca 2026."
+seo_title: "Smije li se ljubimac zakopati u vrtu i koliko duboko"
+seo_description: "Ukop psa ili mačke u vrtu: Pravilnik NN 129/2022 traži najmanje 50 cm zemlje iznad tijela. Koliko duboko kopati, kada se ne smije i koga pitati."
 needs_vet_review: false
 cta:
   end: pogledaj-primjer
 sources:
-  - claim: "Donesen na temelju čl. 101. st. 5. Zakona o veterinarstvu; čl. 42. st. 1.: uklanjanje na temelju čl. 19. st. 1. Uredbe 1069/2009 uz uvjete Priloga VI. Uredbe 142/2011; čl. 42. st. 2.: lokalni propisi, vode i okoliš, najmanje 50 cm zemlje; čl. 43. st. 2. i 3.: razudba; ukop vlasnika bez sumnje na bolest koja se prijavljuje, uz čl. 43. st. 1. t. c) i f); čl. 44. st. 2.: obavijest inspektoru"
+  - claim: "Donesen na temelju čl. 101. st. 5. Zakona o veterinarstvu; čl. 42. st. 2.: lokalni propisi, zaštita voda i okoliša, dovoljno duboko da druge životinje ne mogu otkopati, najmanje 50 cm zemlje; čl. 43. st. 1. t. c) i f): suglasnost vlasnika zemljišta, sprečavanje rizika; st. 2.: razudba; st. 3.: ukop vlasnika bez sumnje na bolest koja se obavezno prijavljuje; čl. 44. st. 2.: obavijest"
     title: "Pravilnik o registraciji i odobravanju objekata i subjekata u poslovanju s nusproizvodima životinjskog podrijetla koji nisu za prehranu ljudi (NN 129/2022)"
     url: "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_11_129_1954.html"
     publisher: "Narodne novine"
-    accessed_on: 2026-11-27
-  - claim: "Pročišćeni tekst (NN 82/13 do 18/23): čl. 101. st. 3. – posjednik predaje lešinu kao nusproizvod kategorije 1 ili 2 koncesionaru ili sakupljaču; st. 4. – inspektor može odobriti zakapanje u skladu s uredbama 1069/2009 i 142/2011; st. 5. – način postupanja propisuje ministar; čl. 102. st. 1. – javne površine; čl. 174. st. 1. t. 4. – kazna 1.000,00 do 5.000,00 kuna za povredu čl. 101. st. 1.–3. i 5."
+    accessed_on: 2026-12-15
+  - claim: "Pročišćeni tekst (NN 82/13 do 18/23): čl. 101. st. 3. posjednik predaje lešinu koncesionaru ili sakupljaču; st. 4. inspektor može odobriti zakapanje u skladu s uredbama 1069/2009 i 142/2011; st. 5. način postupanja propisuje ministar; čl. 102.: lešine s javnih površina zbrinjava jedinica lokalne samouprave o svom trošku; čl. 174. st. 1. t. 4.: kazna za fizičku osobu 1.000,00 do 5.000,00 kuna"
     title: "Zakon o veterinarstvu (pročišćeni tekst)"
     url: "https://www.zakon.hr/z/468/Zakon-o-veterinarstvu"
     publisher: "Zakon.hr"
-    accessed_on: 2026-11-27
-  - claim: "Pročišćeni tekst (NN 102/17, 32/19, 78/24): članak 51. stavak 5. – uvjete i način držanja kućnih ljubimaca propisuju općim aktima predstavnička tijela jedinica lokalne samouprave; u tekstu zakona nema odredbe o zakapanju ni o lešinama kućnih ljubimaca"
+    accessed_on: 2026-12-15
+  - claim: "Pročišćeni tekst (NN 102/17, 32/19, 78/24): čl. 51. st. 5. uvjete i način držanja kućnih ljubimaca propisuju općim aktima jedinice lokalne samouprave; čl. 75. st. 3. nadzor nad tim općim aktima provode komunalni redari; zakon nema odredbe o zakapanju ni o lešinama kućnih ljubimaca"
     title: "Zakon o zaštiti životinja (pročišćeni tekst)"
     url: "https://www.zakon.hr/z/257/zakon-o-zastiti-zivotinja"
     publisher: "Zakon.hr"
-    accessed_on: 2026-11-26
-  - claim: "Neslužbeni pročišćeni tekst riječke odluke o držanju kućnih ljubimaca (SN PGŽ 44/09, SN Grada Rijeke 4/14 i 7/19): u tekstu nema odredbe o ukopu ili zakapanju uginulog ljubimca; nadzor nad provedbom odluke obavljaju komunalni redari"
-    title: "Odluka o uvjetima i načinu držanja kućnih ljubimaca, načinu postupanja s napuštenim i izgubljenim životinjama te načinu postupanja s divljim životinjama pronađenim izvan prirodnog staništa"
-    url: "https://www.rijeka.hr/wp-content/uploads/2020/05/Odluka-o-uvjetima-i-na%C4%8Dinu-dr%C5%BEanja-ku%C4%87nih-ljubimaca-na%C4%8Dinu-postupanja-s-napu%C5%A1tenim-i-izgubljenim-%C5%BEivotinjama-te-na%C4%8Dinu-postupanja-s-divljim-%C5%BEivotinjama-prona%C4%91enim-izvan-prirodnog-stani%C5%A1ta.pdf"
-    publisher: "Grad Rijeka"
-    accessed_on: 2026-11-26
-  - claim: "Nadzor nad provedbom zagrebačke odluke o držanju kućnih ljubimaca provodi komunalno redarstvo Grada Zagreba, osim kad je zakonom određeno postupanje veterinarskog inspektora (stranica s datumom 19. 4. 2017.)"
-    title: "Držanje kućnih ljubimaca"
-    url: "https://zagreb.hr/en/drzanje-kucnih-ljubimaca/84089"
-    publisher: "Grad Zagreb"
-    accessed_on: 2026-11-26
-  - claim: "Groblje kućnih ljubimaca na Kozali zatvoreno je 2004. zbog tadašnjeg Zakona o veterinarstvu, koji prema navodu Grada nije dopuštao pokapanje životinja u zemlju; ukop je ponovno moguć od 2021., isključivo polaganjem urni"
-    title: "Groblje kućnih ljubimaca"
-    url: "https://www.rijeka.hr/teme-za-gradane/obitelj-i-drustvena-skrb/kucni-ljubimci/groblje-kucnih-ljubimaca/"
-    publisher: "Grad Rijeka"
-    accessed_on: 2026-11-26
-  - claim: "Tijelo ljubimca ukopava se u grobno mjesto na određeno razdoblje uz mogućnost produljenja; cijenu ukopa određuju veličina grobnog mjesta i veličina lijesa; nudi se i ukop urne u kasetu ili u zemlju"
-    title: "Naše usluge"
-    url: "https://spomengaj.hr/nase-usluge/"
-    publisher: "Spomengaj – gradsko groblje i krematorij za kućne ljubimce, Zagreb"
-    accessed_on: 2026-11-26
+    accessed_on: 2026-12-15
   - claim: "Članak 66. stavak 6.: vlasnik označenog psa, mačke ili pitome vretice dužan je prijaviti uginuće najkasnije u roku od sedam dana"
     title: "Zakon o zdravlju životinja (NN 152/2022)"
     url: "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_12_152_2373.html"
     publisher: "Narodne novine"
-    accessed_on: 2026-11-26
-  - claim: "Članak 8. točka (a) podtočka iii.: čitava tijela kućnih ljubimaca materijal su kategorije 1.; članak 19. stavak 1. točka (a): odstupajući od članaka 12., 13., 14. i 21., nadležno tijelo može odobriti odlaganje zakopavanjem uginulih kućnih ljubimaca i kopitara"
-    title: "Uredba (EZ) br. 1069/2009 Europskog parlamenta i Vijeća o nusproizvodima životinjskog podrijetla (CELEX 32009R1069, SL L 300, 14. 11. 2009.)"
+    accessed_on: 2026-12-15
+  - claim: "Hrvatski tekst: čl. 8. t. (a) podt. iii.: čitava tijela kućnih ljubimaca materijal su kategorije 1.; čl. 19. st. 1. t. (a): odstupajući od članaka 12., 13., 14. i 21., nadležno tijelo može odobriti odlaganje zakopavanjem uginulih kućnih ljubimaca i kopitara"
+    title: "Uredba (EZ) br. 1069/2009 o nusproizvodima životinjskog podrijetla (CELEX 32009R1069)"
     url: "https://publications.europa.eu/resource/celex/32009R1069"
     publisher: "Ured za publikacije Europske unije"
-    accessed_on: 2026-11-27
-  - claim: "Prilog VI., Poglavlje III., Odjeljak 1., točka 3.: zakopavanje na mjestima iz čl. 19. st. 1. Uredbe 1069/2009 mora se obaviti tako da mesojedi ili svejedi ne mogu doći do nusproizvoda, bez ugrožavanja zdravlja ljudi i uz postupke koji ne štete okolišu (izvorni tekst iz 2011.)"
-    title: "Uredba Komisije (EU) br. 142/2011 o provedbi Uredbe (EZ) br. 1069/2009 (CELEX 32011R0142, SL L 54, 26. 2. 2011.)"
+    accessed_on: 2026-12-15
+  - claim: "Hrvatski tekst, Prilog VI., Poglavlje III., Odjeljak 1., točka 3.: zakopavanje na mjestima iz čl. 19. st. 1. Uredbe 1069/2009 mora se obaviti tako da mesojedi ili svejedi ne mogu doći do nusproizvoda, bez ugrožavanja zdravlja ljudi i bez štete za okoliš"
+    title: "Uredba Komisije (EU) br. 142/2011 o provedbi Uredbe (EZ) br. 1069/2009 (CELEX 32011R0142)"
     url: "https://publications.europa.eu/resource/celex/32011R0142"
     publisher: "Ured za publikacije Europske unije"
-    accessed_on: 2026-11-27
-  - claim: "Stranica o nusproizvodima navodi propise iz tog područja, među njima Zakon o veterinarstvu, uredbe 1069/2009 i 142/2011 i Pravilnik NN 129/2022; uputa za građane o ukopu kućnog ljubimca na stranici nema"
-    title: "Nusproizvodi životinjskog podrijetla / Animal by-products"
-    url: "https://veterinarstvo.mps.hr/hr/naslovna/nusproizvodi-zivotinjskog-podrijetla-animal-by-products/"
-    publisher: "Ministarstvo poljoprivrede, šumarstva i ribarstva – Uprava za veterinarstvo i sigurnost hrane"
-    accessed_on: 2026-11-27
-  - claim: "Veterinarska inspekcija više nije u sastavu Ministarstva poljoprivrede; upiti i prijave iz njezina djelokruga šalju se online obrascem Državnog inspektorata; kontakt Uprave za veterinarstvo: veterinarstvo@mps.hr"
+    accessed_on: 2026-12-15
+  - claim: "Veterinarska inspekcija više nije u sastavu Ministarstva; upiti i prijave iz njezina djelokruga šalju se online obrascem Državnog inspektorata; e-adresa Uprave za veterinarstvo veterinarstvo@mps.hr"
     title: "Kontakt"
     url: "https://veterinarstvo.mps.hr/hr/ostalo/footer-linkovi/kontakt/"
     publisher: "Ministarstvo poljoprivrede, šumarstva i ribarstva – Uprava za veterinarstvo i sigurnost hrane"
-    accessed_on: 2026-11-27
+    accessed_on: 2026-12-15
+  - claim: "Groblje kućnih ljubimaca na Kozali zatvoreno je 2004. zbog Zakona o veterinarstvu koji prema navodu Grada ne dopušta pokapanje životinja u zemlju, već samo spaljivanje; od 2021. ondje se polažu isključivo urne"
+    title: "Groblje kućnih ljubimaca"
+    url: "https://www.rijeka.hr/teme-za-gradane/obitelj-i-drustvena-skrb/kucni-ljubimci/groblje-kucnih-ljubimaca/"
+    publisher: "Grad Rijeka"
+    accessed_on: 2026-12-15
 ---
-Da, pod uvjetima. Pravilnik iz 2022. izričito kaže da vlasnik kućnog ljubimca može sam zakopati tijelo ljubimca ako nema sumnje na bolest koja se obvezno prijavljuje i ako ispuni nekoliko uvjeta [1]. Jedan od tih uvjeta su lokalni propisi, pa konačan odgovor ovisi i o mjestu u kojem živiš.
+Smije, uz uvjete. Pravilnik NN 129/2022 vlasniku dopušta da sam zakopa tijelo kućnog ljubimca ako nema sumnje na bolest koja se obvezno prijavljuje, ako je zemljište njegovo ili ima pisanu suglasnost vlasnika i ako ukop nije protivan propisima grada ili općine te propisima o vodama i okolišu [1]. Iznad tijela mora ostati najmanje 50 cm zemlje, pa jama mora biti 50 cm dublja od visine tijela [1].
 
 ## Ukratko
 
 - Ukop na vlastitom zemljištu dopušta članak 43. stavak 3. Pravilnika NN 129/2022 [1].
-- Iznad tijela mora biti najmanje 50 cm zemlje, tako da ga druge životinje ne mogu otkopati [1].
-- Ako zemljište nije tvoje, treba ti pisana suglasnost vlasnika [1].
-- Ukop mora biti u skladu s propisima tvoje općine ili grada te s propisima o zaštiti podzemnih voda i okoliša [1].
-- Zakon o veterinarstvu govori o predaji tijela sakupljaču i o odobrenju veterinarskog inspektora, a Pravilnik odobrenje ne spominje. Treba li ti ono, propisi ne kažu jednoznačno; pitaj veterinarsku inspekciju [1][2][12].
+- Dubina: najmanje 50 cm zemlje iznad tijela; ukupnu dubinu jame i udaljenost od kuće ili bunara Pravilnik ne propisuje [1].
+- Na tuđem zemljištu, i u vrtu kuće u najmu, samo uz pisanu suglasnost vlasnika [1].
+- Treba li uz to i odobrenje veterinarskog inspektora, propisi ne kažu jednoznačno [1][2].
+- Uginuće označenog psa, mačke ili pitome vretice prijavljuje se u roku od sedam dana, bez obzira na to gdje je ljubimac pokopan [4].
 
-## Što točno piše u propisu?
+## Koliko duboko zakopati psa ili mačku?
 
-Ukop dopušta podzakonski propis, a ne zakon. To je Pravilnik o registraciji i odobravanju objekata i subjekata u poslovanju s nusproizvodima životinjskog podrijetla koji nisu za prehranu ljudi (NN 129/2022) [1]. Tekst možeš pročitati na [stranici Narodnih novina](https://narodne-novine.nn.hr/clanci/sluzbeni/2022_11_129_1954.html).
+Pravilnik traži da tijelo bude zakopano „dovoljno duboko da ih druge životinje ne mogu otkopati. Sloj zemlje koji ih prekriva mora iznositi najmanje 50 cm.” (članak 42. stavak 2. točka b) [1]. Isto, bez brojke, traži i europska provedbena uredba: zakopati tako da mesojedi ni svejedi ne mogu doći do tijela [6].
 
-Članak 43. stavak 3. glasi da vlasnik kućnog ljubimca „može zakopati lešinu kućnog ljubimca” uz ispunjavanje uvjeta iz članka 43. stavka 1. točaka c) i f) te članka 42. stavka 2. [1]. Vrijedi samo kada nema sumnje na bolest koja se obvezno prijavljuje.
+Tih 50 cm mjeri se od vrha tijela do površine, a ne od dna jame. Izmjeri koliko je tijelo visoko zajedno s dekom ili kutijom i dodaj 50 cm:
 
-Pravilnik ne spominje vrt, dvorište ni vikendicu. Govori o zemljištu i njegovu vlasniku, pa ono što vrijedi za vrt vrijedi i za drugo zemljište koje ispunjava iste uvjete.
+| Visina tijela s omotom | Najmanja dubina jame |
+| --- | --- |
+| 15 cm | 65 cm |
+| 25 cm | 75 cm |
+| 35 cm | 85 cm |
+| 50 cm | 100 cm |
 
-## Koje uvjete moraš ispuniti?
+Ovo je samo zbroj prema pravilu o 50 cm. Udaljenost od kuće, bunara, međe ili potoka Pravilnik ne navodi; ako postoji, nalazi se u lokalnim propisima i propisima o vodama, na koje Pravilnik upućuje [1]. Ako na odabranom mjestu ne možeš iskopati dovoljno duboko, primjerice zbog kamena, uvjet nije ispunjen.
 
-Uvjeta je pet, a svi proizlaze iz članaka 42. i 43. Pravilnika [1].
+## Smije ili ne smije: pregled po situacijama
 
-| Uvjet | Što piše u Pravilniku | Odredba |
+Sve odredbe u tablici su iz članaka 42. i 43. Pravilnika NN 129/2022 [1].
+
+| Situacija | Smije li? | Odredba |
 | --- | --- | --- |
-| Zdravstveno stanje | Nema sumnje na bolest koja se obvezno prijavljuje | čl. 43. st. 3. |
-| Zemljište | Pisana suglasnost vlasnika zemljišta ako ono nije tvoje | čl. 43. st. 1. t. c) |
-| Rizik | Spriječiti rizike za zdravlje ljudi i životinja te onečišćenje okoliša | čl. 43. st. 1. t. f) |
-| Lokalni i drugi propisi | U skladu s propisima lokalne samouprave i propisima o zaštiti podzemnih voda i okoliša | čl. 42. st. 2. t. a) |
-| Dubina | Dovoljno duboko da druge životinje ne mogu otkopati; sloj zemlje iznad najmanje 50 cm | čl. 42. st. 2. t. b) |
+| Vlastiti vrt ili dvorište | da, uz ostale uvjete | čl. 43. st. 3. |
+| Vikendica, vrt roditelja, kuća u najmu | samo uz pisanu suglasnost vlasnika zemljišta | čl. 43. st. 1. t. c) |
+| Zajedničko dvorište zgrade | samo uz suglasnost vlasnika zemljišta | čl. 43. st. 1. t. c) |
+| Park, šuma, javna površina | ne, bez suglasnosti vlasnika | čl. 43. st. 1. t. c) |
+| Sumnja na bolest koja se obvezno prijavljuje | ne | čl. 43. st. 3. |
+| Tijelo nakon razudbe | tek kad nalaz potvrdi da nema rizika od takve bolesti | čl. 43. st. 2. |
+| Manje od 50 cm zemlje iznad tijela | ne | čl. 42. st. 2. t. b) |
+| Mjesto gdje ukop brane lokalni propisi ili zaštita voda | ne | čl. 42. st. 2. t. a) |
 
-Pedeset centimetara je sloj zemlje iznad tijela, a ne dubina jame. Jama zato mora biti dublja za onoliko koliko je tijelo visoko.
+Pepeo nakon kremiranja Pravilnik ne spominje [1]. Što o urni i pepelu kažu drugi propisi, piše u članku [Pepeo ljubimca nakon kremiranja](/vodic/pepeo-ljubimca-nakon-kremiranja-sto-s-njim-i).
 
-> [!BROJKE] Ukop u vrtu u brojkama
-> - **50 cm** zemlje najmanje mora biti iznad tijela [1]
-> - **5 uvjeta** iz članaka 42. i 43. Pravilnika [1]
-> - **7 dana** rok je za prijavu uginuća označenog ljubimca [8]
-> - **2004.** zatvoreno je staro groblje ljubimaca na riječkoj Kozali [6]
-
-Pravilnik ne propisuje udaljenost od kuće, bunara, međe ili vodotoka u metrima. Te pojedinosti, ako postoje, nalaze se u lokalnim propisima i propisima o vodama, na koje Pravilnik samo upućuje [1].
-
-## Što ako je ljubimac bio bolestan?
-
-Ukop je dopušten samo ako nema sumnje na bolest koja se obvezno prijavljuje [1]. Ako je veterinar spomenuo takvu sumnju ili ljubimca nije vidio pred kraj, pitaj ga prije ukopa.
-
-Ako je obavljena razudba, tijelo smiješ preuzeti tek kad nalaz potvrdi da nema rizika za širenje takve bolesti [1]. Tako stoji u članku 43. stavku 2.
+> [!VAZNO] Ako je ljubimac bio bolestan
+> Uz sumnju na bolest koja se obvezno prijavljuje Pravilnik vlasniku ne dopušta ukop [1]. Ako je veterinar spomenuo zaraznu bolest ili ljubimca nije vidio pred kraj, pitaj ga prije nego što počneš kopati.
 
 ## Zašto se često čuje da je to zabranjeno?
 
-Zato što Zakon o veterinarstvu polazi od predaje tijela, a ne od ukopa. Članak 101. stavak 3. kaže da je posjednik životinje dužan predati lešinu koncesionaru ili osobama koje sakupljaju nusproizvode [2].
+Zato što Zakon o veterinarstvu polazi od predaje tijela. Članak 101. stavak 3. kaže da je posjednik životinje dužan predati lešinu koncesionaru ili sakupljaču nusproizvoda [2]. Na taj zakon poziva se i Grad Rijeka kad objašnjava zašto je 2004. zatvoreno staro groblje ljubimaca na Kozali [8].
 
-Na taj se zakon poziva i Grad Rijeka kad objašnjava zašto je 2004. zatvoreno staro groblje ljubimaca na Kozali [6]. Na novom dijelu tog groblja i danas se polažu samo urne [6].
+Isti članak u stavku 4. kaže da veterinarski inspektor može odobriti zakapanje, a stavkom 5. način postupanja prepušta pravilniku [2]. Pravilnik iz 2022. donesen je upravo na temelju te odredbe i vlasniku ukop izričito dopušta [1].
 
-## Treba li ti odobrenje veterinarskog inspektora?
+## Treba li odobrenje veterinarskog inspektora?
 
-Propisi to ne kažu jednoznačno. Zakon o veterinarstvu kaže da zakapanje „može odobriti” veterinarski inspektor, u skladu s europskim uredbama 1069/2009 i 142/2011 [2]. Isti članak ministru prepušta da pravilnikom propiše način postupanja s tijelima životinja, a Pravilnik iz 2022. donesen je upravo na temelju te odredbe [1][2].
+Propisi to ne kažu jednoznačno. Europska uredba tijelo ljubimca svrstava u materijal kategorije 1, ali dopušta da nadležno tijelo odobri odlaganje „zakopavanjem uginulih kućnih ljubimaca i kopitara” [5]. Pravilnik se poziva na tu odredbu i vlasniku ukop dopušta uz uvjete iz članaka 42. i 43., bez zahtjeva i bez obavijesti inspektoru [1].
 
-Europska uredba tijelo ljubimca svrstava u materijal kategorije 1, ali dopušta da nadležno tijelo odobri „zakopavanje uginulih kućnih ljubimaca” (članak 19. stavak 1. točka (a)) [9]. Pravilnik se poziva baš na tu odredbu i vlasniku dopušta ukop uz uvjete iz članaka 42. i 43. [1]. Provedbena uredba traži da tijelo bude zakopano tako da do njega ne mogu doći mesojedi ni svejedi, bez štete za zdravlje i okoliš [10].
+Obavijest inspektoru Pravilnik izričito traži samo kad se u udaljenim područjima, primjerice na otocima bez mosta, zakapaju određeni drugi nusproizvodi (članak 44.) [1]. Je li za ljubimca dovoljan sam Pravilnik, u propisima ne piše.
 
-> [!CINJENICA] Jeste li znali?
-> Ista odredba europske uredbe koja dopušta zakopavanje kućnih ljubimaca govori i o kopitarima, primjerice konjima [9].
+Ako želiš pisani odgovor, za tumačenje propisa možeš pisati Upravi za veterinarstvo na veterinarstvo@mps.hr. Veterinarska inspekcija više nije u Ministarstvu, nego u Državnom inspektoratu, i upite prima preko obrasca na mreži [7].
 
-Za ukop ljubimca Pravilnik ne traži ni zahtjev ni obavijest inspektoru, a za zakapanje u udaljenim područjima obavijest izričito traži (članak 44. stavak 2.) [1]. Je li za ljubimca dovoljan sam Pravilnik, u propisima ne piše. Uputu Ministarstva za građane o ukopu ljubimca nismo našli [11].
+## Što kažu grad i općina?
 
-Ako želiš pisani odgovor, pitaj veterinarsku inspekciju. Ona više nije u Ministarstvu poljoprivrede, nego u Državnom inspektoratu, koji upite prima preko obrasca na mreži [12].
+Ovisi o mjestu. Zakon o zaštiti životinja gradovima i općinama prepušta da propišu uvjete držanja ljubimaca, a o ukopu ne govori [3]. Pravilnik ipak traži da ukop bude u skladu s propisima lokalne samouprave [1], pa ograničenje može postojati u odluci o komunalnom redu ili o zaštiti izvorišta.
 
-## Što kažu gradovi i općine?
-
-Ovisi o mjestu, i to moraš provjeriti sam. Zakon o zaštiti životinja prepušta gradovima i općinama da propišu uvjete držanja ljubimaca, ali o ukopu ne govori [3].
-
-Pročitali smo riječku odluku o držanju kućnih ljubimaca i u njoj nema odredbe o ukopu [4]. To ne znači da je u svakom mjestu tako, niti da ograničenje ne postoji u nekom drugom lokalnom propisu, primjerice o komunalnom redu ili zaštiti izvorišta.
-
-Najkraći put je poziv komunalnom redarstvu. Ono nadzire provedbu odluka o ljubimcima i u Rijeci i u Zagrebu [4][5].
-
-## Smije li se zakopati u parku, šumi ili na tuđoj livadi?
-
-Bez pisane suglasnosti vlasnika zemljišta ne smije [1]. Javna površina, šuma i tuđa parcela nisu tvoje zemljište, pa uvjet iz članka 43. nije ispunjen.
-
-Isto vrijedi za unajmljeni vrt ili kuću u najmu: treba ti pisana suglasnost vlasnika [1]. Za zajedničko dvorište zgrade Pravilnik ne daje poseban odgovor, pa računaj da trebaš suglasnost svih suvlasnika ili odaberi drugu mogućnost.
+Najkraći put je poziv komunalnom redarstvu: komunalni redari nadziru provedbu gradskih i općinskih odluka o ljubimcima [3]. Pitaj ih i je li tvoje zemljište u zoni zaštite izvorišta.
 
 Tijela životinja s javnih površina zbrinjava grad ili općina, o svom trošku [2].
 
-## Što provjeriti prije ukopa?
+## Provjera prije ukopa
 
 - [ ] Je li veterinar isključio sumnju na bolest koja se obvezno prijavljuje?
 - [ ] Je li zemljište moje ili imam pisanu suglasnost vlasnika?
-- [ ] Dopuštaju li to propisi moje općine ili grada? Pitaj komunalno redarstvo.
-- [ ] Je li mjesto u zoni zaštite izvorišta ili uz vodu? Ako ne znaš, pitaj u općini.
+- [ ] Jesam li pitao komunalno redarstvo za lokalna pravila i zaštitu izvorišta?
 - [ ] Mogu li iskopati toliko da iznad tijela ostane najmanje 50 cm zemlje?
-- [ ] Ako nisam siguran treba li mi odobrenje, jesam li pitao veterinarsku inspekciju?
 - [ ] Jesam li u roku od sedam dana prijavio uginuće označenog psa ili mačke?
 
-Posljednja točka ne ovisi o načinu oproštaja. Uginuće označenog ljubimca prijavljuje se u roku od sedam dana i kad ga pokopaš sam [8]. Postupak je opisan u članku [Odjava psa nakon uginuća: rok i postupak](/vodic/odjava-psa-nakon-uginuca-rok-i-postupak).
+Prijava uginuća vrijedi i kad ljubimca pokopaš sam [4]. Postupak je opisan u članku [Odjava psa nakon uginuća](/vodic/odjava-psa-nakon-uginuca-rok-i-postupak).
 
 ## Što ako ukop u vrtu nije moguć?
 
-Ostaju groblje za ljubimce, kremiranje i predaja tijela veterinaru. Zagrebački Spomengaj navodi da se tijelo ljubimca može ukopati u grobno mjesto na određeno razdoblje, uz mogućnost produljenja [7]. Više o tome piše u članku [Groblje za kućne ljubimce](/vodic/groblje-za-kucne-ljubimce).
+Ostaju groblje za ljubimce, kremiranje i zbrinjavanje preko veterinara. Gdje u Hrvatskoj postoje groblja i koliko stoji mjesto, piše u članku [Groblje za kućne ljubimce](/vodic/groblje-za-kucne-ljubimce), a cijene kremiranja po težini u članku [Kremiranje psa: cijena](/vodic/kremiranje-psa-cijena). Krematorije s kontaktima skupili smo u [imeniku krematorija i groblja](https://tragsape.com/imenik/krematoriji).
 
-Ako želiš pepeo zadržati kod sebe, pogledaj [Kremiranje kućnih ljubimaca: cijena](/vodic/kremiranje-kucnih-ljubimaca-cijena). Sve mogućnosti na jednom mjestu su u članku [Što učiniti kad ljubimac ugine](/vodic/sto-uciniti-kad-ljubimac-ugine).
+Ako se obitelj ne može dogovoriti koji je oproštaj pravi, pomoći može kratak upitnik.
+
+> [!ALAT] oprostaj
 
 ## Česta pitanja
 
+### Koliko duboko treba zakopati psa?
+
+Toliko da iznad tijela bude najmanje 50 cm zemlje i da ga druge životinje ne mogu otkopati [1]. Za tijelo visoko 30 cm, s dekom ili kutijom, jama mora biti duboka najmanje 80 cm.
+
 ### Je li zakapanje ljubimca u vlastitom vrtu legalno u Hrvatskoj?
 
-Pravilnik NN 129/2022 u članku 43. stavku 3. kaže da vlasnik može zakopati tijelo kućnog ljubimca uz propisane uvjete [1]. Jedan od uvjeta su lokalni propisi, a treba li uz to i odobrenje inspektora, propisi ne kažu jednoznačno [2].
-
-### Koliko duboko treba zakopati psa ili mačku?
-
-Toliko da iznad tijela bude najmanje 50 cm zemlje i da ga druge životinje ne mogu otkopati [1]. Propis ne navodi ukupnu dubinu jame.
-
-### Trebam li nekome prijaviti da sam ljubimca zakopao u vrtu?
-
-U propisima koje smo pročitali ne piše da se sam ukop prijavljuje. Uginuće označenog psa, mačke ili pitome vretice moraš prijaviti u roku od sedam dana, bez obzira na to što je bilo s tijelom [8].
+Pravilnik NN 129/2022 u članku 43. stavku 3. kaže da vlasnik može zakopati tijelo kućnog ljubimca uz propisane uvjete [1]. Jedan od njih su lokalni propisi, a treba li uz to i odobrenje inspektora, propisi ne kažu jednoznačno [2].
 
 ### Smijem li ljubimca zakopati u vrtu kuće koju iznajmljujem?
 
 Samo uz pisanu suglasnost vlasnika zemljišta [1]. Bez nje uvjet iz članka 43. nije ispunjen.
 
+### Trebam li nekome prijaviti da sam ljubimca zakopao u vrtu?
+
+U propisima koje smo pročitali ne piše da se sam ukop prijavljuje [1]. Uginuće označenog psa, mačke ili pitome vretice moraš prijaviti u roku od sedam dana [4].
+
 ### Postoji li kazna ako se s tijelom ne postupi po propisu?
 
-Zakon o veterinarstvu za fizičku osobu koja postupi protivno članku 101. stavcima 1., 2., 3. ili 5. predviđa novčanu kaznu od 1.000,00 do 5.000,00 kuna; iznos je u pročišćenom tekstu još uvijek naveden u kunama [2]. Kako se ta odredba primjenjuje na ukop u vrtu koji ispunjava uvjete Pravilnika, u propisima ne piše, pa pitaj veterinarsku inspekciju [12].
-
-### Smijem li zakopati ljubimca koji je uginuo od zarazne bolesti?
-
-Ne ako postoji sumnja na bolest koja se obvezno prijavljuje [1]. U tom slučaju javi se veterinaru prije bilo kakvog postupanja s tijelom.
-
-### Smijem li u vrtu zakopati urnu s pepelom?
-
-Pravilnik govori o zakapanju tijela i ne spominje pepeo nakon kremiranja [1]. Izričitu odredbu o tome nismo našli, pa ako želiš pisani odgovor, pitaj krematorij ili komunalno redarstvo.
+Zakon o veterinarstvu za fizičku osobu koja postupi protivno članku 101. stavcima 1., 2., 3. ili 5. predviđa novčanu kaznu od 1.000,00 do 5.000,00 kuna; u pročišćenom tekstu iznos je i dalje u kunama [2]. Kako se ta odredba primjenjuje na ukop koji ispunjava uvjete Pravilnika, u propisima ne piše.
 
 ## Sljedeći korak
 
-Mjesto u vrtu vide samo oni koji tamo dođu. Ako želiš da sjećanje bude dostupno i obitelji koja živi dalje, pogledaj [primjer spomen-stranice](/primjer).
+Mjesto u vrtu vide samo oni koji dođu u taj vrt. Ako želiš da se ljubimca mogu sjetiti i obitelj i prijatelji koji žive dalje, pogledaj [primjer spomen-stranice](/primjer).

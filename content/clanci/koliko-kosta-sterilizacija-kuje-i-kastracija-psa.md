@@ -2,234 +2,256 @@
 slug: koliko-kosta-sterilizacija-kuje-i-kastracija-psa
 cluster: zdravlje
 animals: pas
-title: "Koliko košta sterilizacija kuje i kastracija psa"
-excerpt: "Cijene sterilizacije kuje i kastracije psa iz šest objavljenih cjenika u Zagrebu, Osijeku, Đakovu i Svetom Ivanu Zelini, po težini psa. Što se uz zahvat plaća posebno, kako izgledaju stvarni računi, što kažu veterinarske udruge o zahvatu i oporavku te koji gradovi sufinanciraju zahvat."
-seo_title: "Sterilizacija kuje i kastracija psa: cijene 2026."
-seo_description: "Cijene sterilizacije kuje i kastracije psa iz objavljenih cjenika po težini, što se plaća posebno, stvarni računi, oporavak i sufinanciranje gradova."
+title: "Koliko košta sterilizacija kuje i kastracija psa u 2026."
+excerpt: "Cijene sterilizacije kuje i kastracije psa iz cjenika 14 pružatelja u Zagrebu, Splitu, Rijeci, Osijeku, Đakovu i Svetom Ivanu Zelini, po težini psa. Uz to: koliko Grad Zagreb plaća u 2026., koliko je skuplja laparoskopija, što se plaća uz zahvat i tri stvarna računa."
+seo_title: "Kastracija i sterilizacija pasa: cijene 2026. po težini"
+seo_description: "Kastracija psa i sterilizacija kuje: cijene 2026. iz 14 cjenika po težini, Zagreb sa subvencijom 75 i 50 eura, laparoskopija, anestezija i stvarni računi."
 needs_vet_review: true
 sources:
-  - claim: "Cjenik usluga s datumom objave 25. 11. 2026. (CSV): ovariohisterektomija do 15 kg 70,00 €, 15–30 kg 90,00 €, preko 30 kg 100,00 €; kastracija do 15 kg 60,00 €, 15–30 kg 70,00 €, preko 30 kg 85,00 €; predanestezijske pretrage 35,00 €; inhalacijska anestezija do 60 min 50,00/55,00/60,00 €; kontrolni pregled 17,00 €; piometra 130,00/150,00/190,00 €"
+  - claim: "Cjenik usluga ambulante, CSV objavljen 9. 12. 2026.: ovariohisterektomija do 15 / 15–30 / preko 30 kg 70/90/100 €; kastracija 60/70/85 €; dodatak za ingvinalni/abdominalni kriptorhid 65/75 €; piometra 130/150/190 €; predanestezijske pretrage 35 €; inhalacijska anestezija do 60 min 50/55/60 €; otvaranje kirurškog seta 18 €; kontrolni pregled 17 €"
     title: "Cjenik i arhiva – Ambulanta za male životinje, cjenik usluga"
     url: "https://vs-djakovo.hr/cjenik-i-arhiva/"
     publisher: "Veterinarska stanica Đakovo"
-    accessed_on: 2026-11-27
-  - claim: "Cjenik usluga (CSV od 19. 11. 2026.): sterilizacija kuje 0,5–15 kg 170,00 €, 15–30 kg 200,00 €, 30–50 kg 250,00 €; kastracija psa 0,5–10 kg 120,00 €, 10–20 kg 130,00 €, 20–30 kg 140,00 €, 40–50 kg 150,00 €, iznad 50 kg 165,00 €; hematologija 29,00 €; predanestezijski panel 30,63 €; kontrolni pregled 16,00 €"
-    title: "Cjenik veterinarskih usluga Osijek"
-    url: "https://cellulavet.com/cjenik-veterinarska/"
-    publisher: "CellulaVet, Osijek"
-    accessed_on: 2026-11-27
-  - claim: "Cijene uključuju PDV; cjenik ažuriran 17. 11. 2026.; cijena zahvata obično uključuje anesteziju, potrošni materijal i lijekove, po potrebi pretrage i stacionar; na računu je svaka stavka posebno; primjeri stvarnih računa: kastracija kuje 423,75 €, laparoskopska kastracija kuje 663,59 €, kastracija psa 359,58 €"
-    title: "Cjenik veterinarskih usluga u Zagrebu (sa primjerima stvarnih računa)"
-    url: "https://www.veterinabranimir.hr/cjenik/"
-    publisher: "Veterina Branimir"
-    accessed_on: 2026-11-27
-  - claim: "Cjenik usluga (CSV): ovariektomija/ovariohisterektomija kuje <15 kg 103,11 €, >15 kg 130,99 €; kastracija kuje 111,49 €; laparoskopska ovariektomija 320,00 €; orhiektomija 79,43 €; kriptorhid ingvinalni 140,75 €, abdominalni 168,63 €; piometra 236,90 €; inhalacijska anestezija za zahvat <15 kg 63,00 €, >15 kg 69,30 €; KKS 28,50 €; kontrolni pregled 24,80 €; vađenje šavova 10,56 €"
-    title: "Cjenik usluga (CSV, ordinacije Prečko i Lanište)"
-    url: "https://www.veterinabranimir.hr/wp-content/uploads/vb-cjenik/cjenik-precko.csv"
-    publisher: "Veterina Branimir"
-    accessed_on: 2026-11-27
-  - claim: "Cjenik usluga ambulante od 27. 11. 2026. (CSV, stupac MPC): Kastracija kuja 100,00 €, Kastracija muškog psa 75,00 €, biokemijske pretrage krvi 20,00 €, hematologija/KKS 20,00 €, kontrolni pregled 18,75 €"
-    title: "Cjenici proizvoda i usluga"
-    url: "https://vs-zelina.hr/cjenici/"
-    publisher: "Veterinarska stanica Sveti Ivan Zelina"
-    accessed_on: 2026-11-27
-  - claim: "Cjenik usluga (stupac MPC): ovariohisterektomija kuja – REDOVNO 74,66 €; GYN: ovariohisterektomija PAS 112,50 €; kastracija psa – REDOVNO 50,00 €; GYN: kastracija muškog psa – REDOVNO 75,00 €; GYN: ovariohisterektomija-pyometra-PAS 187,50 €; opća anestezija i monitoring 50,00 €"
+    accessed_on: 2026-12-15
+  - claim: "Cjenik usluga bez datuma, stupac MPC i sidrena cijena na dan 10. 9. 2026.: ovariohisterektomija kuja – REDOVNO 74,66 €; GYN: ovariohisterektomija PAS 112,50 € (10. 9. 2026.: 90 €); kastracija psa – REDOVNO 50,00 €; GYN: kastracija muškog psa – REDOVNO 75,00 € (10. 9. 2026.: 50 €); kastracija kriptorhida-pas 66,36 €; piometra kuje 92,91 €; GYN: ovariohisterektomija-pyometra-PAS 187,50 €"
     title: "Cjenik"
     url: "https://vetos.hr/cjenik/"
     publisher: "Veterinarska stanica Osijek"
-    accessed_on: 2026-11-27
-  - claim: "Cjenik klinika od 17. 11. 2026. (CSV): ovarijektomija kuje 74,18 €; ovarijohisterektomija kuje I./II./III. stupanj 79,63/150,00/225,00 €; kastracija kuje 220,00 €; kastracija psa 99,00 €; kriptorhid I./II. stupanj 220,00/300,00 €; piometra 250,00–350,00 €; inhalacijska anestezija 60 min 60,00/65,00/70,00 €; ovratnik 2,88–7,69 €; skidanje šavova 7,00 €; konačni iznos je zbroj stavki"
-    title: "Aktualni cjenik usluga Klinika i Zavoda Veterinarskog fakulteta"
-    url: "https://www.vef.unizg.hr/cjenici-klinike-zavodi/aktualni-cjenik-usluga-klinika-i-zavoda-veterinarskog-fakulteta/"
+    accessed_on: 2026-12-15
+  - claim: "Cjenik od 17. 11. 2026.: ovarijektomija kuje 74,18 €; ovarijohisterektomija kuje I.–III. stupanj 79,63/150/225 €; kastracija kuje 220 €; kastracija psa 99 €; kriptorhid I./II. stupanj 220/300 €; laparoskopska kriptorhidektomija 250 €; piometra kuje 250–350 €; inhalacijska anestezija 60 min 60/65/70 €; ovratnik 7,5–30 cm 2,88–7,69 €; skidanje šavova 7 €"
+    title: "Cjenik Klinika i Zavoda Veterinarskog fakulteta (CSV, 17. 11. 2026.)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
     publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
-    accessed_on: 2026-11-27
-  - claim: "Preporučena dob za sterilizaciju i kastraciju prema veličini (granica 45 funti očekivane odrasle težine); sterilizirani psi u prosjeku žive dulje; rizik od debljine najveći u prve dvije godine nakon zahvata"
-    title: "2019 AAHA Canine Life Stage Guidelines (Creevy i sur., JAAHA 55:6)"
-    url: "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/canine-life-stage-2019/2019-aaha-canine-life-stage-guidelines-final.pdf"
-    publisher: "American Animal Hospital Association"
-    accessed_on: 2026-11-27
-  - claim: "Bez bolesti maternice ovariektomija je preporučeni zahvat (brža, manji rez, manje komplikacija); laparoskopski zahvat manje boli i ima manje komplikacija rane; analgezija je obvezna; kod vlasničkih kuja idealno nakon prvog ili drugog tjeranja; urinarna inkontinencija u 5–20 % kuja; promjene ponašanja teško je predvidjeti"
+    accessed_on: 2026-12-15
+  - claim: "Cjenik usluga ambulante (CSV od 15. 12. 2026., stupac MPC): Kastracija kuja 100,00 €, Kastracija muškog psa 75,00 €, biokemijske pretrage krvi 20,00 €, hematologija/KKS 20,00 €, kontrolni pregled 18,75 €"
+    title: "Cjenici proizvoda i usluga"
+    url: "https://vs-zelina.hr/cjenici/"
+    publisher: "Veterinarska stanica Sveti Ivan Zelina"
+    accessed_on: 2026-12-15
+  - claim: "Cijene s PDV-om, ažurirano 17. 11. 2026.; cijena ovisi o spolu, težini, metodi (klasična ili laparoskopska) i pretragama; cijena zahvata obično uključuje anesteziju, materijal i lijekove; na računu je svaka stavka posebno; stvarni računi: kastracija kuje 423,75 € (listopad 2026.), laparoskopska 663,59 € (rujan 2026.), kastracija psa 359,58 €"
+    title: "Cjenik veterinarskih usluga u Zagrebu (sa primjerima stvarnih računa)"
+    url: "https://www.veterinabranimir.hr/cjenik/"
+    publisher: "Veterina Branimir"
+    accessed_on: 2026-12-15
+  - claim: "Cjenik usluga ordinacije Prečko (CSV): ovariektomija/ovariohisterektomija kuje <15 kg 103,11 €, >15 kg 130,99 €; laparoskopska ovariektomija 320,00 €; orhiektomija 79,43 €; kriptorhid ingvinalni 140,75 €, abdominalni 168,63 €, laparoskopski 375,00 €; inhalacijska anestezija <15 kg 63,00 €, >15 kg 69,30 €; KKS 28,50 €; kontrolni pregled 24,80 €; vađenje šavova 10,56 €"
+    title: "Cjenik usluga (CSV, ordinacija Prečko)"
+    url: "https://www.veterinabranimir.hr/wp-content/uploads/vb-cjenik/cjenik-precko.csv"
+    publisher: "Veterina Branimir"
+    accessed_on: 2026-12-15
+  - claim: "Cjenik usluga (CSV od 19. 11. 2026.): sterilizacija kuje 0,5–15 kg 170,00 €, 15–30 kg 200,00 €, 30–50 kg 250,00 €; kastracija psa 0,5–10 kg 120,00 €, 10–20 kg 130,00 €, 20–30 kg 140,00 €, 40–50 kg 150,00 €, iznad 50 kg 165,00 €; sterilizacija kuje s piometrom 200,00/300,00 €; hematologija 29,00 €; predanestezijski panel 30,63 €; kontrolni pregled 16,00 €"
+    title: "Cjenik veterinarskih usluga Osijek"
+    url: "https://cellulavet.com/cjenik-veterinarska/"
+    publisher: "CellulaVet, Osijek"
+    accessed_on: 2026-12-15
+  - claim: "Cjenik usluga bez datuma: ovarijektomija kuje 1./2./3. stupanj 250,00/275,00/350,00 €; ovarijohisterektomija kuje 1./2./3. stupanj 300,00/325,00/300,00 €; kastracija psa 170,00 €; kastracija psa kriptorhida 210,00 €; inhalacijska anestezija (pas-mačka) 100,00 € po satu; skidanje šavova 15,00 €"
+    title: "Cjenik"
+    url: "https://veterinarska.hr/cjenik/"
+    publisher: "Veterinarska stanica Rijeka"
+    accessed_on: 2026-12-15
+  - claim: "Cjenik objavljen 15. 12. 2026., sve cijene s PDV-om: sterilizacija kuje do 10 kg 200,00 €, 10–20 kg 400,00 €, 20–25 kg 280,00 €, 25–30 kg 300,00 €, iznad 30 kg 350,00 €; kastracija psa 200,00 € (i stavka istog naziva 100,00 €); kastracija psa kriptorhida 200,00 €; potrošni materijal (sterilizacija kuja) 50,00 €"
+    title: "Cjenik"
+    url: "https://veterina-ivana-pilic.hr/cjenik/"
+    publisher: "Specijalistička veterinarska praksa Pilić, Split"
+    accessed_on: 2026-12-15
+  - claim: "Objava od 9. 4. 2026.: Grad subvencionira sterilizaciju/kastraciju pasa vlasnika s prebivalištem u Zagrebu, 75,00 € za ženku i 50,00 € za mužjaka; pas mora biti registriran, cijepljen i označen; termin se dogovara unaprijed; popis 13 ugovornih lokacija šest pružatelja s punim cijenama po težini (do 10, 10–25, 25–50 i više od 50 kg) u povezanim dokumentima"
+    title: "Poziv građanima – subvencija sterilizacije/kastracije zahvata vlasničkih pasa u 2026. godini"
+    url: "https://zagreb.hr/poziv-gra%C4%91anima-subvencija-sterilizacije-kastracij/218619"
+    publisher: "Grad Zagreb"
+    accessed_on: 2026-12-15
+  - claim: "Javni poziv od 6. 2. 2026.: u proračunu za 2026. osigurano 30.000,00 €; sufinancira se isključivo zahvat sterilizacije/kastracije, bez drugih pretraga ili zahvata čiji trošak snosi vlasnik; subvencija do iskorištenja sredstava, najkasnije do 31. 12. 2026.; ambulante navode punu cijenu po masi psa"
+    title: "Javni poziv za iskaz interesa za provedbu subvencioniranog postupka sterilizacije vlasničkih pasa na području Grada Zagreba za 2026."
+    url: "https://zagreb.hr/javni-poziv-za-iskaz-interesa-za-provedbu-subvenci/216955"
+    publisher: "Grad Zagreb"
+    accessed_on: 2026-12-15
+  - claim: "Kad maternica nije bolesna, ovariektomija je preporučeni zahvat (brža, manji rez, manje mogućih komplikacija); minimalno invazivni laparoskopski zahvat manje je bolan i ima manje komplikacija rane, preporučuje se kad je dostupan i cijena nije prepreka; analgezija je obvezna"
     title: "WSAVA Guidelines for the Control of Reproduction in Dogs and Cats – Executive Summary"
     url: "https://wsava.org/wp-content/uploads/2024/06/Executive-Summary.pdf"
     publisher: "World Small Animal Veterinary Association"
-    accessed_on: 2026-11-27
-  - claim: "Sterilizacija je uklanjanje jajnika i maternice ili samo jajnika; sprječava piometru; veliki zahvat u općoj anesteziji uz pretrage krvi; većina pasa normalnoj aktivnosti za 5–10 dana, šetnja na povodcu, bez plivanja i kupanja; ovratnik; resorptivni šavovi; nema nekirurške alternative; ne mijenja osobnost"
+    accessed_on: 2026-12-15
+  - claim: "Sterilizacija je uklanjanje jajnika i maternice ili samo jajnika; sprječava smrtonosnu upalu maternice (piometru); velika operacija u općoj anesteziji uz pretrage krvi; većina pasa normalnoj aktivnosti za 5–10 dana; zasad nema zamjene za operaciju (Tammy Hunter, DVM; Krista Williams, DVM; Ernest Ward, DVM)"
     title: "Spaying in Dogs"
     url: "https://vcahospitals.com/know-your-pet/spaying-in-dogs"
     publisher: "VCA Animal Hospitals (LifeLearn)"
-    accessed_on: 2026-11-27
-  - claim: "Kastracija je uklanjanje oba testisa kroz male rezove na mošnji; pretrage krvi prije anestezije; upute o gladovanju (opasnost povraćanja u anesteziji); 5–10 dana mirovanja; alternative: vazektomija i implantat koji privremeno izaziva neplodnost; ne mijenja osobnost"
+    accessed_on: 2026-12-15
+  - claim: "Kastracija je uklanjanje oba testisa kroz male rezove na mošnji; pretrage krvi prije anestezije; većina pasa normalnoj aktivnosti za 5–10 dana; alternative: vazektomija i implantat koji privremeno izaziva neplodnost"
     title: "Neutering in Dogs"
     url: "https://vcahospitals.com/know-your-pet/neutering-in-dogs"
     publisher: "VCA Animal Hospitals (LifeLearn)"
-    accessed_on: 2026-11-27
-  - claim: "Prvu noć pospanost je normalna, sutradan treba biti živahan; ovratnik cijeli prvi tjedan; bez kupanja i plivanja 10 dana; mir 10–14 dana; povraćanje, odbijanje hrane, nemir ili izrazita mlitavost znače da životinju treba odmah pregledati"
+    accessed_on: 2026-12-15
+  - claim: "Prvu noć pospanost je normalna, sutradan treba biti živahan; mir 10–14 dana; bez kupanja i plivanja 10 dana; povraćanje, odbijanje hrane, nemir ili izrazita mlitavost znače da životinju treba odmah pregledati"
     title: "Aftercare – Home care after spay/neuter surgery"
     url: "https://vet.tufts.edu/lerner-spay-neuter-clinic/appointments-client-info/aftercare"
     publisher: "Cummings School of Veterinary Medicine, Tufts University"
-    accessed_on: 2026-11-27
-  - claim: "Rez provjeravati svaki dan, blago crvenilo prvih dana je normalno; javiti se zbog pogoršanja slabosti, boli, crvenila, otekline, topline, iscjetka, mirisa ili otvaranja reza, nemogućnosti mokrenja, povraćanja i lizanja reza koje se ne može spriječiti"
+    accessed_on: 2026-12-15
+  - claim: "Javiti se zbog pogoršanja slabosti, pojačane boli ili nevoljkosti za kretanjem, crvenila, otekline, topline, iscjetka, mirisa ili otvaranja reza, nemogućnosti mokrenja, povraćanja i lizanja reza koje se ne može spriječiti"
     title: "Postoperative Care After Surgery: What Animal Owners Should Expect"
     url: "https://www.acvs.org/small-animal/postoperative-care/"
     publisher: "American College of Veterinary Surgeons"
-    accessed_on: 2026-11-27
-  - claim: "Vlasnici moraju osigurati kontrolu razmnožavanja (čl. 52. st. 1.); troškovi zbrinjavanja mladunčadi i, za pse, njihove trajne sterilizacije (st. 3.); inspektor može odrediti sterilizaciju na trošak vlasnika (st. 4.); jedinice lokalne samouprave mogu propisati obveznu trajnu sterilizaciju (čl. 62. st. 6.)"
+    accessed_on: 2026-12-15
+  - claim: "Vlasnici moraju osigurati kontrolu razmnožavanja (čl. 52. st. 1.); tko mladunčad ne želi sam zbrinuti, snosi troškove zbrinjavanja, a za pse i troškove njihove trajne sterilizacije (st. 3.); jedinice lokalne samouprave mogu propisati trajnu sterilizaciju kao obvezan način kontrole razmnožavanja (čl. 62. st. 6.)"
     title: "Zakon o zaštiti životinja (NN 102/2017), članci 52. i 62."
     url: "https://narodne-novine.nn.hr/clanci/sluzbeni/2017_10_102_2342.html"
     publisher: "Narodne novine"
-    accessed_on: 2026-11-27
-  - claim: "Javni poziv od 25. 2. 2026.: 60,00 € za sterilizaciju ženke psa, 50,00 € za kastraciju mužjaka psa; najviše jedan pas po vlasniku s prebivalištem u gradu; ugovorna ambulanta; zahvat u 30 dana od odobrenja; zahtjevi do 15. 12. 2026.; prilaže se dokaz vlasništva s brojem čipa"
+    accessed_on: 2026-12-15
+  - claim: "Javni poziv od 25. 2. 2026.: 60,00 € za sterilizaciju ženke psa, 50,00 € za kastraciju mužjaka psa; ugovorna ambulanta; prethodno odobrenje Grada; zahtjevi do 15. 12. 2026."
     title: "Javni poziv za sufinanciranje troškova sterilizacije i kastracije pasa i mačaka na području Grada Klanjca u 2026. godini"
     url: "https://www.klanjec.hr/wp-content/uploads/2026/02/Javni-poziv-gradanima-sterilizacija-i-kastracija-pasa-i-macaka-2026.-Grad-Klanjec.pdf"
     publisher: "Grad Klanjec"
-    accessed_on: 2026-11-27
-  - claim: "Objava od 6. 3. 2026.: sterilizacija ženke psa 35,00 €, kastracija mužjaka psa 15,00 €; jedan pas i jedna mačka po domaćinstvu; prebivalište u gradu, pas mora biti čipiran, bez dugova prema gradu"
+    accessed_on: 2026-12-15
+  - claim: "Objava od 6. 3. 2026.: sterilizacija ženke psa 35,00 €, kastracija mužjaka psa 15,00 €; prebivalište u gradu, pas mora biti čipiran; zahtjev za povrat plaćenih troškova"
     title: "Javni poziv za sufinanciranje sterilizacije i kastracije pasa i mačaka na području Grada Orahovice u 2026. godini"
     url: "https://www.orahovica.hr/2026/03/javni-poziv-za-za-sufinanciranju-sterilizacije-i-kastracije-pasa-i-macaka-na-podrucju-grada-orahovice-u-2026-godini/"
     publisher: "Grad Orahovica"
-    accessed_on: 2026-11-27
-  - claim: "Većina kuja tjera se dvaput godišnje, ali razmak se razlikuje po pasmini i od psa do psa; manje pasmine prvi se put tjeraju ranije, a velike i divovske pasmine možda tek s 18 mjeseci do dvije godine (Malcolm Weir, DVM; Ryan Llera, DVM; Cheryl Yuill, DVM)"
-    title: "Estrous Cycles in Dogs"
-    url: "https://vcahospitals.com/know-your-pet/estrus-cycles-in-dogs"
-    publisher: "VCA Animal Hospitals"
-    accessed_on: 2026-11-27
+    accessed_on: 2026-12-15
 ---
-Sterilizacija kuje u objavljenim cjenicima koje smo otvorili 27. studenoga 2026. stoji od 70 do 250 eura za klasični zahvat, a kastracija psa od 50 do 165 eura. To je cijena samog zahvata: anestezija, pretrage krvi i materijal najčešće se plaćaju posebno, pa ukupni račun može biti i nekoliko puta veći.
+Sterilizacija kuje u cjenicima koje smo otvorili 15. prosinca 2026. stoji od 70 € (Đakovo, kuja do 15 kg) do 400 € (Split, kuja od 10 do 20 kg), a kastracija psa od 50 € (Osijek) do 220 € (Zagreb, pas teži od 50 kg) [1][2][9][10]. U Zagrebu ambulante s kojima Grad ima ugovor naplaćuju 140–290 € za kuju i 100–220 € za psa, a Grad u 2026. od toga plaća 75 €, odnosno 50 € [10]. To je cijena samog zahvata: s anestezijom, pretragama i materijalom stvarni računi jedne zagrebačke ambulante bili su 423,75 € za kuju i 359,58 € za psa [5].
 
-Ovaj tekst ne zamjenjuje veterinara. Je li tvoj pas spreman za zahvat, kada ga napraviti i koliko će točno stajati, reći će ti veterinar koji ga je pregledao.
+Ovaj tekst ne zamjenjuje veterinara. Koji je zahvat dobar za tvog psa i koliko će točno stajati, reći će ti veterinar nakon pregleda.
 
 ## Ukratko
 
-- **Sterilizacija kuje:** od 70 do 250 € u šest cjenika iz Zagreba, Osijeka, Đakova i Svetog Ivana Zeline; laparoskopski zahvat 320 € u jednom cjeniku [4].
-- **Kastracija psa:** od 50 do 165 €, ovisno o ambulanti i težini [2][6].
-- **Stvarni računi** jedne zagrebačke ambulante: 423,75 € za kuju i 359,58 € za psa, od čega je sam zahvat bio 130,99 € i 79,43 € [3].
-- **Pitaj što je u cijeni:** anestezija, pretrage krvi, ovratnik, kontrola i vađenje šavova.
-- **Neki gradovi sufinanciraju zahvat**, primjerice Klanjec sa 60 € za kuju i 50 € za psa [15].
+- **Kuja:** 70–400 € za sam zahvat, ovisno o ambulanti i težini; laparoskopska sterilizacija u jednom zagrebačkom cjeniku stoji 320 € [1][6][9].
+- **Pas:** 50–220 € za sam zahvat; ako testis nije spušten, 66,36–375 € [2][6][10].
+- **Zagreb:** Grad u 2026. plaća 75 € za kuju i 50 € za psa na 13 ugovornih lokacija, do iskorištenja novca, a najkasnije do 31. prosinca [10][11].
+- **Račun je veći od zahvata:** anestezija, pretrage krvi, materijal i lijekovi često su zasebne stavke [5].
 
-## Koliko košta sterilizacija kuje
+## Cijene po cjenicima: kuja i pas
 
-Cijena ovisi o ambulanti i o težini kuje. Ovo su stavke za sam zahvat iz cjenika otvorenih 27. studenoga 2026. Ustanove navodimo samo kao izvore cjenika, ne kao preporuku.
+Ustanove navodimo samo kao izvore cjenika, ne kao preporuku. Iznosi su za sam zahvat, kako stoje u cjeniku, a svaka ambulanta težinu dijeli drukčije.
 
-| Ustanova (datum cjenika) | do 15 kg | 15–30 kg | iznad 30 kg |
+| Pružatelj i grad | Datum cjenika | Sterilizacija kuje | Kastracija psa |
 | --- | --- | --- | --- |
-| Veterinarska stanica Đakovo (25. 11. 2026.) [1] | 70,00 € | 90,00 € | 100,00 € |
-| Veterinarska stanica Osijek (datum nije naveden) [6] | 74,66 € | 74,66 € | 74,66 € |
-| Veterinarska stanica Sveti Ivan Zelina (27. 11. 2026.) [5] | 100,00 € | 100,00 € | 100,00 € |
-| Veterina Branimir, Zagreb (17. 11. 2026.) [4] | 103,11 € | 130,99 € | 130,99 € |
-| CellulaVet, Osijek (19. 11. 2026.) [2] | 170,00 € | 200,00 € | 250,00 € (do 50 kg) |
+| [VS Đakovo](https://vs-djakovo.hr/cjenik-i-arhiva/) [1] | 9. 12. 2026. | 70 / 90 / 100 € (do 15 / 15–30 / iznad 30 kg) | 60 / 70 / 85 € (iste težine) |
+| [VS Osijek](https://vetos.hr/cjenik/) [2] | nije naveden | 74,66 € (redovno), 112,50 € („GYN”) | 50,00 € (redovno), 75,00 € („GYN”) |
+| [Klinike VEF-a, Zagreb](https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv) [3] | 17. 11. 2026. | 74,18 € ovarijektomija; 79,63–225,00 € ovarijohisterektomija (I.–III. stupanj) | 99,00 € |
+| [VS Sveti Ivan Zelina](https://vs-zelina.hr/cjenici/) [4] | 15. 12. 2026. | 100,00 € | 75,00 € |
+| [Veterina Branimir, Zagreb](https://www.veterinabranimir.hr/cjenik/) [6] | 17. 11. 2026. | 103,11 € do 15 kg, 130,99 € iznad 15 kg; laparoskopski 320,00 € | 79,43 € |
+| [CellulaVet, Osijek](https://cellulavet.com/cjenik-veterinarska/) [7] | 19. 11. 2026. | 170 / 200 / 250 € (do 15 / 15–30 / 30–50 kg) | 120–165 € (od 0,5–10 kg do iznad 50 kg) |
+| [VS Rijeka](https://veterinarska.hr/cjenik/) [8] | nije naveden | 250–350 € ovarijektomija, 300–325 € ovarijohisterektomija (po stupnju) | 170,00 € |
+| [Praksa Pilić, Split](https://veterina-ivana-pilic.hr/cjenik/) [9] | 15. 12. 2026. | 200–400 € po težini (do 10 kg 200 €, iznad 30 kg 350 €) | 200,00 € |
 
-Osijek i Zelina imaju jednu cijenu bez obzira na težinu. U cjeniku Veterinarske stanice Osijek uz tu stavku stoji i „GYN: ovariohisterektomija PAS” od 112,50 €, a cjenik ne objašnjava razliku [6]. Klinike Veterinarskog fakulteta u Zagrebu ovarijektomiju kuje naplaćuju 74,18 €, a ovarijohisterektomiju po stupnjevima 79,63, 150,00 i 225,00 € [7]; što određuje stupanj, cjenik ne kaže.
+VEF i Rijeka zahvat dijele po stupnju, a ne kažu što ga određuje [3][8]. Na VEF-u postoji i stavka „kastracija kuje” od 220 €, a u cjeniku prakse Pilić uz kastraciju psa od 200 € stoji i stavka istog naziva od 100 € [3][9]. Cijene ostalih zahvata iz istih cjenika su u [pregledu cjenika po zahvatima](/vodic/cjenik-veterinarskih-usluga-u-hrvatskoj-pregled-po-zahvatima).
 
-Laparoskopski zahvat našli smo u jednom cjeniku: Veterina Branimir naplaćuje laparoskopsku ovariektomiju 320,00 € [4]. Svjetska udruga veterinara za male životinje (WSAVA) piše da je takav zahvat manje bolan i da ima manje komplikacija na rani [9].
+> [!CINJENICA] Ista ambulanta, dvije stavke
+> U cjeniku VS Osijek kastracija psa stoji kao „kastracija psa – REDOVNO” za 50 € i kao „GYN: kastracija muškog psa – REDOVNO” za 75 €; 10. rujna 2026. i druga je stajala 50 € [2]. Pri dogovoru termina pitaj koja će se stavka naplatiti.
 
-## Koliko košta kastracija psa
+## Zagreb: ugovorne ambulante i 75 € od Grada
 
-| Ustanova (datum cjenika) | Stavka u cjeniku | Cijena |
+Grad Zagreb u 2026. plaća 75 € za sterilizaciju kuje i 50 € za kastraciju psa, ako vlasnik ima prebivalište u Zagrebu, a pas je registriran, cijepljen i označen čipom [10]. Grad plaća samo zahvat, ne i pretrage; za program je osigurano 30.000 €, a traje do iskorištenja novca, najkasnije do 31. prosinca 2026. [11]. Ovo su pune cijene koje su ambulante prijavile Gradu, poredane od najniže [10]:
+
+| Ambulanta (lokacije) | Kuja: do 10 / 10–25 / 25–50 / iznad 50 kg | Pas: do 10 / 10–25 / 25–50 / iznad 50 kg |
 | --- | --- | --- |
-| Veterinarska stanica Osijek [6] | kastracija psa – REDOVNO | 50,00 € |
-| Veterinarska stanica Đakovo (25. 11. 2026.) [1] | do 15 / 15–30 / iznad 30 kg | 60,00 / 70,00 / 85,00 € |
-| Veterinarska stanica Sveti Ivan Zelina (27. 11. 2026.) [5] | Kastracija muškog psa | 75,00 € |
-| Veterina Branimir, Zagreb (17. 11. 2026.) [4] | Orhiektomija | 79,43 € |
-| Klinike Veterinarskog fakulteta (17. 11. 2026.) [7] | Kastracija psa | 99,00 € |
-| CellulaVet, Osijek (19. 11. 2026.) [2] | od 0,5–10 kg do iznad 50 kg | 120,00–165,00 € |
+| NINA VET (Ljerke Šram 4) | 140 / 180 / 250 / 250 € | 100 / 110 / 120 / 140 € |
+| Morna, AGRO-MART (Donje Svetice 31) | 170 / 205 / 250 / 290 € | 105 / 140 / 180 / 220 € |
+| VS Remetinec (Brezovica, Lučko, Remetinec) | 182,87 / 190,39 / 196,77 / 203,81 € | 111,32 / 118,84 / 125,22 / 132,25 € |
+| VS Grada Zagreba (Heinzelova, Dubrava, Špansko) | 185 / 220 / 245 / 245 € | 150 / 175 / 210 / 210 € |
+| Vetti Group (Buba, Kreszinger u Sesvetama) | 200 / 225 / 245 / 245 € | 165 / 180 / 210 / 210 € |
+| VS Sesvete (Sesvete, Mala ambulanta, Belovar) | 230 / 240 / 250 / 260 € | 175 / 180 / 185 / 190 € |
 
-Kastracija psa kojem testis nije spušten (kriptorhid) zasebna je i skuplja stavka: 140,75 i 168,63 € u Veterini Branimir [4], 220,00 i 300,00 € na Veterinarskom fakultetu [7].
+Uz subvenciju vlasnik plaća razliku: kuja do 10 kg kod najjeftinije ugovorne ambulante tako izlazi 65 € (140 − 75), a pas do 10 kg 50 € (100 − 50). Termin dogovori unaprijed i pitaj ima li Grad još sredstava [10]. Što treba za čip i cijepljenje, piše u članku [Čipiranje psa i mačke: cijena i postupak](/vodic/cipiranje-psa-i-macke-cijena-i-postupak).
 
-## Što se plaća uz sam zahvat
+> [!BROJKE] Sterilizacija i kastracija psa u brojkama
+> - **70–400 €** sterilizacija kuje, sam zahvat, u cjenicima iz tablice [1][9]
+> - **50–220 €** kastracija psa, sam zahvat [2][10]
+> - **75 € i 50 €** subvencija Grada Zagreba za kuju i psa u 2026. [10]
+> - **663,59 €** stvarni račun za laparoskopsku sterilizaciju, prema 423,75 € za klasičnu [5]
 
-Veterina Branimir piše da cijena zahvata obično uključuje anesteziju, potrošni materijal i lijekove, a po potrebi pretrage i boravak u stacionaru, te da je na računu svaka stavka posebno [3]. I na Veterinarskom fakultetu konačni iznos je zbroj pojedinačnih stavki [7]. Ostali cjenici ne kažu što je u cijeni zahvata, pa pitaj.
+## Što se plaća uz zahvat
+
+Veterina Branimir piše da cijena ovisi o spolu i težini psa, metodi i pretragama prije anestezije, da cijena zahvata obično uključuje anesteziju, materijal i lijekove te da je na računu svaka stavka posebno [5]. U drugim cjenicima to se vidi po zasebnim stavkama: u Splitu „potrošni materijal (sterilizacija kuja)” stoji 50 €, a u Đakovu otvaranje kirurškog seta 18 € [1][9].
 
 | Stavka | Primjeri iz cjenika |
 | --- | --- |
-| Pretrage krvi prije anestezije | 35,00 € u Đakovu [1]; hematologija 29,00 € i predanestezijski panel 30,63 € u CellulaVetu [2]; biokemija i krvna slika po 20,00 € u Zelini [5] |
-| Anestezija do sat vremena | 50–60 € u Đakovu [1], 63,00–69,30 € u Veterini Branimir [4], 60–70 € na Veterinarskom fakultetu [7], „opća anestezija i monitoring” 50,00 € u Osijeku [6] |
-| Ovratnik | od 2,88 € naviše na Veterinarskom fakultetu, ovisno o veličini [7] |
-| Kontrolni pregled | 16,00 € [2], 17,00 € [1], 18,75 € [5], 24,80 € [4] |
-| Vađenje šavova | 7,00 € [7], 10,56 € [4] |
+| Pretrage krvi prije anestezije | 35,00 € u Đakovu [1]; 29,00 € krvna slika i 30,63 € predanestezijski panel u CellulaVetu [7]; po 20,00 € biokemija i krvna slika u Zelini [4]; 28,50 € krvna slika u Veterini Branimir [6] |
+| Anestezija | 50–60 € inhalacijska do sat vremena u Đakovu, po težini [1]; 60–70 € na VEF-u [3]; 63,00–69,30 € u Veterini Branimir [6]; 100 € po satu u Rijeci [8] |
+| Kontrolni pregled | 16,00 € [7], 17,00 € [1], 18,75 € [4], 24,80 € [6] |
+| Skidanje šavova | 7,00 € [3], 10,56 € [6], 15,00 € [8] |
+| Zaštitni ovratnik | 2,88–7,69 € na VEF-u, ovisno o veličini [3] |
 
-Veterina Branimir objavila je stvarne račune bez osobnih podataka [3]:
+Zašto se prije anestezije rade pretrage, piše u članku [Anestezija kod psa i mačke: rizici i priprema](/vodic/anestezija-kod-psa-i-macke-rizici-i-priprema). Ovako izgledaju tri stvarna računa Veterine Branimir, objavljena bez osobnih podataka [5]:
 
-- **Kuja teža od 15 kg, listopad 2026.: 423,75 €.** Zahvat 130,99 €, anestezija 69,30 €, pretrage krvi 81,00 €, infuzija 23,50 €, kirurški set, potrošni materijal i elektrokauterizacija 90,00 €, lijekovi 28,96 €.
-- **Laparoskopska sterilizacija, rujan 2026.: 663,59 €**, od toga zahvat 320,00 €.
-- **Pas, anestezija za pse do 15 kg, listopad 2026.: 359,58 €.** Zahvat 79,43 €, anestezija s materijalom 73,00 €, pretrage i vađenje krvi 95,85 €, venski put 14,80 €, set, materijal i elektrokauterizacija 90,00 €, lijekovi 6,50 €.
+| Stavka | Kuja iznad 15 kg, klasično (listopad 2026.) | Kuja iznad 15 kg, laparoskopski (rujan 2026.) | Pas do 15 kg (listopad 2026.) |
+| --- | --- | --- | --- |
+| Zahvat | 130,99 € | 320,00 € | 79,43 € |
+| Anestezija | 69,30 € | 69,30 € | 73,00 € (s materijalom) |
+| Pretrage krvi | 81,00 € | 81,00 € | 95,85 € (s vađenjem krvi) |
+| Infuzija ili venski put | 23,50 € | 23,50 € | 14,80 € |
+| Kirurški set, materijal, elektrokauterizacija | 90,00 € | 145,00 € | 90,00 € |
+| Ovratnik | – | 9,95 € | – |
+| Lijekovi | 28,96 € | 14,84 € | 6,50 € |
+| **Ukupno** | **423,75 €** | **663,59 €** | **359,58 €** |
 
-To su primjeri jedne ambulante, a ne prosjek.
+To su računi jedne ambulante, ne prosjek.
 
-> [!BROJKE] Sterilizacija i kastracija psa u brojkama
-> - **70–250 €** sterilizacija kuje, sam klasični zahvat [1][2]
-> - **50–165 €** kastracija psa, sam zahvat [2][6]
-> - **423,75 €** stvarni račun za kuju težu od 15 kg u jednoj zagrebačkoj ambulanti [3]
-> - **5–10 dana** do uobičajene aktivnosti za većinu pasa [10][11]
+## Ovariektomija ili ovariohisterektomija
 
-## Sterilizacija stoji manje od operacije upale maternice
+Sterilizacija kuje može biti uklanjanje jajnika i maternice (ovariohisterektomija) ili samo jajnika (ovariektomija) [13]. Svjetska udruga veterinara za male životinje (WSAVA) piše da je, kad maternica nije bolesna, ovariektomija preporučeni zahvat: brža je, rez je manji, a mogućih komplikacija manje [12]. Kod kastracije psa oba se testisa uklanjaju kroz male rezove na mošnji [14]. O pravoj dobi, prednostima i rizicima piše u članku [Kastracija psa: prednosti i rizici](/vodic/kastracija-psa-prednosti-i-rizici).
 
-Sterilizacija sprječava gnojnu upalu maternice (piometru), koju VCA opisuje kao smrtonosnu infekciju [10]. Operacija piometre u istim je cjenicima skuplja od redovnog zahvata: 130–190 € u Đakovu [1], 187,50 € u Osijeku [6], 236,90 € u Veterini Branimir [4] i 250–350 € na Veterinarskom fakultetu [7].
+## Laparoskopska sterilizacija: koliko više
 
-## Kako izgleda zahvat i oporavak
+Laparoskopsku sterilizaciju našli smo u jednom objavljenom cjeniku: Veterina Branimir laparoskopsku ovariektomiju naplaćuje 320 €, a klasični zahvat 103,11–130,99 € [6]. Na dva stvarna računa iste ambulante, oba za kuju težu od 15 kg, laparoskopija je ukupno stajala 663,59 €, a klasični zahvat 423,75 € [5].
 
-Kod sterilizacije se uklanjaju jajnici i maternica (ovariohisterektomija) ili samo jajnici (ovariektomija), ovisno o tehnici veterinara [10]. WSAVA, kad maternica nije bolesna, preporučuje ovariektomiju jer je brža, traži manji rez i ima manje mogućih komplikacija [9]. Kod kastracije psa oba se testisa uklanjaju kroz male rezove na mošnji [11].
+WSAVA navodi da je minimalno invazivni zahvat manje bolan, da ima manje komplikacija na rani i da ga treba birati kad je dostupan i kad cijena nije prepreka [12].
 
-Prije zahvata veterinar psa pregleda i obično napravi pretrage krvi; zahvat je u općoj anesteziji [10][11]. Drži se uputa o gladovanju, jer pas s hranom u želucu može povratiti u anesteziji [11]. WSAVA ističe da je svaki kirurški zahvat bolan i da je ublažavanje boli obvezno [9].
+## Kastracija psa kojem testis nije spušten
 
-Prvu noć pas je često pospan, a sutradan bi trebao biti živahan [12]. Većina pasa vraća se uobičajenoj aktivnosti za 5 do 10 dana; do tada samo šetnja na povodcu i bez kupanja, plivanja i trčanja [10][11]. Rez provjeravaj svaki dan, a zaštitni ovratnik spriječit će lizanje [12][13].
+Ako testis nije spušten u mošnju (kriptorhid), zahvat je zasebna i skuplja stavka:
 
-## U kojoj dobi: preporuke se razlikuju
+- Đakovo: na cijenu kastracije dodaje se 65 € ako je testis u preponi, a 75 € ako je u trbuhu [1];
+- VS Osijek: 66,36 € [2];
+- Veterina Branimir: 140,75 € u preponi, 168,63 € u trbuhu, laparoskopski 375 € [6];
+- Pilić, Split: 200 € [9]; VS Rijeka: 210 € [8];
+- VEF: 220 € i 300 € (I. i II. stupanj), laparoskopska kriptorhidektomija 250 € [3].
 
-Američka udruga AAHA i WSAVA ne preporučuju istu dob, pa je dogovori s veterinarom.
+## Upala maternice stoji više od sterilizacije
 
-| | AAHA (2019.) [8] | WSAVA (2024.) [9] |
-| --- | --- | --- |
-| Kuja | do oko 20 kg odrasle težine: prije prvog tjeranja, 5–6 mjeseci; veće: 5–15 mjeseci, prema procjeni veterinara | idealno nakon prvog ili drugog tjeranja |
-| Pas | do oko 20 kg: oko 6 mjeseci; veći: kad završi rast, oko 9–15 mjeseci | ovisi o razlogu; rizike zahvata prije puberteta treba pažljivo odvagnuti |
+VCA navodi da sterilizacija sprječava piometru, gnojnu upalu maternice koja može biti smrtonosna [13]. Operacija piometre u istim je cjenicima skuplja od redovnog zahvata: 92,91–187,50 € u VS Osijek, 130–190 € u Đakovu, 200–300 € u CellulaVetu i 250–350 € na VEF-u [1][2][3][7].
 
-> [!CINJENICA] Jeste li znali?
-> Većina kuja tjera se dvaput godišnje, ali ne sve jednako rano. Veterinari VCA-a navode da se male pasmine prvi put tjeraju ranije, a velike i divovske možda tek s 18 mjeseci do dvije godine [17].
+## Pomažu li drugi gradovi
 
-AAHA navodi da sterilizirani psi u prosjeku žive dulje, ali i da je rizik od debljine najveći u prve dvije godine nakon zahvata [8]. WSAVA navodi da se nakon zahvata kod 5 do 20 % kuja javlja nemogućnost zadržavanja mokraće [9]. Više o životnom vijeku piše u članku [Koliko žive psi po pasminama](/vodic/koliko-zive-psi-po-pasminama).
+Zakon o zaštiti životinja traži da vlasnik osigura kontrolu razmnožavanja svog ljubimca; tko ne želi sam zbrinuti mladunčad, snosi troškove zbrinjavanja, a za pse i troškove njihove trajne sterilizacije (članak 52., NN 102/2017) [17]. Gradovi i općine mogu sterilizaciju propisati kao obveznu (članak 62.) [17], a neki dio troška plaćaju [10][18][19].
 
-## Što kaže zakon i pomažu li gradovi
+Grad Klanjec za 2026. plaćao je 60 € za kuju i 50 € za psa kod ugovorne ambulante, uz prethodno odobrenje; zahtjevi su se primali do 15. prosinca [18]. Orahovica vlasniku čipiranog psa vraća 35 € za kuju i 15 € za psa [19]. Pozivi za 2026. objavljeni su od veljače do travnja, pa početkom 2027. pogledaj stranicu svog grada ili općine [10][11][18][19].
 
-Zakon o zaštiti životinja traži da vlasnici osiguraju kontrolu razmnožavanja svojih ljubimaca (članak 52. stavak 1., NN 102/2017) [14]. Tko ne želi sam zbrinuti mladunčad, snosi troškove zbrinjavanja, a za pse i troškove njihove trajne sterilizacije; ako mladunčad napusti, veterinarski inspektor može mu odrediti sterilizaciju ljubimca na njegov trošak [14]. Gradovi i općine mogu propisati sterilizaciju kao obveznu (članak 62. stavak 6.), pa provjeri odluku svog grada [14].
+## Što pitati ambulantu prije termina
 
-Neki gradovi dio troška plaćaju. Grad Klanjec u pozivu od 25. veljače 2026. daje 60 € za kuju i 50 € za psa, za jednog psa po vlasniku, kod ambulante s kojom ima ugovor; zahtjevi se primaju do 15. prosinca 2026. [15]. Grad Orahovica u pozivu od 6. ožujka 2026. daje 35 € za kuju i 15 € za psa, a pas mora biti čipiran [16]. O čipiranju više u članku [Čipiranje psa i mačke: cijena i postupak](/vodic/cipiranje-psa-i-macke-cijena-i-postupak).
+- [ ] Koja je cijena za težinu mog psa i koja se stavka naplaćuje (ovariektomija ili ovariohisterektomija, klasično ili laparoskopski)?
+- [ ] Jesu li anestezija, pretrage krvi, materijal i lijekovi u cijeni ili se plaćaju posebno?
+- [ ] Koliko stoje ovratnik, kontrolni pregled i skidanje šavova?
+- [ ] U Zagrebu: je li ambulanta na gradskom popisu i ima li još sredstava za subvenciju?
 
 ## Kada odmah veterinaru
 
-Javi se veterinaru koji je operirao, a ako ga ne možeš dobiti, najbližoj dežurnoj ambulanti, ako:
+Javi se veterinaru koji je operirao, a ako ga ne možeš dobiti, najbližoj dežurnoj veterinarskoj ambulanti, ako:
 
-- pas povraća, ne jede, ne može se smiriti ni udobno leći ili je izrazito mlitav [12];
-- slabost ili mlitavost se pogoršava umjesto da prolazi [13];
-- se rez otvorio, sve je crveniji, otečeniji ili topliji, curi iz njega gnoj ili neugodno miriše [13];
-- ne može mokriti ili se jako napinje [13];
-- bol se pojačava, cvili ili se ne želi micati [13];
-- ga ne uspijevaš spriječiti da liže ili grize rez [13].
+- pas povraća, ne jede, ne može se smiriti ni udobno leći ili je izrazito mlitav [15];
+- slabost se pogoršava umjesto da prolazi, bol se pojačava ili se ne želi micati [16];
+- je rez sve crveniji, otečeniji ili topliji, curi iz njega gnoj, neugodno miriše ili se otvorio [16];
+- ne može mokriti ili se jako napinje [16];
+- ga ne uspijevaš spriječiti da liže ili grize rez [16].
 
 ## Česta pitanja
 
-### Je li anestezija uključena u cijenu sterilizacije?
+### Koliko košta sterilizacija kuje u Zagrebu?
 
-U cjenicima koje smo pregledali anestezija je zasebna stavka, oko 50 do 70 € za inhalacijsku anesteziju do sat vremena [1][4][7]. Prije zahvata zatraži procjenu ukupnog iznosa.
+Kod ambulanti s kojima Grad Zagreb ima ugovor 140–290 € ovisno o težini, a Grad u 2026. plaća 75 € od toga [10]. Na Klinikama Veterinarskog fakulteta ovarijektomija stoji 74,18 €, a u Veterini Branimir zahvat stoji 103,11–130,99 € [3][6].
 
-### Zašto je sterilizacija kuje skuplja od kastracije psa?
+### Je li anestezija uključena u cijenu?
 
-Sterilizacija kuje je operacija u trbušnoj šupljini, a VCA je opisuje kao veliki zahvat [10]. U većini cjenika koje smo pregledali stavka za kuju skuplja je od stavke za psa.
+U većini cjenika anestezija je zasebna stavka, oko 50–70 € za inhalacijsku anesteziju do sat vremena [1][3][6]. Prije termina zatraži procjenu ukupnog iznosa.
+
+### Zašto je kastracija psa jeftinija od sterilizacije kuje?
+
+VCA sterilizaciju kuje opisuje kao veliku operaciju u trbuhu, a kastraciju psa kao zahvat kroz male rezove na mošnji [13][14]. U većini cjenika iz tablice stavka za psa niža je od stavke za kuju iste težine.
 
 ### Koliko traje oporavak?
 
-Većina pasa vraća se uobičajenoj aktivnosti za 5 do 10 dana [10][11]. Klinika veterinarskog fakulteta Sveučilišta Tufts savjetuje mir 10 do 14 dana [12]; točne upute dobit ćeš pri otpustu.
+Većina pasa vraća se uobičajenoj aktivnosti za 5 do 10 dana, a klinika Sveučilišta Tufts savjetuje mir 10 do 14 dana [13][15]. Dan po dan piše u članku [Oporavak psa nakon operacije: prvih 14 dana](/vodic/oporavak-psa-nakon-operacije-prvih-14-dana).
 
 ### Postoji li nešto umjesto operacije?
 
-Za kuje VCA navodi da nekirurške zamjene nema [10]. Za pse postoje vazektomija i implantat koji privremeno izaziva neplodnost [11]; što je primjereno, procjenjuje veterinar.
-
-### Hoće li se pas promijeniti ili udebljati?
-
-VCA piše da zahvat ne mijenja osobnost, inteligenciju ni privrženost, ali usporava metabolizam, pa količinu hrane treba prilagoditi [10][11]. WSAVA dodaje da se promjene ponašanja teško mogu predvidjeti [9].
-
-### Plaća li grad sterilizaciju?
-
-Neki gradovi plaćaju dio troška, uz uvjete poput prebivališta i čipa [15][16]. Pogledaj stranicu svog grada ili općine.
+Za kuje VCA navodi da zamjene za operaciju zasad nema [13]. Za pse postoje vazektomija i implantat koji privremeno izaziva neplodnost; što je primjereno, procjenjuje veterinar [14].
 
 ## Sljedeći korak
 
-Nazovi ambulantu i zatraži procjenu ukupnog iznosa: zahvat, anestezija, pretrage, ovratnik i kontrola. Ako imaš i mačku, cijene su u članku [Koliko košta sterilizacija mačke i kastracija mačka](/vodic/koliko-kosta-sterilizacija-macke-i-kastracija-macka), a dob svog psa u ljudskim godinama možeš izračunati [kalkulatorom psećih godina](/alati/psece-godine).
+Procijeni koliko pas teži, pa nazovi dvije ili tri ambulante s pitanjima s popisa iznad. Ambulante u svom mjestu nađi u [imeniku veterinara](https://tragsape.com/imenik/veterinari), a ako imaš i mačku, cijene su u članku [Koliko košta sterilizacija mačke i kastracija mačka](/vodic/koliko-kosta-sterilizacija-macke-i-kastracija-macka).

@@ -1,170 +1,190 @@
 ---
 slug: groblje-za-kucne-ljubimce
 cluster: nakon-smrti
-title: "Groblje za kućne ljubimce u Hrvatskoj: gdje postoji, koliko stoji i što dopuštaju propisi"
-excerpt: "Gdje u Hrvatskoj postoje groblja za kućne ljubimce prema njihovim službenim stranicama, što nude i koliko stoji grobno mjesto ili mjesto za urnu ondje gdje je cjenik objavljen. Uz kratak pregled onoga što propisi kažu o ukopu."
-seo_title: "Groblje za kućne ljubimce: gdje postoji i cijene"
-seo_description: "Groblja za kućne ljubimce u Hrvatskoj: Zagreb i Rijeka prema službenim stranicama, objavljene cijene ukopa i mjesta za urnu te što kažu propisi."
+title: "Groblje za kućne ljubimce u Hrvatskoj: Zagreb i Rijeka, cijene i pravila zakupa"
+excerpt: "U Hrvatskoj postoje dva groblja za kućne ljubimce: Spomengaj kraj Zagreba, za tijela i urne, i Kozala u Rijeci, samo za urne. Usporedba mjesta, rokova zakupa, kontakata i cijena iz cjenika provjerenih 15. prosinca 2026."
+seo_title: "Groblje za kućne ljubimce i pse: Zagreb, Rijeka, cijene"
+seo_description: "Groblje za kućne ljubimce u Hrvatskoj: Spomengaj u Zagrebu za tijela i urne od 66,36 €, Kozala u Rijeci samo za urne. Cijene, rokovi zakupa i kontakti."
 needs_vet_review: false
 cta:
   end: besplatni-spomen
 sources:
-  - claim: "Spomengaj se sastoji od prijemnog ureda, krematorija, paviljona za ispraćaj i groblja površine 8000 m²; moguće je polaganje urne u zid sjećanja, kasetu ili grobno mjesto te ukop tijela u grobno mjesto; adresa Franjčevićeva ulica 45, Dumovec"
-    title: "O nama"
-    url: "https://spomengaj.hr/o-nama/"
-    publisher: "Spomengaj – gradsko groblje i krematorij za kućne ljubimce, Zagreb"
-    accessed_on: 2026-11-25
-  - claim: "Tijelo se ukapa u grobno mjesto na određeno razdoblje uz mogućnost produljenja; cijenu određuju veličina grobnog mjesta i lijesa; u zakupljenu kasetu može se položiti do šest urni; uređenje i održavanje grobnog mjesta"
+  - claim: "Tijelo ljubimca ukopava se u grobno mjesto na određeno razdoblje uz mogućnost produljenja; cijenu određuju veličina grobnog mjesta i lijesa; urna u zid sjećanja, kasetu ili zemlju; u zakupljenu kasetu do šest urni; uređenje (natpis, kamenčići, trava, ljetnice) i održavanje; preuzimanje tijela prema dogovoru na području cijele Hrvatske"
     title: "Naše usluge"
     url: "https://spomengaj.hr/nase-usluge/"
     publisher: "Spomengaj – gradsko groblje i krematorij za kućne ljubimce, Zagreb"
-    accessed_on: 2026-11-25
-  - claim: "Cjenik s oznakom 16. 11. 2026.: ukop urne u kazetu, kolumbarij i ukop u zemlju na 2, 5 ili 10 godina, od 66,36 € do 597,25 €"
-    title: "Cjenik"
+    accessed_on: 2026-12-15
+  - claim: "Cjenik s oznakom 16. 11. 2026., odjeljak Ukop: ukop urne u kazetu (4 urne) 106,18 € za 2, 252,17 € za 5 i 504,35 € za 10 godina; kolumbarij (1 urna, 1 godina) 66,36 €; ukop u zemlju 0,5 m, 1 m i 2,5 m (2 urne) od 66,36 € do 597,25 €"
+    title: "Cijenik"
     url: "https://spomengaj.hr/cjenik-2/"
     publisher: "Spomengaj – gradsko groblje i krematorij za kućne ljubimce, Zagreb"
-    accessed_on: 2026-11-25
-  - claim: "Gradska skupština 28. 3. 2025. povjerila je komunalnu djelatnost kremiranja i ukopa kućnih ljubimaca trgovačkom društvu Morski lav d.o.o. (Službeni glasnik Grada Zagreba 13/2025)"
-    title: "Odluka o povjeravanju obavljanja komunalne djelatnosti usluge kremiranja i ukopa kućnih ljubimaca"
-    url: "https://www.zagreb.hr/UserDocsImages/guprostorno-normativa/Odluka%20o%20povjeravanju%20obavljanja%20komunalne%20djelatnosti%20usluge%20kremiranja%20i%20ukopa%20ku%C4%87nih%20ljubimaca.pdf"
-    publisher: "Grad Zagreb"
-    accessed_on: 2026-11-25
-  - claim: "Od početka 20. stoljeća do 2004. ljubimci su se pokapali na groblju u Lukovićima na Kozali; groblje je zatvoreno zbog tadašnjeg Zakona o veterinarstvu; ukop je ponovno moguć od 2021., isključivo polaganjem urni; stari dio je spomen-groblje"
+    accessed_on: 2026-12-15
+  - claim: "Opći uvjeti od 31. 12. 2025.: groblje u vlasništvu Grada Zagreba; grobnice, kazete i kolumbarij; ugovor na jednu do deset godina uz produljenje (čl. 7.); jednokratna i godišnja naknada (čl. 8.); tijelo u sanduku od biorazgradivog materijala, novi ukop u istu grobnicu nakon 6 mjeseci (čl. 11.); posjet svaki dan (čl. 14.); zahtjev za opremu groba (čl. 15.)"
+    title: "Opći uvjeti isporuke komunalne usluge kremiranja i ukopa kućnih ljubimaca"
+    url: "https://spomengaj.hr/wp-content/uploads/2026/01/Dostava-Opcih-uvjeta-ispor.komun_.usl_.kremi_.uk_.kuc_.ljubim_0001.pdf"
+    publisher: "Morski lav d.o.o., Zagreb"
+    accessed_on: 2026-12-15
+  - claim: "Telefon 01 209 2136, info@spomengaj.hr, Franjčevićeva ulica 45, Dumovec; ured radi od ponedjeljka do petka 8–16 h i subotom 9–15 h; nedjeljom i praznicima krematorij ne radi, a vrata groblja su otvorena za posjetitelje"
+    title: "Kontakt"
+    url: "https://spomengaj.hr/kontakt/"
+    publisher: "Spomengaj – gradsko groblje i krematorij za kućne ljubimce, Zagreb"
+    accessed_on: 2026-12-15
+  - claim: "Od početka 20. stoljeća do 2004. ljubimci su se pokapali na groblju u Lukovićima na Kozali; zatvoreno zbog tadašnjeg Zakona o veterinarstvu; od 2021. ponovno moguće, isključivo polaganjem urni; stari dio je spomen-groblje; za preuzimanje, prijevoz, kremaciju i ukop urne obratiti se KD Kozala"
     title: "Groblje kućnih ljubimaca"
     url: "https://www.rijeka.hr/teme-za-gradane/obitelj-i-drustvena-skrb/kucni-ljubimci/groblje-kucnih-ljubimaca/"
     publisher: "Grad Rijeka"
-    accessed_on: 2026-11-25
-  - claim: "Površina groblja 1200 m² (stari dio 700 m², novi 500 m²); 181 novo grobno mjesto u obliku pretinaca i kazeta za urne; KD Kozala skrbi o groblju od 2021.; informacije i dogovor uz prethodnu najavu"
+    accessed_on: 2026-12-15
+  - claim: "Površina 1200 m²; pretpostavlja se da su groblje izgradili lovci za svoje lovačke pse; do 2004. koristili su ga i vlasnici iz Italije i Njemačke; 181 novo grobno mjesto za urne; informacije i dogovor u Tehničkom uredu na CGG Drenova uz obveznu prethodnu najavu na broj 208-740"
     title: "Groblje kućnih ljubimaca"
     url: "https://kd-kozala.hr/groblja-rijeke/groblj-kucnih-ljubimaca/"
     publisher: "KD Kozala d.o.o., Rijeka"
-    accessed_on: 2026-11-25
-  - claim: "Cjenik s primjenom od 1. 9. 2021. (iznosi u eurima iz 2022.): ukop u pretinac 33,18 €, ukop u kazetu 26,54 €, godišnja naknada za pretinac (4 urne) 79,63 € i za kazetu (2 urne) 53,09 €, jednokratna naknada za uređenje groblja 13,27 €"
-    title: "Cjenik usluga – groblje kućnih ljubimaca Rijeka"
-    url: "https://kd-kozala.hr/wp-content/uploads/2021/09/cjenik-usluga.pdf"
+    accessed_on: 2026-12-15
+  - claim: "Odluka od 20. 10. 2025.: kazeta ispod zemlje za do dvije urne, betonski pretinac za do četiri urne; ugovor u pravilu s osobom s prebivalištem u Rijeci, na 1, 2 ili 5 godina; zajednička kosturnica nakon isteka ugovora; na pločici ime, godina rođenja i smrti; posjet 7–18 h, od svibnja do kolovoza 7–20 h; ukopi radnim danom uz dogovor"
+    title: "Odluka o groblju i pravilima ponašanja na groblju kućnih ljubimaca"
+    url: "https://kd-kozala.hr/wp-content/uploads/2021/09/odluka-o-groblju-i-pravilima-ponasanja-na-groblju-kunih-ljubimaca.pdf"
     publisher: "KD Kozala d.o.o., Rijeka"
-    accessed_on: 2026-11-25
-  - claim: "Turistička zajednica opisuje riječko groblje kućnih ljubimaca kao jedno od najstarijih u Europi, uz pariško i londonsko"
-    title: "Groblje kućnih ljubimaca"
-    url: "https://visitrijeka.hr/groblje-kucnih-ljubimaca"
-    publisher: "Turistička zajednica grada Rijeke (Visit Rijeka)"
-    accessed_on: 2026-11-25
-  - claim: "Članak 3.: definicija groblja kućnih ljubimaca; članak 43. stavak 1.: uvjeti za subjekt koji upravlja grobljem; članak 43. stavak 3. i članak 42. stavak 2.: uvjeti pod kojima vlasnik može sam zakopati ljubimca"
+    accessed_on: 2026-12-15
+  - claim: "Cjenik pogrebničkih i komunalnih usluga, vrijedi od 25. 11. 2026. (XML s cijenama s PDV-om): ukop u pretinac 33,18 €, ukop u kazetu 26,54 €, jednokratna naknada za uređenje groblja kućnih ljubimaca 13,27 €, korištenje pretinca (4 urne) 79,63 € i kazete (2 urne) 53,09 € godišnje"
+    title: "Važeći cjenik proizvoda i usluga"
+    url: "https://kd-kozala.hr/kd-kozala/cjeniki/"
+    publisher: "KD Kozala d.o.o., Rijeka"
+    accessed_on: 2026-12-15
+  - claim: "Upisnik odobrenih i registriranih objekata u poslovanju s nusproizvodima (stanje 27. 11. 2026.): jedini objekt upisan kao groblje za kućne ljubimce (zakapanje kućnih ljubimaca) je Spomengaj u Dumovcu, HR13-313NP"
+    title: "Lista objekata i subjekata u poslovanju s nusproizvodima životinjskog podrijetla"
+    url: "https://veterinarstvo.mps.hr/hr/naslovna/nusproizvodi-zivotinjskog-podrijetla-animal-by-products/lista-objekata-i-subjekata-u-poslovanju-s-nusproizvodima-zivotinjskog-podrijetla-list-of-plants-a/"
+    publisher: "Ministarstvo poljoprivrede, šumarstva i ribarstva – Uprava za veterinarstvo i sigurnost hrane"
+    accessed_on: 2026-12-15
+  - claim: "Članak 3. točka d): definicija groblja kućnih ljubimaca; članak 43. stavak 1.: registracija, suglasnost vlasnika zemljišta ili najam na najmanje 5 godina, prilazni put i ograda, odvojeni prostori; članak 43. stavak 3. i članak 42. stavak 2.: vlasnik smije sam zakopati ljubimca uz propisane uvjete"
     title: "Pravilnik o registraciji i odobravanju objekata i subjekata u poslovanju s nusproizvodima životinjskog podrijetla koji nisu za prehranu ljudi (NN 129/2022)"
     url: "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_11_129_1954.html"
     publisher: "Narodne novine"
-    accessed_on: 2026-11-25
-  - claim: "Odvjetnik Georges Harmois i novinarka Marguerite Durand osnovali su 2. 5. 1899. društvo za groblje pasa i drugih kućnih životinja u Asnières-sur-Seineu, otvoreno iste godine; pas lutalica pokopan 1958. bio je 40 000. pokopana životinja; grad je zemljište kupio 1989., a upravljanje u cijelosti preuzeo 1. 2. 1997."
-    title: "Le cimetière des chiens"
-    url: "https://asnieres-sur-seine.fr/en/sortir-a-asnieres/tourisme-et-patrimoine/patrimoine-naturel/le-cimetiere-des-chiens"
-    publisher: "Grad Asnières-sur-Seine"
-    accessed_on: 2026-11-27
+    accessed_on: 2026-12-15
 ---
-Nekima je važno imati mjesto na koje mogu doći. Groblje za kućne ljubimce to nudi, ali ih u Hrvatskoj nema mnogo. Ovdje je ono što o njima pišu njihove službene stranice, s cijenama ondje gdje su objavljene.
+Da, u Hrvatskoj postoje dva groblja za kućne ljubimce: gradsko groblje Spomengaj u Dumovcu kraj Zagreba i groblje kućnih ljubimaca u Lukovićima na riječkoj Kozali. U Spomengaju se pokapaju tijela i urne, a stavke ukopa u cjeniku od 16. 11. 2026. kreću od 66,36 € [2]. Na Kozali se polažu samo urne: mjesto za dvije stoji 53,09 € godišnje, uz 26,54 € za ukop i 13,27 € jednokratne naknade [5][8].
 
-Podatke smo pročitali 25. studenoga 2026. Cijene i pravila se mijenjaju, pa prije odluke nazovi upravu groblja.
+Sve podatke provjerili smo na stranicama groblja i gradova 15. prosinca 2026. Cjenici se mijenjaju, pa prije odluke nazovi upravu groblja.
 
-## Gdje postoje
+## Ukratko
 
-Službene podatke našli smo za dva groblja: zagrebački Spomengaj i riječko groblje na Kozali.
+- **Zagreb, Spomengaj:** ukop tijela u grobnicu ili urne u kolumbarij, kazetu ili zemlju, na jednu do deset godina [1][3].
+- **Rijeka, Kozala:** samo urne, u kazetu za dvije ili pretinac za četiri, na jednu, dvije ili pet godina; ugovor se u pravilu sklapa sa stanovnicima Rijeke [7].
+- **Cijene:** u Zagrebu od 66,36 € do 597,25 €, ovisno o mjestu i trajanju [2]; u Rijeci od 53,09 € godišnje [8].
+- **Iz cijele Hrvatske:** Spomengaj prema dogovoru preuzima tijelo ljubimca bilo gdje u Hrvatskoj [1].
+- **Tijelo samo u Zagrebu:** Spomengaj je jedino groblje upisano kod Ministarstva poljoprivrede kao mjesto za zakapanje kućnih ljubimaca [9]; na Kozali se polažu samo urne [5].
 
-> [!BROJKE] Dva groblja u brojkama
-> - **8000 m²** groblje Spomengaj u Dumovcu [1]
-> - **1200 m²** groblje na Kozali, sa 181 novim grobnim mjestom [6]
-> - **66,36 €** najniža stavka ukopa u Spomengajevu cjeniku [3]
-> - **53,09 €** godišnja naknada za kazetu s dvije urne na Kozali [7]
+## Spomengaj i Kozala: usporedba
 
-### Zagreb: Spomengaj
+| | Zagreb: Spomengaj | Rijeka: Kozala |
+| --- | --- | --- |
+| Adresa | Franjčevićeva ulica 45, Dumovec [4] | Ulica Lukovići, Kozala [5] |
+| Tijelo ljubimca | da, u grobnicu, u biorazgradivom sanduku [3] | ne, samo urne [5] |
+| Urna | kolumbarij, kazeta ili zemlja [1][2] | kazeta do 2 urne, pretinac do 4 urne [7] |
+| Trajanje zakupa | 1 do 10 godina, s produljenjem [3] | 1, 2 ili 5 godina [7] |
+| Najniža cijena | 66,36 € (cjenik 16. 11. 2026.) [2] | 53,09 € godišnje + ukop (cjenik od 25. 11. 2026.) [8] |
+| Posjet | svaki dan [3][4] | 7–18 h; od svibnja do kolovoza 7–20 h [7] |
+| Kontakt | 01 209 2136, info@spomengaj.hr [4] | Tehnički ured, 051 208 740, uz najavu [6] |
 
-Spomengaj je gradsko groblje i krematorij za kućne ljubimce u Dumovcu, na adresi Franjčevićeva ulica 45 [1]. Komunalnu djelatnost kremiranja i ukopa kućnih ljubimaca Grad Zagreb povjerio je društvu Morski lav d.o.o. [4].
+## Zagreb: Spomengaj, za tijelo ili urnu
 
-Groblje se prostire na 8000 četvornih metara. Moguće je [1]:
+Spomengaj je groblje i krematorij u vlasništvu Grada Zagreba, a njime upravlja društvo Morski lav d.o.o. [3]. Grobno mjesto dobiva se ugovorom na jednu do deset godina, uz mogućnost produljenja [3].
 
-- položiti urnu u zid sjećanja
-- položiti urnu u kasetu
-- položiti urnu u grobno mjesto
-- ukopati tijelo ljubimca u grobno mjesto
+Tijelo se ukapa u grobnicu, u sanduku od biorazgradivog materijala, a cijenu određuju veličina mjesta i veličina lijesa [1][3]. Novi ukop u istu grobnicu moguć je tek nakon šest mjeseci [3].
 
-Tijelo se ukapa na određeno razdoblje, uz mogućnost produljenja. Cijenu ukopa određuju veličina zakupljenog grobnog mjesta i veličina lijesa [2]. Mjesto možeš urediti sam ili to prepustiti groblju, koje nudi natpis, ukrasne kamenčiće, travu ili cvijeće te održavanje [2].
+Stavke ukopa iz cjenika s oznakom 16. 11. 2026. [2]:
 
-Cijene iz cjenika s oznakom 16. 11. 2026. prenosimo onako kako su napisane [3]:
+| Mjesto u cjeniku | 2 godine | 5 godina | 10 godina |
+| --- | --- | --- | --- |
+| kazeta, 4 urne | 106,18 € | 252,17 € | 504,35 € |
+| zemlja 0,5 m, 2 urne, do 5 kg | 66,36 € | 159,27 € | 318,54 € |
+| zemlja 1 m, 2 urne, 5–30 kg | 132,72 € | 331,81 € | 504,35 € |
+| zemlja 2,5 m, 2 urne (10 godina: 30–70 kg) | 199,08 € | 497,71 € | 597,25 € |
+| kolumbarij, 1 urna | 66,36 € za 1 godinu | – | – |
 
-| Stavka u cjeniku | Cijena |
+Tri stvari iz objavljenih podataka nisu jasne. Opći uvjeti govore o jednokratnoj naknadi za dodjelu mjesta i godišnjoj naknadi [3], a cjenik navodi iznose za dvije, pet i deset godina [2]. U cjeniku piše da u kazetu stanu četiri urne, a na stranici s uslugama šest [1][2]; ne vidi se ni je li sanduk u cijeni.
+
+Grob možeš urediti sam ili to prepustiti groblju, koje nudi natpis, kamenčiće, travu ili ljetnice te održavanje [1]. Za nadgrobnu ploču, spomenik ili ogradu podnosi se zahtjev upravi groblja [3].
+
+## Rijeka: Kozala, samo za urne
+
+Na Kozali su se ljubimci pokapali od početka 20. stoljeća do 2004., kad je groblje zatvoreno zbog tadašnjeg Zakona o veterinarstvu [5]. Od 2021. ondje se ponovno polažu urne, na novom dijelu sa 181 grobnim mjestom, a stari dio čuva se kao spomen-groblje [5][6].
+
+> [!CINJENICA] Groblje koje su vjerojatno osnovali lovci
+> Pisanog traga o osnutku groblja na Kozali nema. KD Kozala navodi da su ga vjerojatno izgradili lovci za svoje pse te da su ga do 2004. koristili i vlasnici iz Italije i Njemačke [6].
+
+Pravila iz odluke uprave groblja od 20. 10. 2025. [7]:
+
+- kazeta je ispod zemlje i u nju stanu dvije urne, a betonski pretinac iznad zemlje prima četiri
+- ugovor se sklapa na jednu, dvije ili pet godina; po isteku možeš tražiti novi
+- kad ugovor istekne, ostaci se polažu u zajedničku kosturnicu
+- na pločici moraju biti ime ljubimca te godina rođenja i smrti
+- ukopi su radnim danom, uz prethodni dogovor
+
+> [!VAZNO] Ugovor u pravilu samo za Riječane
+> Prema odluci uprave groblja, ugovor se u pravilu sklapa s osobom koja ima prebivalište u Rijeci [7]. Ako živiš drugdje, pitaj prije nego što organiziraš kremiranje.
+
+Cijene iz važećeg cjenika KD Kozala, s PDV-om [8]:
+
+| Stavka | Cijena |
 | --- | --- |
-| ukop urne u kolumbarij, 1 urna, 1 godina | 66,36 € |
-| ukop urne u kazetu, 4 urne, 2 godine | 106,18 € |
-| ukop urne u kazetu, 4 urne, 5 godina | 252,17 € |
-| ukop urne u kazetu, 4 urne, 10 godina | 504,35 € |
-| ukop u zemlju 0,5 m, 2 urne, do 5 kg, 2 godine | 66,36 € |
-| ukop u zemlju 0,5 m, 2 urne, do 5 kg, 5 godina | 159,27 € |
-| ukop u zemlju 0,5 m, 2 urne, do 5 kg, 10 godina | 318,54 € |
-| ukop u zemlju 1 m, 2 urne, 5–30 kg, 2 godine | 132,72 € |
-| ukop u zemlju 1 m, 2 urne, 5–30 kg, 5 godina | 331,81 € |
-| ukop u zemlju 1 m, 2 urne, 5–30 kg, 10 godina | 504,35 € |
-| ukop u zemlju 2,5 m, 2 urne, 2 godine | 199,08 € |
-| ukop u zemlju 2,5 m, 2 urne, 5 godina | 497,71 € |
-| ukop u zemlju 2,5 m, 2 urne, 30–70 kg, 10 godina | 597,25 € |
-
-Paviljon za ispraćaj naplaćuje se zasebno: 33,18 € unutarnji, 13,27 € vanjski [3].
-
-Dvije stvari u objavljenim podacima nisu posve jasne. Na stranici s uslugama piše da u zakupljenu kasetu stane do šest urni [2], a u cjeniku se uz kazetu navode četiri [3]. Uz to, iz cjenika se ne vidi je li u ukop u zemlju uključen lijes.
-
-### Rijeka: groblje na Kozali
-
-Riječko groblje kućnih ljubimaca nalazi se u Lukovićima na Kozali. Ljubimci su se ondje pokapali od početka 20. stoljeća do 2004. godine, kad je groblje zatvoreno zbog tadašnjeg Zakona o veterinarstvu. Ukop je ponovno moguć od 2021., ali isključivo polaganjem urni; stari dio sačuvan je kao spomen-groblje [5]. Turistička zajednica opisuje ga kao jedno od najstarijih u Europi, uz pariško i londonsko [8].
-
-> [!CINJENICA] Groblje iz 1899.
-> Groblje za pse i druge kućne životinje u Asnières-sur-Seineu kraj Pariza otvoreno je 1899. Osnovali su ga odvjetnik Georges Harmois i novinarka Marguerite Durand. Pas lutalica pokopan ondje 1958. bio je četrdesettisućita životinja na groblju, a od 1997. njime u cijelosti upravlja grad [10].
-
-O groblju od 2021. skrbi gradsko društvo KD Kozala. Novi dio ima 181 grobno mjesto u obliku pretinaca i kazeta ukopanih u zemlju; cijelo groblje ima 1200 četvornih metara [6]. Za informacije i dogovor potrebna je prethodna najava [6].
-
-Budući da se polažu samo urne, ljubimca prije treba kremirati. KD Kozala organizira i to, a kremiranje se obavlja u zagrebačkom Spomengaju [7].
-
-Cijene iz cjenika objavljenog na stranici KD Kozala [7]:
-
-| Stavka u cjeniku | Cijena |
-| --- | --- |
-| ukop u pretinac (otvaranje i zatvaranje) | 33,18 € |
 | ukop u kazetu (otvaranje i zatvaranje) | 26,54 € |
-| naknada za korištenje pretinca, 1 godina (4 urne) | 79,63 € |
-| naknada za korištenje kazete, 1 godina (2 urne) | 53,09 € |
+| ukop u pretinac (otvaranje i zatvaranje) | 33,18 € |
 | naknada za uređenje groblja, jednokratna | 13,27 € |
+| kazeta, 2 urne, godišnje | 53,09 € |
+| pretinac, 4 urne, godišnje | 79,63 € |
 
-U cjeniku stoji napomena da se cijena razmjerno povećava kad se ugovor sklapa na dulji rok [7].
+Prema našem zbroju iz tih stavki, kazeta na pet godina stoji 305,26 €, a pretinac 444,60 €, bez kremiranja [8]. Preuzimanje, prijevoz i kremiranje organizira KD Kozala, a dogovor je u Tehničkom uredu na groblju Drenova, uz obveznu najavu [5][6].
 
-## Kako čitati cijene
+## Što ako u tvom gradu nema groblja?
 
-- **Zakup je na određeno vrijeme.** U Zagrebu se plaća za dvije, pet ili deset godina [3], u Rijeci po godini [7]. Pitaj koliko stoji produljenje i što biva s mjestom ako ga ne produljiš.
-- **Ukop i zakup nisu isto.** U riječkom cjeniku otvaranje i zatvaranje pretinca zasebna je stavka uz godišnju naknadu [7].
-- **Prije groblja dolazi kremiranje**, osim ako se ukapa tijelo. Cijene kremiranja su u članku [Kremiranje kućnih ljubimaca: cijena i postupak](/vodic/kremiranje-kucnih-ljubimaca-cijena).
-- **Urna se plaća posebno ili je u cijeni kremiranja**, ovisno o krematoriju. Vrste i veličine su u članku [Urna za ljubimca: vrste, veličine i cijene](/vodic/urna-za-ljubimca-vrste-velicine-i-cijene).
+Drugo groblje za ljubimce nismo našli ni na stranicama gradova ni u Upisniku Ministarstva poljoprivrede, gdje je kao groblje za kućne ljubimce upisan samo Spomengaj [9]. Spomengaj ipak nije samo za Zagrepčane: tijelo preuzima prema dogovoru u cijeloj Hrvatskoj [1].
 
-## Što kažu propisi
+Ostale mogućnosti:
 
-Pravilnik iz 2022. groblje kućnih ljubimaca definira kao „mjesto za zakapanje uginulih ili usmrćenih kućnih ljubimaca osim kopitara” [9].
+- **Kremiranje i urna kod kuće.** Krematorije s kontaktima skupili smo u [imeniku krematorija i groblja](https://tragsape.com/imenik/krematoriji), a cijene po težini u članku [Kremiranje psa: cijena](/vodic/kremiranje-psa-cijena). Što s urnom, piše u članku [Pepeo ljubimca nakon kremiranja](/vodic/pepeo-ljubimca-nakon-kremiranja-sto-s-njim-i).
+- **Ukop na vlastitom zemljištu.** Vlasnik smije sam zakopati ljubimca, uz uvjete iz pravilnika [10]. Koji su to uvjeti i koliko duboko kopati, piše u članku [Smije li se ljubimac zakopati u vrtu](/vodic/smije-li-se-ljubimac-zakopati-u-vrtu).
+- **Zbrinjavanje preko veterinara.** Što se tada događa s tijelom, objašnjava članak [Zbrinjavanje uginulog ljubimca preko veterinara](/vodic/zbrinjavanje-uginulog-ljubimca-preko-veterinara-sto-to-znaci).
 
-Groblje ne može biti bilo koja ograđena livada. Onaj tko njime upravlja mora biti registriran i, među ostalim, mora [9]:
+## Što propis traži od groblja za ljubimce?
 
-- imati pisanu suglasnost vlasnika zemljišta ili ugovor o najmu na najmanje pet godina, ako zemljište nije njegovo
-- osigurati prilazni put i ogradu koja onemogućuje pristup životinjama
-- imati odvojene prostore za prihvat tijela, opremu i sredstva za dezinfekciju
-- spriječiti rizike za zdravlje ljudi i životinja te onečišćenje okoliša
+Pravilnik iz 2022. groblje kućnih ljubimaca definira kao mjesto za zakapanje uginulih ili usmrćenih kućnih ljubimaca, osim kopitara [10]. Tko njime upravlja, mora biti registriran, imati zemljište u vlasništvu ili u najmu na najmanje pet godina, ogradu koja priječi pristup životinjama i odvojene prostore za prihvat tijela [10].
 
-Isti pravilnik uređuje i ukop izvan groblja. Vlasnik ljubimca može ga zakopati sam, uz uvjete: suglasnost vlasnika zemljišta ako zemljište nije njegovo, poštovanje lokalnih propisa i propisa o zaštiti voda i okoliša, najmanje 50 cm zemlje iznad tijela i nepostojanje sumnje na bolest koja se obvezno prijavljuje [9].
+Zato livada na kojoj se neformalno pokapaju ljubimci nije groblje u smislu propisa.
 
-Odredbe u cijelosti, i ono što u njima nije jasno, prenijeli smo u vodiču [Što učiniti kad ljubimac ugine](/vodic/sto-uciniti-kad-ljubimac-ugine). Ukop u vlastitom dvorištu posebno opisujemo u članku [Smije li se ljubimac zakopati u vrtu](/vodic/smije-li-se-ljubimac-zakopati-u-vrtu).
+## Prije potpisivanja ugovora
 
-## Što pitati prije zakupa
+- [ ] Na koliko godina zakupljujem mjesto i koliko stoji produljenje?
+- [ ] Što je u cijeni: ukop, sanduk, uređenje, kremiranje?
+- [ ] Koliko urni ili tijela stane u to mjesto?
+- [ ] Što se događa s ostacima kad ugovor istekne?
+- [ ] Što smijem postaviti na grob i trebam li za to dopuštenje?
+- [ ] Što će pisati na pločici?
 
-- Na koliko se godina mjesto zakupljuje i koliko stoji produljenje?
-- Koliko urni ili tijela stane u jedno mjesto?
-- Što je uključeno u cijenu, a što se plaća posebno?
-- Smijem li mjesto urediti sam i koja pravila pritom vrijede?
-- Kada je groblje otvoreno za posjete?
+Na Kozali pločica mora imati ime i godine [7], a u Spomengaju natpis možeš naručiti uz uređenje groba [1]. Ako tražiš nekoliko riječi uz ime, pomoći može alat za posvetu.
+
+> [!ALAT] posveta
+
+## Česta pitanja
+
+### Koliko košta groblje za kućne ljubimce?
+
+U Spomengaju stavke ukopa stoje od 66,36 € za jednu urnu u kolumbariju na godinu dana do 597,25 € za ukop u zemlju na deset godina, prema cjeniku od 16. 11. 2026. [2]. Na Kozali kazeta za dvije urne stoji 53,09 € godišnje, uz 26,54 € za ukop i 13,27 € jednokratne naknade [8].
+
+### Postoji li groblje za pse u Zagrebu?
+
+Postoji: Spomengaj u Dumovcu, Franjčevićeva ulica 45, prima tijela i urne pasa i drugih kućnih ljubimaca [1][4]. Ured je otvoren od ponedjeljka do petka 8–16 h i subotom 9–15 h [4].
+
+### Mogu li na groblje dovesti ljubimca iz drugog grada?
+
+U Spomengaj možeš: tijelo preuzimaju prema dogovoru na području cijele Hrvatske [1]. Na Kozali se ugovor u pravilu sklapa samo s osobama koje imaju prebivalište u Rijeci [7].
+
+### Što se događa kad istekne zakup?
+
+U Spomengaju se ugovor može produljiti [3]. Na Kozali možeš tražiti novi ugovor, a ako ga ne sklopiš, ostaci se polažu u zajedničku kosturnicu [7].
+
+### Može li se na groblju pokopati tijelo, a ne samo urna?
+
+U Spomengaju može, u grobnicu i u sanduku od biorazgradivog materijala [3]. Na Kozali se od 2021. polažu isključivo urne [5].
 
 ## Sljedeći korak
 
-- Usporedi s kremiranjem: [Kremiranje kućnih ljubimaca: cijena i postupak](/vodic/kremiranje-kucnih-ljubimaca-cijena).
-- Ako tražiš riječi za natpis, može pomoći [alat za posvetu](/alati/posveta).
-
-> [!ALAT] posveta
+Ako je groblje predaleko ili želiš mjesto koje može posjetiti i obitelj u drugom gradu, na [Livadi sjećanja](/livada) svaki ljubimac dobiva svoj cvijet, uz koji drugi mogu zapaliti svijeću.
