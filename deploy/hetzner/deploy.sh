@@ -26,6 +26,8 @@ self_update() {
   if [ -f /etc/systemd/system/tragsape-cron.timer ] && ! systemctl is-enabled --quiet tragsape-cron.timer; then
     systemctl enable --now tragsape-cron.timer || true
   fi
+  # Aplikacija (grupa app) smije pročitati token lokalnog obrasca, da admin može upisati Stripe ključ (admin → Stanje sustava).
+  if [ -f /etc/tragsape/postavke-token ]; then chown root:app /etc/tragsape/postavke-token && chmod 640 /etc/tragsape/postavke-token || true; fi
   cmp -s "$src/deploy.sh" /usr/local/bin/tragsape-deploy || install -m 755 "$src/deploy.sh" /usr/local/bin/tragsape-deploy
   return 0
 }
