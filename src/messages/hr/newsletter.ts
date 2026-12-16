@@ -19,6 +19,22 @@ export const newsletter = {
   tooFast: "Previše pokušaja. Pokušaj ponovno malo kasnije.",
   close: "Zatvori",
   notNow: "Ne sada",
+  /** Stranica /popust: kod od 30 % za potvrđenu prijavu na newsletter (oglasi, odluka vlasnika 16. 12. 2026.). */
+  couponPage: {
+    metaTitle: "Kod za 30 % popusta na Memorijal",
+    metaDescription:
+      "Ostavi e-mail i potvrdi prijavu na mjesečni vodič Traga šape: na e-mail stiže jednokratni kod za 30 % popusta na Memorijal.",
+    eyebrow: "Za one koji prate Trag šape",
+    title: "Kod za 30 % popusta na Memorijal",
+    lead: "Ostavi e-mail i potvrdi prijavu na mjesečni vodič. Čim potvrdiš, na e-mail stiže tvoj kod.",
+    points: [
+      "Memorijal čuva priču o ljubimcu, do 50 fotografija i podsjetnike na rođendan i godišnjicu.",
+      "Kod vrijedi za jednu kupnju, godinu dana. Plaća se jednom, bez pretplate.",
+      "Jednom mjesečno stižu novi vodiči za vlasnike ljubimaca. Odjava je jednim klikom.",
+    ],
+    formTitle: "Pošalji mi kod",
+    example: "Pogledaj primjer Memorijala",
+  },
   confirm: {
     metaTitle: "Potvrda prijave na newsletter",
     title: "Potvrdi prijavu",

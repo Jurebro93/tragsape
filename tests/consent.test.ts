@@ -33,6 +33,7 @@ describe("Meta Pixel: privola i stranice", () => {
   it("stranica zahvale nakon plaćanja prima samo kupnju (odluka vlasnika 15. 12. 2026.)", () => {
     expect(trackingAllowedPath("/naplata/uspjeh")).toBe(true);
     expect(trackingAllowedPath("/naplata/uspjeh?n=abc")).toBe(true);
+    expect(trackingAllowedPath("/popust?utm_source=facebook")).toBe(true);
     expect(trackingAllowedPath("/naplata/odustanak")).toBe(false);
   });
 
