@@ -14,8 +14,8 @@ import type { CremationEntry, VetEntry, VetKind, VetSource } from "@/lib/directo
 
 const hidden = new Set(corrections.hidden.map((entry) => entry.id));
 const farms = new Set(corrections.farmAndIndustry.map((entry) => entry.id));
-type Fix = Partial<Pick<VetEntry, "name" | "phone" | "website" | "street" | "postalCode" | "lat" | "lng">>;
-const FIXABLE = ["name", "phone", "website", "street", "postalCode", "lat", "lng"] as const;
+type Fix = Partial<Pick<VetEntry, "name" | "phone" | "email" | "website" | "street" | "postalCode" | "lat" | "lng">>;
+const FIXABLE = ["name", "phone", "email", "website", "street", "postalCode", "lat", "lng"] as const;
 const fields: Record<string, Fix> = corrections.fields;
 const entries = (data.entries as VetEntry[])
   .filter((entry) => !hidden.has(entry.id))

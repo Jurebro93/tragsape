@@ -1,5 +1,5 @@
 {
-  "_opis": "Ispravci službenog upisnika koje skripta ne smije pregaziti. Skriveni zapis (hidden) se ne prikazuje u imeniku ni u sitemapu; fields mijenja pojedina polja zapisa (name, phone, website, street, postalCode, lat, lng). Uz svaki stoji razlog. farmAndIndustry su ustanove koje rade za farme ili industriju: ostaju u imeniku, ali u zasebnoj kategoriji „Farme i industrija”.",
+  "_opis": "Ispravci službenog upisnika koje skripta ne smije pregaziti. Skriveni zapis (hidden) se ne prikazuje u imeniku ni u sitemapu; fields mijenja pojedina polja zapisa (name, phone, email, website, street, postalCode, lat, lng). Uz svaki stoji razlog. farmAndIndustry su ustanove koje rade za farme ili industriju: ostaju u imeniku, ali u zasebnoj kategoriji „Farme i industrija”.",
   "hidden": [
     {
       "id": "rex-rovinj",
@@ -356,7 +356,8 @@
     },
     "vet5-drustvo-opca-veterinarska-praksa-za-male-zagreb": {
       "phone": "01/5605-570",
-      "reason": "Vlasnica prakse e-mailom (18. 12. 2026.) zatražila uklanjanje svog privatnog broja mobitela; ostaje samo fiksni broj ambulante."
+      "reason": "Vlasnica prakse e-mailom (18. 12. 2026.) zatražila uklanjanje svog privatnog broja mobitela; ostaje samo fiksni broj ambulante. E-mail iz upisnika (vet5zg@gmail.com) posjetitelj je 18. 12. 2026. prijavio kao netočan; uklonjen dok ne doznamo točnu adresu.",
+      "email": ""
     }
   },
   "farmAndIndustry": [
