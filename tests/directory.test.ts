@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
+import corrections from "../content/imenik/ispravci.json";
 import data from "../content/imenik/veterinari.json";
 import {
   entriesOfGroup,
   groupByCounty,
+  groupOfEntry,
   groupOfKind,
   mapsUrl,
   phoneNumbers,
@@ -30,6 +32,19 @@ describe("imenik veterinara", () => {
     const total = VET_GROUPS.reduce((sum, group) => sum + entriesOfGroup(entries, group).length, 0);
     expect(total).toBe(entries.length);
     expect(groupOfKind("bolnica")).toBe("klinike-i-bolnice");
+  });
+
+  it("farme i industrija imaju svoju stranicu i nisu među ambulantama", () => {
+    const farm = { ...entries.find((entry) => entry.kind === "ambulanta")!, farm: true };
+    expect(groupOfEntry(farm)).toBe("farme-i-industrija");
+    expect(entriesOfGroup([farm], "ambulante")).toHaveLength(0);
+    expect(entriesOfGroup([farm], "farme-i-industrija")).toHaveLength(1);
+    expect(groupOfKind("ambulanta")).toBe("ambulante");
+    const known = new Set(entries.map((entry) => entry.id));
+    for (const item of corrections.farmAndIndustry) {
+      expect(known.has(item.id)).toBe(true);
+      expect(item.reason.length).toBeGreaterThan(20);
+    }
   });
 
   it("Grad Zagreb je prvi, a zbroj po županijama odgovara ukupnom", () => {

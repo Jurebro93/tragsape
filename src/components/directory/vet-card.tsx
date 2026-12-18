@@ -13,7 +13,7 @@ export function VetCard({ entry }: { entry: VetEntry }) {
     <li className="flex flex-col gap-2 rounded-3xl bg-white p-4">
       <div className="flex flex-col gap-1">
         <span className="text-[13px] font-bold uppercase tracking-[0.06em] text-terracotta-deep">
-          {t.kinds[entry.kind]}
+          {entry.farm ? t.farmKind : t.kinds[entry.kind]}
           {entry.practiceType ? ` · ${entry.practiceType}` : ""}
         </span>
         <Link

@@ -4,7 +4,7 @@ import { DirectoryHeader, JsonLd } from "@/components/directory/directory-header
 import { SourceNote } from "@/components/directory/source-note";
 import { VetList } from "@/components/directory/vet-list";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { entriesOfGroup, groupByCounty, isVetGroup, VET_GROUP_KINDS, VET_GROUPS, type VetGroup } from "@/lib/directory";
+import { entriesOfGroup, FARM_GROUP, groupByCounty, isVetGroup, VET_GROUP_KINDS, VET_GROUPS, type VetGroup } from "@/lib/directory";
 import { common } from "@/messages/hr/common";
 import { directory as t } from "@/messages/hr/directory";
 import { listVets, vetSource, vetSourceVersion } from "@/server/directory";
@@ -24,6 +24,8 @@ export async function generateMetadata({ params }: PageProps<"/imenik/veterinari
     title: group.title,
     description: group.description,
     alternates: { canonical: `/imenik/veterinari/${vrsta}` },
+    // Farme i industrija nisu za vlasnike ljubimaca, pa ih ne nudimo tražilicama.
+    ...(vrsta === FARM_GROUP ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

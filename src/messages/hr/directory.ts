@@ -60,6 +60,13 @@ export const directory = {
         "Veterinarske stanice u Hrvatskoj iz službenog upisnika Ministarstva, s adresom i telefonom sjedišta.",
       lead: "Stanica je tvrtka koja ima jednu ili više ambulanti, često i na selu. Ovdje je sjedište; njezine ambulante su na popisu ambulanti.",
     },
+    "farme-i-industrija": {
+      title: "Veterinari na farmama i u industriji",
+      short: "Farme i industrija",
+      description:
+        "Veterinarske ambulante iz službenog upisnika koje rade za farme, peradarstvo, prehrambenu industriju ili sanitaciju.",
+      lead: "Ove ambulante rade za farme, peradarstvo, prehrambenu industriju ili sanitaciju. Upisnik ih vodi kao i ostale, ali s kućnim ljubimcima obično ne rade.",
+    },
   },
   kinds: {
     ambulanta: "Ambulanta",
@@ -68,6 +75,7 @@ export const directory = {
     klinika: "Klinika",
     bolnica: "Bolnica",
   },
+  farmKind: "Farma ili industrija",
   entry: {
     address: "Adresa",
     phone: "Telefon",
@@ -84,6 +92,8 @@ export const directory = {
     nearby: "Druge ustanove u mjestu {city}",
     allIn: "Više u županiji: {county}",
     back: "Svi veterinari",
+    farmNote:
+      "Ova ambulanta radi za farmu ili industriju i s kućnim ljubimcima obično ne radi. Za psa ili mačku potraži ambulantu u blizini.",
   },
   source: {
     title: "Odakle su podaci",

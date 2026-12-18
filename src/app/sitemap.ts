@@ -4,7 +4,7 @@ import { isIndexable } from "@/lib/indexing";
 import { publicTools, toolPath } from "@/lib/tools/registry";
 import { LEGAL_DRAFT } from "@/messages/hr/legal";
 import { HUBS, hubGroups, hubPath } from "@/lib/content/hubs";
-import { VET_ENTRY_PAGES_INDEXED, VET_GROUPS } from "@/lib/directory";
+import { FARM_GROUP, VET_ENTRY_PAGES_INDEXED, VET_GROUPS } from "@/lib/directory";
 import { listVets } from "@/server/directory";
 import { listPublishedArticleSlugs, listPublishedArticles } from "@/server/content/articles";
 import { env } from "@/server/env";
@@ -86,8 +86,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Stranice zdravlja pasa i mačaka, kad imaju barem jedan članak.
     ...HUBS.filter((hub) => hubGroups(hub, articleSummaries).length > 0).map((hub) => ({ url: `${base}${hubPath(hub)}` })),
     ...publicTools().map((tool) => ({ url: `${base}${toolPath(tool.slug)}` })),
-    // Imenik: stranice po vrsti ustanove. Stranice pojedinih ustanova ulaze tek kad ih vlasnik pusti tražilicama.
-    ...VET_GROUPS.map((group) => ({ url: `${base}/imenik/veterinari/${group}` })),
+    // Imenik: stranice po vrsti ustanove (bez farmi i industrije, koje nisu za vlasnike ljubimaca).
+    // Stranice pojedinih ustanova ulaze tek kad ih vlasnik pusti tražilicama.
+    ...VET_GROUPS.filter((group) => group !== FARM_GROUP).map((group) => ({ url: `${base}/imenik/veterinari/${group}` })),
     ...(VET_ENTRY_PAGES_INDEXED ? listVets().map((vet) => ({ url: `${base}/imenik/veterinar/${vet.id}` })) : []),
     ...articles.map((article) => ({
       url: `${base}/vodic/${article.slug}`,

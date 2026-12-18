@@ -5,7 +5,7 @@ import { SourceNote } from "@/components/directory/source-note";
 import { VetSearch } from "@/components/directory/vet-search";
 import { ArrowRightIcon } from "@/components/icons";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { entriesOfGroup, groupByCounty, groupOfKind, VET_GROUPS } from "@/lib/directory";
+import { entriesOfGroup, groupByCounty, groupOfEntry, VET_GROUPS } from "@/lib/directory";
 import { fill } from "@/lib/text";
 import { common } from "@/messages/hr/common";
 import { directory as t } from "@/messages/hr/directory";
@@ -61,7 +61,7 @@ export default function VetsPage() {
         </section>
 
         <VetSearch
-          items={vets.map((vet) => ({ id: vet.id, name: vet.name, city: vet.city, county: vet.county, kind: t.kinds[vet.kind] }))}
+          items={vets.map((vet) => ({ id: vet.id, name: vet.name, city: vet.city, county: vet.county, kind: vet.farm ? t.farmKind : t.kinds[vet.kind] }))}
         />
 
         <section aria-labelledby="zupanije" className="flex flex-col gap-3">
@@ -79,7 +79,7 @@ export default function VetsPage() {
                   </span>
                   <span className="flex flex-wrap gap-x-3">
                     {VET_GROUPS.map((group) => {
-                      const count = entries.filter((entry) => groupOfKind(entry.kind) === group).length;
+                      const count = entries.filter((entry) => groupOfEntry(entry) === group).length;
                       return count > 0 ? (
                         <Link
                           key={group}

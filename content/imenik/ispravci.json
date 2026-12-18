@@ -1,5 +1,5 @@
 {
-  "_opis": "Ispravci službenog upisnika koje skripta ne smije pregaziti. Skriveni zapis (hidden) se ne prikazuje u imeniku ni u sitemapu; fields mijenja pojedina polja zapisa (name, phone, website, street, postalCode, lat, lng). Uz svaki stoji razlog.",
+  "_opis": "Ispravci službenog upisnika koje skripta ne smije pregaziti. Skriveni zapis (hidden) se ne prikazuje u imeniku ni u sitemapu; fields mijenja pojedina polja zapisa (name, phone, website, street, postalCode, lat, lng). Uz svaki stoji razlog. farmAndIndustry su ustanove koje rade za farme ili industriju: ostaju u imeniku, ali u zasebnoj kategoriji „Farme i industrija”.",
   "hidden": [
     {
       "id": "rex-rovinj",
@@ -358,5 +358,87 @@
       "phone": "01/5605-570",
       "reason": "Vlasnica prakse e-mailom (18. 12. 2026.) zatražila uklanjanje svog privatnog broja mobitela; ostaje samo fiksni broj ambulante."
     }
-  }
+  },
+  "farmAndIndustry": [
+    {
+      "id": "sanitacija-koprivnica",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "blata-magadenovac",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "koka-peradarsko-prehrambena-industrija-varazdin",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "vindon-slavonski-brod",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "bosgen-zagreb",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "pokupsko-cerje-pokupsko",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "kooperacija-velika",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "ekosanitacija-velika-gorica",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "mount-trade-garesnica",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "bosgen-ivana-pavla-ii-4-djakovo",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "koka-varazdin",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "vigens-zadar",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "san-eko-zagreb",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "perutnina-ptuj-pipo-cakovec",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "gejzir-zagreb",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "siveric-drnis",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "miagro-veterina-za-veterinarske-usluge-nasice",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "biomedica-za-usluge-u-zdravstvu-i-veterinarstvu-cakovec",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "silva-drenovci",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    },
+    {
+      "id": "novi-agrar-ankin-dvor-osijek",
+      "reason": "Veterinar na farmi ili u industriji (peradarstvo, poljoprivreda, sanitacija), prema nazivu u upisniku i profilu na Google kartama (provjera 13. 12. 2026.); vlasnik je 18. 12. 2026. odlučio da ostaje u imeniku u zasebnoj kategoriji."
+    }
+  ]
 }

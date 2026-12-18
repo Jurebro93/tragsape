@@ -22,6 +22,8 @@ export type VetEntry = {
   website: string;
   lat: number | null;
   lng: number | null;
+  /** Veterinar na farmi ili u industriji (`farmAndIndustry` u `content/imenik/ispravci.json`): zasebna kategorija. */
+  farm?: boolean;
 };
 
 export type VetSource = {
@@ -39,19 +41,31 @@ export type VetSource = {
  */
 export const VET_ENTRY_PAGES_INDEXED = false;
 
-/** Stranice po vrsti, redom kojim se prikazuju. Klinike i bolnice dijele stranicu jer ih je malo. */
-export const VET_GROUPS = ["ambulante", "prakse", "klinike-i-bolnice", "stanice"] as const;
+/**
+ * Stranice po vrsti, redom kojim se prikazuju. Klinike i bolnice dijele stranicu jer ih je malo.
+ * Farme i industrija (odluka vlasnika 18. 12. 2026.) su zadnje: upisnik ih vodi kao ambulante, ali
+ * vlasnicima kućnih ljubimaca obično ne služe.
+ */
+export const VET_GROUPS = ["ambulante", "prakse", "klinike-i-bolnice", "stanice", "farme-i-industrija"] as const;
 export type VetGroup = (typeof VET_GROUPS)[number];
+export const FARM_GROUP = "farme-i-industrija" satisfies VetGroup;
 
+/** Vrste iz upisnika po stranici; za farme samo za rečenicu o izvoru, jer njih određuje popis ispravaka. */
 export const VET_GROUP_KINDS: Record<VetGroup, VetKind[]> = {
   ambulante: ["ambulanta"],
   prakse: ["praksa"],
   "klinike-i-bolnice": ["klinika", "bolnica"],
   stanice: ["stanica"],
+  "farme-i-industrija": ["ambulanta", "praksa", "stanica"],
 };
 
 export function groupOfKind(kind: VetKind): VetGroup {
-  return VET_GROUPS.find((group) => VET_GROUP_KINDS[group].includes(kind)) ?? "ambulante";
+  return VET_GROUPS.find((group) => group !== FARM_GROUP && VET_GROUP_KINDS[group].includes(kind)) ?? "ambulante";
+}
+
+/** Stranica na kojoj je ustanova: farme i industrija zasebno, ostale po vrsti iz upisnika. */
+export function groupOfEntry(entry: Pick<VetEntry, "kind" | "farm">): VetGroup {
+  return entry.farm ? FARM_GROUP : groupOfKind(entry.kind);
 }
 
 export function isVetGroup(value: string): value is VetGroup {
@@ -59,8 +73,7 @@ export function isVetGroup(value: string): value is VetGroup {
 }
 
 export function entriesOfGroup(entries: VetEntry[], group: VetGroup): VetEntry[] {
-  const kinds = VET_GROUP_KINDS[group];
-  return entries.filter((entry) => kinds.includes(entry.kind));
+  return entries.filter((entry) => groupOfEntry(entry) === group);
 }
 
 export type CityGroup = { city: string; entries: VetEntry[] };

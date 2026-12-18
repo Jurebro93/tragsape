@@ -6,7 +6,7 @@ import { CorrectionReport } from "@/components/corrections/correction-report";
 import { SourceNote } from "@/components/directory/source-note";
 import { VetCard } from "@/components/directory/vet-card";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { groupOfKind, mapsUrl, phoneNumbers, VET_ENTRY_PAGES_INDEXED } from "@/lib/directory";
+import { groupOfEntry, mapsUrl, phoneNumbers, VET_ENTRY_PAGES_INDEXED } from "@/lib/directory";
 import { fill } from "@/lib/text";
 import { directory as t } from "@/messages/hr/directory";
 import { CORRECTION_DISCOUNT_PCT } from "@/server/corrections";
@@ -40,15 +40,15 @@ export default async function VetPage({ params }: PageProps<"/imenik/veterinar/[
   if (!vet) {
     notFound();
   }
-  const group = groupOfKind(vet.kind);
+  const group = groupOfEntry(vet);
   const source = vetSource();
   const phones = phoneNumbers(vet.phone);
   const nearby = listVets()
-    .filter((other) => other.id !== vet.id && other.city === vet.city)
+    .filter((other) => other.id !== vet.id && other.city === vet.city && Boolean(other.farm) === Boolean(vet.farm))
     .slice(0, 6);
   const address = [vet.street, `${vet.postalCode} ${vet.city}`.trim()].filter(Boolean).join(", ");
   const rows: Array<{ label: string; value: React.ReactNode }> = [
-    { label: t.entry.type, value: [t.kinds[vet.kind], vet.practiceType].filter(Boolean).join(" · ") },
+    { label: t.entry.type, value: [vet.farm ? t.farmKind : t.kinds[vet.kind], vet.practiceType].filter(Boolean).join(" · ") },
     {
       label: t.entry.address,
       value: (
@@ -128,7 +128,7 @@ export default async function VetPage({ params }: PageProps<"/imenik/veterinar/[
         </dl>
         <CorrectionReport percent={CORRECTION_DISCOUNT_PCT} subject={vet.name} className="-mt-4" />
         <p role="note" className="rounded-3xl bg-butter px-5 py-4 text-[15px] leading-relaxed">
-          {t.entry.before}
+          {vet.farm ? t.entry.farmNote : t.entry.before}
         </p>
         {nearby.length > 0 ? (
           <section aria-labelledby="u-blizini" className="flex flex-col gap-3">
