@@ -4,7 +4,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/server/supabase/admin", () => ({ createAdminClient: vi.fn() }));
 vi.mock("@/server/supabase/session", () => ({ createSessionClient: vi.fn() }));
 
-import { clientIp, dailyIpHash, dailyVisitorHash } from "@/server/public/visitor";
+import { createAdminClient } from "@/server/supabase/admin";
+import { clientIp, dailyIpHash, dailyVisitorHash, RATE_LIMIT_FAILURE_TAG, withinRateLimit } from "@/server/public/visitor";
 
 function request(headers: Record<string, string>): Request {
   return new Request("http://localhost/api/poruke", { method: "POST", headers });
@@ -61,5 +62,64 @@ describe("sažetak posjetitelja", () => {
     const honest = dailyIpHash(request({ "x-forwarded-for": "203.0.113.7", "cf-connecting-ip": "203.0.113.7" }), now);
     const spoofed = dailyIpHash(request({ "x-forwarded-for": "192.0.2.50, 203.0.113.7", "cf-connecting-ip": "203.0.113.7" }), now);
     expect(spoofed).toBe(honest);
+  });
+});
+
+describe("ograničenje učestalosti", () => {
+  const rpc = vi.fn();
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+  });
+
+  function mockRpc(result: unknown) {
+    rpc.mockReset();
+    rpc.mockResolvedValue(result);
+    vi.mocked(createAdminClient).mockReturnValue({ rpc } as never);
+  }
+
+  it("vraća odluku baze kad brojač radi", async () => {
+    mockRpc({ data: true, error: null });
+    expect(await withinRateLimit("poruke:abc", 3600, 6)).toBe(true);
+    mockRpc({ data: false, error: null });
+    expect(await withinRateLimit("poruke:abc", 3600, 6)).toBe(false);
+  });
+
+  it("kad brojač zakaže, zahtjev namjerno prolazi, ali kvar ide u zapis poslužitelja s oznakom", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-21T10:00:00Z"));
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    mockRpc({ data: null, error: { message: "connection refused" } });
+
+    expect(await withinRateLimit("poruke:tajni-sazetak", 3600, 6)).toBe(true);
+    expect(log).toHaveBeenCalledTimes(1);
+    const line = String(log.mock.calls[0][0]);
+    expect(line).toContain(RATE_LIMIT_FAILURE_TAG);
+    expect(line).toContain("poruke");
+    expect(line).toContain("connection refused");
+    // Sažetak posjetitelja iz ključa ne ide u zapis.
+    expect(line).not.toContain("tajni-sazetak");
+
+    // Unutar iste minute ne zatrpava zapis, ali i dalje propušta.
+    expect(await withinRateLimit("svijece:x", 3600, 6)).toBe(true);
+    expect(log).toHaveBeenCalledTimes(1);
+
+    // Nakon minute javlja se ponovno, s brojem zahtjeva koji su prošli neprovjereni.
+    vi.setSystemTime(new Date("2026-12-21T10:01:30Z"));
+    expect(await withinRateLimit("svijece:x", 3600, 6)).toBe(true);
+    expect(log).toHaveBeenCalledTimes(2);
+    expect(String(log.mock.calls[1][0])).toContain("2");
+  });
+
+  it("i bačena greška (npr. nema ključa) se zapisuje i propušta", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-21T12:00:00Z"));
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.mocked(createAdminClient).mockImplementation(() => {
+      throw new Error("nema ključa");
+    });
+    expect(await withinRateLimit("brojac:/izradi:x", 3600, 20)).toBe(true);
+    expect(String(log.mock.calls[0][0])).toContain("nema ključa");
   });
 });

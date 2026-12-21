@@ -10,6 +10,7 @@ import {
   PAD_COUNT,
   PETAL_COLORS,
   PHASE_COLORS,
+  WEEK_THRESHOLD,
   ALWAYS_SHOWN,
   MEADOW_ZONES,
   PRINT_CAPACITY,
@@ -21,7 +22,11 @@ import {
   checkFlowerName,
   dayPhase,
   flowerPosition,
+  homeView,
   meadowBounds,
+  memorialStartHref,
+  newInLastWeek,
+  parseClaimHash,
   padOutline,
   printFrame,
   printRadius,
@@ -37,6 +42,7 @@ import { placeText } from "@/lib/meadow-text";
 import { fill } from "@/lib/text";
 import { meadow as t } from "@/messages/hr/meadow";
 import { FitIcon } from "@/components/icons";
+import { takePrivateHash } from "@/components/consent/private-hash";
 import { trackEvent } from "@/components/consent/track-event";
 import { readMine, rememberMine } from "./mine";
 import { ShareSheet } from "@/components/share-sheet";
@@ -61,6 +67,8 @@ const CELL = 120;
 const TUFT_CELL = 70;
 const MAX_SCALE = 2.6;
 const SMALL_SCREEN = "(max-width: 639px)";
+/** Polumjer zone dodira oko cvijeta u pikselima zaslona. */
+const TOUCH_RADIUS = 24;
 const FILTERS = ["all", "pas", "macka", "kunic", "ptica", "drugo", "spomen"] as const;
 type Filter = (typeof FILTERS)[number];
 
@@ -137,7 +145,7 @@ function placeLabel(flower: Flower): string {
 }
 
 /** Velika livada: svaki ljubimac je cvijet; cvjetovi popunjavaju otiske šapa koji tvore trag. */
-export function BigMeadow() {
+export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [realFlowers, setRealFlowers] = useState<Flower[] | null>(null);
   const [demo, setDemo] = useState(false);
@@ -148,7 +156,10 @@ export function BigMeadow() {
   const [selected, setSelected] = useState<Flower | null>(null);
   const [mine, setMine] = useState<number[]>([]);
   const [query, setQuery] = useState("");
-  const [claimOpen, setClaimOpen] = useState(false);
+  // Obrazac za trag; ime stiže iz pretrage ili iz poveznice (#trag&ime=…).
+  const [claim, setClaim] = useState<{ name: string } | null>(null);
+  const claimOpen = claim !== null;
+  const [onScreen, setOnScreen] = useState(true);
   const [toast, setToast] = useState<string | null>(null);
   const [cardPos, setCardPos] = useState<{ left: number; top: number } | null>(null);
   const [full, setFull] = useState(false);
@@ -290,10 +301,25 @@ export function BigMeadow() {
     fly.current = overview();
   }, [overview]);
 
+  // Početni pogled: najbrojniji svijet, ondje gdje je najviše cvjetova na okupu, dovoljno blizu da se čitaju imena.
+  const homePoints = useMemo(() => {
+    if (demo || !flowers) return [];
+    const byZone = new Map<MeadowZone, Flower[]>();
+    for (const flower of flowers) byZone.set(flower.zone, [...(byZone.get(flower.zone) ?? []), flower]);
+    return [...byZone.values()].reduce<Flower[]>((most, list) => (list.length > most.length ? list : most), []);
+  }, [flowers, demo]);
+  const home = useCallback(() => {
+    const target = homeView(homePoints, size.current.w, size.current.h);
+    if (!target) return overview();
+    return { x: target.x, y: target.y, scale: Math.min(MAX_SCALE, Math.max(minScale(), target.scale)) };
+  }, [homePoints, overview, minScale]);
+
   const focus = useCallback((flower: Flower, open = true) => {
-    // Cvijet dolazi malo ispod sredine, da kartica stane iznad njega i ne prekrije ime.
     const scale = Math.min(MAX_SCALE, Math.max(1.8, view.current.scale));
-    fly.current = { x: flower.x, y: flower.y - Math.min(170, size.current.h * 0.28) / scale, scale };
+    // Na mobitelu je kartica ladica pri dnu, pa cvijet dolazi u gornji dio zaslona, ispod pretrage i filtara.
+    // Na računalu dolazi malo ispod sredine, da kartica stane iznad njega i ne prekrije ime.
+    const shift = window.matchMedia(SMALL_SCREEN).matches ? (size.current.h * 0.1) / scale : -Math.min(170, size.current.h * 0.28) / scale;
+    fly.current = { x: flower.x, y: flower.y + shift, scale };
     if (open) setSelected(flower);
   }, []);
 
@@ -302,18 +328,18 @@ export function BigMeadow() {
     dirty.current = true;
   }, [zoomedIn, walking]);
 
-  // Nakon zatvaranja cijelog zaslona pregled u stranici opet pokazuje cijeli trag.
+  // Nakon zatvaranja cijelog zaslona pregled u stranici opet pokazuje početni pogled na cvjetove.
   const wasFull = useRef(false);
   useEffect(() => {
     if (wasFull.current && !full) {
       const timer = window.setTimeout(() => {
-        fly.current = overview();
+        fly.current = home();
       }, 80);
       wasFull.current = full;
       return () => window.clearTimeout(timer);
     }
     wasFull.current = full;
-  }, [full, overview]);
+  }, [full, home]);
 
   // Cijeli zaslon: na mobitelu ulaz preko povijesti, pa tipka „natrag” zatvara livadu.
   const enterFull = useCallback((target?: Flower | null) => {
@@ -335,7 +361,7 @@ export function BigMeadow() {
     setFull(false);
   }, []);
 
-  // Veličina platna i prvi pogled (cijela livada ili trag iz poveznice).
+  // Veličina platna i prvi pogled (cvjetovi izbliza ili trag iz poveznice).
   const placedInitial = useRef(false);
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -353,7 +379,7 @@ export function BigMeadow() {
     resize();
     if (!placedInitial.current) {
       placedInitial.current = true;
-      view.current = overview();
+      view.current = home();
       clamp();
       const wanted = Number(new URLSearchParams(window.location.search).get("trag"));
       const target = Number.isInteger(wanted) ? byNumber.get(wanted) : undefined;
@@ -370,19 +396,57 @@ export function BigMeadow() {
     }
     if (wantOverview.current) {
       wantOverview.current = false;
-      view.current = overview();
+      // Primjer pune livade pokazuje se cijeli; prava livada vraća se na pogled izbliza.
+      view.current = home();
       clamp();
     }
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
     return () => observer.disconnect();
-  }, [flowers, bounds, byNumber, clamp, focus, overview, enterFull]);
+  }, [flowers, bounds, byNumber, clamp, focus, home, enterFull]);
+
+  // Platno se crta samo dok se vidi: izvan zaslona i u pozadinskoj kartici preglednika crtanje stane.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    let intersecting = true;
+    const update = () => setOnScreen(intersecting && document.visibilityState !== "hidden");
+    const observer =
+      typeof IntersectionObserver === "function"
+        ? new IntersectionObserver((entries) => {
+            intersecting = entries[entries.length - 1]?.isIntersecting ?? true;
+            update();
+          })
+        : null;
+    observer?.observe(canvas);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
+
+  // Poveznica #trag ili #trag&ime=Medo (npr. iz odgovora na komentar) odmah otvara obrazac s upisanim imenom.
+  // Dio iza znaka # odmah se miče iz adrese, da ime ljubimca ne ostane u njoj.
+  useEffect(() => {
+    const read = () => {
+      // Ako je mjerenje već maknulo dio iza # iz adrese, čita se ondje gdje ga je ostavilo.
+      const wanted = parseClaimHash(window.location.hash) ?? parseClaimHash(takePrivateHash());
+      if (!wanted) return;
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+      setDemo(false);
+      setClaim(wanted);
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, []);
 
   // Crtanje: prizor se iscrtava kad se nešto promijeni; njihanje, cvjetanje, šetnja i čestice godišnjeg doba
   // crtaju se do 30 puta u sekundi, i nikad kad posjetitelj traži manje kretanja.
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !flowers) return;
+    if (!canvas || !flowers || !onScreen) return;
     const main = canvas.getContext("2d");
     const sceneCanvas = document.createElement("canvas");
     const sceneCtx = sceneCanvas.getContext("2d");
@@ -1035,7 +1099,7 @@ export function BigMeadow() {
       window.cancelAnimationFrame(frame);
       window.clearInterval(phaseTimer);
     };
-  }, [flowers, grid, bounds, prints, trees, shownZones, mineNumbers, selected, clamp, filter, byNumber, minScale]);
+  }, [flowers, grid, bounds, prints, trees, shownZones, mineNumbers, selected, clamp, filter, byNumber, minScale, onScreen]);
 
   // Kartica prati odabrani cvijet.
   useEffect(() => {
@@ -1078,7 +1142,7 @@ export function BigMeadow() {
       const target = pendingFocus.current;
       pendingFocus.current = null;
       if (target) focus(target);
-      else if (!walk.current) showAll();
+      else if (!walk.current) fly.current = home();
     }, 60);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape" && !claimOpen) exitFull();
@@ -1089,7 +1153,7 @@ export function BigMeadow() {
       window.clearTimeout(timer);
       window.removeEventListener("keydown", onKey);
     };
-  }, [full, claimOpen, exitFull, focus, showAll]);
+  }, [full, claimOpen, exitFull, focus, home]);
 
   // Pomicanje, zumiranje i dodir.
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -1187,17 +1251,21 @@ export function BigMeadow() {
       const wx = (sx - w / 2) / v.scale + v.x;
       const wy = (sy - h / 2) / v.scale + v.y;
       const fpx = Math.max(FLOWER_SIZE * v.scale, minFlowerPx(flowers?.length ?? 0));
-      const radius = Math.max(FLOWER_SIZE * 0.8, 14 / v.scale, (fpx * 0.7) / v.scale);
+      // Zona dodira je najmanje 48 px široka, koliko treba prstu; pogađa se najbliži cvijet.
+      const radius = Math.max(FLOWER_SIZE * 0.8, TOUCH_RADIUS / v.scale, (fpx * 0.7) / v.scale);
       let best: Flower | null = null;
       let bestDistance = Infinity;
       const gx = Math.floor(wx / CELL);
       const gy = Math.floor(wy / CELL);
-      for (let dx = -1; dx <= 1; dx++) {
-        for (let dy = -1; dy <= 1; dy++) {
+      // Izdaleka zona dodira u jedinicama livade prelazi jednu ćeliju, pa se gleda šire (najviše 6 ćelija).
+      const reach = Math.min(6, Math.max(1, Math.ceil((radius + (fpx * 1.5) / v.scale) / CELL)));
+      for (let dx = -reach; dx <= reach; dx++) {
+        for (let dy = -reach; dy <= reach; dy++) {
           for (const f of grid.get(`${gx + dx}:${gy + dy}`) ?? []) {
-            // Glava cvijeta je iznad točke sadnje kad je cvijet dovoljno velik.
-            const headY = fpx >= 5 ? f.y - (fpx * 0.9) / v.scale : f.y;
-            const d = Math.hypot(f.x - wx, headY - wy);
+            // Cvijet se pogađa od glave (iznad točke sadnje kad je dovoljno velik) do imena ispod stabljike.
+            const topY = fpx >= 5 ? f.y - (fpx * 0.9) / v.scale : f.y;
+            const bottomY = fpx >= 5 ? f.y + 12 / v.scale : f.y;
+            const d = Math.hypot(f.x - wx, Math.min(bottomY, Math.max(topY, wy)) - wy);
             if (d < radius && d < bestDistance) {
               best = f;
               bestDistance = d;
@@ -1351,7 +1419,7 @@ export function BigMeadow() {
     return near
       .sort((a, b) => a.d - b.d)
       .slice(0, 3)
-      .map((item) => item.flower.name);
+      .map((item) => item.flower);
   }, [selected, grid]);
 
   const latest = useMemo(() => [...(flowers ?? [])].sort((a, b) => b.number - a.number).slice(0, 10), [flowers]);
@@ -1378,18 +1446,22 @@ export function BigMeadow() {
     wantOverview.current = true;
     setDemo(false);
   };
-  const openClaim = () => {
+  const openClaim = (name = "") => {
     if (demo) stopDemo();
-    setClaimOpen(true);
+    setQuery("");
+    setClaim({ name });
   };
 
   const count = flowers?.length ?? 0;
   const focusZone = filterZone(filter);
-  const currentPrint = Math.max(1, Math.ceil(maxByZone[focusZone] / ZONE_CAPACITY[focusZone]));
-  const filledInPrint = (flowers ?? []).filter(
-    (flower) => flower.zone === focusZone && Math.ceil(flower.zoneIndex / ZONE_CAPACITY[focusZone]) === currentPrint,
-  ).length;
+  // Novi cvjetovi u zadnjih sedam dana; prikazuje se tek iznad praga, da malen broj ne izgleda kao prazna livada.
+  const weekNew = useMemo(() => newInLastWeek((realFlowers ?? []).map((flower) => flower.day)), [realFlowers]);
   const selectedIsMine = selected ? mineNumbers.has(selected.number) : false;
+  // Na mobitelu je kartica cvijeta ladica pri dnu; dok je otvorena, gumbi pri dnu joj ustupaju mjesto.
+  const sheetOpen = Boolean(selected) && small && interactive;
+  // Ime iz pretrage kojeg nema na livadi (a nije broj) može odmah postati novi cvijet.
+  const searchName = query.trim();
+  const canLeaveSearched = !demo && searchName !== "" && !/^#?[\d.]+$/.test(searchName);
 
   const searchBox: ReactNode = (
     <div className="relative min-w-0 flex-1">
@@ -1411,7 +1483,18 @@ export function BigMeadow() {
       {results ? (
         <div className="absolute inset-x-0 top-full z-30 mt-2 flex flex-col gap-1 rounded-3xl bg-white p-2 shadow-[0_18px_40px_-18px_rgba(51,36,43,0.55)]">
           {results.list.length === 0 ? (
-            <p className="px-3 py-2 text-[15px] text-plum-soft">{t.search.none}</p>
+            <>
+              <p className="px-3 py-2 text-[15px] text-plum-soft">{t.search.none}</p>
+              {canLeaveSearched ? (
+                <button
+                  type="button"
+                  onClick={() => openClaim([...searchName.replace(/\s+/g, " ").trim()].slice(0, 30).join(""))}
+                  className="min-h-11 cursor-pointer rounded-2xl bg-terracotta px-4 text-left text-[15px] font-bold text-white [overflow-wrap:anywhere] hover:bg-terracotta-deep"
+                >
+                  {fill(t.search.leave, { name: searchName.slice(0, 30) })}
+                </button>
+              ) : null}
+            </>
           ) : (
             results.list.map((flower) => (
               <button
@@ -1456,41 +1539,9 @@ export function BigMeadow() {
 
   return (
     <section aria-labelledby="velika-livada" className="flex flex-col gap-4">
-      <div className="flex flex-col gap-3">
-        <h2 id="velika-livada" className="font-display text-3xl font-extrabold leading-tight">
-          {t.title}
-        </h2>
-        <p className="max-w-2xl text-lg leading-relaxed">{t.lead}</p>
-        <ul className="grid gap-2.5 sm:grid-cols-3">
-          {t.concept.map((item, index) => (
-            <li key={item.title} className="flex gap-3 rounded-3xl bg-white p-4">
-              <span
-                aria-hidden="true"
-                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-butter font-display text-lg font-extrabold text-terracotta-deep"
-              >
-                {index + 1}
-              </span>
-              <span className="flex flex-col gap-0.5">
-                <span className="font-bold leading-snug">{item.title}</span>
-                <span className="text-[15px] leading-snug text-plum-soft">
-                  {fill(item.body, { capacity: PRINT_CAPACITY.toLocaleString("hr-HR") })}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ul>
-        <div className="flex flex-wrap gap-2">
-          {demo ? (
-            <button type="button" onClick={stopDemo} className="min-h-11 cursor-pointer font-bold text-teal underline underline-offset-4">
-              {t.demo.exit}
-            </button>
-          ) : (
-            <button type="button" onClick={startDemo} className="min-h-11 cursor-pointer font-bold text-teal underline underline-offset-4">
-              {t.demoOpen}
-            </button>
-          )}
-        </div>
-      </div>
+      <h2 id="velika-livada" className="font-display text-2xl font-extrabold leading-tight sm:text-3xl">
+        {t.title}
+      </h2>
 
       {!full ? (
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
@@ -1516,7 +1567,7 @@ export function BigMeadow() {
           onPointerCancel={onPointerUp}
           onKeyDown={onKeyDown}
           className={`block w-full font-sans outline-none focus-visible:ring-4 focus-visible:ring-teal ${
-            full ? "h-dvh" : "h-[56vh] sm:h-[min(70vh,620px)]"
+            full ? "h-dvh" : "h-[52svh] sm:h-[min(70vh,620px)]"
           } ${interactive ? "cursor-grab touch-none" : "cursor-pointer touch-pan-y"}`}
         />
         {!flowers ? (
@@ -1552,15 +1603,10 @@ export function BigMeadow() {
           ) : null}
           <p className="pointer-events-auto self-start rounded-full bg-white/90 px-3.5 py-1.5 text-[13px] font-bold">
             {fill(t.count, { count: count.toLocaleString("hr-HR") })}
-            {flowers && interactive ? (
+            {flowers && !demo && weekNew >= WEEK_THRESHOLD ? (
               <span className="font-semibold text-plum-soft">
                 {" · "}
-                {fill(t.progress, {
-                  zone: t.zones[focusZone].name,
-                  print: currentPrint,
-                  filled: Math.max(0, filledInPrint).toLocaleString("hr-HR"),
-                  capacity: ZONE_CAPACITY[focusZone].toLocaleString("hr-HR"),
-                })}
+                {fill(t.weekNew, { count: weekNew.toLocaleString("hr-HR") })}
               </span>
             ) : null}
           </p>
@@ -1588,7 +1634,7 @@ export function BigMeadow() {
           ) : null}
         </div>
 
-        {interactive && zoomedIn && !walking ? (
+        {interactive && zoomedIn && !walking && !sheetOpen ? (
           <canvas
             ref={minimapRef}
             role="img"
@@ -1598,13 +1644,13 @@ export function BigMeadow() {
           />
         ) : null}
         {walking && walkCaption ? (
-          <p role="status" className="absolute inset-x-3 bottom-20 z-10 mx-auto max-w-sm rounded-2xl bg-white/95 px-4 py-2 text-center text-[15px] font-semibold">
+          <p role="status" className="absolute bottom-20 left-3 right-[68px] z-10 mx-auto max-w-sm rounded-2xl bg-white/95 px-4 py-2 text-center text-[15px] font-semibold">
             {fill(t.walk.passing, { names: walkCaption })}
           </p>
         ) : null}
 
-        {interactive ? (
-          <div className="absolute right-3 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1.5">
+        {interactive && !sheetOpen ? (
+          <div className="absolute bottom-20 right-3 z-10 flex flex-col gap-1.5">
             <button type="button" aria-label={t.zoomIn} onClick={zoomInCenter} className={roundButton}>
               <span aria-hidden="true">+</span>
             </button>
@@ -1639,18 +1685,22 @@ export function BigMeadow() {
           <button
             type="button"
             onClick={() => enterFull(null)}
-            className="absolute left-1/2 top-1/2 min-h-12 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-white/95 px-5 font-bold text-plum shadow-[0_12px_24px_-14px_rgba(51,36,43,0.6)]"
+            className="absolute bottom-20 left-1/2 min-h-11 -translate-x-1/2 cursor-pointer whitespace-nowrap rounded-full bg-white/95 px-4 text-sm font-bold text-plum shadow-[0_12px_24px_-14px_rgba(51,36,43,0.6)]"
           >
             {t.full.tapHint}
           </button>
         ) : null}
 
-        {selected && cardPos && interactive ? (
+        {selected && interactive && (small || cardPos) ? (
           <div
             role="dialog"
             aria-label={selected.name}
-            style={{ left: cardPos.left, top: cardPos.top }}
-            className="absolute z-20 flex w-[min(300px,calc(100%-24px))] flex-col gap-1.5 rounded-3xl bg-white p-4 pr-12 shadow-[0_18px_40px_-18px_rgba(51,36,43,0.55)]"
+            style={small || !cardPos ? undefined : { left: cardPos.left, top: cardPos.top }}
+            className={
+              small
+                ? "absolute inset-x-0 bottom-0 z-20 flex max-h-[62%] flex-col gap-1.5 overflow-auto rounded-t-[28px] bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] pr-12 shadow-[0_-18px_40px_-18px_rgba(51,36,43,0.55)]"
+                : "absolute z-20 flex w-[min(300px,calc(100%-24px))] flex-col gap-1.5 rounded-3xl bg-white p-4 pr-12 shadow-[0_18px_40px_-18px_rgba(51,36,43,0.55)]"
+            }
           >
             <button
               type="button"
@@ -1670,7 +1720,20 @@ export function BigMeadow() {
             <span className="text-sm font-semibold text-teal-deep">{placeLabel(selected)}</span>
             <span className="text-sm text-plum-soft">{fill(t.card.added, { date: formatPetDate(selected.day, "day") ?? selected.day })}</span>
             {neighbours.length > 0 ? (
-              <span className="text-sm text-plum-soft">{fill(t.card.neighbours, { names: neighbours.join(", ") })}</span>
+              <div className="flex flex-wrap items-center gap-x-1.5 text-sm text-plum-soft">
+                <span>{t.card.neighbours}</span>
+                {neighbours.map((flower) => (
+                  <button
+                    key={flower.number}
+                    type="button"
+                    onClick={() => focus(flower)}
+                    className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-2 font-bold text-teal-deep underline underline-offset-4 [overflow-wrap:anywhere]"
+                  >
+                    <span className="size-2.5 shrink-0 rounded-full border border-plum/20" style={{ background: PETAL_COLORS[flower.petal] }} aria-hidden="true" />
+                    {flower.name}
+                  </button>
+                ))}
+              </div>
             ) : null}
             {!demo ? (
               <div className="mt-2 flex flex-wrap gap-2">
@@ -1683,12 +1746,13 @@ export function BigMeadow() {
                   </Link>
                 ) : null}
                 {selectedIsMine && !selected.slug ? (
-                  <Link
-                    href={"/izradi?iz=livada" as Route}
+                  // Obična poveznica: ime i vrsta putuju iza znaka #, koji se čita pri učitavanju stranice izrade.
+                  <a
+                    href={memorialStartHref(selected.name, selected.species)}
                     className="inline-flex min-h-11 items-center rounded-full bg-terracotta px-4 text-sm font-bold text-white no-underline hover:bg-terracotta-deep"
                   >
                     {t.card.makeMemorial}
-                  </Link>
+                  </a>
                 ) : null}
                 <Link
                   href={`/livada/trag/${selected.number}` as Route}
@@ -1713,18 +1777,20 @@ export function BigMeadow() {
           </p>
         ) : null}
 
-        <div className="absolute inset-x-3 bottom-4 flex justify-center">
+        <div className={`absolute inset-x-3 bottom-4 justify-center ${sheetOpen ? "hidden" : "flex"}`}>
           <button
             type="button"
-            onClick={openClaim}
+            onClick={() => openClaim()}
             className="min-h-13 cursor-pointer rounded-full bg-terracotta px-6 text-[16px] font-bold text-white shadow-[0_12px_24px_-12px_rgba(168,58,24,0.8)] hover:bg-terracotta-deep"
           >
             {t.claim.open}
           </button>
         </div>
 
-        {claimOpen ? <ClaimSheet onClose={() => setClaimOpen(false)} /> : null}
+        {claim ? <ClaimSheet initialName={claim.name} onClose={() => setClaim(null)} /> : null}
       </div>
+
+      {!full ? afterCanvas : null}
 
       {latest.length > 0 && !full ? (
         <div className="flex flex-col gap-2">
@@ -1751,13 +1817,55 @@ export function BigMeadow() {
           </div>
         </div>
       ) : null}
+      {!full ? (
+        <div className="flex flex-col gap-3 pt-2">
+          <h3 className="font-display text-xl font-extrabold">{t.explainTitle}</h3>
+          <p className="max-w-2xl text-lg leading-relaxed">{t.lead}</p>
+          <ul className="grid gap-2.5 sm:grid-cols-3">
+            {t.concept.map((item, index) => (
+              <li key={item.title} className="flex gap-3 rounded-3xl bg-white p-4">
+                <span
+                  aria-hidden="true"
+                  className="flex size-9 shrink-0 items-center justify-center rounded-full bg-butter font-display text-lg font-extrabold text-terracotta-deep"
+                >
+                  {index + 1}
+                </span>
+                <span className="flex flex-col gap-0.5">
+                  <span className="font-bold leading-snug">{item.title}</span>
+                  <span className="text-[15px] leading-snug text-plum-soft">
+                    {fill(item.body, { capacity: PRINT_CAPACITY.toLocaleString("hr-HR") })}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap gap-2">
+            {demo ? (
+              <button type="button" onClick={stopDemo} className="min-h-11 cursor-pointer font-bold text-teal underline underline-offset-4">
+                {t.demo.exit}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  startDemo();
+                  canvasRef.current?.scrollIntoView({ block: "center" });
+                }}
+                className="min-h-11 cursor-pointer font-bold text-teal underline underline-offset-4"
+              >
+                {t.demoOpen}
+              </button>
+            )}
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }
 
-function ClaimSheet({ onClose }: { onClose: () => void }) {
+function ClaimSheet({ initialName, onClose }: { initialName: string; onClose: () => void }) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [name, setName] = useState("");
+  const [name, setName] = useState(initialName);
   const [species, setSpecies] = useState<MeadowSpecies>("pas");
   const [petal, setPetal] = useState<MeadowPetal>("terakota");
   const [email, setEmail] = useState("");
@@ -2019,8 +2127,19 @@ function ClaimSheet({ onClose }: { onClose: () => void }) {
               {fill(t.claim.sentBody, { name, number: placed ?? "", email: email.trim() })}
             </p>
             {newsletter || anniversary ? <p className="text-[14px] text-plum-soft">{t.claim.sentSpam}</p> : null}
+            <div className="flex flex-col gap-2 rounded-2xl bg-butter p-4">
+              <p className="font-display text-lg font-extrabold">{t.claim.memorialTitle}</p>
+              <p className="text-[15px] leading-relaxed [overflow-wrap:anywhere]">{fill(t.claim.memorialBody, { name })}</p>
+              {/* Ime i vrsta putuju iza znaka #, nikad u upitu adrese: /izradi je praćena stranica. */}
+              <a href={memorialStartHref(name, species)} className={`${primary} mt-1 flex items-center justify-center px-5 no-underline`}>
+                {t.claim.memorialAction}
+              </a>
+            </div>
             {/* Puno učitavanje, da livada iznova dohvati cvjetove i pokaže novi. */}
-            <a href={`/livada?trag=${placed ?? ""}`} className={`${primary} no-underline`}>
+            <a
+              href={`/livada?trag=${placed ?? ""}`}
+              className="flex min-h-12 items-center justify-center rounded-full border-2 border-teal bg-white px-5 font-bold text-teal-deep no-underline"
+            >
               {t.claim.sentClose}
             </a>
             {placed ? (
@@ -2032,16 +2151,6 @@ function ClaimSheet({ onClose }: { onClose: () => void }) {
                 variant="secondary"
               />
             ) : null}
-            <div className="flex flex-col gap-2 rounded-2xl bg-butter p-4">
-              <p className="font-display text-lg font-extrabold">{t.claim.memorialTitle}</p>
-              <p className="text-[15px] leading-relaxed [overflow-wrap:anywhere]">{fill(t.claim.memorialBody, { name })}</p>
-              <a
-                href="/izradi?iz=livada&utm_source=livada&utm_medium=trag&utm_campaign=spomen"
-                className="inline-flex min-h-11 items-center self-start font-bold text-teal-deep underline underline-offset-4"
-              >
-                {t.claim.memorialAction}
-              </a>
-            </div>
           </>
         ) : null}
       </div>

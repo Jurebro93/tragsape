@@ -2,6 +2,7 @@ import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { fill } from "@/lib/text";
 import { guestbookSchema } from "@/lib/validation";
+import { owner as ownerText } from "@/messages/hr/owner";
 import { renderEmail, sendEmail } from "@/server/email/send";
 import { env } from "@/server/env";
 import {
@@ -75,24 +76,19 @@ export async function POST(request: Request) {
 
   const { data: owner } = await admin.auth.admin.getUserById(target.ownerId);
   if (owner?.user?.email) {
-    const name = target.name || "bez imena";
+    const text = ownerText.guestbookEmail;
+    const variant = text[status];
     const mail = renderEmail({
-      heading: status === "pending" ? "Nova poruka čeka tvoje odobrenje" : "Nova poruka u knjizi sjećanja",
+      heading: variant.heading,
       paragraphs: [
-        fill("Na spomenu „{name}” stigla je poruka. Piše {author}:", { author: input.name, name }),
-        `„${input.message}”`,
-        status === "pending"
-          ? "Poruka se neće prikazati dok je ne odobriš."
-          : "Poruka je već objavljena. Ako ti ne odgovara, možeš je sakriti.",
+        fill(text.intro, { author: input.name, name: target.name || text.unnamed }),
+        fill(text.quote, { message: input.message }),
+        variant.note,
       ],
-      button: { label: "Otvori poruke", url: `${env.siteUrl}/moji-ljubimci/${target.id}#poruke` },
-      footnote: "Ovu obavijest dobivaš jer si vlasnik spomena na Tragu šape.",
+      button: { label: text.cta, url: `${env.siteUrl}/moji-ljubimci/${target.id}#poruke` },
+      footnote: text.footnote,
     });
-    await sendEmail({
-      to: owner.user.email,
-      subject: status === "pending" ? "Nova poruka čeka odobrenje" : "Nova poruka u knjizi sjećanja",
-      ...mail,
-    });
+    await sendEmail({ to: owner.user.email, subject: variant.subject, ...mail });
   }
 
   return NextResponse.json({ status });

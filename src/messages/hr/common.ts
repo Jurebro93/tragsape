@@ -57,7 +57,11 @@ export const common = {
     notFoundBody: "Možda je poveznica pogrešna ili je spomen u međuvremenu postao privatan.",
     tooFast: "Previše pokušaja u kratkom vremenu. Pričekaj malo pa pokušaj ponovno.",
     required: "Ovo polje je obavezno.",
+    crashTitle: "Nešto nije uspjelo",
+    crashBody: "Stranica se nije učitala kako treba. Pokušaj ponovno; ako se ponovi, javi nam se na {email}.",
+    retry: "Pokušaj ponovno",
   },
+  loading: "Učitavanje",
   cookieNotice: {
     body: "Nužni kolačići čuvaju prijavu i nacrt. Uz tvoj pristanak koristimo i Google Analytics za broj posjeta te Meta Pixel za mjerenje oglasa, kojem šaljemo i šifriranu e-mail adresu ako je upišeš u obrazac. Samo na javnim stranicama, nikad na spomenima.",
     more: "Više o kolačićima",

@@ -1,5 +1,7 @@
 import type { Metadata, Route } from "next";
 import { Suspense } from "react";
+import { FlowerMark } from "@/components/livada/flower-mark";
+import { TrailActions } from "@/components/livada/trail-actions";
 import { TrailPaw } from "@/components/livada/trail-paw";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ButtonLink } from "@/components/ui/button";
@@ -45,6 +47,13 @@ async function Content({ params }: Pick<PageProps<"/livada/trag/[broj]">, "param
     <>
       <div className="rounded-b-[40px] bg-butter">
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-5 pb-10 pt-6">
+          <FlowerMark
+            petal={trail.petal}
+            species={trail.species}
+            number={trail.number}
+            size={96}
+            label={fill(t.flowerLabel, { petal: meadow.petals[trail.petal] })}
+          />
           <span className="text-[13px] font-bold uppercase tracking-[0.08em] text-terracotta-deep">
             {fill(t.eyebrow, { number: trail.number.toLocaleString("hr-HR") })}
           </span>
@@ -73,9 +82,7 @@ async function Content({ params }: Pick<PageProps<"/livada/trag/[broj]">, "param
           ) : null}
           <ShareSheet path={`/livada/trag/${trail.number}`} title={trail.name} text={fill(share.texts.trail, { name: trail.name })} variant="secondary" />
         </div>
-        <ButtonLink href={"/livada" as Route} variant="quiet">
-          {t.leave}
-        </ButtonLink>
+        <TrailActions number={trail.number} name={trail.name} species={trail.species} hasMemorial={Boolean(trail.memorialSlug)} />
       </main>
     </>
   );

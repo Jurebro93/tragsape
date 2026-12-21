@@ -462,3 +462,99 @@ export function renderArticleCard({ title, topic }: { title: string; topic: stri
     </div>
   );
 }
+
+/**
+ * Slika za dijeljenje traga s Velike livade: cvijet u boji koju je vlasnik odabrao, ime i broj traga.
+ * Boje cvijeta dolaze od pozivatelja (iste su kao na platnu). Bez e-maila, posvete i ičega osim javnih podataka traga.
+ */
+export function renderFlowerCard({
+  title,
+  label,
+  place,
+  petalColor,
+  centerColor,
+  stemColor,
+  outline,
+  turn,
+}: {
+  title: string;
+  label: string;
+  place: string;
+  petalColor: string;
+  centerColor: string;
+  stemColor: string;
+  /** Obrub latica, za bijeli cvijet na svijetloj podlozi. */
+  outline?: string;
+  /** Zakret latica u radijanima, da cvijet izgleda kao na livadi. */
+  turn: number;
+}) {
+  const { width, height } = CARD_SIZES.og;
+  const titleSize = title.length > 64 ? 54 : title.length > 44 ? 64 : 78;
+  const r = 96;
+  const headX = 210;
+  const headY = 190;
+  return (
+    <div style={{ display: "flex", position: "relative", width, height, background: colors.butter, fontFamily: SANS, overflow: "hidden" }}>
+      <div
+        style={{ display: "flex", position: "absolute", left: -120, bottom: -330, width: 660, height: 520, borderRadius: 660, background: colors.mint }}
+      />
+      <div style={{ display: "flex", position: "absolute", left: 60, top: 60 }}>
+        <svg width="420" height="540" viewBox="0 0 420 540">
+          <path
+            d={`M210 520 Q250 360 ${headX} ${headY}`}
+            fill="none"
+            stroke={stemColor}
+            strokeWidth="18"
+            strokeLinecap="round"
+          />
+          {[0, 1, 2, 3, 4].map((k) => {
+            const a = turn + (k / 5) * Math.PI * 2;
+            return (
+              <circle
+                key={k}
+                cx={headX + Math.cos(a) * r * 0.78}
+                cy={headY + Math.sin(a) * r * 0.78}
+                r={r * 0.62}
+                fill={petalColor}
+                stroke={outline ?? petalColor}
+                strokeWidth="3"
+              />
+            );
+          })}
+          <circle cx={headX} cy={headY} r={r * 0.48} fill={centerColor} />
+        </svg>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          position: "absolute",
+          left: 500,
+          top: 0,
+          width: 640,
+          height: "100%",
+          padding: "64px 0 72px",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <Mark size={44} color={colors.terracotta} />
+          <span style={{ fontFamily: DISPLAY, fontSize: 38, fontWeight: 800, color: colors.plum }}>Trag šape</span>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 22 }}>
+          <div
+            style={{ display: "flex", padding: "8px 22px", borderRadius: 999, background: colors.teal, color: "#FFFFFF", fontSize: 26, fontWeight: 700 }}
+          >
+            {label}
+          </div>
+          <div
+            style={{ display: "flex", fontFamily: DISPLAY, fontSize: titleSize, fontWeight: 800, lineHeight: 1.06, letterSpacing: -1.5, color: colors.plum }}
+          >
+            {title}
+          </div>
+          <div style={{ display: "flex", fontSize: 28, fontWeight: 500, color: colors.plum }}>{place}</div>
+        </div>
+      </div>
+    </div>
+  );
+}

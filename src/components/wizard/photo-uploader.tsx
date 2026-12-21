@@ -1,11 +1,13 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- slike poslužuje vlastita ruta koja provjerava pristup */
+import type { Route } from "next";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { deletePhotoAction, setCoverAction, setPhotoCaptionAction } from "@/app/izradi/actions";
 import { CameraIcon, TrashIcon } from "@/components/icons";
 import { buttonClass } from "@/components/ui/button";
-import { photoUrl, type Photo } from "@/lib/memorial";
+import { PAID_PHOTO_LIMIT, photoUrl, type Photo } from "@/lib/memorial";
 import { fill } from "@/lib/text";
 import { wizard } from "@/messages/hr/wizard";
 
@@ -40,6 +42,7 @@ const errorText: Record<string, string> = {
   limit: text.errorLimit,
   type: text.errorType,
   size: text.errorSize,
+  rate: text.errorRate,
 };
 
 export function PhotoUploader({
@@ -48,12 +51,15 @@ export function PhotoUploader({
   initialCoverId,
   limit,
   isPaid,
+  onLater,
 }: {
   memorialId: string;
   initialPhotos: Photo[];
   initialCoverId: string | null;
   limit: number;
   isPaid: boolean;
+  /** Dok nema nijedne fotografije nudi se „dodat ću kasnije”; poziva se kad posjetitelj to odabere. */
+  onLater?: () => void;
 }) {
   const [photos, setPhotos] = useState(initialPhotos.filter((photo) => photo.kind === "photo"));
   const [coverId, setCoverId] = useState(initialCoverId ?? initialPhotos[0]?.id ?? null);
@@ -212,6 +218,29 @@ export function PhotoUploader({
         <CameraIcon />
         {busy ? text.uploading : text.add}
       </label>
+      {full ? (
+        // Granica je dosegnuta: mirno objašnjenje umjesto nijemog zasivljenog gumba. Bez cijene; ona je na pregledu.
+        <div className="flex flex-col gap-1 text-sm text-plum-soft" role="status">
+          <p>{isPaid ? text.fullPaid : fill(text.fullFree, { max: PAID_PHOTO_LIMIT })}</p>
+          {isPaid ? null : (
+            <Link href={"/primjer" as Route} className="min-h-11 content-center self-start text-[15px] font-semibold">
+              {text.fullFreeLink}
+            </Link>
+          )}
+        </div>
+      ) : null}
+      {onLater && photos.length === 0 && !busy ? (
+        <div className="flex flex-col gap-1">
+          <button
+            type="button"
+            onClick={onLater}
+            className="min-h-11 self-start text-left text-[15px] font-bold text-teal underline underline-offset-4"
+          >
+            {text.later}
+          </button>
+          <p className="text-sm text-plum-soft">{text.laterNote}</p>
+        </div>
+      ) : null}
       {error ? (
         <p className="text-sm font-medium text-danger" role="alert">
           {error}

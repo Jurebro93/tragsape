@@ -3,21 +3,12 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NewsletterForm } from "@/components/newsletter/newsletter-form";
+import { newsletterPopupExcluded } from "@/components/newsletter/popup-paths";
 import { newsletter as t } from "@/messages/hr/newsletter";
 
 /** Nakon koliko provedenog vremena na stranici se nudi prijava. */
 const DELAY_MS = 30_000;
 const SEEN_KEY = "ts-newsletter-ponuda";
-
-/**
- * Stranice na kojima se prijava ne nudi: spomen ljubimca, izrada spomena, korisnički račun,
- * plaćanje, admin i sam newsletter. Ondje bi skočni prozor usred tuge ili posla bio neprimjeren.
- */
-const EXCLUDED = ["/spomen", "/izradi", "/moji-ljubimci", "/prijava", "/admin", "/newsletter", "/kupnja", "/poklon", "/obitelj", "/livada/potvrda", "/livada/podsjetnik-odjava"];
-
-function excluded(path: string): boolean {
-  return EXCLUDED.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
-}
 
 function alreadySeen(): boolean {
   try {
@@ -53,7 +44,7 @@ export function NewsletterPopup() {
     }
     let timer = 0;
     const tryOpen = () => {
-      if (excluded(pathRef.current) || alreadySeen()) {
+      if (newsletterPopupExcluded(pathRef.current) || alreadySeen()) {
         return;
       }
       // Ne prekida posjetitelja koji nešto ispunjava (obrazac u dijalogu) ili je na livadi preko cijelog zaslona.

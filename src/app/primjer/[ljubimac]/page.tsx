@@ -4,6 +4,7 @@ import { ExampleIllustration } from "@/components/memorial/example-illustration"
 import { MemorialScreen } from "@/components/memorial/memorial-screen";
 import { exampleMemorial, examplePath, isExamplePetKey } from "@/lib/example-memorials";
 import { EXAMPLE_PETS } from "@/lib/examples";
+import { ExamplePaidNote } from "../paid-note";
 
 /** Primjeri osim Meda, koji je na /primjer. Svi su izmišljeni i označeni kao primjer. */
 export function generateStaticParams(): Array<{ ljubimac: string }> {
@@ -32,6 +33,7 @@ export default async function ExamplePetPage({ params }: PageProps<"/primjer/[lj
     <MemorialScreen
       view={exampleMemorial(ljubimac)}
       mode="example"
+      notice={<ExamplePaidNote view={exampleMemorial(ljubimac)} />}
       illustration={<ExampleIllustration pet={ljubimac} />}
     />
   );

@@ -7,8 +7,10 @@ export type EmailInput = { to: string; subject: string; html: string; text: stri
  * Šalje transakcijski e-mail. Nikad ne baca grešku: neuspjelo slanje se zapisuje,
  * a radnja koja ga je pokrenula (poruka, plaćanje) ostaje uspješna.
  * Redoslijed: Resend u produkciji, Mailpit lokalno, inače samo zapis u dnevnik.
+ * Vraća je li servis prihvatio poruku; koristi to tko mora znati smije li pokušati ponovno
+ * (ponuda Memorijala). Bez servisa poruka nije poslana, pa je odgovor `false`.
  */
-export async function sendEmail(input: EmailInput): Promise<void> {
+export async function sendEmail(input: EmailInput): Promise<boolean> {
   try {
     if (env.resendApiKey) {
       const response = await fetch("https://api.resend.com/emails", {
@@ -28,7 +30,7 @@ export async function sendEmail(input: EmailInput): Promise<void> {
       if (!response.ok) {
         console.error("[email] Resend je odbio poruku", response.status, await response.text());
       }
-      return;
+      return response.ok;
     }
     if (env.mailpitUrl) {
       const from = /<([^>]+)>/.exec(env.emailFrom)?.[1] ?? "info@tragsape.com";
@@ -46,11 +48,13 @@ export async function sendEmail(input: EmailInput): Promise<void> {
       if (!response.ok) {
         console.error("[email] Mailpit je odbio poruku", response.status);
       }
-      return;
+      return response.ok;
     }
     console.info(`[email] (nije poslano, nema servisa) ${input.to}: ${input.subject}`);
+    return false;
   } catch (error) {
     console.error("[email] slanje nije uspjelo", error);
+    return false;
   }
 }
 

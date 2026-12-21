@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /** Prebacuje pregled između besplatnog spomena i Memorijala, da razlika bude vidljiva prije izbora. */
@@ -9,13 +9,25 @@ export function PreviewSwitcher({
   paid,
   freeLabel,
   paidLabel,
+  initialPaid = false,
+  onPaidShown,
 }: {
   free: ReactNode;
   paid: ReactNode | null;
   freeLabel: string;
   paidLabel: string;
+  /** Kod dodavanja Memorijala već objavljenom spomenu prvo se pokazuje Memorijal. */
+  initialPaid?: boolean;
+  /** Javlja se jednom, kad se kartica Memorijala prvi put prikaže (brojka za lijevak u adminu). */
+  onPaidShown?: () => Promise<void>;
 }) {
-  const [showPaid, setShowPaid] = useState(false);
+  const [showPaid, setShowPaid] = useState(initialPaid);
+  const reported = useRef(false);
+  useEffect(() => {
+    if (!showPaid || !paid || reported.current || !onPaidShown) return;
+    reported.current = true;
+    void onPaidShown().catch(() => {});
+  }, [showPaid, paid, onPaidShown]);
   return (
     <div className="flex flex-col gap-3">
       {paid ? (

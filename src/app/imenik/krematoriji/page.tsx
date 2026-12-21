@@ -5,6 +5,7 @@ import { CorrectionReport } from "@/components/corrections/correction-report";
 import { DirectoryHeader, JsonLd } from "@/components/directory/directory-header";
 import { ArrowRightIcon } from "@/components/icons";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { ButtonLink } from "@/components/ui/button";
 import { CREMATION_KINDS, type CremationEntry } from "@/lib/directory";
 import { formatPetDate } from "@/lib/format";
 import { fill } from "@/lib/text";
@@ -166,6 +167,20 @@ export default function CremationPage() {
             </section>
           ) : null;
         })}
+        <section
+          aria-labelledby="livada-redak"
+          className="flex flex-col items-start gap-3 rounded-3xl bg-mint px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="flex flex-col gap-1">
+            <h2 id="livada-redak" className="font-display text-xl font-extrabold">
+              {t.meadow.title}
+            </h2>
+            <p className="leading-relaxed">{t.meadow.text}</p>
+          </div>
+          <ButtonLink href="/livada" variant="secondary" size="md" className="shrink-0">
+            {t.meadow.cta}
+          </ButtonLink>
+        </section>
         <section aria-labelledby="vodici" className="flex flex-col gap-3 rounded-3xl bg-white p-5">
           <h2 id="vodici" className="font-display text-2xl font-extrabold">
             {t.guides}

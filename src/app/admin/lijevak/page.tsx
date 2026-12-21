@@ -5,6 +5,7 @@ import {
   EmptyState,
   FilterTabs,
   LoadingBlock,
+  Note,
   NumTd,
   NumTh,
   PageHeader,
@@ -29,7 +30,7 @@ const count = new Intl.NumberFormat("hr-HR");
 async function FunnelData({ searchParams }: { searchParams: SearchParams }) {
   await requireAdmin("/admin/lijevak");
   const days = parseFunnelPeriod(firstParam((await searchParams).dana));
-  const { steps, attribution, meadow } = await loadFunnel(days);
+  const { steps, attribution, meadow, offer } = await loadFunnel(days);
   const hasEvents = steps.some((step) => step.count > 0);
 
   return (
@@ -42,6 +43,8 @@ async function FunnelData({ searchParams }: { searchParams: SearchParams }) {
           current: period === days,
         }))}
       />
+
+      <Note>{t.internalNote}</Note>
 
       <Section title={t.stepsTitle} description={t.note}>
         {hasEvents ? (
@@ -95,6 +98,30 @@ async function FunnelData({ searchParams }: { searchParams: SearchParams }) {
             ))}
           </tbody>
         </DataTable>
+      </Section>
+
+      <Section title={t.offer.title} description={t.offer.description}>
+        <DataTable className="min-w-[320px]">
+          <thead>
+            <tr>
+              <Th>{t.offer.columns.what}</Th>
+              <NumTh>{t.columns.count}</NumTh>
+            </tr>
+          </thead>
+          <tbody>
+            {offer.pages.map((row) => (
+              <tr key={row.page}>
+                <Td>{t.offer.pages[row.page]}</Td>
+                <NumTd>{row.measured ? count.format(row.views) : t.offer.notMeasured}</NumTd>
+              </tr>
+            ))}
+            <tr>
+              <Td>{t.offer.memorialCardOpened}</Td>
+              <NumTd>{offer.memorialCardOpened.measured ? count.format(offer.memorialCardOpened.count) : t.offer.notMeasured}</NumTd>
+            </tr>
+          </tbody>
+        </DataTable>
+        <p className="text-sm text-plum-soft">{t.offer.since}</p>
       </Section>
 
       <Section title={t.attribution.title} description={t.attribution.explanation}>

@@ -6,6 +6,7 @@ import { useActionState, useEffect } from "react";
 import type { MeadowConfirmState } from "@/app/livada/potvrda/actions";
 import { Button } from "@/components/ui/button";
 import { keepValues } from "@/lib/keep-values";
+import { memorialStartHref } from "@/lib/meadow";
 import { placeText } from "@/lib/meadow-text";
 import { fill } from "@/lib/text";
 import { meadow } from "@/messages/hr/meadow";
@@ -39,9 +40,16 @@ export function MeadowConfirmForm({
         </p>
         <p className="text-[15px] text-plum-soft">{t.doneHint}</p>
         <div className="flex flex-wrap gap-2">
+          {/* Obična poveznica: ime ljubimca putuje iza znaka #, koji se čita pri učitavanju stranice izrade. */}
+          <a
+            href={memorialStartHref(state.name, state.species)}
+            className="inline-flex min-h-12 items-center rounded-full bg-terracotta px-6 font-bold text-white no-underline hover:bg-terracotta-deep"
+          >
+            {t.makeMemorial}
+          </a>
           <Link
             href={`/livada?trag=${state.number}` as Route}
-            className="inline-flex min-h-12 items-center rounded-full bg-terracotta px-6 font-bold text-white no-underline hover:bg-terracotta-deep"
+            className="inline-flex min-h-12 items-center rounded-full border-2 border-teal bg-white px-6 font-bold text-teal-deep no-underline"
           >
             {t.open}
           </Link>

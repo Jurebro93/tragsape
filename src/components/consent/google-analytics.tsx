@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { readConsent, subscribeConsent } from "@/components/consent/consent-store";
+import { trackedPageLocation } from "@/components/consent/private-hash";
 import { trackingAllowedPath, validGaId } from "@/lib/consent";
 
 declare global {
@@ -55,9 +56,11 @@ export function GoogleAnalytics() {
     if (!allowed) {
       return;
     }
+    // Prije učitavanja i slanja: dio adrese iza # (može nositi ime ljubimca) nikad ne ide Googleu.
+    const pageLocation = trackedPageLocation();
     loadGtag(GA_ID);
     window.gtag?.("event", "page_view", {
-      page_location: window.location.href,
+      page_location: pageLocation,
       page_path: pathname,
       page_title: document.title,
     });

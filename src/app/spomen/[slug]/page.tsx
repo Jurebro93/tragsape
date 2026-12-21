@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { MemorialScreen } from "@/components/memorial/memorial-screen";
 import { OwnerBar } from "@/components/memorial/owner-bar";
+import { OwnerUpgradeCard } from "@/components/memorial/owner-upgrade-card";
 import { PublishedNotice } from "@/components/memorial/published-notice";
 import { formatLifespan } from "@/lib/format";
 import { isIndexable } from "@/lib/indexing";
@@ -65,6 +66,17 @@ async function Content({ params }: Pick<PageProps<"/spomen/[slug]">, "params">) 
         <Suspense fallback={null}>
           <OwnerBar memorial={view.memorial} />
         </Suspense>
+      }
+      ownerCard={
+        // Samo vlasnik besplatnog spomena; za sve druge komponenta ne ispisuje ništa.
+        view.memorial.tier === "free" && view.memorial.status === "published" ? (
+          <Suspense fallback={null}>
+            <OwnerUpgradeCard
+              memorial={view.memorial}
+              photoCount={view.photos.filter((photo) => photo.kind === "photo").length}
+            />
+          </Suspense>
+        ) : null
       }
     />
   );

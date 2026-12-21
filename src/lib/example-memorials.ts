@@ -1,4 +1,4 @@
-import type { MemorialView } from "@/lib/memorial";
+import { FREE_PHOTO_LIMIT, type MemorialView } from "@/lib/memorial";
 import { EXAMPLE_PETS, type ExamplePetKey } from "@/lib/examples";
 
 /**
@@ -211,6 +211,35 @@ const kiki = fromMedo(
 );
 
 const EXAMPLE_MEMORIALS: Record<ExamplePetKey, MemorialView> = { medo, mrvica, grof, kiki };
+
+/** Dijelovi primjera koji se vide i u besplatnom spomenu. */
+export const EXAMPLE_FREE_PARTS = ["photo", "dedication", "candles", "guestbook"] as const;
+export type ExampleFreePart = (typeof EXAMPLE_FREE_PARTS)[number];
+
+/** Dijelovi spomena koji su dio Memorijala; redoslijed je onaj kojim se nižu na stranici. */
+export const EXAMPLE_PAID_PARTS = ["character", "story", "video", "gallery", "timeline", "letters", "theme"] as const;
+export type ExamplePaidPart = (typeof EXAMPLE_PAID_PARTS)[number];
+
+/**
+ * Koje dijelove Memorijala zadani primjer stvarno prikazuje. Oznaka „dio Memorijala" smije stajati
+ * samo uz ono što je na stranici, pa se popis izvodi iz podataka primjera, ne piše napamet.
+ */
+export function examplePaidParts(view: MemorialView): ExamplePaidPart[] {
+  const { memorial } = view;
+  const shown: Record<ExamplePaidPart, boolean> = {
+    character:
+      memorial.traits.length > 0 ||
+      memorial.nicknames.length > 0 ||
+      Boolean(memorial.favoriteToy || memorial.favoriteTreat || memorial.favoritePlace || memorial.funnyHabits),
+    story: Boolean(memorial.storyMd),
+    video: Boolean(memorial.videoUrl),
+    gallery: view.photos.length > FREE_PHOTO_LIMIT,
+    timeline: view.timeline.length > 0,
+    letters: view.letters.length > 0,
+    theme: true,
+  };
+  return EXAMPLE_PAID_PARTS.filter((part) => shown[part]);
+}
 
 export function exampleMemorial(key: ExamplePetKey): MemorialView {
   return EXAMPLE_MEMORIALS[key];

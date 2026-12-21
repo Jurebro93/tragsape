@@ -11,7 +11,7 @@ import { Logo, SiteMenu, SiteMiniLinks } from "@/components/site-chrome";
 import { ButtonLink, buttonClass } from "@/components/ui/button";
 import { Chip, Eyebrow } from "@/components/ui/card";
 import { formatDateTime, formatLifespan, formatPetDate, formatYears, yearsBetween } from "@/lib/format";
-import { isPaid, photoUrl, presentForTier, type GestureKind, type MemorialView } from "@/lib/memorial";
+import { isPaid, photoUrl, presentForTier, type GestureKind, type MemorialView, type Photo } from "@/lib/memorial";
 import { speciesLabel } from "@/lib/species";
 import { DEFAULT_THEME, toThemeKey } from "@/lib/themes";
 import { fill } from "@/lib/text";
@@ -39,6 +39,49 @@ function SectionHeading({ children, id }: { children: ReactNode; id?: string }) 
   );
 }
 
+/** Fotografija iz galerije: otvara se u punoj veličini. `wide` je za jedinu fotografiju uz naslovnu. */
+function GalleryPhoto({
+  photo,
+  name,
+  shareKey,
+  wide = false,
+}: {
+  photo: Photo;
+  name: string;
+  shareKey: string | null;
+  wide?: boolean;
+}) {
+  return (
+    <figure className="flex flex-col gap-1.5">
+      <a
+        href={photoUrl(photo.id, "full", shareKey)}
+        target="_blank"
+        rel="noopener"
+        className="relative block overflow-hidden rounded-3xl bg-mint"
+      >
+        <img
+          src={photoUrl(photo.id, wide ? "medium" : "thumb", shareKey)}
+          srcSet={`${photoUrl(photo.id, "thumb", shareKey)} 480w, ${photoUrl(photo.id, "medium", shareKey)} 1200w`}
+          sizes={wide ? "(min-width: 640px) 528px, 90vw" : "(min-width: 640px) 270px, 45vw"}
+          alt={photo.caption ?? fill(messages.photoAlt, { name })}
+          loading="lazy"
+          width={wide ? (photo.width ?? undefined) : undefined}
+          height={wide ? (photo.height ?? undefined) : undefined}
+          className={wide ? "h-auto max-h-[75vh] w-full object-cover" : "aspect-square size-full object-cover"}
+        />
+        {photo.kind === "ai_portrait" ? (
+          <span className="absolute left-2 top-2 rounded-full bg-plum px-2.5 py-1 text-xs font-bold text-white">
+            {messages.aiLabel}
+          </span>
+        ) : null}
+      </a>
+      {photo.caption ? (
+        <figcaption className="px-1 text-sm text-plum-soft [overflow-wrap:anywhere]">{photo.caption}</figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
 /**
  * Stranica memorijala. Ista komponenta služi javnoj stranici, pregledu prije objave i primjeru.
  * - `mode="preview"`: bez radnji posjetitelja; prikazuje kako će stranica izgledati.
@@ -48,12 +91,15 @@ export function MemorialScreen({
   view: rawView,
   mode = "public",
   ownerBar,
+  ownerCard,
   notice,
   illustration,
 }: {
   view: MemorialView;
   mode?: "public" | "preview" | "example";
   ownerBar?: ReactNode;
+  /** Kartica samo za vlasnika, ispod posvete. Stranica je predaje unutar <Suspense>. */
+  ownerCard?: ReactNode;
   notice?: ReactNode;
   illustration?: ReactNode;
 }) {
@@ -137,6 +183,8 @@ export function MemorialScreen({
           </section>
         ) : null}
 
+        {ownerCard}
+
         <section className="flex gap-2.5">
           <CandleWidget
             memorialId={memorial.id}
@@ -211,35 +259,19 @@ export function MemorialScreen({
 
         {memorial.videoUrl ? <VideoEmbed url={memorial.videoUrl} /> : null}
 
-        {gallery.length > 0 ? (
+        {gallery.length === 1 ? (
+          // Jedna fotografija uz naslovnu (besplatni spomen): velika, preko cijele širine.
+          <section className="flex flex-col gap-4">
+            <SectionHeading>{messages.sections.photo}</SectionHeading>
+            <GalleryPhoto photo={gallery[0]} name={name} shareKey={shareKey} wide />
+          </section>
+        ) : gallery.length > 1 ? (
           <section className="flex flex-col gap-4">
             <SectionHeading>{messages.sections.photos}</SectionHeading>
             <ul className="grid grid-cols-2 gap-2.5">
               {gallery.map((photo) => (
-                <li key={photo.id} className="flex flex-col gap-1.5">
-                  <a
-                    href={photoUrl(photo.id, "full", shareKey)}
-                    target="_blank"
-                    rel="noopener"
-                    className="relative block overflow-hidden rounded-3xl bg-mint"
-                  >
-                    <img
-                      src={photoUrl(photo.id, "thumb", shareKey)}
-                      srcSet={`${photoUrl(photo.id, "thumb", shareKey)} 480w, ${photoUrl(photo.id, "medium", shareKey)} 1200w`}
-                      sizes="(min-width: 640px) 270px, 45vw"
-                      alt={photo.caption ?? fill(messages.photoAlt, { name })}
-                      loading="lazy"
-                      className="aspect-square size-full object-cover"
-                    />
-                    {photo.kind === "ai_portrait" ? (
-                      <span className="absolute left-2 top-2 rounded-full bg-plum px-2.5 py-1 text-xs font-bold text-white">
-                        {messages.aiLabel}
-                      </span>
-                    ) : null}
-                  </a>
-                  {photo.caption ? (
-                    <span className="px-1 text-sm text-plum-soft [overflow-wrap:anywhere]">{photo.caption}</span>
-                  ) : null}
+                <li key={photo.id}>
+                  <GalleryPhoto photo={photo} name={name} shareKey={shareKey} />
                 </li>
               ))}
             </ul>
@@ -247,7 +279,7 @@ export function MemorialScreen({
         ) : null}
 
         {timeline.length > 0 ? (
-          <section className="flex flex-col gap-4">
+          <section className="flex scroll-mt-6 flex-col gap-4" id="vremenska-crta">
             <SectionHeading>{messages.sections.timeline}</SectionHeading>
             <ol className="flex flex-col">
               {timeline.map((event, index) => (
@@ -274,7 +306,7 @@ export function MemorialScreen({
         ) : null}
 
         {letters.length > 0 ? (
-          <section className="flex flex-col gap-4">
+          <section className="flex scroll-mt-6 flex-col gap-4" id="pisma">
             <SectionHeading>{messages.sections.letters}</SectionHeading>
             <ul className="flex flex-col gap-2.5">
               {letters.map((letter) => (

@@ -4,7 +4,8 @@ import type Stripe from "stripe";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 // Next u testovima ne radi, pa se osvježavanje predmemorije samo bilježi.
-vi.mock("next/cache", () => ({ revalidateTag: vi.fn() }));
+// Javni popisi (Livada, sitemap, slika za dijeljenje) čitaju se izravno, bez predmemorije.
+vi.mock("next/cache", () => ({ revalidateTag: vi.fn(), cacheLife: vi.fn(), cacheTag: vi.fn() }));
 // E-mail se ne šalje; provjerava se samo što bi bilo poslano.
 vi.mock("@/server/email/send", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/server/email/send")>()),
@@ -26,12 +27,16 @@ vi.mock("next/navigation", () => ({
 import { revalidateTag } from "next/cache";
 import { checkMemorialPromoAction, startMemorialCheckoutAction } from "@/app/izradi/checkout-actions";
 import { POST } from "@/app/api/stripe/webhook/route";
+import sitemap from "@/app/sitemap";
+import ShareImage from "@/app/spomen/[slug]/opengraph-image";
 import { formatEuro } from "@/lib/format";
 import { percentOf } from "@/lib/pricing";
 import type { Viewer } from "@/server/auth";
 import { createCheckout, isCheckoutConfigured, quoteCart } from "@/server/checkout/create";
 import type { CheckoutItem } from "@/server/checkout/types";
 import { sendEmail } from "@/server/email/send";
+import { getPublicMemorialBySlug } from "@/server/memorials/access";
+import { listLivada } from "@/server/memorials/livada";
 
 /** Obavijesti o plaćenoj narudžbi poslane na adresu servisa (info@tragsape.com). */
 function ownerNotices() {
@@ -39,6 +44,7 @@ function ownerNotices() {
 }
 import { getStripe } from "@/server/stripe/client";
 import { createAdminClient } from "@/server/supabase/admin";
+import { createAnonClient } from "@/server/supabase/anon";
 
 // Lokalni Supabase iz .env.local; Stripe ključevi su izmišljeni jer se mreža prema Stripeu ne koristi.
 process.loadEnvFile(fileURLToPath(new URL("../.env.local", import.meta.url)));
@@ -1217,6 +1223,120 @@ describe("webhook: geste, pokloni, kodovi", () => {
 });
 
 // ---------------------------------------------------------------------------------------------
+
+describe("privatnost plaćenog spomena", () => {
+  /** Spomen s naslovnom fotografijom i dovoljno dugom posvetom: kao javan bi ušao i u sitemap. */
+  async function fullMemorial(ownerId: string, overrides: { status?: string } = {}): Promise<string> {
+    const id = await createMemorial(ownerId, overrides);
+    const photo = must(
+      await admin.from("memorial_photos").insert({ memorial_id: id, storage_path: `${id}/test.jpg` }).select("id").single(),
+    );
+    const { error } = await admin
+      .from("memorials")
+      .update({ cover_photo_id: photo.id, dedication: "Posveta koja je dovoljno duga da bi javni spomen bio ponuđen tražilicama, pa se razlika vidi samo po vidljivosti." })
+      .eq("id", id);
+    expect(error).toBeNull();
+    return id;
+  }
+
+  /** Sva mjesta na kojima se javni spomen pojavljuje bez poveznice vlasnika. */
+  async function publicPlaces(id: string) {
+    const { slug } = await getMemorial(id);
+    const { data: flower } = await admin.from("meadow_flowers").select("status").eq("memorial_id", id).maybeSingle();
+    const { data: anonymous } = await createAnonClient().from("memorials").select("id").eq("id", id);
+    const image = await ShareImage({ params: Promise.resolve({ slug }) }).catch(() => "rendered" as const);
+    return {
+      livada: (await listLivada(null, null, 0)).items.some((item) => item.id === id),
+      sitemap: (await sitemap()).some((entry) => entry.url.endsWith(`/spomen/${slug}`)),
+      publicView: (await getPublicMemorialBySlug(slug)) !== null,
+      // Slika za dijeljenje za spomen koji nije javan ne postoji (404).
+      shareImage: image === "rendered" || image.status !== 404,
+      flower: flower?.status === "visible",
+      anonymous: (anonymous ?? []).length > 0,
+    };
+  }
+  const nowhere = { livada: false, sitemap: false, publicView: false, shareImage: false, flower: false, anonymous: false };
+
+  it("obrazac šalje odabranu vidljivost; nepoznata vrijednost postaje javno", async () => {
+    const buyer = await createUser("vidljivost-obrazac");
+    actionViewer.current = buyer;
+    try {
+      for (const [sent, stored] of [
+        ["private", "private"],
+        ["unlisted", "unlisted"],
+        ["public", "public"],
+        ["svima-osim-susjedu", "public"],
+      ] as const) {
+        const memorialId = await createMemorial(buyer.id);
+        const form = new FormData();
+        form.set("product", "memorial");
+        form.set("visibility", sent);
+        form.set("waiver", "on");
+        await expect(
+          startMemorialCheckoutAction(memorialId, `/izradi/${memorialId}/pregled`, { error: null }, form),
+        ).rejects.toThrow("REDIRECT:https://checkout.stripe.test/");
+        const { data } = await admin
+          .from("orders")
+          .select("id, order_lines(memorial_id, meta)")
+          .eq("user_id", buyer.id)
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .single();
+        orderIds.add(data!.id);
+        expect(data!.order_lines).toEqual([{ memorial_id: memorialId, meta: { publish: true, visibility: stored } }]);
+      }
+    } finally {
+      actionViewer.current = null;
+    }
+  });
+
+  it("spomen plaćen i objavljen kao privatan ili „samo s poveznicom” od prve sekunde nije na Livadi, u sitemapu ni u slici za dijeljenje", async () => {
+    for (const visibility of ["private", "unlisted"] as const) {
+      const memorialId = await fullMemorial(owner.id);
+      const { order } = await placeOrder(owner, [memorialItem(memorialId, { publish: true, visibility })]);
+      await pay(order);
+      expect(await getMemorial(memorialId)).toMatchObject({ tier: "memorial", status: "published", visibility });
+      expect(await publicPlaces(memorialId)).toEqual(nowhere);
+    }
+    // Isti spomen plaćen kao javan je na svim tim mjestima, pa gornja provjera nije prazna.
+    const publicId = await fullMemorial(owner.id);
+    const { order } = await placeOrder(owner, [memorialItem(publicId, { publish: true, visibility: "public" })]);
+    await pay(order);
+    expect(await publicPlaces(publicId)).toMatchObject({ livada: true, sitemap: true, publicView: true, flower: true, anonymous: true });
+  });
+
+  it("„samo s poveznicom” nakon plaćanja otvara jedino ispravan ključ", async () => {
+    const memorialId = await fullMemorial(owner.id);
+    const { order } = await placeOrder(owner, [memorialItem(memorialId, { publish: true, visibility: "unlisted" })]);
+    await pay(order);
+    const { data } = await admin.from("memorials").select("share_key").eq("id", memorialId).single();
+    const read = (shareKey?: string) => createAnonClient(shareKey ? { shareKey } : undefined).from("memorials").select("id").eq("id", memorialId);
+    expect((await read()).data).toEqual([]);
+    expect((await read("0".repeat(32))).data).toEqual([]);
+    expect((await read(data!.share_key)).data).toEqual([{ id: memorialId }]);
+  });
+
+  it("dodavanje Memorijala već objavljenom javnom spomenu uz izbor „privatno” skida ga s javnih mjesta", async () => {
+    const memorialId = await fullMemorial(owner.id, { status: "published" });
+    expect(await publicPlaces(memorialId)).toMatchObject({ livada: true, sitemap: true, publicView: true, flower: true, anonymous: true });
+    const before = await getMemorial(memorialId);
+
+    const { order } = await placeOrder(owner, [memorialItem(memorialId, { publish: true, visibility: "private" })]);
+    await pay(order);
+
+    const after = await getMemorial(memorialId);
+    expect(after).toMatchObject({ tier: "memorial", status: "published", visibility: "private" });
+    // Adresa objavljenog spomena se ne mijenja.
+    expect(after.slug).toBe(before.slug);
+    expect(await publicPlaces(memorialId)).toEqual(nowhere);
+    expect(revalidateTag).toHaveBeenCalledWith(`memorial:${memorialId}`, "max");
+    expect(revalidateTag).toHaveBeenCalledWith("livada", "max");
+    expect(revalidateTag).toHaveBeenCalledWith("sitemap", "max");
+    // Popis cvjetova Velike livade i stranica traga imaju vlastitu oznaku; bez nje bi cvijet s
+    // imenom i adresom spomena ostao u predmemoriji i nakon što je spomen postao privatan.
+    expect(revalidateTag).toHaveBeenCalledWith("livada-tragovi", "max");
+  });
+});
 
 describe("webhook: povrat novca", () => {
   it("charge.refunded opoziva pravo, vraća memorijal u nacrt i stornira donaciju", async () => {

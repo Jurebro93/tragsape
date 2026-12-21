@@ -49,15 +49,54 @@ export async function actionIpHash(): Promise<string> {
   return dailyIpHash(new Request("https://tragsape.local/", { headers: await headers() }));
 }
 
-/** True ako je zahtjev unutar ograničenja učestalosti. */
+/** Oznaka u zapisu poslužitelja po kojoj se traži kvar ograničenja učestalosti. */
+export const RATE_LIMIT_FAILURE_TAG = "[ograničenje-učestalosti] NE RADI";
+
+/** Kvar se zapisuje najviše jednom u minuti, da val zahtjeva ne zatrpa zapis poslužitelja. */
+const FAILURE_LOG_INTERVAL_MS = 60_000;
+let lastFailureLogAt = 0;
+let failuresSinceLastLog = 0;
+
+function reportRateLimitFailure(key: string, reason: string): void {
+  failuresSinceLastLog += 1;
+  const now = Date.now();
+  if (now - lastFailureLogAt < FAILURE_LOG_INTERVAL_MS) {
+    return;
+  }
+  // Iz ključa se zapisuje samo naziv ograničenja (dio prije prve dvotočke), bez sažetka posjetitelja.
+  console.error(
+    `${RATE_LIMIT_FAILURE_TAG}: zahtjevi se propuštaju bez provjere. Ograničenje „${key.split(":")[0]}”, ` +
+      `neprovjerenih zahtjeva od zadnjeg zapisa: ${failuresSinceLastLog}. Razlog: ${reason}`,
+  );
+  lastFailureLogAt = now;
+  failuresSinceLastLog = 0;
+}
+
+/**
+ * True ako je zahtjev unutar ograničenja učestalosti.
+ *
+ * Kad sama provjera zakaže (baza nedostupna, greška u funkciji), zahtjev se NAMJERNO pušta. Ovo
+ * ograničenje stoji ispred svijeća, poruka, tragova, prijave kodom i učitavanja fotografija: da se
+ * pri kvaru zatvara, kvar brojača bi ugasio cijelu uslugu, a ti zahtjevi ionako dalje ovise o istoj
+ * bazi, pa bez nje većinom ne prolaze. Zato kvar ne smije ostati tih: zapisuje se s oznakom
+ * `RATE_LIMIT_FAILURE_TAG`, najviše jednom u minuti, s brojem zahtjeva koji su prošli neprovjereni.
+ */
 export async function withinRateLimit(key: string, windowSeconds: number, max: number): Promise<boolean> {
-  const { data, error } = await createAdminClient().rpc("check_rate_limit", {
-    p_key: key,
-    p_window_seconds: windowSeconds,
-    p_max: max,
-  });
-  // Ako brojač zakaže, zahtjev se pušta: zaštita ne smije srušiti uslugu.
-  return error ? true : data === true;
+  try {
+    const { data, error } = await createAdminClient().rpc("check_rate_limit", {
+      p_key: key,
+      p_window_seconds: windowSeconds,
+      p_max: max,
+    });
+    if (error) {
+      reportRateLimitFailure(key, error.message);
+      return true;
+    }
+    return data === true;
+  } catch (error) {
+    reportRateLimitFailure(key, error instanceof Error ? error.message : String(error));
+    return true;
+  }
 }
 
 /** Provjera Turnstile tokena. Bez ključa je isključena i oslanjamo se na zamku i ograničenja. */

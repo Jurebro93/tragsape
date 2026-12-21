@@ -167,12 +167,18 @@ export const content = {
     sourcesCount: "Izvori ({count})",
     more: {
       title: "Korisno uz ovaj članak",
-      links: [
-        { href: "/alati/posveta", label: "Pomoćnik za posvetu", body: "Složi nekoliko rečenica za spomen." },
-        { href: "/alati/sucut", label: "Riječi sućuti", body: "Što napisati nekome tko je izgubio ljubimca." },
-        { href: "/livada", label: "Livada sjećanja", body: "Javni spomeni i večernji sat svijeća." },
-        { href: "/izradi", label: "Besplatni spomen", body: "Fotografija, posveta i knjiga sjećanja." },
-      ],
+      /** Koje se stavke nude uz koju temu, određuje `usefulLinks` u `src/lib/content/useful.ts`. */
+      items: {
+        vets: { label: "Veterinari u Hrvatskoj", body: "Ambulante i klinike po gradovima, s telefonom i kartom." },
+        crematoria: { label: "Krematoriji i groblja", body: "Provjereni podaci, s cijenama iz njihovih cjenika." },
+        "dog-years": { label: "Pseće godine u ljudskima", body: "Dob i životna faza psa, prema veličini." },
+        "cat-years": { label: "Mačje godine u ljudskima", body: "Dob i životna faza mačke." },
+        farewell: { label: "Koji oproštaj odgovara obitelji", body: "Šest kratkih pitanja, bez ocjene što je ispravno." },
+        meadow: { label: "Velika livada", body: "Cvijet s imenom ljubimca. Besplatno je." },
+        memorial: { label: "Besplatni spomen", body: "Fotografija, posveta i knjiga sjećanja." },
+        dedication: { label: "Pomoćnik za posvetu", body: "Složi nekoliko rečenica za spomen." },
+        condolence: { label: "Riječi sućuti", body: "Što napisati nekome tko je izgubio ljubimca." },
+      },
     },
     footnotes: "Bilješke",
     footnoteBack: "Natrag na tekst",

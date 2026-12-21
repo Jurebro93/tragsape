@@ -3,9 +3,10 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { readConsent, subscribeConsent } from "@/components/consent/consent-store";
+import { stashPrivateHash } from "@/components/consent/private-hash";
 import { trackingAllowedPath, validPixelId } from "@/lib/consent";
 
-type Fbq = ((...args: unknown[]) => void) & { callMethod?: (...args: unknown[]) => void; queue: unknown[]; loaded: boolean; version: string; push: unknown };
+type Fbq = ((...args: unknown[]) => void) & { callMethod?: (...args: unknown[]) => void; queue: unknown[]; loaded: boolean; disablePushState?: boolean; version: string; push: unknown };
 
 declare global {
   interface Window {
@@ -32,6 +33,9 @@ function loadPixel(id: string): void {
   fbq.loaded = true;
   fbq.version = "2.0";
   fbq.queue = [];
+  // Pixel inače sam šalje PageView pri svakoj promjeni adrese unutar aplikacije, i na stranicama na
+  // kojima se ne smije mjeriti i prije nego što se dio iza # makne. Pregled stranice šaljemo samo mi.
+  fbq.disablePushState = true;
   window.fbq = fbq;
   window._fbq = fbq;
   const script = document.createElement("script");
@@ -54,6 +58,8 @@ export function MetaPixel() {
     if (!PIXEL_ID || consent !== "granted" || !trackingAllowedPath(pathname)) {
       return;
     }
+    // Pixel adresu čita sam: dio iza # (može nositi ime ljubimca) miče se prije učitavanja i slanja.
+    stashPrivateHash();
     loadPixel(PIXEL_ID);
     window.fbq?.("track", "PageView");
   }, [pathname, consent]);

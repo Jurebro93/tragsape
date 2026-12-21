@@ -5,6 +5,7 @@ import { fill } from "@/lib/text";
 import { checkout } from "@/messages/hr/checkout";
 import { renderEmail, sendEmail, type EmailInput } from "@/server/email/send";
 import { env } from "@/server/env";
+import { MEADOW_TAG } from "@/server/meadow";
 import { createAdminClient } from "@/server/supabase/admin";
 import type { FulfilledGift, OrderEffects } from "./types";
 
@@ -77,6 +78,9 @@ export function revalidateOrderTags(effects: OrderEffects): void {
     // Objava ili povrat mijenjaju i popise javnih spomena.
     revalidateTag("livada", "max");
     revalidateTag("sitemap", "max");
+    // Spomen koji plaćanjem prestane biti javan gubi i cvijet na Velikoj livadi; popis cvjetova i
+    // stranica traga imaju vlastitu oznaku.
+    revalidateTag(MEADOW_TAG, "max");
   } catch (error) {
     console.error("[checkout] predmemorija nije osvježena", error);
   }

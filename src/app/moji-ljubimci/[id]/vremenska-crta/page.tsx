@@ -3,10 +3,11 @@ import type { Route } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ConfirmDelete } from "@/components/owner/confirm-delete";
-import { OwnerHeader, PaidNote } from "@/components/owner/page-parts";
+import { OwnerHeader, PaidPreview, PreviewPoints } from "@/components/owner/page-parts";
 import { TimelineForm } from "@/components/owner/timeline-form";
 import { PageShell } from "@/components/site-chrome";
 import { Card } from "@/components/ui/card";
+import { exampleMemorial, examplePath } from "@/lib/example-memorials";
 import { formatPetDate, type DatePrecision } from "@/lib/format";
 import { owner } from "@/messages/hr/owner";
 import { requireOwnerPage } from "@/server/owner/context";
@@ -42,7 +43,13 @@ async function Timeline({ params }: Pick<PageProps<"/moji-ljubimci/[id]/vremensk
         </Card>
       ) : (
         <>
-          <PaidNote memorialId={id}>{owner.paidNote.timeline}</PaidNote>
+          <PaidPreview
+            memorialId={id}
+            title={owner.paidPreview.timeline.title}
+            exampleHref={exampleMemorial("medo").timeline.length > 0 ? `${examplePath("medo")}#vremenska-crta` : undefined}
+          >
+            <PreviewPoints points={owner.paidPreview.timeline.points} />
+          </PaidPreview>
           {events.length > 0 ? <p className="text-[15px] text-plum-soft">{t.freeExisting}</p> : null}
         </>
       )}

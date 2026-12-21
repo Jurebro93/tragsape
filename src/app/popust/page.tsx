@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckIcon } from "@/components/icons";
 import { NewsletterForm } from "@/components/newsletter/newsletter-form";
+import { PageBeacon } from "@/components/page-beacon";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Card } from "@/components/ui/card";
 import { newsletter } from "@/messages/hr/newsletter";
@@ -48,6 +49,7 @@ export default function CouponPage() {
         </div>
       </main>
       <SiteFooter />
+      <PageBeacon page="/popust" />
     </>
   );
 }

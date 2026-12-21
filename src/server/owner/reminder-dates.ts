@@ -68,6 +68,19 @@ export function dueKinds(memorial: ReminderDates, today: string): ReminderKind[]
 }
 
 /**
+ * Datum uz svaku vrstu podsjetnika, ili null kad nije upisan dovoljno točno da bi podsjetnik
+ * mogao stići. Ista pravila kao `dueKinds`.
+ */
+export function reminderDates(memorial: ReminderDates): Record<ReminderKind, string | null> {
+  const full = (date: string | null) => (date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null);
+  return {
+    birthday: memorial.birth_precision === "day" ? full(memorial.birth_date) : null,
+    adoption: full(memorial.adoption_date),
+    anniversary: memorial.death_precision === "day" ? full(memorial.death_date) : null,
+  };
+}
+
+/**
  * Svi datumi čija godišnjica pada na `today`, od najranije godine do prošle. Služi kao filtar
  * u upitu, jer se u upitu ne može uspoređivati samo mjesec i dan.
  */

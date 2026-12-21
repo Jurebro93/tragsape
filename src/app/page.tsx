@@ -1,4 +1,5 @@
 import type { Metadata, Route } from "next";
+import { AttributedLink } from "@/components/attributed-link";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import Link from "next/link";
 import { ExampleGrid } from "@/components/examples/example-card";
@@ -29,6 +30,7 @@ import { NewsletterCard } from "@/components/newsletter/newsletter-form";
 import { TrailBackdrop } from "@/components/trail-backdrop";
 import { DirectoryTiles } from "@/components/directory/directory-tiles";
 import { SOCIAL_PROFILES } from "@/lib/social";
+import { PageBeacon } from "@/components/page-beacon";
 import { env } from "@/server/env";
 
 const t = marketing.home;
@@ -86,6 +88,42 @@ function MemorialPreview() {
   );
 }
 
+/**
+ * Što je besplatno, a što se plaća, već u prvom zaslonu. Cijena Memorijala i bazna cijena dolaze iz
+ * baze; bez cijene se plaćeni redak ne prikazuje.
+ */
+function HeroOffer({ memorialPrice, memorialBase }: { memorialPrice: string | null; memorialBase: string | null }) {
+  const o = t.hero.offer;
+  return (
+    <dl aria-label={o.label} className="flex w-full max-w-md flex-col rounded-3xl bg-white px-4 py-1 text-[15px] leading-snug">
+      <div className="flex flex-col gap-0.5 py-3">
+        <dt className="flex items-baseline justify-between gap-3 font-bold">
+          <span>{o.free.name}</span>
+          <span className="font-display text-lg font-extrabold">{o.free.price}</span>
+        </dt>
+        <dd className="text-plum-soft">{o.free.body}</dd>
+      </div>
+      {memorialPrice ? (
+        <div className="flex flex-col gap-0.5 border-t border-line py-3">
+          <dt className="flex items-baseline justify-between gap-3 font-bold">
+            <span>{o.memorial.name}</span>
+            <span className="text-right">
+              <span className="font-display text-lg font-extrabold">{memorialPrice}</span>{" "}
+              <span className="text-[13px] font-normal text-plum-soft">{o.memorial.priceNote}</span>
+            </span>
+          </dt>
+          <dd className="text-plum-soft">
+            {o.memorial.body}
+            {memorialBase ? (
+              <span className="block text-[13px]">{fill(common.price.base, { amount: memorialBase })}</span>
+            ) : null}
+          </dd>
+        </div>
+      ) : null}
+    </dl>
+  );
+}
+
 function Tiles({ items, tone }: { items: readonly string[]; tone: "butter" | "mint" }) {
   return (
     <ul className="flex flex-wrap gap-2">
@@ -135,21 +173,74 @@ export default async function HomePage() {
                 {t.hero.title}
               </h1>
               <p className="max-w-md text-lg leading-relaxed sm:text-xl">{t.hero.promise}</p>
+              <HeroOffer memorialPrice={memorialPrice} memorialBase={memorialBase} />
               <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                 <ButtonLink href="/izradi" carry className="w-full sm:w-auto">
                   {t.hero.primaryCta}
                 </ButtonLink>
-                <ButtonLink href="/primjer" carry variant="light" className="w-full sm:w-auto">
-                  {t.hero.secondaryCta}
+                <ButtonLink href="/livada" variant="light" className="w-full sm:w-auto">
+                  <FlowerIcon size={20} />
+                  {t.hero.meadowCta}
                 </ButtonLink>
               </div>
-              <p className="text-[15px] text-plum-soft">{t.hero.note}</p>
+              <p className="text-[15px] leading-snug text-plum-soft">{t.hero.meadowNote}</p>
+              <p className="text-[15px] leading-snug text-plum-soft">
+                {t.hero.note}{" "}
+                <AttributedLink href="/primjer" className="inline-flex min-h-11 items-center font-bold text-teal-deep underline underline-offset-4">
+                  {t.hero.secondaryCta}
+                </AttributedLink>
+              </p>
             </div>
             <MemorialPreview />
           </div>
         </section>
 
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-5 pb-16 pt-12 sm:gap-20 sm:pt-16">
+          <section aria-labelledby="paketi-title" className="flex flex-col gap-5">
+            <h2 id="paketi-title" className={sectionTitle}>
+              {t.plans.title}
+            </h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              <Card className="flex flex-col gap-4 sm:p-7">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="font-display text-2xl font-extrabold">{t.plans.free.name}</h3>
+                  <span className="font-display text-3xl font-extrabold">{t.plans.free.price}</span>
+                </div>
+                <Tiles items={t.plans.free.tiles} tone="butter" />
+                <p className="mt-auto text-[15px] text-plum-soft">{t.plans.free.note}</p>
+              </Card>
+              {memorialPrice ? (
+                <Card className="flex flex-col gap-4 border-2 border-teal sm:p-7">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-display text-2xl font-extrabold">{t.plans.memorial.name}</h3>
+                    <span className="flex flex-col items-end">
+                      <span className="font-display text-3xl font-extrabold">{memorialPrice}</span>
+                      <span className="text-[13px] text-plum-soft">{t.plans.memorial.priceNote}</span>
+                      {memorialBase ? (
+                        <span className="text-[13px] text-plum-soft">
+                          {fill(common.price.base, { amount: memorialBase })}
+                        </span>
+                      ) : null}
+                    </span>
+                  </div>
+                  <Tiles items={t.plans.memorial.tiles} tone="mint" />
+                  <p className="mt-auto text-[15px] text-plum-soft">{t.plans.memorial.note}</p>
+                </Card>
+              ) : null}
+            </div>
+            <div className="flex flex-col gap-1 rounded-3xl bg-mint px-5 py-4 leading-snug">
+              <h3 className="font-display text-xl font-extrabold">{t.plans.more.title}</h3>
+              {memorialPrice && settings.repeatDiscountPct > 0 ? (
+                <p>{fill(t.plans.more.repeat, { pct: settings.repeatDiscountPct })}</p>
+              ) : null}
+              <p>{t.plans.more.family}</p>
+            </div>
+            <ButtonLink href="/cjenik" carry variant="quiet" className="self-start">
+              {t.plans.cta}
+              <ArrowRightIcon size={18} />
+            </ButtonLink>
+          </section>
+
           <section aria-labelledby="vrste-title" className="flex flex-col gap-5">
             <h2 id="vrste-title" className={sectionTitle}>
               {t.species.title}
@@ -189,44 +280,6 @@ export default async function HomePage() {
             <p className="rounded-3xl bg-mint px-5 py-4 font-semibold leading-snug">{t.steps.paymentNote}</p>
           </section>
 
-          <section aria-labelledby="paketi-title" className="flex flex-col gap-5">
-            <h2 id="paketi-title" className={sectionTitle}>
-              {t.plans.title}
-            </h2>
-            <div className="grid gap-4 md:grid-cols-2">
-              <Card className="flex flex-col gap-4 sm:p-7">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-display text-2xl font-extrabold">{t.plans.free.name}</h3>
-                  <span className="font-display text-3xl font-extrabold">{t.plans.free.price}</span>
-                </div>
-                <Tiles items={t.plans.free.tiles} tone="butter" />
-                <p className="mt-auto text-[15px] text-plum-soft">{t.plans.free.note}</p>
-              </Card>
-              {memorialPrice ? (
-                <Card className="flex flex-col gap-4 border-2 border-teal sm:p-7">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="font-display text-2xl font-extrabold">{t.plans.memorial.name}</h3>
-                    <span className="flex flex-col items-end">
-                      <span className="font-display text-3xl font-extrabold">{memorialPrice}</span>
-                      <span className="text-[13px] text-plum-soft">{t.plans.memorial.priceNote}</span>
-                      {memorialBase ? (
-                        <span className="text-[13px] text-plum-soft">
-                          {fill(common.price.base, { amount: memorialBase })}
-                        </span>
-                      ) : null}
-                    </span>
-                  </div>
-                  <Tiles items={t.plans.memorial.tiles} tone="mint" />
-                  <p className="mt-auto text-[15px] text-plum-soft">{t.plans.memorial.note}</p>
-                </Card>
-              ) : null}
-            </div>
-            <ButtonLink href="/cjenik" carry variant="quiet" className="self-start">
-              {t.plans.cta}
-              <ArrowRightIcon size={18} />
-            </ButtonLink>
-          </section>
-
           <section aria-labelledby="livada-title" className="grid items-center gap-6 rounded-[40px] bg-mint p-6 sm:p-10 md:grid-cols-2">
             <div className="flex min-w-0 flex-col items-start gap-3">
               <Eyebrow>{t.meadow.eyebrow}</Eyebrow>
@@ -234,6 +287,7 @@ export default async function HomePage() {
                 {t.meadow.title}
               </h2>
               <p className="text-lg leading-relaxed">{t.meadow.body}</p>
+              <p className="leading-relaxed">{t.meadow.trace}</p>
               <ButtonLink href="/livada" variant="secondary" size="md">
                 {t.meadow.cta}
               </ButtonLink>
@@ -336,6 +390,7 @@ export default async function HomePage() {
         </div>
       </main>
       <SiteFooter />
+      <PageBeacon page="/" />
     </>
   );
 }

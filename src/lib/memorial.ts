@@ -184,19 +184,28 @@ export function photoUrl(photoId: string, variant: PhotoVariant, shareKey?: stri
   return shareKey ? `${base}?k=${encodeURIComponent(shareKey)}` : base;
 }
 
+/** Fotografije koje besplatni spomen javno pokazuje: naslovna prva, zatim ostale do granice. */
+function freePhotos(view: MemorialView): Photo[] {
+  const cover = view.photos.find((photo) => photo.id === view.memorial.coverPhotoId) ?? view.photos[0];
+  if (!cover) {
+    return [];
+  }
+  return [cover, ...view.photos.filter((photo) => photo.id !== cover.id)].slice(0, FREE_PHOTO_LIMIT);
+}
+
 /**
- * Što se javno prikazuje ovisi o paketu: besplatni spomen pokazuje naslovnu fotografiju i
- * posvetu, a ostatak profila tek uz Memorijal. Podaci ostaju spremljeni i čekaju nadogradnju.
+ * Što se javno prikazuje ovisi o paketu: besplatni spomen pokazuje posvetu i obje fotografije
+ * (naslovnu i drugu; odluka vlasnika 21. 12. 2026.), a ostatak profila tek uz Memorijal.
+ * Podaci ostaju spremljeni i čekaju nadogradnju.
  */
 export function presentForTier(view: MemorialView): MemorialView {
   const { memorial } = view;
   if (isPaid(memorial.tier)) {
     return view;
   }
-  const cover = view.photos.find((photo) => photo.id === memorial.coverPhotoId) ?? view.photos[0];
   return {
     ...view,
-    photos: cover ? [cover] : [],
+    photos: freePhotos(view),
     timeline: [],
     letters: [],
     memorial: {
@@ -212,4 +221,41 @@ export function presentForTier(view: MemorialView): MemorialView {
       adoptionDate: null,
     },
   };
+}
+
+/**
+ * Što je na besplatnom spomenu spremljeno, a posjetitelj ga ne vidi. Služi kartici koju vidi
+ * samo vlasnik: nabraja činjenice, bez sadržaja.
+ */
+export type SavedBeyondFree = {
+  story: boolean;
+  traits: number;
+  /** Nadimci, omiljene stvari i navike: pojedinosti iz dijela „Karakter". */
+  details: number;
+  video: boolean;
+  photos: number;
+  timeline: number;
+  letters: number;
+};
+
+export function savedBeyondFree(
+  memorial: Memorial,
+  counts: { photos: number; timeline: number; letters: number },
+): SavedBeyondFree {
+  const filled = (value: string | null) => (value ?? "").trim() !== "";
+  return {
+    story: filled(memorial.storyMd),
+    traits: memorial.traits.length,
+    details:
+      (memorial.nicknames.length > 0 ? 1 : 0) +
+      [memorial.favoriteToy, memorial.favoriteTreat, memorial.favoritePlace, memorial.funnyHabits].filter(filled).length,
+    video: filled(memorial.videoUrl),
+    photos: Math.max(0, counts.photos - FREE_PHOTO_LIMIT),
+    timeline: counts.timeline,
+    letters: counts.letters,
+  };
+}
+
+export function hasSavedBeyondFree(saved: SavedBeyondFree): boolean {
+  return saved.story || saved.video || saved.traits + saved.details + saved.photos + saved.timeline + saved.letters > 0;
 }

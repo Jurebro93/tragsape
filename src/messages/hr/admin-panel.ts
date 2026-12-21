@@ -252,6 +252,23 @@ export const adminPanel = {
   funnel: {
     title: "Lijevak i atribucija",
     intro: "Koliko nacrta dođe do objave i plaćanja te odakle posjetitelji dolaze.",
+    internalNote:
+      "Interni računi se ne broje: računi s ulogom admina i adrese s popisa admina isključeni su iz koraka, izvora i tragova. Otvaranja stranica ne broje se dok je u pregledniku prijavljen admin; ranija otvaranja i otvaranja bez prijave ostaju u zbroju.",
+    offer: {
+      title: "Ponuda",
+      description: "Koliko se puta otvore stranice na kojima se vidi ponuda. Broji se bez kolačića i bez podataka o posjetitelju.",
+      columns: { what: "Što" },
+      pages: {
+        "/": "Otvorili naslovnicu",
+        "/primjer": "Otvorili primjer spomena",
+        "/cjenik": "Otvorili cjenik",
+        "/poklon": "Otvorili poklon",
+        "/popust": "Otvorili stranicu s popustom",
+      },
+      memorialCardOpened: "Otvorili karticu Memorijala na pregledu",
+      notMeasured: "još se ne mjeri",
+      since: "Ove se brojke bilježe od 21. 12. 2026. „Još se ne mjeri” znači da stranica još ne šalje otvaranja: to nije nula posjeta.",
+    },
     periodLabel: "Razdoblje",
     periods: {
       "7": "7 dana",

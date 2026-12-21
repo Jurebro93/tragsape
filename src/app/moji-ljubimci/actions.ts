@@ -7,6 +7,7 @@ import { account } from "@/messages/hr/account";
 import { common } from "@/messages/hr/common";
 import { livada } from "@/messages/hr/livada";
 import { getViewer } from "@/server/auth";
+import { MEADOW_TAG } from "@/server/meadow";
 import { MEDIA_BUCKET } from "@/server/memorials/photos";
 import { createSessionClient } from "@/server/supabase/session";
 
@@ -21,6 +22,8 @@ async function refresh(id: string) {
   }
   updateTag("sitemap");
   updateTag("livada");
+  // Cvijet spomena na Velikoj livadi (popis cvjetova i stranica traga) ima vlastitu oznaku.
+  updateTag(MEADOW_TAG);
 }
 
 /** Odobravanje ili skrivanje poruke. Tko smije moderirati, odlučuje RLS. */
@@ -107,6 +110,7 @@ export async function deleteMemorialAction(memorialId: string, _previous: Action
   updateTag(`memorial-slug:${memorial.slug}`);
   updateTag("sitemap");
   updateTag("livada");
+  updateTag(MEADOW_TAG);
   redirect("/moji-ljubimci");
 }
 

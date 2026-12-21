@@ -10,6 +10,7 @@ import { ArrowRightIcon, CheckIcon } from "@/components/icons";
 import { Eyebrow } from "@/components/ui/card";
 import { extractHeadings, type ArticleHeading } from "@/lib/content/headings";
 import { hubPath, hubsForArticle } from "@/lib/content/hubs";
+import { USEFUL_LINK_PATHS, usefulLinks } from "@/lib/content/useful";
 import type { ArticleSummary, ArticleView as ArticleViewData } from "@/lib/content/types";
 import { formatDateTime, formatPetDate } from "@/lib/format";
 import { fill } from "@/lib/text";
@@ -148,18 +149,26 @@ function Toc({ headings }: { headings: ArticleHeading[] }) {
   );
 }
 
-function More() {
+/** Poveznice prema temi članka: zdravstveni članak ne nudi sućut ni spomen (vidi `usefulLinks`). */
+function More({ article }: { article: ArticleViewData }) {
+  const links = usefulLinks(article);
+  if (links.length === 0) {
+    return null;
+  }
   return (
     <nav aria-labelledby="korisno" className="flex flex-col gap-3">
       <h2 id="korisno" className="font-display text-2xl font-extrabold">
         {t.more.title}
       </h2>
       <ul className="grid gap-3 sm:grid-cols-2">
-        {t.more.links.map((item) => (
-          <li key={item.href}>
-            <Link href={item.href as Route} className="flex h-full flex-col gap-1 rounded-3xl bg-white p-4 text-plum no-underline hover:bg-butter">
-              <span className="font-bold">{item.label}</span>
-              <span className="text-sm text-plum-soft">{item.body}</span>
+        {links.map((key) => (
+          <li key={key}>
+            <Link
+              href={USEFUL_LINK_PATHS[key] as Route}
+              className="flex h-full min-h-14 flex-col justify-center gap-1 rounded-3xl bg-white p-4 text-plum no-underline hover:bg-butter"
+            >
+              <span className="font-bold">{t.more.items[key].label}</span>
+              <span className="text-sm text-plum-soft">{t.more.items[key].body}</span>
             </Link>
           </li>
         ))}
@@ -226,7 +235,7 @@ export function ArticleView({
 
       <HubLinks article={article} />
       <Related articles={related} />
-      <More />
+      <More article={article} />
       <Sources sources={article.sources} />
       <ShareSheet path={`/vodic/${article.slug}`} title={article.title} text={fill(share.texts.article, { title: article.title })} variant="secondary" className="self-start" />
       <CorrectionReport percent={CORRECTION_DISCOUNT_PCT} subject={article.title} />

@@ -3,11 +3,12 @@ import type { Route } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ConfirmDelete } from "@/components/owner/confirm-delete";
-import { OwnerHeader, PaidNote } from "@/components/owner/page-parts";
+import { OwnerHeader, PaidPreview, PreviewPoints } from "@/components/owner/page-parts";
 import { PageShell } from "@/components/site-chrome";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, Chip } from "@/components/ui/card";
 import { cn } from "@/lib/cn";
+import { exampleMemorial, examplePath } from "@/lib/example-memorials";
 import { formatPetDate } from "@/lib/format";
 import { owner } from "@/messages/hr/owner";
 import { requireOwnerPage } from "@/server/owner/context";
@@ -60,7 +61,14 @@ async function Letters({ params }: Pick<PageProps<"/moji-ljubimci/[id]/pisma">, 
         </>
       ) : (
         <>
-          <PaidNote memorialId={id}>{owner.paidNote.letters}</PaidNote>
+          {/* Poveznica na primjer postoji samo dok primjer stvarno ima pismo. */}
+          <PaidPreview
+            memorialId={id}
+            title={owner.paidPreview.letters.title}
+            exampleHref={exampleMemorial("medo").letters.length > 0 ? `${examplePath("medo")}#pisma` : undefined}
+          >
+            <PreviewPoints points={owner.paidPreview.letters.points} />
+          </PaidPreview>
           {letters.length > 0 ? <p className="text-[15px] text-plum-soft">{t.freeExisting}</p> : null}
         </>
       )}

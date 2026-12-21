@@ -2,8 +2,13 @@
 
 import { useActionState, useState, useTransition } from "react";
 import { keepValues } from "@/lib/keep-values";
-import { applyEntitlementAndPublishAction, publishFreeAction } from "@/app/izradi/actions";
-import { checkMemorialPromoAction, startMemorialCheckoutAction, type PromoCheck } from "@/app/izradi/checkout-actions";
+import { publishFreeAction } from "@/app/izradi/actions";
+import {
+  applyPackageAndPublishAction,
+  checkMemorialPromoAction,
+  startMemorialCheckoutAction,
+  type PromoCheck,
+} from "@/app/izradi/checkout-actions";
 import { EmailCodeForm } from "@/components/auth/email-code-form";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -28,6 +33,11 @@ export type PackagePrices = {
 };
 
 type Choice = "free" | "memorial" | "memorial_portrait";
+type Visibility = "public" | "unlisted" | "private";
+const VISIBILITIES: readonly Visibility[] = ["public", "unlisted", "private"];
+
+/** Rečenice o nacrtu koje stoje iznad izbora paketa; slaže ih poslužitelj iz spremljenih podataka. */
+export type PublishSummary = { saved: string; freeShows: string; paidShows: string | null };
 
 /**
  * Zadnji korak, na jednom ekranu: paket, e-mail i objava ili plaćanje. Anonimni vlasnik upisuje
@@ -41,6 +51,10 @@ export function PublishPanel({
   checkoutReady,
   allowFree = true,
   available = null,
+  title = text.choose,
+  summary = null,
+  defaultVisibility = "public",
+  initialPromo = null,
 }: {
   memorialId: string;
   /** Korisnik je prijavljen s potvrđenim e-mailom, pa ga ne treba upisivati. */
@@ -51,6 +65,13 @@ export function PublishPanel({
   allowFree?: boolean;
   /** Već plaćen ili poklonjen paket koji čeka na računu. */
   available?: { id: string; tier: "memorial" | "portrait" } | null;
+  /** Naslov kartice; kod već objavljenog spomena govori o dodavanju Memorijala. */
+  title?: string;
+  summary?: PublishSummary | null;
+  /** Vidljivost koja je odabrana pri otvaranju: ona koju spomen već ima. */
+  defaultVisibility?: Visibility;
+  /** Kod iz poveznice u e-mailu, već provjeren na poslužitelju za paket Memorijal. */
+  initialPromo?: { code: string; check: PromoCheck | null } | null;
 }) {
   const path = `/izradi/${memorialId}/pregled`;
   const [choice, setChoice] = useState<Choice>(allowFree ? "free" : "memorial");
@@ -60,9 +81,10 @@ export function PublishPanel({
     startMemorialCheckoutAction.bind(null, memorialId, path),
     { error: null },
   );
-  const [showPromo, setShowPromo] = useState(false);
-  const [promo, setPromo] = useState("");
-  const [promoCheck, setPromoCheck] = useState<PromoCheck | null>(null);
+  const [visibility, setVisibility] = useState<Visibility>(defaultVisibility);
+  const [showPromo, setShowPromo] = useState(initialPromo !== null);
+  const [promo, setPromo] = useState(initialPromo?.code ?? "");
+  const [promoCheck, setPromoCheck] = useState<PromoCheck | null>(initialPromo?.check ?? null);
   const [checkingPromo, startPromoCheck] = useTransition();
   const promoFree = promoCheck?.ok === true && promoCheck.totalCents === 0;
   const productName = product === "memorial_portrait" ? text.paid.portrait : text.paid.memorial;
@@ -88,7 +110,7 @@ export function PublishPanel({
   }
 
   if (available) {
-    return <AvailablePackage memorialId={memorialId} available={available} />;
+    return <AvailablePackage memorialId={memorialId} available={available} defaultVisibility={defaultVisibility} />;
   }
 
   const options: Array<{ key: Choice; name: string; body: string; price: number | null; base?: number }> = [];
@@ -122,11 +144,19 @@ export function PublishPanel({
 
   return (
     <Card className="flex flex-col gap-5">
-      <h2 className="text-[28px] font-extrabold">{text.choose}</h2>
+      <h2 className="text-[28px] font-extrabold">{title}</h2>
+      {summary ? (
+        <div className="-mt-2 flex flex-col gap-1 text-[15px] text-plum-soft">
+          <p className="font-bold text-plum">{summary.saved}</p>
+          {allowFree ? <p>{summary.freeShows}</p> : null}
+          {summary.paidShows ? <p>{summary.paidShows}</p> : null}
+        </div>
+      ) : null}
       <form action={action} onSubmit={keepValues(action)} className="flex flex-col gap-5">
-        <input type="hidden" name="visibility" value="public" />
+        {/* Besplatni spomen je uvijek javan; privatnost bira samo tko uzima Memorijal. */}
+        {paid && checkoutReady ? null : <input type="hidden" name="visibility" value="public" />}
         <fieldset className="flex flex-col gap-2.5">
-          <legend className="sr-only">{text.choose}</legend>
+          <legend className="sr-only">{title}</legend>
           {options.map((option) => (
             <label
               key={option.key}
@@ -142,15 +172,25 @@ export function PublishPanel({
                 checked={choice === option.key}
                 onChange={() => {
                   setChoice(option.key);
-                  setPromoCheck(null);
+                  // Kod iz poveznice provjeren je za Memorijal; za drugi paket se provjerava ponovno.
+                  setPromoCheck(option.key === "memorial" && initialPromo && promo === initialPromo.code ? initialPromo.check : null);
                 }}
                 className="mt-1 size-5 accent-teal"
               />
               <span className="flex flex-1 flex-col gap-0.5">
                 <span className="flex items-baseline justify-between gap-3">
                   <span className="font-display text-xl font-extrabold">{option.name}</span>
-                  <span className="shrink-0 font-bold">{option.price === null ? text.free.price : formatEuro(option.price)}</span>
+                  <span className="shrink-0 font-bold">
+                    {option.price === null
+                      ? text.free.price
+                      : formatEuro(option.key === choice && promoCheck?.ok ? promoCheck.totalCents : option.price)}
+                  </span>
                 </span>
+                {option.key === choice && promoCheck?.ok ? (
+                  <span className="self-end text-[13px] text-plum-soft">
+                    {fill(text.paid.promoPrice, { code: promoCheck.code, before: formatEuro(promoCheck.subtotalCents) })}
+                  </span>
+                ) : null}
                 {option.base !== undefined ? (
                   <span className="self-end text-[13px] text-plum-soft">
                     {fill(common.price.base, { amount: formatEuro(option.base) })}
@@ -179,6 +219,7 @@ export function PublishPanel({
 
         {paid && checkoutReady ? (
           <>
+            <VisibilityChoice value={visibility} onChange={setVisibility} />
             <label className="flex cursor-pointer items-start gap-3 text-[15px]">
               <input type="checkbox" name="reminders" defaultChecked className="mt-0.5 size-6 shrink-0 accent-teal" />
               <span>{text.paid.reminders}</span>
@@ -192,7 +233,7 @@ export function PublishPanel({
                     maxLength={40}
                     autoComplete="off"
                     autoCapitalize="characters"
-                    autoFocus
+                    autoFocus={initialPromo === null}
                     value={promo}
                     onChange={(event) => {
                       setPromo(event.target.value);
@@ -305,25 +346,61 @@ function PromoFreeNotice({
   );
 }
 
-/** Paket koji već čeka na računu (poklon ili ranije plaćen): primjena bez novog plaćanja. */
+/** Tko smije vidjeti spomen; nudi se uz svaki plaćeni paket. Šalje polje `visibility`. */
+function VisibilityChoice({ value, onChange }: { value: Visibility; onChange: (value: Visibility) => void }) {
+  return (
+    <fieldset className="flex flex-col gap-2">
+      <legend className="mb-1 font-bold">{text.paid.visibility}</legend>
+      {VISIBILITIES.map((option) => (
+        <label
+          key={option}
+          className={cn(
+            "flex min-h-11 cursor-pointer items-start gap-3 rounded-2xl border-2 px-4 py-3",
+            value === option ? "border-teal bg-mint" : "border-line bg-white",
+          )}
+        >
+          <input
+            type="radio"
+            name="visibility"
+            value={option}
+            checked={value === option}
+            onChange={() => onChange(option)}
+            className="mt-0.5 size-5 shrink-0 accent-teal"
+          />
+          <span className="flex flex-col gap-0.5">
+            <span className="font-bold">{text.paid.visibilityOptions[option]}</span>
+            <span className="text-[14px] text-plum-soft">{text.paid.visibilityHints[option]}</span>
+          </span>
+        </label>
+      ))}
+      <p className="text-[14px] text-plum-soft">{text.paid.visibilityLater}</p>
+    </fieldset>
+  );
+}
+
+/** Paket koji već čeka na računu (poklon ili ranije plaćen): primjena bez novog plaćanja, uz izbor vidljivosti. */
 function AvailablePackage({
   memorialId,
   available,
+  defaultVisibility,
 }: {
   memorialId: string;
   available: { id: string; tier: "memorial" | "portrait" };
+  defaultVisibility: Visibility;
 }) {
   const [state, action, pending] = useActionState(
-    applyEntitlementAndPublishAction.bind(null, memorialId, available.id),
+    applyPackageAndPublishAction.bind(null, memorialId, available.id),
     { error: null },
   );
+  const [visibility, setVisibility] = useState<Visibility>(defaultVisibility);
   return (
-    <Card className="flex flex-col gap-4 bg-mint">
-      <div className="flex flex-col gap-1">
+    <Card className="flex flex-col gap-4">
+      <div className="flex flex-col gap-1 rounded-2xl bg-mint px-4 py-3">
         <h2 className="text-2xl font-extrabold">{gift.available.title}</h2>
         <p>{fill(gift.available.body, { tier: account.tier[available.tier] })}</p>
       </div>
-      <form action={action} className="flex flex-col gap-3">
+      <form action={action} onSubmit={keepValues(action)} className="flex flex-col gap-4">
+        <VisibilityChoice value={visibility} onChange={setVisibility} />
         {state.error ? (
           <p className="text-sm font-medium text-danger" role="alert">
             {state.error}

@@ -1,0 +1,78 @@
+import { describe, expect, it } from "vitest";
+import { newsletterPopupExcluded } from "@/components/newsletter/popup-paths";
+import { EXAMPLE_FREE_PARTS, EXAMPLE_PAID_PARTS, exampleMemorial, examplePaidParts } from "@/lib/example-memorials";
+import { EXAMPLE_PETS } from "@/lib/examples";
+import { presentForTier } from "@/lib/memorial";
+import { marketing } from "@/messages/hr/marketing";
+
+/**
+ * Naslovnica, primjer i skočni prozor: gdje se prijava na newsletter ne nudi i što je na primjeru
+ * označeno kao dio Memorijala.
+ */
+
+describe("skočni prozor za newsletter", () => {
+  it("ne nudi se na naslovnici, Livadi, primjeru i cjeniku", () => {
+    for (const path of ["/", "/livada", "/livada/trag/12", "/primjer", "/primjer/mrvica", "/cjenik"]) {
+      expect(newsletterPopupExcluded(path)).toBe(true);
+    }
+  });
+
+  it("ne nudi se na spomenima, izradi, računu, prijavi i plaćanju", () => {
+    for (const path of ["/spomen/medo", "/izradi", "/izradi/abc/pregled", "/moji-ljubimci", "/prijava", "/naplata/uspjeh", "/poklon", "/gesta", "/obitelj/horvat", "/admin/clanci", "/newsletter"]) {
+      expect(newsletterPopupExcluded(path)).toBe(true);
+    }
+  });
+
+  it("i dalje se nudi u Vodiču, alatima i imeniku", () => {
+    for (const path of ["/vodic", "/vodic/kako-prepoznati-bol", "/alati/psece-godine", "/imenik/krematoriji", "/donacije"]) {
+      expect(newsletterPopupExcluded(path)).toBe(false);
+    }
+  });
+
+  it("sličan početak adrese nije izuzet", () => {
+    expect(newsletterPopupExcluded("/cjenik-usluga")).toBe(false);
+    expect(newsletterPopupExcluded("/livadarstvo")).toBe(false);
+  });
+});
+
+describe("oznake „dio Memorijala” na primjeru", () => {
+  it("označeno je samo ono što primjer stvarno prikazuje", () => {
+    const medo = exampleMemorial("medo");
+    expect(examplePaidParts(medo)).toEqual(["character", "story", "timeline", "theme"]);
+    for (const pet of EXAMPLE_PETS) {
+      const parts = examplePaidParts(exampleMemorial(pet.key));
+      expect(parts.length).toBeGreaterThan(0);
+      expect(parts.every((part) => EXAMPLE_PAID_PARTS.includes(part))).toBe(true);
+    }
+  });
+
+  it("što je označeno kao plaćeno, besplatni spomen stvarno ne prikazuje", () => {
+    for (const pet of EXAMPLE_PETS) {
+      const view = exampleMemorial(pet.key);
+      const asFree = presentForTier({ ...view, memorial: { ...view.memorial, tier: "free" } });
+      // Bez priče, osobina, crte, pisama i galerije; „tema" ostaje jer se za besplatni spomen bira zadana.
+      expect(examplePaidParts(asFree)).toEqual(["theme"]);
+      // Posveta i knjiga sjećanja ostaju i u besplatnom spomenu.
+      expect(asFree.memorial.dedication).toBe(view.memorial.dedication);
+      expect(asFree.guestbook).toEqual(view.guestbook);
+    }
+  });
+
+  it("svaka oznaka ima tekst", () => {
+    for (const part of EXAMPLE_PAID_PARTS) {
+      expect(marketing.example.paid[part]).not.toBe("");
+    }
+    for (const part of EXAMPLE_FREE_PARTS) {
+      expect(marketing.example.free[part]).not.toBe("");
+    }
+  });
+});
+
+describe("tekstovi naslovnice", () => {
+  it("ne nose iznos Memorijala: cijena dolazi samo s poslužitelja", () => {
+    const hero = JSON.stringify(marketing.home.hero.offer.memorial);
+    expect(hero).not.toMatch(/\d+\s*€/);
+    expect(JSON.stringify(marketing.example)).not.toMatch(/\d+\s*€/);
+    expect(marketing.home.plans.more.repeat).toContain("{pct}");
+  });
+});

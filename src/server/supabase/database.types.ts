@@ -515,6 +515,7 @@ export type Database = {
         Row: {
           attribution: Json | null
           id: number
+          internal: boolean
           memorial_id: string | null
           name: string
           occurred_at: string
@@ -524,6 +525,7 @@ export type Database = {
         Insert: {
           attribution?: Json | null
           id?: never
+          internal?: boolean
           memorial_id?: string | null
           name: string
           occurred_at?: string
@@ -532,6 +534,7 @@ export type Database = {
         Update: {
           attribution?: Json | null
           id?: never
+          internal?: boolean
           memorial_id?: string | null
           name?: string
           occurred_at?: string
@@ -786,6 +789,7 @@ export type Database = {
           petal: string
           species: string
           status: string
+          view_key: string
           zone_index: number | null
         }
         ComputedFields: never
@@ -811,6 +815,7 @@ export type Database = {
           petal: string
           species: string
           status?: string
+          view_key?: string
           zone_index?: number | null
         }
         Update: {
@@ -835,6 +840,7 @@ export type Database = {
           petal?: string
           species?: string
           status?: string
+          view_key?: string
           zone_index?: number | null
         }
         Relationships: [
@@ -1807,19 +1813,52 @@ export type Database = {
         }
         Relationships: []
       }
+      upgrade_card_dismissals: {
+        Row: {
+          hidden_at: string
+          memorial_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          hidden_at?: string
+          memorial_id: string
+        }
+        Update: {
+          hidden_at?: string
+          memorial_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "upgrade_card_dismissals_memorial_id_fkey"
+            columns: ["memorial_id"]
+            isOneToOne: true
+            referencedRelation: "memorials"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       upgrade_offers: {
         Row: {
+          attempts: number
+          delivered_at: string | null
+          failed_at: string | null
           memorial_id: string | null
           sent_at: string
           user_id: string
         }
         ComputedFields: never
         Insert: {
+          attempts?: number
+          delivered_at?: string | null
+          failed_at?: string | null
           memorial_id?: string | null
           sent_at?: string
           user_id: string
         }
         Update: {
+          attempts?: number
+          delivered_at?: string | null
+          failed_at?: string | null
           memorial_id?: string | null
           sent_at?: string
           user_id?: string
@@ -1852,6 +1891,14 @@ export type Database = {
         }[]
       }
       admin_dashboard: { Args: { p_since: string }; Returns: Json }
+      admin_funnel_counts: {
+        Args: { p_since: string }
+        Returns: {
+          from_meadow: number
+          name: string
+          total: number
+        }[]
+      }
       admin_meadow_dedications: {
         Args: { p_status?: string }
         Returns: {
@@ -1940,6 +1987,13 @@ export type Database = {
           paid_out_cents: number
         }[]
       }
+      evening_candle_summary: {
+        Args: { p_since: string; p_until: string }
+        Returns: {
+          candles: number
+          pets: number
+        }[]
+      }
       evening_candles: {
         Args: { p_limit?: number; p_since: string }
         Returns: {
@@ -1970,11 +2024,14 @@ export type Database = {
           tier: string
         }[]
       }
+      hide_upgrade_card: { Args: { p_memorial_id: string }; Returns: boolean }
       invite_member: {
         Args: { p_email: string; p_memorial_id: string }
         Returns: string
       }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_internal_email: { Args: { p_email: string }; Returns: boolean }
+      is_internal_user: { Args: { p_user_id: string }; Returns: boolean }
       is_member: { Args: { p_memorial_id: string }; Returns: boolean }
       is_paid_memorial: { Args: { p_memorial_id: string }; Returns: boolean }
       issue_email_coupon: {
@@ -1998,10 +2055,20 @@ export type Database = {
           total: number
         }[]
       }
+      meadow_flower_by_view_key: { Args: { p_key: string }; Returns: number }
       meadow_zone: { Args: { p_species: string }; Returns: string }
       memorial_share_key: { Args: { p_id: string }; Returns: string }
       next_meadow_zone_index: { Args: { p_species: string }; Returns: number }
       order_memorials: { Args: { p_order_id: string }; Returns: Json }
+      owner_upgrade_card: {
+        Args: { p_memorial_id: string }
+        Returns: {
+          letter_count: number
+          timeline_count: number
+        }[]
+      }
+      photo_limit_for_tier: { Args: { p_tier: string }; Returns: number }
+      photo_upload_check: { Args: { p_memorial_id: string }; Returns: string }
       price_list_csv: { Args: Record<PropertyKey, never>; Returns: string }
       public_meadow_trail: {
         Args: { p_number: number }
@@ -2058,12 +2125,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends (DefaultSchemaTableNameOrOptions extends {
+  TableName extends DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never) = never,
+    : never = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -2087,11 +2154,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends (DefaultSchemaTableNameOrOptions extends {
+  TableName extends DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never) = never,
+    : never = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -2112,11 +2179,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends (DefaultSchemaTableNameOrOptions extends {
+  TableName extends DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never) = never,
+    : never = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -2137,11 +2204,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never) = never,
+    : never = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -2154,11 +2221,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never) = never,
+    : never = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }

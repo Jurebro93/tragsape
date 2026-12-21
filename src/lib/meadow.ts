@@ -504,3 +504,83 @@ export const PHASE_COLORS: Record<DayPhase, { skyTop: string; sky: string; hillF
   dusk: { skyTop: "#E9C9C9", sky: "#F8C98E", hillFar: "#D8C6BF", hillNear: "#CFDABF", ground: "#DCE5CE", groundDeep: "#CBDCBF", sunHeight: 0.05 },
   night: { skyTop: "#8E7C9E", sky: "#C9B6C4", hillFar: "#B7AEB9", hillNear: "#C3CDB6", ground: "#D4DDC7", groundDeep: "#C5D3BA", sunHeight: -1 },
 };
+
+/** Najmanje novih cvjetova u tjednu da se broj uopće prikaže; ispod toga stoji samo ukupan broj. */
+export const WEEK_THRESHOLD = 5;
+
+/** Koliko je cvjetova stiglo u zadnjih sedam dana (uključujući današnji), po zagrebačkom kalendaru. */
+export function newInLastWeek(days: readonly string[], now: Date = new Date()): number {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zagreb", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+  const [year, month, day] = today.split("-").map(Number);
+  const from = new Date(Date.UTC(year, month - 1, day - 6)).toISOString().slice(0, 10);
+  return days.filter((item) => item >= from && item <= today).length;
+}
+
+/** Mjerilo pri kojem se uz cvijet čita ime; početni pogled nikad nije dalji od toga. */
+export const HOME_SCALE = 1.3;
+
+/**
+ * Početni pogled: livada se otvara ondje gdje je najviše cvjetova na okupu, dovoljno blizu da se čitaju imena.
+ * Traži se cvijet oko kojeg u jedan zaslon stane najviše drugih; pri izjednačenju prednost ima noviji (kasniji u nizu).
+ * Vraća null kad cvjetova nema ili platno još nema veličinu.
+ */
+export function homeView(
+  points: ReadonlyArray<{ x: number; y: number }>,
+  width: number,
+  height: number,
+): { x: number; y: number; scale: number } | null {
+  if (points.length === 0 || width <= 0 || height <= 0) return null;
+  // Rubovi platna su pod gumbima i natpisima, pa se računa s nešto manjim prozorom.
+  const halfW = (width / 2 / HOME_SCALE) * 0.86;
+  const halfH = (height / 2 / HOME_SCALE) * 0.62;
+  const step = Math.max(1, Math.ceil(points.length / 400));
+  let best = { count: 0, x: points[0].x, y: points[0].y };
+  for (let i = 0; i < points.length; i += step) {
+    const c = points[i];
+    let count = 0;
+    let sumX = 0;
+    let sumY = 0;
+    for (const p of points) {
+      if (Math.abs(p.x - c.x) <= halfW && Math.abs(p.y - c.y) <= halfH) {
+        count += 1;
+        sumX += p.x;
+        sumY += p.y;
+      }
+    }
+    if (count >= best.count) best = { count, x: sumX / count, y: sumY / count };
+  }
+  return { x: best.x, y: best.y, scale: HOME_SCALE };
+}
+
+/**
+ * Poveznica na izradu spomena s već upisanim imenom i vrstom. Ime putuje iza znaka #, koji preglednik
+ * ne šalje poslužitelju: `/izradi` je praćena stranica, pa ime ljubimca ne smije u upit adrese.
+ */
+export function memorialStartHref(name: string, species: MeadowSpecies): string {
+  const hash = `ime=${encodeURIComponent(name.trim().slice(0, 30))}&vrsta=${species}&izvor=livada`;
+  return `/izradi?iz=livada&utm_source=livada&utm_medium=trag&utm_campaign=spomen#${hash}`;
+}
+
+/** Poveznica koja na Livadi odmah otvara obrazac za trag, po želji s upisanim imenom (iza znaka #). */
+export function claimHref(name?: string): string {
+  const clean = name?.trim().slice(0, 30) ?? "";
+  return clean ? `/livada#trag&ime=${encodeURIComponent(clean)}` : "/livada#trag";
+}
+
+/**
+ * Čita dio adrese iza znaka #: `#trag` otvara obrazac, `#trag&ime=Medo` ili `#ime=Medo` otvara ga s imenom.
+ * Vraća null kad se obrazac ne traži. Ime se samo skraćuje; provjerava ga obrazac kao i svako upisano ime.
+ */
+export function parseClaimHash(hash: string): { name: string } | null {
+  const raw = hash.replace(/^#/, "");
+  if (raw === "") return null;
+  let params: URLSearchParams;
+  try {
+    params = new URLSearchParams(raw);
+  } catch {
+    return null;
+  }
+  if (!params.has("trag") && !params.has("ime")) return null;
+  const name = [...(params.get("ime") ?? "").replace(/\s+/g, " ").trim()].slice(0, 30).join("");
+  return { name };
+}

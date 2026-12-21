@@ -8,9 +8,21 @@ export const marketing = {
     hero: {
       eyebrow: "Spomen-stranica za ljubimca",
       title: "Mjesto gdje ostaje njihova priča",
-      promise: "Fotografija, posveta i sjećanja obitelji i prijatelja na jednoj stranici. Osnovni spomen je besplatan.",
+      promise: "Fotografija, posveta i sjećanja obitelji i prijatelja na jednoj stranici.",
+      /** Dva paketa u prvom zaslonu; cijena Memorijala dolazi s poslužitelja. */
+      offer: {
+        label: "Što je besplatno, a što se plaća",
+        free: { name: "Besplatni spomen", price: "0 €", body: "Fotografija, posveta, knjiga sjećanja i svijeće." },
+        memorial: {
+          name: "Memorijal",
+          priceNote: "jednokratno",
+          body: "Do 50 fotografija, životna priča, vremenska crta, pisma i privatnost.",
+        },
+      },
       primaryCta: "Izradi besplatni spomen",
       secondaryCta: "Pogledaj primjer",
+      meadowCta: "Ostavi trag na Velikoj livadi",
+      meadowNote: "Najlakši početak: ime ljubimca i cvijet na livadi. Besplatno je.",
       note: "Bez računa i bez kartice. Gotovo za nekoliko minuta.",
       previewLabel: "Primjer spomena",
       previewCandle: "Zapali svijeću",
@@ -46,12 +58,19 @@ export const marketing = {
         tiles: ["Do 50 fotografija", "Životna priča", "Video", "Vremenska crta", "Pisma", "Privatnost", "Obitelj kao suradnici", "QR kod"],
       },
       cta: "Usporedi u cjeniku",
+      /** Više ljubimaca: popust iz postavki u bazi i obiteljska stranica. */
+      more: {
+        title: "Više ljubimaca",
+        repeat: "Svaki sljedeći plaćeni Memorijal na istom računu ima {pct}\u00a0% popusta.",
+        family: "Sve javne spomene možeš okupiti na jednoj obiteljskoj stranici, s jednom adresom.",
+      },
     },
     meadow: {
       eyebrow: "Livada sjećanja",
       title: "Nisu sami na livadi",
       body: "Svaki javni spomen dobiva mjesto na zajedničkoj Livadi. Svake večeri u 21:00 je sat svijeća.",
-      cta: "Otvori Livadu",
+      trace: "Ne moraš odmah izraditi spomen. Na Velikoj livadi možeš ostaviti cvijet s imenom ljubimca, besplatno.",
+      cta: "Ostavi trag na livadi",
     },
     gestures: {
       eyebrow: "Geste",
@@ -92,6 +111,31 @@ export const marketing = {
       body: "Nacrt se sprema, pa možeš stati i vratiti se.",
       cta: "Izradi besplatni spomen",
     },
+  },
+
+  /** Stranica primjera: što je na njoj besplatno, a što dio Memorijala. */
+  example: {
+    title: "Što vidiš na ovom primjeru",
+    freeLabel: "U besplatnom spomenu",
+    free: {
+      photo: "Fotografija",
+      dedication: "Posveta",
+      candles: "Svijeće",
+      guestbook: "Knjiga sjećanja",
+    },
+    paidLabel: "Dio Memorijala",
+    paid: {
+      character: "Karakter i omiljene stvari",
+      story: "Priča",
+      video: "Video",
+      gallery: "Galerija fotografija",
+      timeline: "Vremenska crta",
+      letters: "Pisma",
+      theme: "Tema stranice",
+    },
+    gestures: "Geste ostavljaju posjetitelji i plaćaju se zasebno.",
+    price: "Memorijal: {price}, jednokratno, bez pretplate.",
+    pricingCta: "Usporedi u cjeniku",
   },
 
   /** Opisi slika izmišljenih ljubimaca iz primjera (alt tekst). */

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { Route } from "next";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
-import { OwnerHeader, PaidNote } from "@/components/owner/page-parts";
+import { OwnerHeader, PaidPreview } from "@/components/owner/page-parts";
 import {
   AdoptionDateForm,
   EnableRemindersForm,
@@ -15,10 +15,13 @@ import { fill } from "@/lib/text";
 import { toDateParts } from "@/lib/validation";
 import { owner } from "@/messages/hr/owner";
 import { requireOwnerPage } from "@/server/owner/context";
+import { reminderDates, type ReminderKind } from "@/server/owner/reminder-dates";
 import { createSessionClient } from "@/server/supabase/session";
 import { enableRemindersAction, saveAdoptionDateAction, saveRemindersAction } from "./actions";
 
 const t = owner.reminders;
+const preview = owner.paidPreview.reminders;
+const REMINDER_KINDS: ReminderKind[] = ["birthday", "adoption", "anniversary"];
 
 export const metadata: Metadata = { title: t.title, robots: { index: false } };
 
@@ -44,10 +47,42 @@ async function Reminders({ params }: Pick<PageProps<"/moji-ljubimci/[id]/podsjet
   const { viewer, memorial, paid } = await requireOwnerPage(id, `/moji-ljubimci/${id}/podsjetnici`);
   const header = <OwnerHeader memorialId={id} petName={memorial.name} title={t.title} intro={t.intro} />;
   if (!paid) {
+    // Što bi stizalo za ovog ljubimca: ista pravila o točnom datumu kao kod slanja.
+    const dates = reminderDates({
+      birth_date: memorial.birthDate,
+      birth_precision: memorial.birthPrecision,
+      adoption_date: memorial.adoptionDate,
+      death_date: memorial.deathDate,
+      death_precision: memorial.deathPrecision,
+    });
     return (
       <div className="flex flex-col gap-5">
         {header}
-        <PaidNote memorialId={id}>{owner.paidNote.reminders}</PaidNote>
+        <PaidPreview memorialId={id} title={preview.title}>
+          <p className="text-[15px]">{preview.body}</p>
+          <ul className="flex flex-col gap-2">
+            {REMINDER_KINDS.map((kind) => (
+              <li key={kind} className="flex flex-col rounded-2xl bg-white px-4 py-3">
+                <span className="font-bold">{t.kinds[kind]}</span>
+                <span className="text-sm text-plum-soft">
+                  {dates[kind] ? (
+                    `${fill(preview.when, { date: yearlyDay(dates[kind]) })}${dates[kind].endsWith("-02-29") ? ` ${t.leap}` : ""}`
+                  ) : kind === "adoption" ? (
+                    preview.adoptionMissing
+                  ) : (
+                    <>
+                      {preview.missing}{" "}
+                      <Link href={`/izradi/${id}/ljubimac` as Route} className="font-semibold">
+                        {t.missingPetLink}
+                      </Link>
+                      .
+                    </>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </PaidPreview>
       </div>
     );
   }

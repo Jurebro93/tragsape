@@ -56,12 +56,9 @@ export async function listMeadowRows(): Promise<MeadowRow[]> {
 export const PENDING_DAYS = 7;
 
 /**
- * Novi trag na čekanju: ime, vrsta, boja, e-mail i privola. Mjesto (broj) dobiva tek potvrdom iz e-maila.
- * Vraća false ako je na istu adresu u zadnja 24 sata već poslano previše potvrda.
- */
-/**
  * Novi trag bez računa (od 14. 12. 2026. vidljiv odmah): upis, broj i mjesto odmah, pa e-mail s poveznicom.
  * Newsletter i godišnji podsjetnik vrijede tek kad posjetitelj potvrdi adresu gumbom iz tog e-maila.
+ * Vraća "limit" ako je s iste adrese u zadnja 24 sata već ostavljeno previše tragova.
  */
 export async function createFlower(input: {
   name: string;
@@ -106,7 +103,7 @@ export async function createFlower(input: {
       dedication_status: input.dedication ? "pending" : "none",
       ip_hash: input.ipHash,
     })
-    .select("claim_token")
+    .select("claim_token, view_key")
     .single();
   if (error) {
     throw new Error(`Livada: upis traga: ${error.message}`);
@@ -122,7 +119,7 @@ export async function createFlower(input: {
     paragraphs: [fill(t.email.paragraph, { name: input.name, number: row.number }), ...(optIn ? [t.email.optIn] : [])],
     button: optIn
       ? { label: t.email.buttonConfirm, url: `${env.siteUrl}/livada/potvrda?t=${data.claim_token}` }
-      : { label: t.email.buttonView, url: trailUrl(row.number) },
+      : { label: t.email.buttonView, url: mineUrl(data.view_key) },
     footnote: t.email.footnote,
   });
   await sendEmail({ to: input.email, subject: t.email.subject, html, text }).catch((failure) => {
@@ -133,6 +130,45 @@ export async function createFlower(input: {
 
 export function trailUrl(number: number): string {
   return `${env.siteUrl}/livada/trag/${number}`;
+}
+
+/**
+ * Poveznica „Pogledaj svoj cvijet” iz e-maila. Ključ je iza znaka #, pa ne stiže ni poslužitelju ni analitici;
+ * stranica ga zamijeni za broj cvijeta i zapamti cvijet u tom pregledniku kao „Moj trag”.
+ */
+export function mineUrl(viewKey: string): string {
+  return `${env.siteUrl}/livada/moj#k=${viewKey}`;
+}
+
+const VIEW_KEY = /^[0-9a-f]{32}$/;
+
+/**
+ * Broj vidljivog cvijeta za ključ prepoznavanja iz e-maila, ili null. Ključ služi samo tome:
+ * ne potvrđuje adresu i ne odjavljuje podsjetnik (to radi claim_token, koji preglednik nikad ne dobiva).
+ */
+export async function findFlowerByViewKey(key: string): Promise<number | null> {
+  if (!VIEW_KEY.test(key)) {
+    return null;
+  }
+  const { data, error } = await createAdminClient().rpc("meadow_flower_by_view_key", { p_key: key });
+  if (error) {
+    throw new Error(`Livada: prepoznavanje cvijeta: ${error.message}`);
+  }
+  return typeof data === "number" && data > 0 ? data : null;
+}
+
+export type CandleSummary = { total: number; pets: number };
+
+/** Zbroj svijeća i broj ljubimaca u zadanom razdoblju, samo na javnim objavljenim spomenima. */
+export async function getCandleSummary(sinceIso: string, untilIso: string): Promise<CandleSummary> {
+  "use cache";
+  cacheLife("minutes");
+  const { data, error } = await createAnonClient().rpc("evening_candle_summary", { p_since: sinceIso, p_until: untilIso });
+  if (error) {
+    throw new Error(`Livada: sažetak svijeća: ${error.message}`);
+  }
+  const row = data?.[0];
+  return { total: Number(row?.candles ?? 0), pets: Number(row?.pets ?? 0) };
 }
 
 export type PublicTrail = {

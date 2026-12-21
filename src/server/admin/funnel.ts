@@ -1,8 +1,16 @@
 import "server-only";
+import { isOfferCountMeasured } from "@/lib/counted-pages";
 import { createSessionClient } from "@/server/supabase/session";
-import { must, mustCount } from "./queries";
+import { must } from "./queries";
 
-/** Lijevak i atribucija iz `funnel_events`. Događaji nemaju identifikatore posjetitelja. */
+/**
+ * Lijevak i atribucija iz `funnel_events`. Događaji nemaju identifikatore posjetitelja.
+ *
+ * Interni računi (uloga admin u `profiles` i adrese s `admin_emails`) se ne broje: korake, izvore i
+ * tragove zbrajaju funkcije u bazi koje ih isključuju (`admin_funnel_counts`,
+ * `admin_attribution_report`, `admin_meadow_funnel`). Otvaranja stranica nemaju vlasnika, pa ih
+ * `/api/brojac` ne bilježi kad stranicu otvori prijavljeni admin.
+ */
 
 export const FUNNEL_PERIODS = [7, 30, 90] as const;
 export type FunnelPeriod = (typeof FUNNEL_PERIODS)[number];
@@ -59,7 +67,25 @@ export type AttributionRow = {
 
 export type MeadowFunnel = { opened: number; trails: number; confirmed: number; drafts: number };
 
-export type FunnelReport = { steps: FunnelStepCount[]; attribution: AttributionRow[]; meadow: MeadowFunnel };
+/** Stranice ponude čija se otvaranja prikazuju u adminu, redom kojim ih posjetitelj obično vidi. */
+export const OFFER_PAGES = ["/", "/primjer", "/cjenik", "/poklon", "/popust"] as const;
+export type OfferPage = (typeof OFFER_PAGES)[number];
+
+/**
+ * Koliko se ponuda vidi: otvaranja stranica ponude i otvorena kartica Memorijala na pregledu.
+ * `measured: false` znači da aplikacija tu brojku još ne šalje, pa nula nije podatak.
+ */
+export type OfferViews = {
+  pages: Array<{ page: OfferPage; views: number; measured: boolean }>;
+  memorialCardOpened: { count: number; measured: boolean };
+};
+
+export type FunnelReport = {
+  steps: FunnelStepCount[];
+  attribution: AttributionRow[];
+  meadow: MeadowFunnel;
+  offer: OfferViews;
+};
 
 /** Brojka iz odgovora `admin_meadow_funnel`; greška ili prazan odgovor daju nulu, ne rušeći stranicu. */
 function meadowCount(result: { data: unknown; error: unknown }, key: "trails" | "confirmed"): number {
@@ -73,34 +99,21 @@ export async function loadFunnel(days: FunnelPeriod): Promise<FunnelReport> {
   const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
   const sinceDay = since.slice(0, 10);
 
-  const eventSteps = FUNNEL_STEPS.filter((step) => step !== "opened");
-  const [counts, attribution, views, trails, , meadowDrafts] = await Promise.all([
-    Promise.all(
-      eventSteps.map(async (step) =>
-        mustCount(
-          await supabase
-            .from("funnel_events")
-            .select("id", { count: "exact", head: true })
-            .eq("name", step)
-            .gte("occurred_at", since),
-          `lijevak: ${step}`,
-        ),
-      ),
-    ),
+  const [counts, attribution, views, trails] = await Promise.all([
+    supabase.rpc("admin_funnel_counts", { p_since: since }),
     supabase.rpc("admin_attribution_report", { p_since: since }),
     supabase.from("page_views_daily").select("page, views").gte("day", sinceDay),
     supabase.rpc("admin_meadow_funnel", { p_since: since }),
-    Promise.resolve(null),
-    supabase
-      .from("funnel_events")
-      .select("id", { count: "exact", head: true })
-      .eq("name", "draft_started")
-      .eq("attribution->>iz", "livada")
-      .gte("occurred_at", since),
   ]);
   const opened = (page: string) => must(views, "otvaranja").filter((row) => row.page === page).reduce((sum, row) => sum + row.views, 0);
+  const events = new Map(must(counts, "koraci lijevka").map((row) => [row.name, row]));
+  const eventCount = (name: string) => Number(events.get(name)?.total ?? 0);
   const byStep = new Map<FunnelStep, number>([["opened", opened("/izradi")]]);
-  eventSteps.forEach((step, index) => byStep.set(step, counts[index]));
+  for (const step of FUNNEL_STEPS) {
+    if (step !== "opened") {
+      byStep.set(step, eventCount(step));
+    }
+  }
 
   return {
     steps: FUNNEL_STEPS.map((step) => {
@@ -117,7 +130,14 @@ export async function loadFunnel(days: FunnelPeriod): Promise<FunnelReport> {
       opened: opened("/livada"),
       trails: meadowCount(trails, "trails"),
       confirmed: meadowCount(trails, "confirmed"),
-      drafts: mustCount(meadowDrafts, "izrade s Livade"),
+      drafts: Number(events.get("draft_started")?.from_meadow ?? 0),
+    },
+    offer: {
+      pages: OFFER_PAGES.map((page) => ({ page, views: opened(page), measured: isOfferCountMeasured(page, opened(page)) })),
+      memorialCardOpened: {
+        count: eventCount("memorial_card_opened"),
+        measured: isOfferCountMeasured("memorial_card_opened", eventCount("memorial_card_opened")),
+      },
     },
     attribution: must(attribution, "atribucija").map((row) => ({
       source: row.source,

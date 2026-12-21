@@ -1,5 +1,6 @@
 import type { Route } from "next";
 import Link from "next/link";
+import { ResendConfirmation } from "@/components/memorial/resend-confirmation";
 import type { Memorial } from "@/lib/memorial";
 import { memorial as messages } from "@/messages/hr/memorial";
 import { getViewer } from "@/server/auth";
@@ -51,6 +52,8 @@ export async function OwnerBar({ memorial }: { memorial: Pick<Memorial, "id" | "
           </Link>
         )}
       </span>
+      {/* Bez potvrđene adrese vlasnik ne dobiva poruke iz knjige sjećanja; kod vrijedi kratko. */}
+      {viewer.isAnonymous && viewer.id === memorial.ownerId && memorial.status === "published" ? <ResendConfirmation /> : null}
     </div>
   );
 }

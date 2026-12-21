@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRightIcon, CheckIcon } from "@/components/icons";
+import { PageBeacon } from "@/components/page-beacon";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -288,6 +289,7 @@ export default async function PricingPage() {
         </div>
       </main>
       <SiteFooter />
+      <PageBeacon page="/cjenik" />
     </>
   );
 }

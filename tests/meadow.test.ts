@@ -6,10 +6,15 @@ import {
   ZONE_CAPACITY,
   checkDedication,
   checkFlowerName,
+  claimHref,
   dayPhase,
   flowerPlace,
   flowerPosition,
+  homeView,
   meadowBounds,
+  memorialStartHref,
+  newInLastWeek,
+  parseClaimHash,
   zoneOf,
   type MeadowZone,
 } from "@/lib/meadow";
@@ -90,5 +95,57 @@ describe("Velika livada", () => {
     expect(checkFlowerName("Rex <script>")).toEqual({ ok: false, reason: "chars" });
     expect(checkFlowerName("www.reklama.hr").ok).toBe(false);
     expect(checkFlowerName("Kurac")).toEqual({ ok: false, reason: "blocked" });
+  });
+});
+
+describe("Velika livada: poveznice, početni pogled i tjedni broj", () => {
+  it("ime ljubimca putuje samo iza znaka #, nikad u upitu adrese", () => {
+    const href = memorialStartHref("Žućko Đuro", "macka");
+    const [before, hash] = href.split("#");
+    expect(before).toBe("/izradi?iz=livada&utm_source=livada&utm_medium=trag&utm_campaign=spomen");
+    expect(decodeURIComponent(before)).not.toContain("Žućko");
+    const params = new URLSearchParams(hash);
+    expect(params.get("ime")).toBe("Žućko Đuro");
+    expect(params.get("vrsta")).toBe("macka");
+    expect(params.get("izvor")).toBe("livada");
+
+    expect(claimHref()).toBe("/livada#trag");
+    const claim = claimHref("  Medo & Luna ");
+    expect(claim.split("#")[0]).toBe("/livada");
+    expect(parseClaimHash(`#${claim.split("#")[1]}`)).toEqual({ name: "Medo & Luna" });
+  });
+
+  it("obrazac se otvara samo na #trag ili #ime, a ime se skraćuje na 30 znakova", () => {
+    expect(parseClaimHash("")).toBeNull();
+    expect(parseClaimHash("#spomeni-title")).toBeNull();
+    expect(parseClaimHash("#trag")).toEqual({ name: "" });
+    expect(parseClaimHash("#ime=Rex")).toEqual({ name: "Rex" });
+    expect(parseClaimHash("#trag&ime=%C5%A0apica%20%20mala")).toEqual({ name: "Šapica mala" });
+    expect(parseClaimHash(`#trag&ime=${"a".repeat(80)}`)?.name).toHaveLength(30);
+    // Ime iz poveznice prolazi istu provjeru kao upisano: obrazac ga ne prihvaća naslijepo.
+    expect(checkFlowerName(parseClaimHash("#ime=%3Cscript%3E")?.name ?? "").ok).toBe(false);
+  });
+
+  it("tjedni broj broji zadnjih sedam dana po zagrebačkom kalendaru", () => {
+    // 21. 12. 2026. u 23:30 UTC u Zagrebu je već 22. 12.
+    const now = new Date("2026-12-21T23:30:00Z");
+    expect(newInLastWeek(["2026-12-22", "2026-12-16", "2026-12-15", "2026-11-01", "2026-12-23"], now)).toBe(2);
+    expect(newInLastWeek([], now)).toBe(0);
+  });
+
+  it("početni pogled staje ondje gdje je najviše cvjetova na okupu, dovoljno blizu za imena", () => {
+    expect(homeView([], 360, 400)).toBeNull();
+    expect(homeView([{ x: 1, y: 1 }], 0, 0)).toBeNull();
+    const cluster = Array.from({ length: 12 }, (_, i) => ({ x: 5000 + (i % 4) * 34, y: -3000 + Math.floor(i / 4) * 34 }));
+    const scattered = [
+      { x: 0, y: 0 },
+      { x: 900, y: 900 },
+      { x: -2000, y: 400 },
+    ];
+    const view = homeView([...scattered, ...cluster], 360, 400);
+    expect(view).not.toBeNull();
+    expect(view!.scale).toBeGreaterThanOrEqual(1.2);
+    expect(Math.abs(view!.x - 5051)).toBeLessThan(40);
+    expect(Math.abs(view!.y + 2966)).toBeLessThan(40);
   });
 });

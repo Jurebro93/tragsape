@@ -1,9 +1,12 @@
 "use server";
 
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
+import { common } from "@/messages/hr/common";
 import { wizard } from "@/messages/hr/wizard";
 import { getViewer } from "@/server/auth";
 import { createCheckout, quoteCart } from "@/server/checkout/create";
+import { MEADOW_TAG } from "@/server/meadow";
 import { attachPublishEmail } from "@/server/publish-email";
 import { createSessionClient } from "@/server/supabase/session";
 
@@ -19,6 +22,18 @@ export type PromoCheck =
   | { ok: false; error: string };
 
 const VISIBILITIES = ["public", "unlisted", "private"] as const;
+
+/**
+ * Bilježi da je vlasnik na pregledu otvorio karticu Memorijala (lijevak u adminu). Baza bilježi jednom
+ * po spomenu i samo za vlastiti spomen; ništa se ne vraća i ništa se ne osvježava.
+ */
+export async function trackMemorialCardAction(memorialId: string): Promise<void> {
+  if (!/^[0-9a-f-]{36}$/i.test(memorialId)) {
+    return;
+  }
+  const supabase = await createSessionClient();
+  await supabase.rpc("track_funnel", { p_name: "memorial_card_opened", p_memorial_id: memorialId });
+}
 
 /** Kupnja paketa za vlastiti spomen. Cijenu računa poslužitelj; obrazac šalje samo izbor. */
 export async function startMemorialCheckoutAction(
@@ -133,4 +148,51 @@ export async function checkMemorialPromoAction(
     subtotalCents: result.quote.subtotalCents,
     totalCents: result.quote.totalCents,
   };
+}
+
+/**
+ * Primjena već plaćenog ili poklonjenog paketa na ovaj spomen i objava, uz vidljivost koju vlasnik
+ * odabere. Baza provjerava da pravo pripada korisniku i da je spomen njegov i još besplatan.
+ * Vidljivost se postavlja prije objave, pa privatni spomen ni na trenutak nije javan.
+ */
+export async function applyPackageAndPublishAction(
+  memorialId: string,
+  entitlementId: string,
+  _previous: CheckoutState,
+  formData: FormData,
+): Promise<CheckoutState> {
+  const viewer = await getViewer();
+  if (!viewer || viewer.isAnonymous) {
+    return { error: wizard.review.email.body };
+  }
+  const requested = String(formData.get("visibility") ?? "public");
+  const visibility = VISIBILITIES.find((value) => value === requested) ?? "public";
+  const supabase = await createSessionClient();
+  const { error: applyError } = await supabase.rpc("apply_entitlement", {
+    p_entitlement_id: entitlementId,
+    p_memorial_id: memorialId,
+  });
+  if (applyError) {
+    return { error: common.errors.generic };
+  }
+  updateTag(`memorial:${memorialId}`);
+  const { error: visibilityError } = await supabase.rpc("set_memorial_visibility", {
+    p_id: memorialId,
+    p_visibility: visibility,
+  });
+  if (visibilityError) {
+    // Paket je primijenjen, ali se spomen ne objavljuje s vidljivošću koju vlasnik nije odabrao.
+    return { error: common.errors.generic };
+  }
+  const { data: slug, error } = await supabase.rpc("publish_memorial", { p_id: memorialId });
+  if (error || !slug) {
+    // Paket je primijenjen; objava nije uspjela (npr. nema imena). Korisnik je može ponoviti.
+    const message = error?.message ?? "";
+    return { error: message.includes("name_required") ? wizard.review.missingName : common.errors.generic };
+  }
+  updateTag(`memorial-slug:${slug}`);
+  updateTag("sitemap");
+  updateTag("livada");
+  updateTag(MEADOW_TAG);
+  redirect(`/spomen/${slug}?objavljeno=1`);
 }

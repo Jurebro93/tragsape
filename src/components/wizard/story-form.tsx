@@ -119,8 +119,14 @@ export function StoryForm({
       </button>
       <Card className="flex flex-col gap-4">
         <h2 className="text-2xl font-extrabold">{text.photos.title}</h2>
-        <InAppBrowserNote variant="photos" />
+        <InAppBrowserNote />
         <PhotoUploader
+          onLater={() => {
+            // Bez fotografije se ide dalje na posvetu; fotografija se može dodati kad god.
+            const dedication = document.getElementById("dedication");
+            dedication?.scrollIntoView({ behavior: "smooth", block: "center" });
+            dedication?.focus({ preventScroll: true });
+          }}
           memorialId={memorialId}
           initialPhotos={photos}
           initialCoverId={coverPhotoId}
@@ -225,6 +231,12 @@ export function StoryForm({
         </Field>
       </Card>
 
+      <Link
+        href={`/izradi/${memorialId}/ljubimac` as Route}
+        className="min-h-11 content-center self-start text-[15px] font-semibold"
+      >
+        {text.basicsLink}
+      </Link>
       <p className="min-h-6 text-sm text-plum-soft" aria-live="polite">
         {status === "saving" ? text.saving : status === "saved" ? text.saved : null}
         {status === "error" ? <span className="font-medium text-danger">{error ?? text.saveError}</span> : null}

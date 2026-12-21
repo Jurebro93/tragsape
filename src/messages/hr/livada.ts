@@ -42,6 +42,9 @@ export const livada = {
     summary: "Večeras gori {candles} za {pets}.",
     pets: { one: "ljubimca", few: "ljubimca", other: "ljubimaca" },
     none: "Večeras još nije upaljena nijedna svijeća. Prva može biti tvoja.",
+    lastNight: "Sinoć na Livadi: {candles} za {pets}.",
+    tonight: "Večeras na Livadi: {candles} za {pets}.",
+    hourNote: "Sat svijeća je svake večeri u 21:00.",
   },
   family: {
     eyebrow: "Obiteljska stranica",

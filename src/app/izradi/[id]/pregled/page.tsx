@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Route } from "next";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { MemorialScreen } from "@/components/memorial/memorial-screen";
 import { WizardFrame } from "@/components/wizard/frame";
 import { PreviewSwitcher } from "@/components/wizard/preview-switcher";
 import { PublishPanel } from "@/components/wizard/publish-panel";
+import { checkMemorialPromoAction, trackMemorialCardAction } from "@/app/izradi/checkout-actions";
+import { promoFromQuery, summarizeReview, type PlaceholderKey } from "./summary";
 import { ButtonLink } from "@/components/ui/button";
 import { isPaid, type MemorialView } from "@/lib/memorial";
 import { wizard } from "@/messages/hr/wizard";
@@ -36,22 +39,66 @@ async function loadPrices() {
     : null;
 }
 
-/** Ima li nacrt sadržaj koji se vidi tek uz Memorijal. */
-function hasPaidContent(view: MemorialView): boolean {
-  const m = view.memorial;
+/**
+ * Mjesta Memorijala koja su u ovom nacrtu još prazna: mirni okviri bez ikakvog sadržaja, s
+ * poveznicom na izmišljeni primjer. U spomen stvarnog ljubimca ništa se ne izmišlja.
+ */
+function EmptyPlaces({ places }: { places: PlaceholderKey[] }) {
+  if (places.length === 0) {
+    return null;
+  }
+  const t = wizard.review.placeholders;
   return (
-    view.photos.length > 1 ||
-    Boolean(m.storyMd || m.favoriteToy || m.favoriteTreat || m.favoritePlace || m.funnyHabits) ||
-    m.traits.length > 0 ||
-    m.nicknames.length > 0
+    <section className="flex flex-col gap-3 border-t-2 border-line bg-white px-5 py-6">
+      <div className="flex flex-col gap-1">
+        <h2 className="text-xl font-extrabold">{t.title}</h2>
+        <p className="text-[15px] text-plum-soft">{t.intro}</p>
+      </div>
+      <ul className="flex flex-col gap-2.5">
+        {places.map((key) => (
+          <li key={key} className="flex flex-col gap-0.5 rounded-2xl border-2 border-dashed border-line px-4 py-3">
+            <span className="font-bold">{t[key].title}</span>
+            <span className="text-[15px] text-plum-soft">{t[key].body}</span>
+          </li>
+        ))}
+      </ul>
+      <Link
+        href="/primjer"
+        className="inline-flex min-h-11 items-center self-start text-[15px] font-bold text-teal underline underline-offset-4"
+      >
+        {t.example}
+      </Link>
+    </section>
   );
 }
 
-async function Content({ params }: Pick<PageProps<"/izradi/[id]/pregled">, "params">) {
-  const { id } = await params;
-  const [view, viewer, prices] = await Promise.all([getPreviewView(id), getViewer(), loadPrices()]);
+async function Content({ params, searchParams }: Pick<PageProps<"/izradi/[id]/pregled">, "params" | "searchParams">) {
+  const [{ id }, query] = await Promise.all([params, searchParams]);
+  if (!/^[0-9a-f-]{36}$/i.test(id)) {
+    notFound();
+  }
+  // Kod iz ponude e-mailom. Ova stranica nije praćena (`trackingAllowedPath`), pa smije stajati u adresi.
+  const promo = promoFromQuery(query.kod);
+  const signIn = `/prijava?dalje=${encodeURIComponent(`/izradi/${id}/pregled${promo ? `?kod=${encodeURIComponent(promo)}` : ""}`)}` as Route;
+  const viewer = await getViewer();
+  if (!viewer) {
+    // Poveznica otvorena bez sesije (npr. iz e-maila na drugom uređaju): prijava kodom pa povratak ovamo.
+    redirect(signIn);
+  }
+  const [view, prices] = await Promise.all([getPreviewView(id), loadPrices()]);
+  if (!view) {
+    // Anonimna sesija nema ovaj spomen, a s kodom iz e-maila preglednik može biti prijavljen drugim
+    // računom: oboje rješava prijava. Prijavljenom korisniku bez prava spomen ne postoji.
+    if (viewer.isAnonymous || promo) {
+      redirect(signIn);
+    }
+    notFound();
+  }
+  if (isPaid(view.memorial.tier) && view.memorial.status === "published") {
+    redirect(`/moji-ljubimci/${id}`);
+  }
   let available: { id: string; tier: "memorial" | "portrait" } | null = null;
-  if (viewer && !viewer.isAnonymous && view && view.memorial.tier === "free") {
+  if (!viewer.isAnonymous && view.memorial.tier === "free") {
     const supabase = await createSessionClient();
     const { data } = await supabase
       .from("entitlements")
@@ -64,18 +111,23 @@ async function Content({ params }: Pick<PageProps<"/izradi/[id]/pregled">, "para
       available = { id: data[0].id, tier: data[0].tier === "portrait" ? "portrait" : "memorial" };
     }
   }
-  if (!view) {
-    notFound();
-  }
-  if (isPaid(view.memorial.tier) && view.memorial.status === "published") {
-    redirect(`/moji-ljubimci/${id}`);
-  }
   const alreadyPublished = view.memorial.status === "published";
+  const checkoutReady = isCheckoutConfigured();
+  const summary = summarizeReview(view);
+  // Cijena s kodom računa se na poslužitelju i stoji uz paket čim se stranica otvori.
+  const initialPromo =
+    promo && prices && checkoutReady && !available && !isPaid(view.memorial.tier)
+      ? { code: promo, check: await checkMemorialPromoAction(id, "memorial", promo) }
+      : null;
   const paidView: MemorialView = { ...view, memorial: { ...view.memorial, tier: "memorial" } };
   return (
-    <WizardFrame step={3} memorialId={id} heading={wizard.review.heading}>
+    <WizardFrame
+      step={3}
+      memorialId={id}
+      heading={alreadyPublished ? wizard.review.upgrade.heading : wizard.review.heading}
+    >
       <div className="-mt-2 flex items-center justify-between gap-3">
-        <p className="text-plum-soft">{wizard.review.intro}</p>
+        <p className="text-plum-soft">{alreadyPublished ? wizard.review.upgrade.intro : wizard.review.intro}</p>
         <ButtonLink href={`/izradi/${id}/prica`} variant="quiet" className="shrink-0">
           {wizard.review.edit}
         </ButtonLink>
@@ -83,18 +135,29 @@ async function Content({ params }: Pick<PageProps<"/izradi/[id]/pregled">, "para
       <PreviewSwitcher
         freeLabel={wizard.review.free.name}
         paidLabel={wizard.review.paid.memorial}
+        initialPaid={alreadyPublished}
+        onPaidShown={trackMemorialCardAction.bind(null, view.memorial.id)}
         free={<MemorialScreen view={view} mode="preview" />}
         paid={
-          isPaid(view.memorial.tier) || !hasPaidContent(view) ? null : <MemorialScreen view={paidView} mode="preview" />
+          isPaid(view.memorial.tier) ? null : (
+            <>
+              <MemorialScreen view={paidView} mode="preview" />
+              <EmptyPlaces places={summary.empty} />
+            </>
+          )
         }
       />
       <PublishPanel
         memorialId={id}
-        canPublish={Boolean(viewer && !viewer.isAnonymous)}
+        canPublish={!viewer.isAnonymous}
         prices={prices}
-        checkoutReady={isCheckoutConfigured()}
+        checkoutReady={checkoutReady}
         allowFree={!alreadyPublished}
         available={available}
+        title={alreadyPublished ? wizard.review.upgrade.choose : wizard.review.choose}
+        summary={summary}
+        defaultVisibility={view.memorial.visibility}
+        initialPromo={initialPromo}
       />
     </WizardFrame>
   );
@@ -109,7 +172,7 @@ export default function ReviewPage(props: PageProps<"/izradi/[id]/pregled">) {
         </WizardFrame>
       }
     >
-      <Content params={props.params} />
+      <Content params={props.params} searchParams={props.searchParams} />
     </Suspense>
   );
 }

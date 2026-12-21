@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EmailCodeForm } from "@/components/auth/email-code-form";
 import { GiftForm } from "@/components/gift/gift-form";
+import { PageBeacon } from "@/components/page-beacon";
 import { PageShell } from "@/components/site-chrome";
 import { Card } from "@/components/ui/card";
 import { zagrebDay } from "@/lib/time";
@@ -84,6 +85,7 @@ export default function GiftPage() {
           <Purchase />
         </Suspense>
       </div>
+      <PageBeacon page="/poklon" />
     </PageShell>
   );
 }

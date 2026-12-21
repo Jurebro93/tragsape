@@ -19,28 +19,38 @@ function zagrebHour(): number {
   );
 }
 
-type Evening = { total: number; memorials: EveningCandle[] };
+type Evening = { total: number; memorials: EveningCandle[]; previous?: { total: number; pets: number } };
+
+/** Ispod ovoliko svijeća zbroj se izvan sata svijeća ne prikazuje: malen broj ne govori ništa, a izgleda prazno. */
+const SUMMARY_THRESHOLD = 3;
 
 /**
  * Sat svijeća: od 21:00 do 22:00 Livada pokazuje sve svijeće upaljene te večeri.
- * Izvan tog sata stoji samo kratka napomena. Odluka pada u pregledniku, pa stranica ostaje statična.
+ * Izvan tog sata stoji stvarni zbroj zadnje večeri (sinoćnje, a nakon 22:00 večerašnje), i to samo kad ga ima
+ * dovoljno; inače samo kratka napomena. Odluka pada u pregledniku, pa stranica ostaje statična.
  */
 export function CandleHour() {
   const [evening, setEvening] = useState<Evening | null>(null);
   const [active, setActive] = useState(false);
+  const [late, setLate] = useState(false);
 
   useEffect(() => {
     const forced = new URLSearchParams(window.location.search).get("sat") === "svijeca";
     const check = () => {
-      const now = forced || zagrebHour() === 21;
+      const hour = zagrebHour();
+      const now = forced || hour === 21;
       setActive(now);
+      setLate(hour >= 22);
       return now;
     };
     let cancelled = false;
+    let loaded = false;
     const load = () => {
-      if (!check()) {
+      // Izvan sata svijeća zbroj se dohvaća jednom; tijekom sata osvježava se svake minute.
+      if (!check() && loaded) {
         return;
       }
+      loaded = true;
       fetch("/api/sat-svijeca")
         .then((response) => (response.ok ? response.json() : null))
         .then((data: Evening | null) => {
@@ -59,10 +69,25 @@ export function CandleHour() {
   }, []);
 
   if (!active) {
+    const tonight = late && evening && evening.total >= SUMMARY_THRESHOLD ? { total: evening.total, pets: evening.memorials.length } : null;
+    const lastNight = !late && evening?.previous && evening.previous.total >= SUMMARY_THRESHOLD ? evening.previous : null;
+    const shown = tonight ?? lastNight;
     return (
       <p className="flex items-start gap-2.5 rounded-3xl bg-white px-5 py-4 text-[15px]">
         <CandleIcon className="mt-0.5 shrink-0 text-terracotta" />
-        <span>{text.note}</span>
+        {shown ? (
+          <span>
+            <span className="font-bold">
+              {fill(tonight ? text.tonight : text.lastNight, {
+                candles: plural(shown.total, livada.card.candles),
+                pets: plural(shown.pets, text.pets),
+              })}
+            </span>{" "}
+            {text.hourNote}
+          </span>
+        ) : (
+          <span>{text.note}</span>
+        )}
       </p>
     );
   }

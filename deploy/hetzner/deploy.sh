@@ -1,6 +1,7 @@
 #!/bin/bash
 # Preuzima zadnju verziju grane s GitHuba, gradi je u zasebnoj mapi i tek onda prebacuje
-# aplikaciju na nju. Stara verzija radi sve dok nova nije izgrađena i nije prošla provjeru.
+# aplikaciju na nju. Stara verzija radi sve dok nova nije izgrađena i nije prošla provjere:
+# izgradnju, provjeru tipova (tsc), lint i na kraju odgovor na /api/zdravlje.
 # Pokreće ga tragsape-deploy.timer svake dvije minute; `tragsape-deploy --force` gradi odmah.
 set -euo pipefail
 exec 9>/run/tragsape-deploy.lock
@@ -55,6 +56,23 @@ if ! sudo -u app -H bash -c "set -euo pipefail
   echo "izgradnja nije uspjela, ostaje $CUR"
   exit 1
 fi
+
+# Provjere prije prebacivanja: tipovi i lint. Idu nakon izgradnje, jer izgradnja stvara tipove ruta
+# (.next/types) koje tsc treba. Ako ijedna padne, stara verzija ostaje, a greška je u ovom zapisu
+# (journalctl -u tragsape-deploy). Testovi se ovdje NE pokreću: pišu u bazu, a baza na poslužitelju
+# je produkcijska.
+for check in "npx tsc --noEmit" "npm run lint"; do
+  echo "provjera: $check"
+  if ! sudo -u app -H bash -c "set -euo pipefail
+    export PATH=/opt/node/bin:\$PATH
+    cd '$DIR'
+    $check"; then
+    echo "$NEW" > "$BASE/failed"
+    rm -rf "$DIR"
+    echo "PROVJERA NIJE PROŠLA ($check), nova verzija se ne objavljuje, ostaje $CUR"
+    exit 1
+  fi
+done
 echo "$NEW" > "$DIR/.release"
 
 PREV=$(readlink -f "$BASE/current" 2>/dev/null || true)

@@ -123,6 +123,12 @@ export const directory = {
       groblje: "Groblja za ljubimce",
       posrednik: "Organizacija kremacije",
     },
+    /** Miran redak prema Velikoj livadi, ispod popisa. */
+    meadow: {
+      title: "Mjesto za ime ljubimca",
+      text: "Na Velikoj livadi možeš ostaviti cvijet s imenom ljubimca. Besplatno je i ostaje.",
+      cta: "Otvori Veliku livadu",
+    },
     pickup: "Preuzimanje tijela",
     services: "Usluge",
     prices: "Iz cjenika",

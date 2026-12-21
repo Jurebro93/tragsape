@@ -23,7 +23,7 @@ const ENV_FILE = join(ROOT, ".env.local");
 // Granice iz migracije 20261126000000_admin_sadrzaj_podsjetnici.sql (ograničenja CHECK).
 const CLUSTERS = ["zdravlje", "prehrana", "kraj-zivota", "nakon-smrti", "tugovanje", "prigodni-datumi"];
 const CTA_SLOTS = ["after_intro", "middle", "end"];
-const KNOWN_CTA_KEYS = ["besplatni-spomen", "pogledaj-primjer", "poklon"];
+const KNOWN_CTA_KEYS = ["besplatni-spomen", "pogledaj-primjer", "poklon", "trag-na-livadi"];
 const TOOL_PATHS = [
   "/alati/psece-godine",
   "/alati/macje-godine",

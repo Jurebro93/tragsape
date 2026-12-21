@@ -15,6 +15,34 @@ export const owner = {
     reminders: "Podsjetnici na važne datume dolaze s Memorijalom.",
     action: "Pogledaj što donosi Memorijal",
   },
+  /** Zaključana značajka na besplatnom spomenu: što bi vlasnik dobio, mirno i bez požurivanja. */
+  paidPreview: {
+    chip: "Uz Memorijal",
+    example: "Pogledaj na primjeru",
+    letters: {
+      title: "Kako izgledaju pisma",
+      points: [
+        "Svako pismo ima datum i naslov, pa s vremenom nastaje dnevnik.",
+        "Privatno pismo vidiš samo ti. Javno stoji na stranici spomena.",
+        "Pisati možeš kad god poželiš; ništa se ne šalje nikome.",
+      ],
+    },
+    timeline: {
+      title: "Kako izgleda vremenska crta",
+      points: [
+        "Važni trenuci poredani po datumu: dan dolaska u obitelj, prvo more, selidba.",
+        "Uz svaki stane nekoliko rečenica. Dovoljna je i samo godina.",
+        "Prikazuje se na stranici spomena, ispod priče i fotografija.",
+      ],
+    },
+    reminders: {
+      title: "Datumi za ovaj spomen",
+      body: "Na svaki od ovih datuma stigao bi kratak e-mail s poveznicom na spomen, jednom godišnje. Svaki se može isključiti.",
+      when: "Svake godine {date}.",
+      missing: "Treba točan datum: dan, mjesec i godina.",
+      adoptionMissing: "Datum se upisuje ovdje, uz Memorijal.",
+    },
+  },
   links: {
     title: "Više uz spomen",
     paidChip: "Uz Memorijal",
@@ -154,6 +182,24 @@ export const owner = {
       invalid: "Poveznica nije potpuna. Otvori je ponovno iz e-maila.",
     },
   },
+  // Obavijest vlasniku o novoj poruci u knjizi sjećanja (šalje je /api/poruke).
+  guestbookEmail: {
+    unnamed: "bez imena",
+    intro: "Na spomenu „{name}” stigla je poruka. Piše {author}:",
+    quote: "„{message}”",
+    cta: "Otvori poruke",
+    footnote: "Ovu obavijest dobivaš jer si vlasnik spomena na Tragu šape.",
+    pending: {
+      subject: "Nova poruka čeka odobrenje",
+      heading: "Nova poruka čeka tvoje odobrenje",
+      note: "Poruka se neće prikazati dok je ne odobriš.",
+    },
+    approved: {
+      subject: "Nova poruka u knjizi sjećanja",
+      heading: "Nova poruka u knjizi sjećanja",
+      note: "Poruka je već objavljena. Ako ti ne odgovara, možeš je sakriti.",
+    },
+  },
   inviteEmail: {
     subject: "{inviter} te poziva na spomen-stranicu",
     heading: "Pozivnica za suradnju",
@@ -288,7 +334,8 @@ export const owner = {
       "privatnost po izboru: javno, samo s poveznicom ili samo obitelj",
       "pisma ljubimcu, vremenska crta i obitelj kao suradnici",
     ],
-    code: "Ako odlučiš, ovaj kod daje {percent} % popusta: {code}. Upišeš ga pri plaćanju; vrijedi za jednu kupnju, do {date}.",
+    same: "Adresa spomena, svijeće i poruke iz knjige sjećanja ostaju iste.",
+    code: "Ako odlučiš, ovaj kod daje {percent} % popusta: {code}. Gumb ispod otvara pregled spomena s već upisanim kodom, pa odmah vidiš cijenu. Vrijedi za jednu kupnju, do {date}.",
     button: "Pogledaj Memorijal",
     footnote: "Ovo je jedina takva poruka. Druge ponude ti nećemo slati.",
   },

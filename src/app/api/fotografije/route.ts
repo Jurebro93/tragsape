@@ -8,20 +8,83 @@ import {
   removePhotoFiles,
   variantPath,
 } from "@/server/memorials/photos";
+import { dailyIpHash, withinRateLimit } from "@/server/public/visitor";
 import { createSessionClient } from "@/server/supabase/session";
+
+/** Obrazac nosi sliku i nekoliko kratkih polja; ovo je prostor za njih i za granice dijelova obrasca. */
+const FORM_OVERHEAD_BYTES = 64 * 1024;
+const MAX_BODY_BYTES = MAX_UPLOAD_BYTES + FORM_OVERHEAD_BYTES;
+
+/** Memorijal ima najviše 50 fotografija, pa je ovo dovoljno i uz ponovljene pokušaje. */
+const UPLOADS_PER_USER_PER_HOUR = 120;
+/** Više računa iza iste adrese (obitelj, mobilna mreža), ali ne neograničen broj anonimnih sesija. */
+const UPLOADS_PER_IP_PER_HOUR = 240;
+
+/**
+ * Čita tijelo zahtjeva do zadane granice. Zaglavlje Content-Length može izostati ili lagati, pa se
+ * bajtovi broje dok stižu i čitanje se prekida čim prijeđu granicu. Vraća null za preveliko tijelo.
+ */
+async function readBody(request: Request, maxBytes: number): Promise<Uint8Array<ArrayBuffer> | null> {
+  const reader = request.body?.getReader();
+  if (!reader) {
+    return new Uint8Array(new ArrayBuffer(0));
+  }
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) {
+      break;
+    }
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    chunks.push(value);
+  }
+  const body = new Uint8Array(new ArrayBuffer(total));
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return body;
+}
 
 /**
  * Učitavanje fotografije. Sve radi korisnikova sesija: RLS odlučuje smije li uređivati
  * memorijal, a baza provjerava ograničenje broja fotografija po paketu.
+ *
+ * Obrada slike je najskuplji korak na poslužitelju, pa do nje dolazi samo zahtjev koji je prošao
+ * sve jeftine provjere, ovim redom: sesija, veličina, učestalost, pravo uređivanja i granica paketa.
+ * Sesiju može otvoriti i anonimni posjetitelj, zato sama sesija nije dovoljna.
  */
 export async function POST(request: Request) {
   const viewer = await getViewer();
   if (!viewer) {
     return NextResponse.json({ error: "auth" }, { status: 401 });
   }
+  const declared = Number(request.headers.get("content-length") ?? "");
+  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: "size" }, { status: 413 });
+  }
+  const allowed =
+    (await withinRateLimit(`fotografije:${viewer.id}`, 3600, UPLOADS_PER_USER_PER_HOUR)) &&
+    (await withinRateLimit(`fotografije-ip:${dailyIpHash(request)}`, 3600, UPLOADS_PER_IP_PER_HOUR));
+  if (!allowed) {
+    return NextResponse.json({ error: "rate" }, { status: 429 });
+  }
+
   let form: FormData;
   try {
-    form = await request.formData();
+    const body = await readBody(request, MAX_BODY_BYTES);
+    if (!body) {
+      return NextResponse.json({ error: "size" }, { status: 413 });
+    }
+    form = await new Response(body, {
+      headers: { "content-type": request.headers.get("content-type") ?? "" },
+    }).formData();
   } catch {
     return NextResponse.json({ error: "generic" }, { status: 400 });
   }
@@ -34,6 +97,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "size" }, { status: 413 });
   }
 
+  // Pravo i granica prije obrade: tuđi spomen ili pun paket ne smiju potrošiti procesor.
+  // Okidač u bazi pri upisu retka ostaje konačna provjera (dva istodobna zahtjeva).
+  const supabase = await createSessionClient();
+  const { data: check, error: checkError } = await supabase.rpc("photo_upload_check", { p_memorial_id: memorialId });
+  if (checkError || check === "forbidden") {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
+  if (check !== "ok") {
+    return NextResponse.json({ error: "limit" }, { status: 409 });
+  }
+
   let processed;
   try {
     processed = await processPhoto(Buffer.from(await file.arrayBuffer()));
@@ -41,7 +115,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "type" }, { status: 415 });
   }
 
-  const supabase = await createSessionClient();
   const photoId = crypto.randomUUID();
   const storagePath = `${memorialId}/${photoId}`;
 

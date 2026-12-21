@@ -128,15 +128,21 @@ export default function LivadaPage(props: PageProps<"/livada">) {
       <PageBeacon page="/livada" />
       <div className="relative overflow-hidden rounded-b-[40px] bg-butter">
         <TrailBackdrop />
-        <div className="relative mx-auto flex w-full max-w-5xl flex-col gap-3 px-5 pb-28 pt-6 sm:pb-32">
-          <h1 className="text-5xl font-extrabold">{livada.title}</h1>
-          <p className="max-w-xl text-lg">{livada.intro}</p>
-          <ShareSheet path="/livada" title={livada.title} text={share.texts.meadow} variant="secondary" className="self-start" />
+        {/* Na mobitelu je zaglavlje kratko, da platno i gumb „Ostavi trag” stanu na prvi zaslon; uvod je ispod livade. */}
+        <div className="relative mx-auto flex w-full max-w-5xl flex-col gap-3 px-5 pb-5 pt-3 sm:pb-32 sm:pt-6">
+          <h1 className="text-3xl font-extrabold sm:text-5xl">{livada.title}</h1>
+          <p className="hidden max-w-xl text-lg sm:block">{livada.intro}</p>
+          <div className="hidden self-start sm:block">
+            <ShareSheet path="/livada" title={livada.title} text={share.texts.meadow} variant="secondary" />
+          </div>
         </div>
       </div>
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-5 pb-16 pt-7">
-        <BigMeadow />
-        <CandleHour />
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-5 pb-16 pt-4 sm:pt-7">
+        <BigMeadow afterCanvas={<CandleHour />} />
+        <div className="flex flex-col items-start gap-3 sm:hidden">
+          <p className="text-lg">{livada.intro}</p>
+          <ShareSheet path="/livada" title={livada.title} text={share.texts.meadow} variant="secondary" />
+        </div>
         <section aria-labelledby="spomeni-title" className="flex flex-col gap-4 pt-2">
           <h2 id="spomeni-title" className="font-display text-3xl font-extrabold">
             {livada.memorialsTitle}

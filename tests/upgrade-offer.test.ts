@@ -3,11 +3,11 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 // E-mail se ne šalje; provjerava se samo što bi bilo poslano.
 vi.mock("@/server/email/send", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/server/email/send")>()),
-  sendEmail: vi.fn(async () => {}),
+  sendEmail: vi.fn(async () => true),
 }));
 
 import { sendEmail } from "@/server/email/send";
-import { sendUpgradeOffers } from "@/server/owner/upgrade-offer";
+import { offerUrl, sendUpgradeOffers } from "@/server/owner/upgrade-offer";
 import { adminClient, cleanupUsers, createAnonymousUser, createDraft, createUser, type TestUser } from "./helpers/supabase";
 
 /**
@@ -57,6 +57,13 @@ describe("ponuda Memorijala", () => {
     expect(mails).toHaveLength(1);
     expect(mails[0][0].subject).toContain("Ponuda");
     expect(mails[0][0].text).toMatch(/TRAG-[A-Z0-9]{6}/);
+    // Gumb vodi na pregled tog spomena s već upisanim kodom iz iste poruke.
+    const code = /TRAG-[A-Z0-9]{6}/.exec(mails[0][0].text)![0];
+    const { data: memorial } = await service.from("memorials").select("id").eq("owner_id", freeOwner.id).single();
+    expect(mails[0][0].html).toContain(`/izradi/${memorial!.id}/pregled?kod=${code}&amp;utm_source=email`);
+    const { data: offer } = await service.from("upgrade_offers").select("delivered_at, failed_at, attempts").eq("user_id", freeOwner.id).single();
+    expect(offer).toMatchObject({ failed_at: null, attempts: 1 });
+    expect(offer!.delivered_at).not.toBeNull();
     expect(sentTo(paidOwner.email)).toHaveLength(0);
 
     vi.mocked(sendEmail).mockClear();
@@ -75,5 +82,76 @@ describe("ponuda Memorijala", () => {
     expect(sentTo(email)).toHaveLength(0);
     const { data } = await service.from("upgrade_offers").select("user_id").eq("user_id", anonymous.id);
     expect(data).toEqual([]);
+  });
+
+  it("neuspjelo slanje se bilježi i ponavlja, a nakon uspjeha više ne; kod ostaje isti", async () => {
+    const retryOwner = await createUser("ponuda-ponavljanje");
+    promoEmails.push(retryOwner.email.toLowerCase());
+    const id = await createDraft(retryOwner.client, "Ponovi");
+    expect((await retryOwner.client.rpc("publish_memorial", { p_id: id })).error).toBeNull();
+    const offer = async () =>
+      (await service.from("upgrade_offers").select("delivered_at, failed_at, attempts").eq("user_id", retryOwner.id).maybeSingle()).data;
+    const failing = (input: { to: string }) => Promise.resolve(input.to !== retryOwner.email);
+
+    // Servis odbije poruku: zapis postoji (pravilo jedne poruke), ali je označen kao neuspio.
+    vi.mocked(sendEmail).mockClear();
+    vi.mocked(sendEmail).mockImplementation(failing);
+    const first = await sendUpgradeOffers(later());
+    expect(first.failed).toBeGreaterThanOrEqual(1);
+    expect(sentTo(retryOwner.email)).toHaveLength(1);
+    const firstCode = /TRAG-[A-Z0-9]{6}/.exec(sentTo(retryOwner.email)[0][0].text)![0];
+    expect(await offer()).toMatchObject({ delivered_at: null, attempts: 1 });
+    expect((await offer())!.failed_at).not.toBeNull();
+
+    // Sljedeće pokretanje ponavlja samo taj neuspjeli redak, s istim kodom.
+    vi.mocked(sendEmail).mockClear();
+    vi.mocked(sendEmail).mockImplementation(async () => true);
+    await sendUpgradeOffers(later());
+    expect(sentTo(retryOwner.email)).toHaveLength(1);
+    expect(sentTo(retryOwner.email)[0][0].text).toContain(firstCode);
+    expect(sentTo(freeOwner.email)).toHaveLength(0);
+    expect(await offer()).toMatchObject({ failed_at: null, attempts: 2 });
+    expect((await offer())!.delivered_at).not.toBeNull();
+
+    // Poslana ponuda se više ne šalje.
+    vi.mocked(sendEmail).mockClear();
+    await sendUpgradeOffers(later());
+    expect(sentTo(retryOwner.email)).toHaveLength(0);
+  });
+
+  it("slanje koje stalno ne uspijeva staje nakon tri pokušaja, a prekinuto slanje se ne ponavlja", async () => {
+    const stuck = await createUser("ponuda-zapelo");
+    const interrupted = await createUser("ponuda-prekinuto");
+    promoEmails.push(stuck.email.toLowerCase(), interrupted.email.toLowerCase());
+    for (const user of [stuck, interrupted]) {
+      const id = await createDraft(user.client, "Zapelo");
+      expect((await user.client.rpc("publish_memorial", { p_id: id })).error).toBeNull();
+    }
+    // Zapis bez oznake ishoda: posao je stao usred slanja i ne zna se je li poruka otišla.
+    expect((await service.from("upgrade_offers").insert({ user_id: interrupted.id })).error).toBeNull();
+
+    vi.mocked(sendEmail).mockClear();
+    vi.mocked(sendEmail).mockImplementation(async () => false);
+    try {
+      for (let run = 0; run < 5; run += 1) {
+        await sendUpgradeOffers(later());
+      }
+    } finally {
+      vi.mocked(sendEmail).mockImplementation(async () => true);
+    }
+    expect(sentTo(stuck.email)).toHaveLength(3);
+    expect(sentTo(interrupted.email)).toHaveLength(0);
+    const { data } = await service.from("upgrade_offers").select("delivered_at, attempts").eq("user_id", stuck.id).single();
+    expect(data).toEqual({ delivered_at: null, attempts: 3 });
+  });
+
+  it("zapise o ponudama ne čita ni vlasnik spomena", async () => {
+    expect((await freeOwner.client.from("upgrade_offers").select("user_id")).data).toEqual([]);
+  });
+
+  it("poveznica nosi kod samo kad je izdan", () => {
+    const id = "00000000-0000-4000-8000-000000000000";
+    expect(offerUrl(id, "TRAG-ABC123")).toMatch(new RegExp(`/izradi/${id}/pregled\\?kod=TRAG-ABC123&utm_source=email&utm_medium=ponuda&utm_campaign=memorijal$`));
+    expect(offerUrl(id, null)).not.toContain("kod=");
   });
 });
