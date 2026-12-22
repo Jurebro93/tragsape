@@ -1,6 +1,6 @@
-import type { Route } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AttributedLink } from "@/components/attributed-link";
 import { ArrowRightIcon } from "@/components/icons";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { buttonClass } from "@/components/ui/button";
@@ -164,10 +164,10 @@ export function NextStep({ body, link, href }: NextStepProps) {
       />
       <span className="relative text-sm font-bold uppercase tracking-[0.08em] text-terracotta">{t.nextStepLabel}</span>
       <p className="relative max-w-md font-display text-xl font-extrabold leading-snug sm:text-2xl">{body}</p>
-      <Link href={href as Route} className={buttonClass("primary", "lg", "relative")}>
+      <AttributedLink href={href} className={buttonClass("primary", "lg", "relative")}>
         {link}
         <ArrowRightIcon size={18} />
-      </Link>
+      </AttributedLink>
     </aside>
   );
 }

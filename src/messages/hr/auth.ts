@@ -2,7 +2,7 @@
 export const auth = {
   signIn: {
     title: "Prijava",
-    intro: "Upiši e-mail i poslat ćemo ti kod. Ako si u računu postavio lozinku, možeš se prijaviti i njome.",
+    intro: "Upiši e-mail i poslat ćemo ti kod. Ako u računu imaš lozinku, možeš se prijaviti i njome.",
     emailLabel: "E-mail",
     emailPlaceholder: "ime@primjer.hr",
     send: "Pošalji mi kod",

@@ -32,7 +32,7 @@ export const storyHelper = {
   back: "Natrag na priču i fotografije",
   errors: {
     tooFew: "Odgovori na barem dva pitanja, da nacrt ima od čega nastati.",
-    notConfigured: "Pomoćnik trenutačno nije uključen. Priču možeš napisati sam u polju „Priča”.",
+    notConfigured: "Pomoćnik trenutačno nije uključen. Priču možeš upisati u polje „Priča”.",
     limit: "Danas je za ovaj spomen već napisano nekoliko nacrta. Pokušaj ponovno sutra.",
     refused: "Za ove odgovore nacrt nije mogao nastati. Pokušaj ih drugačije sročiti.",
     failed: "Nacrt nije nastao. Pokušaj ponovno za trenutak.",

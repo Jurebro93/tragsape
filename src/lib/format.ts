@@ -43,11 +43,40 @@ export function formatLifespan(
   return from ?? to;
 }
 
-/** Navršene godine između dva datuma, ili null ako se ne mogu pouzdano izračunati. */
-export function yearsBetween(birth: string | null, death: string | null): number | null {
+/** Zadnji dan razdoblja koje datum stvarno označava: „2020.” je u bazi 1. 1. 2020., a znači bilo koji dan te godine. */
+export function latestDay(value: string, precision: DatePrecision): string {
+  if (precision === "day") {
+    return value;
+  }
+  const date = parseIsoDate(value);
+  const year = date.getUTCFullYear();
+  return new Date(Date.UTC(year, precision === "year" ? 12 : date.getUTCMonth() + 1, 0)).toISOString().slice(0, 10);
+}
+
+/** Prvi dan istog razdoblja. */
+function earliestDay(value: string, precision: DatePrecision): string {
+  return precision === "day" ? value : precision === "month" ? `${value.slice(0, 7)}-01` : `${value.slice(0, 4)}-01-01`;
+}
+
+/**
+ * Navršene godine između dva datuma, ili null ako se ne mogu pouzdano izračunati: kad je datum poznat
+ * samo po godini ili mjesecu, rezultat mora biti isti za najraniji i za najkasniji mogući dan.
+ */
+export function yearsBetween(
+  birth: string | null,
+  death: string | null,
+  birthPrecision: DatePrecision = "day",
+  deathPrecision: DatePrecision = "day",
+): number | null {
   if (!birth || !death) {
     return null;
   }
+  const fewest = fullYears(latestDay(birth, birthPrecision), earliestDay(death, deathPrecision));
+  const most = fullYears(earliestDay(birth, birthPrecision), latestDay(death, deathPrecision));
+  return fewest === most ? fewest : null;
+}
+
+function fullYears(birth: string, death: string): number | null {
   const from = parseIsoDate(birth);
   const to = parseIsoDate(death);
   let years = to.getUTCFullYear() - from.getUTCFullYear();

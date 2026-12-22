@@ -3,7 +3,7 @@ import Link from "next/link";
 import { DirectoryHeader } from "@/components/directory/directory-header";
 import { ArrowRightIcon } from "@/components/icons";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { fill } from "@/lib/text";
+import { plural } from "@/lib/text";
 import { common } from "@/messages/hr/common";
 import { directory as t } from "@/messages/hr/directory";
 import { listVets } from "@/server/directory";
@@ -25,7 +25,7 @@ export default function DirectoryHubPage() {
           <span className="font-display text-2xl font-extrabold">{t.hub.vets}</span>
           <span className="leading-relaxed text-plum-soft">{t.hub.vetsLead}</span>
           <span className="mt-auto inline-flex items-center gap-1.5 pt-2 font-bold text-teal">
-            {fill(t.vets.countyCount, { count })}
+            {plural(count, t.vets.countyCount)}
             <ArrowRightIcon size={18} />
           </span>
         </Link>

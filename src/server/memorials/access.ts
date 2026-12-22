@@ -51,14 +51,26 @@ function toPhoto(row: {
   };
 }
 
+/**
+ * Podaci iz odgovora ili bačena greška. supabase-js pri prekidu veze ne baca nego vraća `error`, pa bi se
+ * kratak kvar baze inače prikazao kao „spomen ne postoji” ili spomen bez fotografija, a unutar
+ * „use cache” i spremio na sat vremena. Bačena greška se ne predmemorira.
+ */
+function dataOf<T>(result: { data: T; error: { message: string } | null }, what: string): T {
+  if (result.error) {
+    throw new Error(`${what}: ${result.error.message}`);
+  }
+  return result.data;
+}
+
 export async function loadPhotos(client: Client, memorialId: string): Promise<Photo[]> {
-  const { data } = await client
+  const result = await client
     .from("memorial_photos")
     .select(PHOTO_COLUMNS)
     .eq("memorial_id", memorialId)
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: true });
-  return (data ?? []).map(toPhoto);
+  return (dataOf(result, "fotografije spomena") ?? []).map(toPhoto);
 }
 
 async function loadView(client: Client, memorial: Memorial, shareKey: string | null): Promise<MemorialView> {
@@ -98,7 +110,7 @@ async function loadView(client: Client, memorial: Memorial, shareKey: string | n
   return {
     memorial,
     photos,
-    guestbook: (guestbook.data ?? []).map(
+    guestbook: (dataOf(guestbook, "knjiga sjećanja") ?? []).map(
       (entry): GuestbookEntry => ({
         id: entry.id,
         authorName: entry.author_name,
@@ -107,7 +119,7 @@ async function loadView(client: Client, memorial: Memorial, shareKey: string | n
         createdAt: entry.created_at,
       }),
     ),
-    gestures: (gestures.data ?? []).map(
+    gestures: (dataOf(gestures, "geste") ?? []).map(
       (gesture): Gesture => ({
         id: gesture.id,
         kind: gesture.kind as GestureKind,
@@ -116,7 +128,7 @@ async function loadView(client: Client, memorial: Memorial, shareKey: string | n
         expiresAt: gesture.expires_at,
       }),
     ),
-    timeline: (timeline.data ?? []).map(
+    timeline: (dataOf(timeline, "vremenska crta") ?? []).map(
       (event): TimelineEvent => ({
         id: event.id,
         date: event.event_date,
@@ -125,7 +137,7 @@ async function loadView(client: Client, memorial: Memorial, shareKey: string | n
         body: event.body,
       }),
     ),
-    letters: (letters.data ?? []).map(
+    letters: (dataOf(letters, "pisma") ?? []).map(
       (letter): Letter => ({ id: letter.id, writtenOn: letter.written_on, title: letter.title, body: letter.body }),
     ),
     shareKey,
@@ -135,19 +147,23 @@ async function loadView(client: Client, memorial: Memorial, shareKey: string | n
 /** Javni, objavljeni memorijal po adresi. Predmemorira se i osvježava oznakom nakon izmjene. */
 export async function getPublicMemorialBySlug(slug: string): Promise<MemorialView | null> {
   "use cache";
-  cacheLife("hours");
   cacheTag(`memorial-slug:${slug}`);
   const client = createAnonClient();
-  const { data } = await client
-    .from("memorials")
-    .select(MEMORIAL_COLUMNS)
-    .eq("slug", slug)
-    .eq("status", "published")
-    .eq("visibility", "public")
-    .maybeSingle();
+  const data = dataOf(
+    await client
+      .from("memorials")
+      .select(MEMORIAL_COLUMNS)
+      .eq("slug", slug)
+      .eq("status", "published")
+      .eq("visibility", "public")
+      .maybeSingle(),
+    "javni spomen",
+  );
   if (!data) {
+    cacheLife("minutes");
     return null;
   }
+  cacheLife("hours");
   cacheTag(`memorial:${data.id}`);
   return loadView(client, toMemorial(data as MemorialRow), null);
 }
@@ -160,12 +176,15 @@ export async function getUnlistedMemorialByKey(shareKey: string): Promise<Memori
   // Nikad se ne predmemorira: privatnost se može promijeniti u svakom trenutku.
   await connection();
   const client = createAnonClient({ shareKey });
-  const { data } = await client
-    .from("memorials")
-    .select(MEMORIAL_COLUMNS)
-    .eq("status", "published")
-    .eq("visibility", "unlisted")
-    .maybeSingle();
+  const data = dataOf(
+    await client
+      .from("memorials")
+      .select(MEMORIAL_COLUMNS)
+      .eq("status", "published")
+      .eq("visibility", "unlisted")
+      .maybeSingle(),
+    "spomen s poveznicom",
+  );
   if (!data) {
     return null;
   }
@@ -182,11 +201,31 @@ export async function getMemberMemorialBySlug(slug: string): Promise<MemorialVie
     return null;
   }
   const client = await createSessionClient();
-  const { data } = await client.from("memorials").select(MEMORIAL_COLUMNS).eq("slug", slug).maybeSingle();
+  const data = dataOf(
+    await client.from("memorials").select(MEMORIAL_COLUMNS).eq("slug", slug).maybeSingle(),
+    "vlastiti spomen",
+  );
   if (!data) {
     return null;
   }
   return loadView(client, toMemorial(data as MemorialRow), null);
+}
+
+/**
+ * Putanja koju smije podijeliti tko gleda spomen na `/spomen/{slug}`, ili null kad se nema što dijeliti.
+ * Spomen „samo s poveznicom” na toj adresi vide samo članovi; drugima se otvara jedino uz ključ, pa se
+ * dijeli `/s/{ključ}`. Ključ baza daje samo vlasniku i suradniku. Ne zove se iz predmemorirane funkcije.
+ */
+export async function getSharePath(memorial: Pick<Memorial, "id" | "slug" | "status" | "visibility">): Promise<string | null> {
+  if (memorial.status !== "published" || memorial.visibility === "private") {
+    return null;
+  }
+  if (memorial.visibility === "public") {
+    return `/spomen/${memorial.slug}`;
+  }
+  const client = await createSessionClient();
+  const { data: key } = await client.rpc("memorial_share_key", { p_id: memorial.id });
+  return key ? `/s/${key}` : null;
 }
 
 export type EditableMemorial = { memorial: Memorial; photos: Photo[]; isOwner: boolean };

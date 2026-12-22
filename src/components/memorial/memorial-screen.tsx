@@ -153,6 +153,7 @@ export function MemorialScreen({
   illustration,
   closing,
   markPaid = false,
+  sharePath,
 }: {
   view: MemorialView;
   mode?: "public" | "preview" | "example";
@@ -165,6 +166,8 @@ export function MemorialScreen({
   closing?: ReactNode;
   /** Uz sekcije koje dolaze s Memorijalom stoji tiha oznaka „dio Memorijala". Koristi je primjer. */
   markPaid?: boolean;
+  /** Putanja za dijeljenje. Bez nje se dijeli trenutna adresa; null znači da se dijeljenje ne nudi. */
+  sharePath?: string | null;
 }) {
   const view = presentForTier(rawView);
   const { memorial, photos, guestbook, gestures, timeline, letters, shareKey } = view;
@@ -177,7 +180,7 @@ export function MemorialScreen({
     { date: memorial.birthDate, precision: memorial.birthPrecision },
     { date: memorial.deathDate, precision: memorial.deathPrecision },
   );
-  const years = yearsBetween(memorial.birthDate, memorial.deathDate);
+  const years = yearsBetween(memorial.birthDate, memorial.deathDate, memorial.birthPrecision, memorial.deathPrecision);
   const kind = memorial.breed ?? speciesLabel(memorial.species);
   const favorites = [
     { label: messages.favorites.toy, value: memorial.favoriteToy },
@@ -185,6 +188,8 @@ export function MemorialScreen({
     { label: messages.favorites.place, value: memorial.favoritePlace },
   ].flatMap((item) => (item.value ? [{ label: item.label as string, value: item.value }] : []));
   const storyParagraphs = (memorial.storyMd ?? "")
+    // Priče spremljene iz pomoćnika mogu nositi prijelome CRLF.
+    .replace(/\r\n?/g, "\n")
     .split(/\n{2,}/)
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
@@ -202,8 +207,9 @@ export function MemorialScreen({
             <header className="flex items-center justify-between px-5 py-3">
               <Logo />
               <div className="flex items-center gap-1">
-                {interactive && memorial.visibility !== "private" ? (
+                {interactive && memorial.visibility !== "private" && sharePath !== null ? (
                   <ShareSheet
+                    path={sharePath}
                     title={name}
                     text={fill(shareText.texts.memorial, { name })}
                     imagePath={memorial.visibility === "public" ? `/kartica/${memorial.slug}/story` : undefined}

@@ -43,7 +43,7 @@ function trail(extra: Record<string, unknown> = {}) {
 
 async function send(request: Request) {
   const response = await POST(request);
-  return { status: response.status, body: (await response.json()) as { status?: string; error?: string; number?: number } };
+  return { status: response.status, body: (await response.json()) as { status?: string; error?: string; number?: number; emailed?: boolean; viewUrl?: string } };
 }
 
 async function flowersOf(email: string) {
@@ -63,7 +63,7 @@ beforeAll(() => {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mocks.sendEmail.mockResolvedValue(undefined);
+  mocks.sendEmail.mockResolvedValue(true);
 });
 
 afterAll(async () => {
@@ -137,6 +137,22 @@ describe("/api/livada/tragovi: novi trag", () => {
     // Jedna poruka, na upisanu adresu.
     expect(mocks.sendEmail).toHaveBeenCalledTimes(1);
     expect(mocks.sendEmail.mock.calls[0][0].to).toBe(input.email);
+    expect(result.body.emailed).toBe(true);
+    expect(result.body).not.toHaveProperty("viewUrl");
+  });
+
+  it("kad servis odbije e-mail, odgovor to kaže i nosi poveznicu na cvijet, ali nikad ključ za potvrdu adrese", async () => {
+    mocks.sendEmail.mockResolvedValue(false);
+    const input = trail({ newsletter: true, anniversary: true });
+    const result = await send(post(input));
+    expect(result.status).toBe(200);
+    expect(result.body).toMatchObject({ status: "visible", emailed: false });
+
+    const { data } = await admin.from("meadow_flowers").select("claim_token, view_key, status, email_confirmed_at").eq("email", input.email).single();
+    expect(data).toMatchObject({ status: "visible", email_confirmed_at: null });
+    expect(result.body.viewUrl).toMatch(/\/livada\/moj#k=[0-9a-f]{32}$/);
+    expect(result.body.viewUrl?.endsWith(data?.view_key ?? "nema")).toBe(true);
+    expect(JSON.stringify(result.body)).not.toContain(data?.claim_token);
   });
 
   it("javni popis ne nosi e-mail ni posvetu na čekanju; anonimni čitatelj ne dobiva e-mail ni ključeve", async () => {

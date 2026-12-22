@@ -117,6 +117,11 @@ export function toMemorial(row: MemorialRow): Memorial {
   };
 }
 
+/** Nacrt koji nikad nije bio objavljen i nema plaćeni paket smije se obrisati jednim klikom i potvrdom. */
+export function isRemovableDraft(memorial: Pick<Memorial, "status" | "tier" | "publishedAt">): boolean {
+  return memorial.status === "draft" && memorial.tier === "free" && memorial.publishedAt === null;
+}
+
 export type Photo = {
   id: string;
   caption: string | null;

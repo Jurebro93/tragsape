@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { catchFailure } from "@/lib/action-failure";
 import { keepValues } from "@/lib/keep-values";
 import {
   deleteMemorialAction,
@@ -10,14 +11,17 @@ import {
   setVisibilityAction,
   type ActionState,
 } from "@/app/moji-ljubimci/actions";
+import { ResetWhenHidden, useResetWhenHidden } from "@/components/owner/reset-when-hidden";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import type { GuestbookMode, Visibility } from "@/lib/memorial";
 import { THEMES, type ThemeKey } from "@/lib/themes";
 import { account } from "@/messages/hr/account";
+import { common } from "@/messages/hr/common";
 import { livada } from "@/messages/hr/livada";
 
 const idle: ActionState = { error: null };
+const failed = (): ActionState => ({ error: common.errors.generic });
 
 function Feedback({ state, done }: { state: ActionState; done: string }) {
   if (state.error) {
@@ -34,8 +38,8 @@ function Feedback({ state, done }: { state: ActionState; done: string }) {
   ) : null;
 }
 
-export function GuestbookModeForm({ memorialId, mode }: { memorialId: string; mode: GuestbookMode }) {
-  const [state, action, pending] = useActionState(setGuestbookModeAction.bind(null, memorialId), idle);
+function GuestbookModeFields({ memorialId, mode }: { memorialId: string; mode: GuestbookMode }) {
+  const [state, action, pending] = useActionState(catchFailure(setGuestbookModeAction.bind(null, memorialId), failed), idle);
   return (
     <form action={action} onSubmit={keepValues(action)} className="flex flex-col gap-3">
       <Field label={account.messages.mode} htmlFor="guestbook-mode">
@@ -53,8 +57,8 @@ export function GuestbookModeForm({ memorialId, mode }: { memorialId: string; mo
   );
 }
 
-export function VisibilityForm({ memorialId, visibility }: { memorialId: string; visibility: Visibility }) {
-  const [state, action, pending] = useActionState(setVisibilityAction.bind(null, memorialId), idle);
+function VisibilityFields({ memorialId, visibility }: { memorialId: string; visibility: Visibility }) {
+  const [state, action, pending] = useActionState(catchFailure(setVisibilityAction.bind(null, memorialId), failed), idle);
   const options: Array<{ value: Visibility; label: string; body: string }> = [
     { value: "public", label: account.visibility.public, body: account.privacy.public },
     { value: "unlisted", label: account.visibility.unlisted, body: account.privacy.unlisted },
@@ -91,8 +95,8 @@ export function VisibilityForm({ memorialId, visibility }: { memorialId: string;
   );
 }
 
-export function DeleteMemorialForm({ memorialId }: { memorialId: string }) {
-  const [state, action, pending] = useActionState(deleteMemorialAction.bind(null, memorialId), idle);
+function DeleteMemorialFields({ memorialId }: { memorialId: string }) {
+  const [state, action, pending] = useActionState(catchFailure(deleteMemorialAction.bind(null, memorialId), failed), idle);
   return (
     <form action={action} onSubmit={keepValues(action)} className="flex flex-col gap-3">
       <Field label={account.danger.confirmLabel} htmlFor="confirm-delete" error={state.error}>
@@ -111,15 +115,18 @@ export function DeleteMemorialForm({ memorialId }: { memorialId: string }) {
   );
 }
 
-export function FamilyForm({
-  family,
-}: {
-  family: { slug: string; title: string; intro: string | null; isPublic: boolean } | null;
-}) {
-  const [state, action, pending] = useActionState(saveFamilyAction, idle);
+type FamilyProps = { family: { slug: string; title: string; intro: string | null; isPublic: boolean } | null };
+
+function FamilyFields({ family, arm }: FamilyProps & { arm: (armed: boolean) => void }) {
+  const [state, action, pending] = useActionState(catchFailure(saveFamilyAction, failed), idle);
   const text = livada.family.manage;
+  useEffect(() => {
+    if (state.done) {
+      arm(true);
+    }
+  }, [state, arm]);
   return (
-    <form action={action} onSubmit={keepValues(action)} className="flex flex-col gap-3">
+    <form action={action} onChange={() => arm(false)} onSubmit={keepValues(action)} className="flex flex-col gap-3">
       <Field label={text.name} htmlFor="family-title" error={state.error}>
         <Input
           id="family-title"
@@ -154,8 +161,8 @@ export function FamilyForm({
   );
 }
 
-export function ThemeForm({ memorialId, theme }: { memorialId: string; theme: ThemeKey }) {
-  const [state, action, pending] = useActionState(setThemeAction.bind(null, memorialId), idle);
+function ThemeFields({ memorialId, theme }: { memorialId: string; theme: ThemeKey }) {
+  const [state, action, pending] = useActionState(catchFailure(setThemeAction.bind(null, memorialId), failed), idle);
   return (
     <form action={action} onSubmit={keepValues(action)} className="flex flex-col gap-3">
       <fieldset className="flex flex-col gap-2">
@@ -190,4 +197,48 @@ export function ThemeForm({ memorialId, theme }: { memorialId: string; theme: Th
       </Button>
     </form>
   );
+}
+
+/*
+ * Next posjećenu stranicu skriva zajedno s poljima, pa bi nespremljen odabir (npr. „Privatno”) nakon
+ * povratka izgledao kao da vrijedi. Zato se ovi obrasci nakon odlaska prikazuju iznova, sa stanjem s
+ * poslužitelja.
+ */
+
+export function GuestbookModeForm(props: { memorialId: string; mode: GuestbookMode }) {
+  return (
+    <ResetWhenHidden>
+      <GuestbookModeFields {...props} />
+    </ResetWhenHidden>
+  );
+}
+
+export function VisibilityForm(props: { memorialId: string; visibility: Visibility }) {
+  return (
+    <ResetWhenHidden>
+      <VisibilityFields {...props} />
+    </ResetWhenHidden>
+  );
+}
+
+export function DeleteMemorialForm(props: { memorialId: string }) {
+  return (
+    <ResetWhenHidden>
+      <DeleteMemorialFields {...props} />
+    </ResetWhenHidden>
+  );
+}
+
+export function ThemeForm(props: { memorialId: string; theme: ThemeKey }) {
+  return (
+    <ResetWhenHidden>
+      <ThemeFields {...props} />
+    </ResetWhenHidden>
+  );
+}
+
+/** Uvod obiteljske stranice zna biti duži tekst, pa nedovršen unos ostaje; iznova se prikazuje tek nakon spremanja. */
+export function FamilyForm(props: FamilyProps) {
+  const [version, arm] = useResetWhenHidden(false);
+  return <FamilyFields key={version} {...props} arm={arm} />;
 }

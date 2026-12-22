@@ -19,7 +19,7 @@ vi.mock("@/server/auth", async (importOriginal) => ({
 vi.mock("@/server/supabase/session", () => ({ createSessionClient: async () => session.client }));
 
 import { updateTag } from "next/cache";
-import { applyPackageAndPublishAction } from "@/app/izradi/checkout-actions";
+import { applyPackageAndPublishAction, publishPaidDraftAction } from "@/app/izradi/checkout-actions";
 import { setVisibilityAction } from "@/app/moji-ljubimci/actions";
 import sitemap from "@/app/sitemap";
 import ShareImage from "@/app/spomen/[slug]/opengraph-image";
@@ -205,6 +205,45 @@ describe("paket koji čeka na računu: izbor vidljivosti pri objavi", () => {
     expect(await stored(memorialId)).toMatchObject({ tier: "free", status: "draft" });
     const { data } = await admin.from("entitlements").select("status").eq("id", entitlementId).single();
     expect(data?.status).toBe("available");
+  });
+});
+
+describe("nacrt koji već ima plaćeni paket", () => {
+  async function paidDraft(): Promise<string> {
+    const id = await fullDraft();
+    const { error } = await recipient.client.rpc("apply_entitlement", { p_entitlement_id: await waitingPackage(), p_memorial_id: id });
+    expect(error).toBeNull();
+    return id;
+  }
+
+  it("objavljuje se s odabranom vidljivošću; privatan ni u jednom trenutku nije na javnim mjestima", async () => {
+    for (const visibility of ["private", "unlisted"] as const) {
+      const id = await paidDraft();
+      await expect(publishPaidDraftAction(id, { error: null }, form(visibility))).rejects.toThrow("REDIRECT:/spomen/");
+      expect(await stored(id)).toMatchObject({ tier: "memorial", status: "published", visibility });
+      expect(await publicPlaces(id)).toEqual(nowhere);
+      expect(updateTag).toHaveBeenCalledWith("livada-tragovi");
+    }
+    const id = await paidDraft();
+    await expect(publishPaidDraftAction(id, { error: null }, form("public"))).rejects.toThrow("REDIRECT:/spomen/");
+    expect(await publicPlaces(id)).toMatchObject({ livada: true, sitemap: true, publicView: true, flower: true });
+  });
+
+  it("bez jasnog odabira, za besplatni nacrt i za tuđi spomen ništa ne objavljuje", async () => {
+    const id = await paidDraft();
+    for (const visibility of [undefined, "svima-osim-susjedu"]) {
+      expect((await publishPaidDraftAction(id, { error: null }, form(visibility))).error).not.toBeNull();
+    }
+    session.viewer = asViewer(buyer);
+    session.client = buyer.client;
+    expect((await publishPaidDraftAction(id, { error: null }, form("public"))).error).not.toBeNull();
+    session.viewer = asViewer(recipient);
+    session.client = recipient.client;
+    expect(await stored(id)).toMatchObject({ status: "draft", tier: "memorial" });
+
+    const freeId = await fullDraft();
+    expect((await publishPaidDraftAction(freeId, { error: null }, form("public"))).error).not.toBeNull();
+    expect(await stored(freeId)).toMatchObject({ status: "draft", tier: "free" });
   });
 });
 

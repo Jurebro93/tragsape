@@ -115,6 +115,21 @@ async function claimDrafts(token: string | null | undefined) {
   cookieStore.delete(CLAIM_COOKIE);
 }
 
+/**
+ * Token za prijenos nacrta, zatražen dok anonimna sesija još postoji; prijava lozinkom je zamijeni.
+ * Null kad nema što prenijeti ili kad token već čeka u kolačiću (`claimDrafts` ga tada sam pročita):
+ * novi bi poništio onaj koji je možda već u poslanom e-mailu.
+ */
+async function draftClaimToken(): Promise<string | null> {
+  const viewer = await getViewer();
+  if (!viewer?.isAnonymous || (await cookies()).get(CLAIM_COOKIE)) {
+    return null;
+  }
+  const supabase = await createSessionClient();
+  const { data } = await supabase.rpc("create_draft_claim");
+  return typeof data === "string" && data !== "" ? data : null;
+}
+
 export async function verifyCodeAction(_previous: EmailCodeState, formData: FormData): Promise<EmailCodeState> {
   const email = String(formData.get("email") ?? "");
   const mode = formData.get("mode") === "email_change" ? "email_change" : "email";
@@ -201,11 +216,13 @@ export async function passwordSignInAction(_previous: PasswordState, formData: F
   if (!(await withinRateLimit(`lozinka-ip:${ipHash}`, 900, 10)) || !(await withinRateLimit(`lozinka-email:${emailRateKey(email)}`, 3600, 10))) {
     return { email, error: messages.password.rate };
   }
+  const claim = await draftClaimToken();
   const supabase = await createSessionClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) {
     return { email, error: error.status === 429 ? messages.password.rate : messages.password.error };
   }
+  await claimDrafts(claim);
   redirect(await homeAfterSignIn(requested));
 }
 
@@ -248,14 +265,17 @@ export async function completePasswordResetAction(_previous: ResetState, formDat
   if (!(await withinRateLimit(`provjera-ip:${ipHash}`, 900, 20)) || !(await withinRateLimit(`provjera-email:${emailRateKey(email)}`, 900, 10))) {
     return { step: "code", email, error: messages.password.rate };
   }
+  const claim = await draftClaimToken();
   const supabase = await createSessionClient();
   const { error } = await supabase.auth.verifyOtp({ email, token: code, type: "recovery" });
   if (error) {
     return { step: "code", email, error: messages.reset.errors.code };
   }
+  // Prije nove lozinke: kod je potrošen i korisnik je prijavljen i ako lozinka ne prođe.
+  await claimDrafts(claim);
   const { error: updateError } = await supabase.auth.updateUser({ password });
   if (updateError) {
     return { step: "code", email, error: messages.passwordErrors[passwordErrorKey(updateError)] };
   }
-  redirect(await homeAfterSignIn(""));
+  redirect(await homeAfterSignIn(String(formData.get("next") ?? "")));
 }

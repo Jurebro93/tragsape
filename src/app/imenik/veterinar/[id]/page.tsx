@@ -6,7 +6,7 @@ import { CorrectionReport } from "@/components/corrections/correction-report";
 import { SourceNote } from "@/components/directory/source-note";
 import { VetCard } from "@/components/directory/vet-card";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { groupOfEntry, mapsUrl, phoneNumbers, VET_ENTRY_PAGES_INDEXED } from "@/lib/directory";
+import { directoryEmail, groupOfEntry, mapsUrl, phoneNumbers, VET_ENTRY_PAGES_INDEXED } from "@/lib/directory";
 import { fill } from "@/lib/text";
 import { directory as t } from "@/messages/hr/directory";
 import { CORRECTION_DISCOUNT_PCT } from "@/server/corrections";
@@ -43,6 +43,7 @@ export default async function VetPage({ params }: PageProps<"/imenik/veterinar/[
   const group = groupOfEntry(vet);
   const source = vetSource();
   const phones = phoneNumbers(vet.phone);
+  const email = directoryEmail(vet.email);
   const nearby = listVets()
     .filter((other) => other.id !== vet.id && other.city === vet.city && Boolean(other.farm) === Boolean(vet.farm))
     .slice(0, 6);
@@ -65,18 +66,24 @@ export default async function VetPage({ params }: PageProps<"/imenik/veterinar/[
       value:
         phones.length > 0 ? (
           <span className="flex flex-wrap gap-x-4">
-            {phones.map((phone) => (
-              <a key={phone.tel} href={`tel:${phone.tel}`} className={`${link} inline-flex min-h-11 items-center`}>
-                {phone.label}
-              </a>
-            ))}
+            {phones.map((phone) =>
+              phone.tel ? (
+                <a key={phone.label} href={`tel:${phone.tel}`} className={`${link} inline-flex min-h-11 items-center`}>
+                  {phone.label}
+                </a>
+              ) : (
+                <span key={phone.label} className="inline-flex min-h-11 items-center">
+                  {phone.label}
+                </span>
+              ),
+            )}
           </span>
         ) : (
           t.entry.noPhone
         ),
     },
-    ...(vet.email
-      ? [{ label: t.entry.email, value: <a href={`mailto:${vet.email}`} className={link}>{vet.email}</a> }]
+    ...(email
+      ? [{ label: t.entry.email, value: <a href={`mailto:${email}`} className={link}>{email}</a> }]
       : []),
     ...(vet.website
       ? [
@@ -102,8 +109,8 @@ export default async function VetPage({ params }: PageProps<"/imenik/veterinar/[
           "@type": "VeterinaryCare",
           name: vet.name,
           url: `${env.siteUrl}/imenik/veterinar/${vet.id}`,
-          telephone: phones[0]?.tel,
-          email: vet.email || undefined,
+          telephone: phones.find((phone) => phone.tel)?.tel ?? undefined,
+          email: email ?? undefined,
           sameAs: vet.website || undefined,
           address: {
             "@type": "PostalAddress",

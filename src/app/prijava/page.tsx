@@ -7,6 +7,7 @@ import { EmailCodeForm } from "@/components/auth/email-code-form";
 import { PageShell } from "@/components/site-chrome";
 import { Button, buttonClass } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { withNextPath } from "@/lib/site-path";
 import { fill } from "@/lib/text";
 import { auth } from "@/messages/hr/auth";
 import { getViewer, safeNextPath } from "@/server/auth";
@@ -46,7 +47,10 @@ async function SignIn({ searchParams }: Pick<PageProps<"/prijava">, "searchParam
         </p>
       ) : null}
       <EmailCodeForm next={next} />
-      <Link href="/prijava/lozinka" className="inline-flex min-h-11 items-center self-start text-[15px] font-bold text-teal underline underline-offset-4">
+      <Link
+        href={withNextPath("/prijava/lozinka", typeof params.dalje === "string" ? next : "")}
+        className="inline-flex min-h-11 items-center self-start text-[15px] font-bold text-teal underline underline-offset-4"
+      >
         {auth.password.link}
       </Link>
     </Card>

@@ -17,7 +17,12 @@ import { createAdminClient } from "@/server/supabase/admin";
 
 const t = messages.upgradeOffer;
 const DELAY_MS = 2 * 24 * 60 * 60 * 1000;
+/** Najviše ponuda u jednom pokretanju. Broje se pokušaji slanja, ne pregledani vlasnici. */
 const BATCH = 100;
+const PAGE_SIZE = 500;
+const ID_CHUNK = 100;
+/** Neuspjelo slanje se ponavlja tek sutradan: posao se zna pozvati više puta istog dana. */
+const RETRY_AFTER_MS = 12 * 60 * 60 * 1000;
 /** Koliko se puta ukupno pokušava poslati ista ponuda (prvi put i ponavljanja nakon neuspjeha). */
 const MAX_ATTEMPTS = 3;
 
@@ -43,51 +48,85 @@ export function offerUrl(memorialId: string, code: string | null): string {
   return `${env.siteUrl}/izradi/${memorialId}/pregled?${query}`;
 }
 
-export async function sendUpgradeOffers(now: Date = new Date()): Promise<UpgradeOfferSummary> {
+type Admin = ReturnType<typeof createAdminClient>;
+type Candidate = {
+  ownerId: string;
+  memorial: { id: string; name: string };
+  /** Broj dosadašnjih neuspjelih pokušaja; null kad ponuda još nije pokušana. */
+  failedAttempts: number | null;
+};
+
+/**
+ * Vlasnici besplatnih spomena kojima je ponuda na redu, od najstarijeg spomena. Čita stranicu po
+ * stranicu do kraja: vlasnici bez potvrđene adrese ostaju na popisu, pa bi ograničen upit s vremenom
+ * vraćao samo njih i noviji vlasnici ponudu nikad ne bi dobili.
+ */
+async function* pendingOwners(admin: Admin, cutoff: string, retryBefore: string): AsyncGenerator<Candidate> {
+  const seen = new Set<string>();
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data: memorials, error } = await admin
+      .from("memorials")
+      .select("id, owner_id, name, published_at")
+      .eq("status", "published")
+      .eq("tier", "free")
+      .lte("published_at", cutoff)
+      .order("published_at")
+      .order("id")
+      .range(from, from + PAGE_SIZE - 1);
+    if (error) {
+      throw new Error(`ponuda Memorijala: spomeni: ${error.message}`);
+    }
+    // Jedan e-mail po vlasniku: prvi (najstariji) besplatni spomen.
+    const byOwner = new Map<string, { id: string; name: string }>();
+    for (const memorial of memorials ?? []) {
+      if (!seen.has(memorial.owner_id)) {
+        seen.add(memorial.owner_id);
+        byOwner.set(memorial.owner_id, { id: memorial.id, name: memorial.name });
+      }
+    }
+    const ownerIds = [...byOwner.keys()];
+    for (let start = 0; start < ownerIds.length; start += ID_CHUNK) {
+      const chunk = ownerIds.slice(start, start + ID_CHUNK);
+      const { data: done, error: doneError } = await admin
+        .from("upgrade_offers")
+        .select("user_id, delivered_at, failed_at, attempts")
+        .in("user_id", chunk);
+      if (doneError) {
+        throw new Error(`ponuda Memorijala: poslane: ${doneError.message}`);
+      }
+      const offers = new Map((done ?? []).map((row) => [row.user_id, row]));
+      for (const ownerId of chunk) {
+        const offer = offers.get(ownerId);
+        // Na redu su vlasnici bez zapisa i oni čije je slanje zabilježeno kao neuspjelo. Zapis bez ijedne
+        // oznake (slanje prekinuto usred posla) se ne dira: ne zna se je li poruka otišla.
+        const retry =
+          offer &&
+          offer.delivered_at === null &&
+          offer.failed_at !== null &&
+          new Date(offer.failed_at).toISOString() < retryBefore &&
+          offer.attempts < MAX_ATTEMPTS;
+        if (!offer || retry) {
+          yield { ownerId, memorial: byOwner.get(ownerId)!, failedAttempts: offer ? offer.attempts : null };
+        }
+      }
+    }
+    if (!memorials || memorials.length < PAGE_SIZE) {
+      return;
+    }
+  }
+}
+
+export async function sendUpgradeOffers(now: Date = new Date(), batch = BATCH): Promise<UpgradeOfferSummary> {
   const admin = createAdminClient();
   const summary: UpgradeOfferSummary = { candidates: 0, sent: 0, skipped: 0, failed: 0 };
   const cutoff = new Date(now.getTime() - DELAY_MS).toISOString();
+  const retryBefore = new Date(now.getTime() - RETRY_AFTER_MS).toISOString();
 
-  const { data: memorials, error } = await admin
-    .from("memorials")
-    .select("id, owner_id, name, published_at")
-    .eq("status", "published")
-    .eq("tier", "free")
-    .lte("published_at", cutoff)
-    .order("published_at")
-    .limit(BATCH * 5);
-  if (error) {
-    throw new Error(`ponuda Memorijala: spomeni: ${error.message}`);
-  }
-  // Jedan e-mail po vlasniku: prvi (najstariji) besplatni spomen.
-  const byOwner = new Map<string, { id: string; name: string }>();
-  for (const memorial of memorials ?? []) {
-    if (!byOwner.has(memorial.owner_id)) {
-      byOwner.set(memorial.owner_id, { id: memorial.id, name: memorial.name });
+  for await (const { ownerId, memorial, failedAttempts } of pendingOwners(admin, cutoff, retryBefore)) {
+    if (summary.sent + summary.failed >= batch) {
+      break;
     }
-  }
-  const ownerIds = [...byOwner.keys()];
-  if (ownerIds.length === 0) {
-    return summary;
-  }
-  const { data: done, error: doneError } = await admin
-    .from("upgrade_offers")
-    .select("user_id, delivered_at, failed_at, attempts")
-    .in("user_id", ownerIds);
-  if (doneError) {
-    throw new Error(`ponuda Memorijala: poslane: ${doneError.message}`);
-  }
-  const offers = new Map((done ?? []).map((row) => [row.user_id, row]));
-  // Na redu su vlasnici bez zapisa i oni čije je slanje zabilježeno kao neuspjelo. Zapis bez ijedne
-  // oznake (slanje prekinuto usred posla) se ne dira: ne zna se je li poruka otišla.
-  const pending = ownerIds.filter((id) => {
-    const offer = offers.get(id);
-    return !offer || (offer.delivered_at === null && offer.failed_at !== null && offer.attempts < MAX_ATTEMPTS);
-  });
-
-  for (const ownerId of pending.slice(0, BATCH)) {
     summary.candidates += 1;
-    const memorial = byOwner.get(ownerId)!;
     const { data: userData, error: userError } = await admin.auth.admin.getUserById(ownerId);
     const user = userError ? null : userData.user;
     // Samo potvrđena adresa, i to potvrđena barem dva dana.
@@ -97,13 +136,12 @@ export async function sendUpgradeOffers(now: Date = new Date()): Promise<Upgrade
     }
     // Zapis prije slanja: ponovljeno pokretanje istog dana ne šalje drugi e-mail. Kod ponavljanja
     // se oznaka neuspjeha briše uz provjeru broja pokušaja, pa dva istodobna posla ne šalju dvaput.
-    const failed = offers.get(ownerId);
-    const { data: claimed, error: claimError } = failed
+    const { data: claimed, error: claimError } = failedAttempts !== null
       ? await admin
           .from("upgrade_offers")
-          .update({ failed_at: null, attempts: failed.attempts + 1, memorial_id: memorial.id })
+          .update({ failed_at: null, attempts: failedAttempts + 1, memorial_id: memorial.id })
           .eq("user_id", ownerId)
-          .eq("attempts", failed.attempts)
+          .eq("attempts", failedAttempts)
           .is("delivered_at", null)
           .not("failed_at", "is", null)
           .select("user_id")

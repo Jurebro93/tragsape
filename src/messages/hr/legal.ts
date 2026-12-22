@@ -38,7 +38,7 @@ export function splitPlaceholders(text: string): { text: string; placeholder: bo
 const terms = {
   title: "Uvjeti korištenja",
   description: "Uvjeti korištenja servisa Trag šape: besplatni i plaćeni spomeni, plaćanje, sadržaj i prava korisnika.",
-  version: "Nacrt od 25. studenoga 2026. Stupa na snagu: [DATUM STUPANJA NA SNAGU].",
+  version: "Nacrt od 22. prosinca 2026. Stupa na snagu: [DATUM STUPANJA NA SNAGU].",
   sections: [
     {
       heading: "1. Tko stoji iza servisa",
@@ -59,7 +59,8 @@ const terms = {
       heading: "3. Račun",
       blocks: [
         "Spomen možeš početi izrađivati bez računa. Nacrt je tada vezan uz preglednik u kojem je započet.",
-        "Za objavu spomena potrebno je potvrditi e-mail adresu. Prijava je bez lozinke: na e-mail ti šaljemo poveznicu i jednokratni kod.",
+        "Za objavu spomena treba upisati e-mail adresu, a spomen je na stranici odmah. Poruke iz knjige sjećanja i podsjetnike šaljemo tek kad adresu potvrdiš.",
+        "Prijavljuješ se jednokratnim kodom ili poveznicom koje šaljemo na tvoj e-mail, ili lozinkom ako je postaviš u svom računu.",
         "Čuvaj pristup svom e-mailu: tko može otvoriti tvoj e-mail, može se prijaviti i u tvoj račun.",
         "Radi zaštite od zlouporabe broj besplatnih spomena po računu je ograničen (trenutačno 10).",
         "Spomen možeš u svakom trenutku povući iz objave ili obrisati, a možeš obrisati i cijeli račun.",
@@ -223,7 +224,7 @@ const terms = {
 const privacy = {
   title: "Pravila privatnosti",
   description: "Koje podatke Trag šape obrađuje, zašto, tko ih još vidi i koja su tvoja prava.",
-  version: "Nacrt od 25. studenoga 2026. Stupa na snagu: [DATUM STUPANJA NA SNAGU].",
+  version: "Nacrt od 22. prosinca 2026. Stupa na snagu: [DATUM STUPANJA NA SNAGU].",
   sections: [
     {
       heading: "1. Tko obrađuje tvoje podatke",
@@ -304,7 +305,7 @@ const privacy = {
         {
           list: [
             "baza podataka, prijava i pohrana fotografija, u Europskoj uniji (Frankfurt)",
-            "hosting aplikacije, u Europskoj uniji (Frankfurt)",
+            "hosting aplikacije: Hetzner, u Europskoj uniji",
             "plaćanje: Stripe",
             "slanje e-mailova (prijava, obavijesti, podsjetnici, poklon, newsletter)",
             "zaštita javnih obrazaca od automatiziranih prijava, ako je uključena",
@@ -386,7 +387,7 @@ const privacy = {
 const cookies = {
   title: "Kolačići",
   description: "Nužni kolačići za prijavu i nacrt, a uz tvoj pristanak Google Analytics za broj posjeta i Meta Pixel za mjerenje oglasa na javnim stranicama.",
-  version: "Nacrt od 25. studenoga 2026.",
+  version: "Nacrt od 22. prosinca 2026.",
   sections: [
     {
       heading: "1. Ukratko",
@@ -411,7 +412,17 @@ const cookies = {
     {
       heading: "3. Lokalna pohrana",
       blocks: [
-        "U lokalnu pohranu preglednika spremamo zapis („trag-sape-privola”) koji pamti tvoj izbor o kolačićima. Ne sadrži osobne podatke.",
+        "U pohranu tvog preglednika spremamo ove zapise. Ostaju samo u njemu i ne sadrže ime, e-mail adresu ni sadržaj spomena:",
+        {
+          list: [
+            "„trag-sape-privola”: tvoj izbor o kolačićima.",
+            "„ts-livada-moji-tragovi”: brojevi tragova koje iz ovog preglednika ostaviš na Velikoj livadi, da ih na njoj možeš ponovno naći.",
+            "„trag-sape-prva-24-sata”: stavke koje označiš na popisu „Prva 24 sata”.",
+            "„ts-newsletter-ponuda”: da se prozor s prijavom na newsletter u istom posjetu ne pokaže ponovno. Nestaje kad zatvoriš karticu.",
+            "„trag-sape-kupnja-” i oznaka narudžbe: da se ista kupnja ne izbroji dvaput. Nastaje na stranici zahvale nakon plaćanja i nestaje kad zatvoriš karticu.",
+          ],
+        },
+        "Prva tri zapisa ostaju dok ih ne obrišeš u postavkama preglednika.",
       ],
     },
     {
@@ -436,8 +447,8 @@ const cookies = {
       heading: "7. Oglašavanje: Meta Pixel (samo uz pristanak)",
       blocks: [
         "Ako pristaneš, na javnim informativnim stranicama (naslovnica, cjenik, primjer, Livada, Vodič, alati, imenik i početna stranica izrade) učitavamo Meta Pixel tvrtke Meta Platforms Ireland Ltd. On Meti šalje da je stranica posjećena, na Livadi da je poslan trag, na početnoj stranici izrade da je izrada spomena započeta, a kad u obrazac upišeš e-mail adresu (trag na Livadi, newsletter, pitanje, kod za popust), i tu adresu, šifriranu (SHA-256) u tvom pregledniku. Meta je koristi da posjet poveže s oglasima i prikaže ih ljudima kojima su korisni; ime ljubimca nikad ne šaljemo.",
-        "Pixel se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi nakon prvog koraka i uređivanju spomena, na računu, prijavi, plaćanju ni na tragovima na Livadi. Jedina iznimka je stranica zahvale nakon plaćanja: na njoj Pixel i Google Analytics primaju samo da je kupnja obavljena, s iznosom i oznakom narudžbe, bez podataka o tebi. Meti ne šaljemo imena ljubimaca ni sadržaj spomena. E-mail adresu šaljemo samo šifriranu i samo ako si je upisao u obrazac na jednoj od navedenih javnih stranica, uz pristanak na kolačiće.",
-        { list: ["_fbp: Metin kolačić koji prepoznaje preglednik između posjeta. Trajanje: 90 dana.", "_fbc: postavlja se samo ako si na stranicu došao klikom na Metin oglas. Trajanje: 90 dana."] },
+        "Pixel se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi nakon prvog koraka i uređivanju spomena, na računu, prijavi, plaćanju ni na tragovima na Livadi. Jedina iznimka je stranica zahvale nakon plaćanja: na njoj Pixel i Google Analytics primaju samo da je kupnja obavljena, s iznosom i oznakom narudžbe, bez podataka o tebi. Meti ne šaljemo imena ljubimaca ni sadržaj spomena. E-mail adresu šaljemo samo šifriranu i samo ako je upišeš u obrazac na jednoj od navedenih javnih stranica, uz pristanak na kolačiće.",
+        { list: ["_fbp: Metin kolačić koji prepoznaje preglednik između posjeta. Trajanje: 90 dana.", "_fbc: postavlja se samo kad na stranicu dolaziš klikom na Metin oglas. Trajanje: 90 dana."] },
         "Meta podatke obrađuje i prema vlastitim pravilima, a dio ih može prenositi izvan Europske unije. [POTVRDITI S PRAVNIKOM: zajednička odgovornost s Metom i prijenos podataka]",
       ],
     },

@@ -38,7 +38,7 @@ export const gift = {
     buyerName: "Tvoje ime",
     buyerNameHint: "Tako ćemo te predstaviti u e-mailu.",
     message: "Osobna poruka",
-    messagePlaceholder: "npr. Mislim na tebe. Kad budeš htio, ovdje možeš sačuvati sjećanja.",
+    messagePlaceholder: "npr. Mislim na tebe. Kad poželiš, ovdje možeš sačuvati sjećanja.",
     sendOn: "Kada poslati?",
     sendNow: "Odmah nakon plaćanja",
     sendLater: "Na odabrani datum",
@@ -64,7 +64,7 @@ export const gift = {
         "Poklon je Memorijal + Portret: sve iz Memorijala, tri AI portreta iz fotografije i spomen-list za ispis.",
     },
     messageLabel: "Poruka uz poklon",
-    noRush: "Nema roka. Poklon te čeka dok ne budeš spreman.",
+    noRush: "Nema roka. Poklon te čeka koliko god treba.",
     signIn: {
       title: "Preuzmi poklon",
       body: "Upiši svoj e-mail da poklon vežemo uz tvoj račun. Poslat ćemo ti kod.",

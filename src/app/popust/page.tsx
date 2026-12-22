@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { AttributedLink } from "@/components/attributed-link";
 import { CheckIcon } from "@/components/icons";
 import { NewsletterForm } from "@/components/newsletter/newsletter-form";
 import { PageBeacon } from "@/components/page-beacon";
@@ -38,9 +38,9 @@ export default function CouponPage() {
                 </li>
               ))}
             </ul>
-            <Link href="/primjer" className="min-h-11 self-start py-2 font-bold text-terracotta-deep underline underline-offset-4">
+            <AttributedLink href="/primjer" className="min-h-11 self-start py-2 font-bold text-terracotta-deep underline underline-offset-4">
               {t.example}
-            </Link>
+            </AttributedLink>
           </div>
           <Card className="flex flex-col gap-4">
             <h2 className="font-display text-2xl font-extrabold">{t.formTitle}</h2>

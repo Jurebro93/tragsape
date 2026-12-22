@@ -28,13 +28,13 @@ export async function createTopicRequest(input: {
   }
 }
 
-/** E-mail čitatelju kad je članak o njegovu pitanju objavljen. */
-export async function sendAnswerEmail(email: string, articleTitle: string, articleSlug: string): Promise<void> {
+/** E-mail čitatelju kad je članak o njegovu pitanju objavljen. Vraća je li servis prihvatio poruku. */
+export async function sendAnswerEmail(email: string, articleTitle: string, articleSlug: string): Promise<boolean> {
   const { html, text } = renderEmail({
     heading: t.email.heading,
     paragraphs: [fill(t.email.paragraph, { title: articleTitle })],
     button: { label: t.email.button, url: `${env.siteUrl}/vodic/${articleSlug}` },
     footnote: t.email.footnote,
   });
-  await sendEmail({ to: email, subject: t.email.subject, html, text });
+  return sendEmail({ to: email, subject: t.email.subject, html, text });
 }

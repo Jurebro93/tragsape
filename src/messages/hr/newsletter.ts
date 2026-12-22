@@ -12,7 +12,8 @@ export const newsletter = {
   privacyLink: "Pravila privatnosti",
   submit: "Prijavi me",
   sending: "Šaljem…",
-  sent: "Hvala. Poslali smo ti e-mail s gumbom za potvrdu; prijava vrijedi tek kad je potvrdiš.",
+  /** Ista poruka za svaku adresu: vrijedi i za već potvrđenu, a ne otkriva je li adresa prijavljena. */
+  sent: "Hvala. Ako ova adresa još nije potvrđena, na nju stiže e-mail s gumbom; prijava vrijedi tek kad je potvrdiš. Ako je već potvrđena, nova poruka ne stiže, a kod za popust potraži u našoj ranijoj poruci.",
   invalidEmail: "Upiši ispravnu e-mail adresu.",
   consentRequired: "Za prijavu označi privolu.",
   error: "Prijava nije uspjela. Pokušaj ponovno za trenutak.",
@@ -25,7 +26,8 @@ export const newsletter = {
     metaDescription:
       "Ostavi e-mail i potvrdi prijavu na mjesečni vodič Traga šape: na e-mail stiže jednokratni kod za 30 % popusta na Memorijal.",
     eyebrow: "Za one koji prate Trag šape",
-    title: "Kod za 30 % popusta na Memorijal",
+    // Neprelomivi razmak: na mobitelu bi „%” inače prešao u novi redak.
+    title: "Kod za 30\u00a0% popusta na Memorijal",
     lead: "Ostavi e-mail i potvrdi prijavu na mjesečni vodič. Čim potvrdiš, na e-mail stiže tvoj kod.",
     points: [
       "Memorijal čuva priču o ljubimcu, do 50 fotografija i podsjetnike na rođendan i godišnjicu.",
@@ -49,7 +51,7 @@ export const newsletter = {
     title: "Odjava s newslettera",
     body: "Pritisni gumb i više ti nećemo slati e-mail s vodičima.",
     button: "Odjavi me",
-    done: "Odjavljen si. Više ti nećemo slati newsletter.",
+    done: "Odjava je spremljena. Više ti nećemo slati newsletter.",
     invalid: "Poveznica za odjavu nije valjana.",
   },
   coupon: {
@@ -65,8 +67,8 @@ export const newsletter = {
     subject: "Potvrdi prijavu na vodiče Traga šape",
     heading: "Još jedan korak",
     paragraph:
-      "Netko je ovu adresu prijavio za mjesečni e-mail s novim vodičima Traga šape. Ako si to bio ti, potvrdi prijavu gumbom ispod.",
+      "Netko je ovu adresu prijavio za mjesečni e-mail s novim vodičima Traga šape. Ako je to tvoja prijava, potvrdi je gumbom ispod.",
     button: "Potvrdi prijavu",
-    footnote: "Ako se nisi prijavio, zanemari ovu poruku. Bez potvrde ti nećemo slati ništa.",
+    footnote: "Ako ovo nije tvoja prijava, zanemari poruku. Bez potvrde ti nećemo slati ništa.",
   },
 } as const;

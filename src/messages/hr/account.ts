@@ -32,7 +32,7 @@ export const account = {
   },
   view: "Pogledaj spomen",
   newMemorial: "Izradi novi spomen",
-  signedInAs: "Prijavljen si kao {email}.",
+  signedInAs: "Prijava s adresom {email}.",
   adminLink: "Otvori admin",
   manageTitle: "Upravljanje spomenom",
   backToList: "Svi moji ljubimci",

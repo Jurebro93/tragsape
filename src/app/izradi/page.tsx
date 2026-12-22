@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import type { Route } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { startDraftAction } from "@/app/izradi/actions";
+import { deleteDraftAction, startDraftAction } from "@/app/izradi/actions";
 import { ArrowRightIcon } from "@/components/icons";
+import { ConfirmDelete } from "@/components/owner/confirm-delete";
 import { Card } from "@/components/ui/card";
 import { WizardFrame } from "@/components/wizard/frame";
 import { PetBasicsForm } from "@/components/wizard/pet-basics-form";
+import { isRemovableDraft } from "@/lib/memorial";
+import { fill } from "@/lib/text";
 import { wizard } from "@/messages/hr/wizard";
 import { listMyMemorials } from "@/server/memorials/access";
 import { PageBeacon } from "@/components/page-beacon";
@@ -40,6 +43,13 @@ async function ExistingDrafts() {
                 <ArrowRightIcon size={18} />
               </span>
             </Link>
+            {isRemovableDraft(draft) ? (
+              <ConfirmDelete
+                action={deleteDraftAction.bind(null, draft.id)}
+                label={wizard.drafts.remove}
+                question={fill(wizard.drafts.removeQuestion, { name: draft.name || wizard.drafts.untitled })}
+              />
+            ) : null}
           </li>
         ))}
       </ul>

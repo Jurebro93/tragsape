@@ -24,19 +24,23 @@ export async function refreshMemorialTags(supabase: SessionClient, memorialId: s
 
 /**
  * Skriva objavljeni spomen ili vraća skriveni. Funkcija u bazi šutke ne radi ništa za nacrt
- * ili nepostojeći spomen, pa se ishod provjerava čitanjem.
+ * ili nepostojeći spomen, pa se ishod provjerava čitanjem. Spomen kojem je u međuvremenu vraćen novac
+ * baza umjesto u javnost vraća u nacrt, koji admin više ne vidi: i to je uspjeh.
  */
 export async function setMemorialHidden(
   supabase: SessionClient,
   memorialId: string,
   hidden: boolean,
 ): Promise<VisibilityResult> {
+  const { data: before } = await supabase.from("memorials").select("status").eq("id", memorialId).maybeSingle();
   const { error } = await supabase.rpc("admin_set_memorial_hidden", { p_id: memorialId, p_hidden: hidden });
   if (error) {
     return { ok: false, reason: "failed" };
   }
   const { data } = await supabase.from("memorials").select("status").eq("id", memorialId).maybeSingle();
-  if (!data || data.status !== (hidden ? "hidden" : "published")) {
+  // Vlastiti nacrt admin i dalje vidi, tuđi ne.
+  const returnedToDraft = !hidden && before?.status === "hidden" && (!data || data.status === "draft");
+  if (!returnedToDraft && data?.status !== (hidden ? "hidden" : "published")) {
     return { ok: false, reason: "not_found" };
   }
   await refreshMemorialTags(supabase, memorialId);

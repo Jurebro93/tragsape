@@ -3,6 +3,7 @@
 import { useActionState, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { takePrivateHash } from "@/components/consent/private-hash";
 import { trackEvent } from "@/components/consent/track-event";
+import { catchFailure } from "@/lib/action-failure";
 import { keepValues } from "@/lib/keep-values";
 import type { BasicsState } from "@/app/izradi/actions";
 import { AttributionFields } from "@/components/wizard/attribution-fields";
@@ -85,6 +86,11 @@ function DateFields({
   );
 }
 
+/** Zahtjev nije stigao do poslužitelja: polja ostaju kakva jesu (`keepValues`), uz poruku. */
+function unsent(): BasicsState {
+  return { errors: { form: wizard.pet.submitFailed } };
+}
+
 /**
  * Prvi korak: osnovni podaci o ljubimcu. Ista forma služi novom nacrtu i kasnijem uređivanju.
  * Novi nacrt (`compact`) traži samo ime i vrstu; pasmina, spol i datumi su sklopljeni i neobavezni,
@@ -133,7 +139,7 @@ export function PetBasicsForm({
       source.current.value = prefill.source;
     }
   }, [prefillFromHash]);
-  const [state, formAction, pending] = useActionState(action, { errors: {} });
+  const [state, formAction, pending] = useActionState(catchFailure(action, unsent), { errors: {} });
   const detailsError = Boolean(state.errors.breed || state.errors.birth || state.errors.death);
   // Sklopljeni dio otvara se sam kad poslužitelj vrati grešku u njemu, a zatvara ga samo posjetitelj:
   // kad greška nakon sljedećeg slanja nestane, polja ostaju otvorena.

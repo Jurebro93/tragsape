@@ -76,6 +76,7 @@ export const PENDING_DAYS = 7;
 /**
  * Novi trag bez računa (od 14. 12. 2026. vidljiv odmah): upis, broj i mjesto odmah, pa e-mail s poveznicom.
  * Newsletter i godišnji podsjetnik vrijede tek kad posjetitelj potvrdi adresu gumbom iz tog e-maila.
+ * Je li poruka otišla, piše u `emailed`; kad nije, `viewUrl` je ista poveznica koju bi donio e-mail bez potvrde.
  * Vraća "limit" ako je s iste adrese u zadnja 24 sata već ostavljeno previše tragova.
  */
 export async function createFlower(input: {
@@ -87,7 +88,7 @@ export async function createFlower(input: {
   anniversary: boolean;
   dedication: string | null;
   ipHash: string;
-}): Promise<{ number: number; dayKey: string | null } | "limit"> {
+}): Promise<{ number: number; dayKey: string | null; emailed: boolean; viewUrl: string | null } | "limit"> {
   const admin = createAdminClient();
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const { count, error: countError } = await admin
@@ -140,11 +141,11 @@ export async function createFlower(input: {
       : { label: t.email.buttonView, url: mineUrl(data.view_key) },
     footnote: t.email.footnote,
   });
-  await sendEmail({ to: input.email, subject: t.email.subject, html, text }).catch((failure) => {
-    console.error("[livada] e-mail uz novi trag nije poslan", failure);
-  });
+  // sendEmail ne baca grešku nego vraća je li servis prihvatio poruku. U odgovor nikad ne ide claim_token:
+  // njime bi se adresa potvrdila bez pristupa sandučiću.
+  const emailed = await sendEmail({ to: input.email, subject: t.email.subject, html, text });
   // Ključ za upis „dana kojeg se sjećaš” ide samo onome tko je uključio godišnji podsjetnik.
-  return { number: row.number, dayKey: input.anniversary ? data.day_key : null };
+  return { number: row.number, dayKey: input.anniversary ? data.day_key : null, emailed, viewUrl: emailed ? null : mineUrl(data.view_key) };
 }
 
 const DAY_KEY = /^[0-9a-f]{32}$/;
@@ -285,6 +286,7 @@ export type CandleSummary = { total: number; pets: number };
 export async function getCandleSummary(sinceIso: string, untilIso: string): Promise<CandleSummary> {
   "use cache";
   cacheLife("minutes");
+  cacheTag("livada");
   const { data, error } = await createAnonClient().rpc("evening_candle_summary", { p_since: sinceIso, p_until: untilIso });
   if (error) {
     throw new Error(`Livada: sažetak svijeća: ${error.message}`);

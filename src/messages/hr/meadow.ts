@@ -148,7 +148,9 @@ export const meadow = {
     sentEyebrow: "Gotovo",
     sentTitle: "Cvijet je na livadi",
     sentBody: "{name} ima svoje mjesto na Velikoj livadi pod brojem {number}. Poveznicu do cvijeta poslali smo na {email}.",
+    sentBodyNoEmail: "{name} ima svoje mjesto na Velikoj livadi pod brojem {number}. E-mail na {email} nije otišao, pa odmah spremi ovu poveznicu do cvijeta:",
     sentSpam: "Newsletter i godišnji podsjetnik, ako su uključeni, vrijede tek kad potvrdiš adresu gumbom iz tog e-maila.",
+    sentNoOptIn: "Newsletter i godišnji podsjetnik nisu uključeni, jer se potvrđuju gumbom iz tog e-maila.",
     sentClose: "Pogledaj svoj cvijet",
     rememberDay: {
       title: "Dan kojeg se sjećaš (neobavezno)",
@@ -222,7 +224,7 @@ export const meadow = {
     subject: "{name} na Velikoj livadi",
     heading: "{name} ima mjesto na livadi",
     oneYear: "Danas je godina dana otkako je cvijet dobio svoje mjesto.",
-    years: "Danas je {years} godina otkako je cvijet dobio svoje mjesto.",
+    years: "Danas je obljetnica dana kad je cvijet dobio svoje mjesto. Godina na livadi: {years}.",
     rememberedDay: "Danas je dan koji je uz ovaj cvijet upisan kao dan sjećanja.",
     paragraph: "Poveznica ispod vodi ravno do njega.",
     button: "Otvori trag",

@@ -5,6 +5,17 @@ import { createAnonClient } from "@/server/supabase/anon";
 
 /** Javni popisi: Livada, sat svijeća i obiteljska stranica. Sve čita anonimni klijent. */
 
+/**
+ * supabase-js pri kvaru ne baca nego vraća `error`. Greška se zato baca ovdje: „use cache” je ne sprema, pa se
+ * prazan popis zbog kratkog kvara baze ne prikazuje dalje iz predmemorije.
+ */
+function dataOf<T>(result: { data: T; error: { message: string } | null }, what: string): T {
+  if (result.error) {
+    throw new Error(`Livada: ${what}: ${result.error.message}`);
+  }
+  return result.data;
+}
+
 export const LIVADA_PAGE_SIZE = 24;
 
 const CARD_COLUMNS =
@@ -78,8 +89,7 @@ export async function listLivada(
     // Točno podudaranje bez obzira na velika slova; znakovi uzorka se ne tumače.
     query = query.ilike("breed", breed.replace(/[\\%_]/g, (char) => `\\${char}`));
   }
-  const { data } = await query;
-  const rows = data ?? [];
+  const rows = dataOf(await query, "popis spomena") ?? [];
   return { items: rows.slice(0, LIVADA_PAGE_SIZE).map(toCard), hasMore: rows.length > LIVADA_PAGE_SIZE };
 }
 
@@ -87,8 +97,8 @@ export async function listLivadaBreeds(species: string | null): Promise<string[]
   "use cache";
   cacheLife("hours");
   cacheTag("livada");
-  const { data } = await createAnonClient().rpc("livada_breeds", species ? { p_species: species } : {});
-  return (data ?? []).map((row) => row.breed);
+  const result = await createAnonClient().rpc("livada_breeds", species ? { p_species: species } : {});
+  return (dataOf(result, "popis pasmina") ?? []).map((row) => row.breed);
 }
 
 export type EveningCandle = {
@@ -100,12 +110,16 @@ export type EveningCandle = {
   candles: number;
 };
 
-/** Svijeće upaljene od zadanog trenutka. Ključ predmemorije je taj trenutak, pa svaka večer ima svoj zapis. */
+/**
+ * Svijeće upaljene od zadanog trenutka. Ključ predmemorije je taj trenutak, pa svaka večer ima svoj zapis.
+ * Oznaka `livada` kao i drugi javni popisi: spomen koji prestane biti javan odmah nestaje i odavde.
+ */
 export async function getEveningCandles(sinceIso: string): Promise<EveningCandle[]> {
   "use cache";
   cacheLife("minutes");
-  const { data } = await createAnonClient().rpc("evening_candles", { p_since: sinceIso, p_limit: 60 });
-  return (data ?? []).map((row) => ({
+  cacheTag("livada");
+  const result = await createAnonClient().rpc("evening_candles", { p_since: sinceIso, p_limit: 60 });
+  return (dataOf(result, "večerašnje svijeće") ?? []).map((row) => ({
     slug: row.slug,
     name: row.name,
     species: row.species,
@@ -124,21 +138,24 @@ export async function getFamilyBySlug(slug: string): Promise<FamilyPage | null> 
   cacheTag(`family:${slug}`);
   cacheTag("livada");
   const client = createAnonClient();
-  const { data: family } = await client
-    .from("families")
-    .select("owner_id, slug, title, intro, is_public")
-    .eq("slug", slug)
-    .eq("is_public", true)
-    .maybeSingle();
+  const family = dataOf(
+    await client
+      .from("families")
+      .select("owner_id, slug, title, intro, is_public")
+      .eq("slug", slug)
+      .eq("is_public", true)
+      .maybeSingle(),
+    "obiteljska stranica",
+  );
   if (!family) {
     return null;
   }
-  const { data } = await client
+  const result = await client
     .from("memorials")
     .select(CARD_COLUMNS)
     .eq("owner_id", family.owner_id)
     .eq("status", "published")
     .eq("visibility", "public")
     .order("death_date", { ascending: false, nullsFirst: false });
-  return { title: family.title, intro: family.intro, slug: family.slug, memorials: (data ?? []).map(toCard) };
+  return { title: family.title, intro: family.intro, slug: family.slug, memorials: (dataOf(result, "spomeni obitelji") ?? []).map(toCard) };
 }

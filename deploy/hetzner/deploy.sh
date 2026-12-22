@@ -33,6 +33,21 @@ self_update() {
   return 0
 }
 
+# Oznake poslužiteljskih akcija ovise o ključu koji Next inače stvara iznova pri svakoj izgradnji, pa bi svaki
+# deploy poništio obrasce u već otvorenim stranicama. Zato je ključ stalan: jednom se stvori na poslužitelju i
+# upiše u /etc/tragsape/env, koji čitaju i izgradnja i aplikacija pri radu. Vrijednost se nigdje ne ispisuje.
+ensure_actions_key() {
+  local file="$1"
+  grep -qE '^NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=.+' "$file" && return 0
+  local key
+  key=$(openssl rand -base64 32)
+  [ -n "$key" ] || return 1
+  # Zadnji redak bez novog retka ne smije se spojiti s ključem.
+  [ -z "$(tail -c1 "$file")" ] || echo >> "$file"
+  echo "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=$key" >> "$file"
+  echo "stvoren je stalan ključ poslužiteljskih akcija"
+}
+
 NEW=$(git ls-remote "$REPO" "refs/heads/$BRANCH" | cut -f1)
 [ -n "$NEW" ] || { echo "grana $BRANCH nije pronađena"; exit 1; }
 CUR=$(cat "$BASE/current/.release" 2>/dev/null || true)
@@ -42,8 +57,10 @@ if [ "$FORCE" != "--force" ]; then
 fi
 
 echo "gradim $NEW"
-DIR="$BASE/releases/$NEW"
-rm -rf "$DIR"
+ensure_actions_key /etc/tragsape/env || echo "UPOZORENJE: ključ poslužiteljskih akcija nije upisan, otvoreni obrasci prestaju raditi nakon ovog deploya"
+# Svaka izgradnja ima svoju mapu, pa `--force` na istom commitu ne dira verziju koja upravo radi.
+# Koji je commit u mapi, piše u njezinoj datoteci .release.
+DIR="$BASE/releases/$NEW-$(date +%s)"
 if ! sudo -u app -H bash -c "set -euo pipefail
   export PATH=/opt/node/bin:\$PATH
   git clone -q --depth 1 --branch '$BRANCH' '$REPO' '$DIR'
@@ -83,7 +100,8 @@ for _ in $(seq 1 30); do
   if curl -fsS -m 5 http://127.0.0.1:3000/api/zdravlje > /dev/null; then
     echo "radi $NEW"
     rm -f "$BASE/failed"
-    ls -1dt "$BASE"/releases/* | tail -n +4 | xargs -r rm -rf
+    # Ostaju tri zadnje mape; ona koja radi i ona prije nje ne brišu se ni ako su starije.
+    ls -1dt "$BASE"/releases/* | tail -n +4 | { grep -vxF -e "$DIR" -e "${PREV:-$DIR}" || true; } | xargs -r rm -rf
     self_update "$DIR/deploy/hetzner"
     exit 0
   fi

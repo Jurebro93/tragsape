@@ -647,6 +647,7 @@ export const adminPanel = {
     hidden: {
       title: "Skriveni spomeni",
       empty: "Nijedan spomen nije skriven.",
+      refundNote: "Spomen kojem je vraćen novac dok je bio skriven ne vraća se u javnost, nego u nacrt; ponovno ga može objaviti samo vlasnik.",
       restore: "Vrati spomen",
       columns: {
         name: "Spomen",

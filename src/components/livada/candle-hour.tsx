@@ -19,7 +19,7 @@ function zagrebHour(): number {
   );
 }
 
-type Evening = { total: number; memorials: EveningCandle[]; previous?: { total: number; pets: number } };
+type Evening = { total: number; pets: number; memorials: EveningCandle[]; previous?: { total: number; pets: number } };
 
 /** Ispod ovoliko svijeća zbroj se izvan sata svijeća ne prikazuje: malen broj ne govori ništa, a izgleda prazno. */
 const SUMMARY_THRESHOLD = 3;
@@ -69,7 +69,7 @@ export function CandleHour() {
   }, []);
 
   if (!active) {
-    const tonight = late && evening && evening.total >= SUMMARY_THRESHOLD ? { total: evening.total, pets: evening.memorials.length } : null;
+    const tonight = late && evening && evening.total >= SUMMARY_THRESHOLD ? { total: evening.total, pets: evening.pets } : null;
     const lastNight = !late && evening?.previous && evening.previous.total >= SUMMARY_THRESHOLD ? evening.previous : null;
     const shown = tonight ?? lastNight;
     return (
@@ -103,7 +103,7 @@ export function CandleHour() {
           {evening && evening.total > 0
             ? fill(text.summary, {
                 candles: plural(evening.total, livada.card.candles),
-                pets: plural(evening.memorials.length, text.pets),
+                pets: plural(evening.pets, text.pets),
               })
             : text.none}
         </p>

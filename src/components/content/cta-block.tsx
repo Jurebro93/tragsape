@@ -1,5 +1,4 @@
-import type { Route } from "next";
-import Link from "next/link";
+import { AttributedLink } from "@/components/attributed-link";
 import { cn } from "@/lib/cn";
 import { buildCtaHref } from "@/lib/content/attribution";
 import type { CtaBlockData, CtaVariant } from "@/lib/content/types";
@@ -54,15 +53,15 @@ export function CtaBlock({
         {block.heading}
       </p>
       {block.body ? <p className="text-[16px] leading-relaxed">{block.body}</p> : null}
-      <Link
-        href={href as Route}
+      <AttributedLink
+        href={href}
         className={cn(
           "mt-1 inline-flex min-h-12 items-center justify-center rounded-full px-5 text-center text-[15px] font-bold leading-tight no-underline transition-colors",
           buttons[block.variant],
         )}
       >
         {block.buttonLabel}
-      </Link>
+      </AttributedLink>
     </aside>
   );
 }

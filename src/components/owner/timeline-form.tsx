@@ -4,7 +4,9 @@ import type { Route } from "next";
 import { useActionState, useEffect, useId } from "react";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/field";
+import { catchFailure } from "@/lib/action-failure";
 import type { DateParts } from "@/lib/validation";
+import { common } from "@/messages/hr/common";
 import { owner } from "@/messages/hr/owner";
 import { DateFields } from "./date-fields";
 import { TIMELINE_BODY_MAX, TIMELINE_TITLE_MAX } from "./limits";
@@ -32,6 +34,22 @@ const emptyTimelineValues: TimelineValues = { day: "", month: "", year: "", titl
 
 const t = owner.timeline;
 
+/** Događaj koji nije stigao do poslužitelja: poruka i sve upisano natrag u polja. */
+function unsent(_previous: TimelineFormState, formData: FormData): TimelineFormState {
+  const value = (name: string) => String(formData.get(name) ?? "");
+  return {
+    error: common.errors.generic,
+    fieldErrors: {},
+    values: {
+      day: value("event_day"),
+      month: value("event_month"),
+      year: value("event_year"),
+      title: value("title"),
+      body: value("body"),
+    },
+  };
+}
+
 function TimelineFields({
   action,
   initial = emptyTimelineValues,
@@ -39,7 +57,7 @@ function TimelineFields({
   arm,
 }: Props & { arm: (armed: boolean) => void }) {
   const id = useId();
-  const [state, formAction, pending] = useActionState(action, { error: null, fieldErrors: {} });
+  const [state, formAction, pending] = useActionState(catchFailure(action, unsent), { error: null, fieldErrors: {} });
   const values = state.values ?? initial;
   useEffect(() => {
     if (state.error !== null || Object.keys(state.fieldErrors).length > 0) {

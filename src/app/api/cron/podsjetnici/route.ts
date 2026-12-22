@@ -12,7 +12,8 @@ import { sendUpgradeOffers, type UpgradeOfferSummary } from "@/server/owner/upgr
  * Pozivatelj se predstavlja zaglavljem `Authorization: Bearer <CRON_SECRET>`.
  *
  * Odgovor: 503 dok tajna nije postavljena, 401 za pogrešnu tajnu, 200 sa zbrojem, 500 ako neki
- * dio nije dovršen. Ponovni poziv je siguran: ni podsjetnik ni poklon ne šalju se dvaput.
+ * dio nije dovršen ili neki podsjetnik ili poklon nije poslan. Ponovni poziv je siguran: ni podsjetnik
+ * ni poklon ne šalju se dvaput.
  */
 
 function json(body: unknown, status: number): Response {
@@ -38,16 +39,23 @@ async function run(request: Request): Promise<Response> {
   }
 
   let reminders: ReminderSummary | null = null;
-  let gifts: number | null = null;
+  let gifts: { sent: number; failed: number } | null = null;
   const errors: string[] = [];
   try {
     reminders = await sendDueReminders();
+    // Podsjetnik vrijedi samo danas: 500 traži ponovni poziv istog dana (`tragsape-cron.service`).
+    if (reminders.failed > 0) {
+      errors.push("reminders");
+    }
   } catch (error) {
     errors.push("reminders");
     console.error("[cron] podsjetnici nisu dovršeni", error);
   }
   try {
     gifts = await sendDueGifts();
+    if (gifts.failed > 0) {
+      errors.push("gifts");
+    }
   } catch (error) {
     errors.push("gifts");
     console.error("[cron] pokloni nisu poslani", error);
@@ -74,7 +82,7 @@ async function run(request: Request): Promise<Response> {
     console.error("[cron] ponude Memorijala nisu poslane", error);
   }
   return json(
-    { ok: errors.length === 0, reminders, gifts: { sent: gifts }, meadow: { purged, anniversaries }, offers, errors },
+    { ok: errors.length === 0, reminders, gifts, meadow: { purged, anniversaries }, offers, errors },
     errors.length === 0 ? 200 : 500,
   );
 }

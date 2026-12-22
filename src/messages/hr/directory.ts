@@ -25,7 +25,7 @@ export const directory = {
     searchEmpty: "Nema ustanove s tim gradom ili nazivom.",
     searchMore: "Prikazano prvih {shown} od {count}. Upiši više slova.",
     countiesTitle: "Po županijama",
-    countyCount: "{count} ustanova",
+    countyCount: { one: "ustanova", few: "ustanove", other: "ustanova" },
     emergencyTitle: "Treba ti hitna pomoć?",
     emergencyText:
       "Upisnik ne navodi dežurstvo ni radno vrijeme. Noću i vikendom prvo nazovi svoju ambulantu ili najbližu kliniku; što računati, piše u našem vodiču.",

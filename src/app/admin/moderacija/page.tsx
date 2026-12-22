@@ -265,7 +265,7 @@ async function ModerationData({ searchParams }: { searchParams: SearchParams }) 
         )}
       </Section>
 
-      <Section title={t.hidden.title} id="skriveni">
+      <Section title={t.hidden.title} id="skriveni" description={t.hidden.refundNote}>
         {hidden.length === 0 ? (
           <EmptyState>{t.hidden.empty}</EmptyState>
         ) : (

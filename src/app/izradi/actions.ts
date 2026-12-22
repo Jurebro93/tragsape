@@ -1,15 +1,19 @@
 "use server";
 
-import { updateTag } from "next/cache";
+import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { readAttribution } from "@/lib/attribution";
-import { parseDateParts, petBasicsSchema, storyPatchSchema } from "@/lib/validation";
+import type { ActionState } from "@/components/owner/types";
+import { latestDay } from "@/lib/format";
+import { parseDateParts, parseStoryPatch, petBasicsSchema, type StoryErrors } from "@/lib/validation";
 import { common } from "@/messages/hr/common";
+import { validation } from "@/messages/hr/validation";
 import { wizard } from "@/messages/hr/wizard";
 import { ensureViewer, getViewer } from "@/server/auth";
 import { MEADOW_TAG } from "@/server/meadow";
 import { memorialTags } from "@/server/memorials/access";
 import { removePhotoFiles } from "@/server/memorials/photos";
+import { actionIpHash, withinRateLimit } from "@/server/public/visitor";
 import { attachPublishEmail } from "@/server/publish-email";
 import { createSessionClient } from "@/server/supabase/session";
 
@@ -49,7 +53,7 @@ function readBasics(formData: FormData) {
   if ("error" in death) {
     errors.death = death.error;
   }
-  if (!("error" in birth) && !("error" in death) && birth.date && death.date && birth.date > death.date) {
+  if (!("error" in birth) && !("error" in death) && birth.date && death.date && birth.date > latestDay(death.date, death.precision)) {
     errors.death = wizard.pet.datesOrder;
   }
   if (Object.keys(errors).length > 0 || !parsed.success || "error" in birth || "error" in death) {
@@ -82,13 +86,29 @@ async function refreshIfPublished(id: string) {
   }
 }
 
+/**
+ * Koliko novih anonimnih sesija smije otvoriti jedna adresa na sat. Supabase broji anonimne prijave po
+ * adresi, a sve dolaze s adrese poslužitelja, pa bi jedan posjetitelj inače potrošio kvotu svima.
+ * Blago je jer iza iste adrese zna biti cijela mobilna mreža; tko već ima sesiju, ne broji se.
+ */
+const NEW_SESSIONS_PER_HOUR = 20;
+
 /** Prvi korak za novog posjetitelja: otvara anonimnu sesiju i nacrt, pa sprema osnovne podatke. */
 export async function startDraftAction(_previous: BasicsState, formData: FormData): Promise<BasicsState> {
   const basics = readBasics(formData);
   if ("errors" in basics && basics.errors) {
     return { errors: basics.errors };
   }
-  await ensureViewer();
+  if (!(await getViewer()) && !(await withinRateLimit(`nacrt-ip:${await actionIpHash()}`, 3600, NEW_SESSIONS_PER_HOUR))) {
+    return { errors: { form: wizard.pet.tooManyStarts } };
+  }
+  try {
+    await ensureViewer();
+  } catch (failure) {
+    // Poruka u obrascu umjesto stranice greške, da upisano ostane.
+    console.error("[izrada] anonimna sesija nije otvorena", failure);
+    return { errors: { form: common.errors.generic } };
+  }
   const supabase = await createSessionClient();
   const attribution = readAttribution(formData);
   const { data: id, error } = await supabase.rpc("create_memorial_draft", { p_attribution: attribution });
@@ -105,6 +125,46 @@ export async function startDraftAction(_previous: BasicsState, formData: FormDat
   }
   await supabase.rpc("track_funnel", { p_name: "draft_started", p_memorial_id: id });
   redirect(`/izradi/${id}/prica`);
+}
+
+/**
+ * Briše vlastiti nacrt koji nikad nije bio objavljen i nema plaćeni paket; ostali se brišu na stranici
+ * upravljanja, uz upis imena. Radi i za anonimnog vlasnika. Prvo datoteke, zatim redak.
+ */
+export async function deleteDraftAction(id: string, _previous: ActionState, _formData: FormData): Promise<ActionState> {
+  const viewer = await getViewer();
+  if (!viewer) {
+    return { error: common.errors.generic };
+  }
+  const supabase = await createSessionClient();
+  const { data: draft } = await supabase
+    .from("memorials")
+    .select("id")
+    .eq("id", id)
+    .eq("owner_id", viewer.id)
+    .eq("status", "draft")
+    .eq("tier", "free")
+    .is("published_at", null)
+    .maybeSingle();
+  if (!draft) {
+    return { error: common.errors.generic };
+  }
+  const { data: photos } = await supabase.from("memorial_photos").select("storage_path").eq("memorial_id", id);
+  for (const photo of photos ?? []) {
+    await removePhotoFiles(supabase, photo.storage_path);
+  }
+  const { data, error } = await supabase
+    .from("memorials")
+    .delete()
+    .eq("id", id)
+    .eq("status", "draft")
+    .eq("tier", "free")
+    .select("id");
+  if (error || !data || data.length === 0) {
+    return { error: common.errors.generic };
+  }
+  refresh();
+  return { error: null, done: true };
 }
 
 export async function updateBasicsAction(id: string, _previous: BasicsState, formData: FormData): Promise<BasicsState> {
@@ -125,34 +185,38 @@ export async function updateBasicsAction(id: string, _previous: BasicsState, for
     await supabase.from("memorials").update({ draft_step: 2 }).eq("id", id);
   }
   await refreshIfPublished(id);
+  refresh();
   redirect(`/izradi/${id}/prica`);
 }
 
 export type SaveResult = { ok: true } | { ok: false; error: string };
 
-/** Sprema dio drugog koraka. Zove se pri napuštanju polja i pri prelasku na pregled. */
-export async function saveStoryAction(id: string, patch: unknown): Promise<SaveResult> {
-  const parsed = storyPatchSchema.safeParse(patch);
-  if (!parsed.success) {
-    return { ok: false, error: parsed.error.issues[0]?.message ?? wizard.story.saveError };
-  }
-  if (Object.keys(parsed.data).length === 0) {
-    return { ok: true };
+/** `fields` postoji kad neka polja nisu prošla provjeru; sva ostala su tada spremljena. */
+export type SaveStoryResult = { ok: true } | { ok: false; error: string; fields?: StoryErrors };
+
+/** Sprema dio drugog koraka, polje po polje. Zove se pri napuštanju polja i pri prelasku na pregled. */
+export async function saveStoryAction(id: string, patch: unknown): Promise<SaveStoryResult> {
+  const { values, errors } = parseStoryPatch(patch);
+  const result: SaveStoryResult = Object.keys(errors).length > 0 ? { ok: false, error: validation.fieldsLeft, fields: errors } : { ok: true };
+  if (Object.keys(values).length === 0) {
+    return result;
   }
   const supabase = await createSessionClient();
-  const { data, error } = await supabase.from("memorials").update(parsed.data).eq("id", id).select("id");
+  const { data, error } = await supabase.from("memorials").update(values).eq("id", id).select("id");
   if (error || !data || data.length === 0) {
     return { ok: false, error: wizard.story.saveError };
   }
   await refreshIfPublished(id);
   await supabase.rpc("track_funnel", { p_name: "story_saved", p_memorial_id: id });
-  return { ok: true };
+  return result;
 }
 
 export async function goToReviewAction(id: string): Promise<void> {
   const supabase = await createSessionClient();
   await supabase.from("memorials").update({ draft_step: 3 }).eq("id", id);
   await supabase.rpc("track_funnel", { p_name: "step_review", p_memorial_id: id });
+  // Bez osvježavanja bi gumb „natrag” u pregledniku vratio obrazac kakav je bio prije spremanja.
+  refresh();
   redirect(`/izradi/${id}/pregled`);
 }
 

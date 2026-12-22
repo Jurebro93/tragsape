@@ -7,6 +7,7 @@ import {
   anniversaryDue,
   breedGroupKey,
   breedKey,
+  cardPlace,
   checkDedication,
   checkFlowerName,
   claimHref,
@@ -21,6 +22,7 @@ import {
   memorialStartHref,
   newInLastWeek,
   parseClaimHash,
+  pickLabels,
   seasonOf,
   zagrebDay,
   zoneOf,
@@ -105,6 +107,23 @@ describe("Velika livada", () => {
     expect(checkFlowerName("Rex <script>")).toEqual({ ok: false, reason: "chars" });
     expect(checkFlowerName("www.reklama.hr").ok).toBe(false);
     expect(checkFlowerName("Kurac")).toEqual({ ok: false, reason: "blocked" });
+  });
+
+  it("obične riječi koje u sebi nose zabranjeni niz prolaze, a psovka usred riječi i dalje ne", () => {
+    for (const text of [
+      "Uporno si nas čekao pred vratima.",
+      "Hvala ti na upornosti i ljubavi.",
+      "Najviše je volio topli hljeb.",
+      "Otporna, naporna i samo naša.",
+      "Olimpička prvakinja u spavanju.",
+    ]) {
+      expect(checkDedication(text), text).toEqual({ ok: true, text });
+    }
+    expect(checkFlowerName("Hljebko")).toEqual({ ok: true, name: "Hljebko" });
+    for (const text of ["zajebao", "Uporno porno", "hljeb i jeb"]) {
+      expect(checkDedication(text), text).toEqual({ ok: false, reason: "dedicationBlocked" });
+      expect(checkFlowerName(text), text).toEqual({ ok: false, reason: "blocked" });
+    }
   });
 });
 
@@ -235,5 +254,51 @@ describe("Velika livada: danas i jučer, dan sjećanja, redak dana i pasmine", (
     expect(groups[2].variants).toEqual(["zlatni retriver", "zlatni-retriver"]);
     // Različite pasmine se ne spajaju.
     expect(groupBreeds(["njemački ovčar", "belgijski ovčar"])).toHaveLength(2);
+  });
+});
+
+describe("Velika livada: imena cvjetova i kartica", () => {
+  it("imena se ne prekrivaju, a odabrani i vlastiti cvijet ime imaju uvijek", () => {
+    const height = 14;
+    // Stvarni raspored prvih 300 pasa pri početnom mjerilu 1,3; ime je široko 60 px, više od razmaka cvjetova.
+    const labels = Array.from({ length: 300 }, (_, index) => {
+      const { x, y } = flowerPosition("psi", index + 1);
+      return { number: index + 1, x: x * 1.3, y: y * 1.3, half: 30, rank: index === 150 ? 0 : index === 151 ? 1 : 2 };
+    });
+    const shown = pickLabels(labels, height);
+    expect(shown.length).toBeGreaterThan(80);
+    expect(shown.length).toBeLessThan(300);
+    expect(shown.slice(0, 2).map((label) => label.number)).toEqual([151, 152]);
+    const others = shown.slice(2);
+    for (const a of others) {
+      const covered = shown.filter((b) => b !== a && Math.abs(a.x - b.x) < 60 && Math.abs(a.y - b.y) < height);
+      expect(covered.map((b) => b.number), `ime ${a.number}`).toEqual([]);
+    }
+  });
+
+  it("kartica cijela stane u platno i ne prekriva cvijet ni ime kad ima mjesta sa strane", () => {
+    const sizes = [
+      { w: 1100, h: 455, cardH: 431 },
+      { w: 1100, h: 620, cardH: 530 },
+      { w: 1100, h: 620, cardH: 300 },
+      { w: 780, h: 273, cardH: 249 },
+      { w: 1920, h: 1080, cardH: 530 },
+    ];
+    for (const { w, h, cardH } of sizes) {
+      for (const x of [20, w * 0.3, w / 2, w * 0.9]) {
+        for (const y of [60, h / 2, h - 80]) {
+          const { left, top } = cardPlace({ x, y, head: 75, label: 40, cardW: 300, cardH, w, h });
+          const where = JSON.stringify({ w, h, cardH, x, y, left, top });
+          expect(top, where).toBeGreaterThanOrEqual(12);
+          expect(top + cardH, where).toBeLessThanOrEqual(h - 12);
+          expect(left, where).toBeGreaterThanOrEqual(12);
+          expect(left + 300, where).toBeLessThanOrEqual(w - 12);
+          const clear = left >= x + 40 || left + 300 <= x - 40 || top + cardH <= y - 75;
+          expect(clear, where).toBe(true);
+        }
+      }
+    }
+    // Pretraga i filtri pri vrhu ostaju slobodni kad kartica stane ispod njih.
+    expect(cardPlace({ x: 500, y: 90, head: 75, label: 40, cardW: 300, cardH: 300, w: 1100, h: 620 }).top).toBeGreaterThanOrEqual(64);
   });
 });

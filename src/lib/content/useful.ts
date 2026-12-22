@@ -1,3 +1,4 @@
+import { buildCtaHref } from "@/lib/content/attribution";
 import type { Cluster } from "@/lib/content/types";
 
 /**
@@ -37,6 +38,12 @@ export const USEFUL_LINK_PATHS: Record<UsefulLink, string> = {
   dedication: "/alati/posveta",
   condolence: "/alati/sucut",
 };
+
+/** Odredište s oznakom članka: izrada spomena tako zna koji je članak doveo vlasnika. */
+export function usefulLinkHref(key: UsefulLink, articleSlug: string): string {
+  const path = USEFUL_LINK_PATHS[key];
+  return key === "memorial" ? buildCtaHref(path, articleSlug, "korisno") : path;
+}
 
 /** Poveznice koje pretpostavljaju da je ljubimac umro; ne smiju stajati uz članke o živom ljubimcu. */
 export const MEMORIAL_LINKS: readonly UsefulLink[] = ["meadow", "memorial", "dedication", "condolence", "crematoria"];

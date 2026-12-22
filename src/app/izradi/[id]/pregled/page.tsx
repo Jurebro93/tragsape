@@ -5,14 +5,14 @@ import { Suspense } from "react";
 import { MemorialScreen } from "@/components/memorial/memorial-screen";
 import { WizardFrame } from "@/components/wizard/frame";
 import { PreviewSwitcher } from "@/components/wizard/preview-switcher";
-import { PublishPanel } from "@/components/wizard/publish-panel";
+import { PaidDraftPanel, PublishPanel, type RepeatPrice } from "@/components/wizard/publish-panel";
 import { checkMemorialPromoAction, trackMemorialCardAction } from "@/app/izradi/checkout-actions";
 import { promoFromQuery, summarizeReview, type PlaceholderKey } from "./summary";
 import { ButtonLink } from "@/components/ui/button";
 import { isPaid, type MemorialView } from "@/lib/memorial";
 import { wizard } from "@/messages/hr/wizard";
-import { getViewer } from "@/server/auth";
-import { isCheckoutConfigured } from "@/server/checkout/create";
+import { getViewer, type Viewer } from "@/server/auth";
+import { isCheckoutConfigured, quoteCart } from "@/server/checkout/create";
 import { getPreviewView } from "@/server/memorials/access";
 import { createSessionClient } from "@/server/supabase/session";
 
@@ -36,6 +36,18 @@ async function loadPrices() {
         memorialPortrait: memorialPortrait?.unit_amount_cents ?? null,
         base: { memorial: memorial.base_amount_cents, memorialPortrait: memorialPortrait?.base_amount_cents ?? null },
       }
+    : null;
+}
+
+/**
+ * Popust za sljedeći plaćeni spomen, izračunat istom funkcijom kao i narudžba, da gumb „Plati” pokaže
+ * iznos koji će Stripe stvarno naplatiti. Null kad popusta nema ili se ne može izračunati.
+ */
+async function repeatPrice(viewer: Viewer, memorialId: string, productKey: "memorial" | "memorial_portrait"): Promise<RepeatPrice | null> {
+  const result = await quoteCart({ viewer, items: [{ kind: "memorial", productKey, memorialId, publish: true }] });
+  const line = result.ok ? result.quote.lines[0] : undefined;
+  return line?.discountReason === "repeat"
+    ? { totalCents: line.totalCents, pct: Math.round((line.discountCents * 100) / line.unitAmountCents) }
     : null;
 }
 
@@ -114,9 +126,20 @@ async function Content({ params, searchParams }: Pick<PageProps<"/izradi/[id]/pr
   const alreadyPublished = view.memorial.status === "published";
   const checkoutReady = isCheckoutConfigured();
   const summary = summarizeReview(view);
+  const tier = view.memorial.tier;
+  const priced =
+    prices && !isPaid(tier) && !available
+      ? {
+          ...prices,
+          repeat: {
+            memorial: await repeatPrice(viewer, id, "memorial"),
+            memorialPortrait: prices.memorialPortrait === null ? null : await repeatPrice(viewer, id, "memorial_portrait"),
+          },
+        }
+      : prices;
   // Cijena s kodom računa se na poslužitelju i stoji uz paket čim se stranica otvori.
   const initialPromo =
-    promo && prices && checkoutReady && !available && !isPaid(view.memorial.tier)
+    promo && prices && checkoutReady && !available && !isPaid(tier)
       ? { code: promo, check: await checkMemorialPromoAction(id, "memorial", promo) }
       : null;
   const paidView: MemorialView = { ...view, memorial: { ...view.memorial, tier: "memorial" } };
@@ -147,18 +170,22 @@ async function Content({ params, searchParams }: Pick<PageProps<"/izradi/[id]/pr
           )
         }
       />
-      <PublishPanel
-        memorialId={id}
-        canPublish={!viewer.isAnonymous}
-        prices={prices}
-        checkoutReady={checkoutReady}
-        allowFree={!alreadyPublished}
-        available={available}
-        title={alreadyPublished ? wizard.review.upgrade.choose : wizard.review.choose}
-        summary={summary}
-        defaultVisibility={view.memorial.visibility}
-        initialPromo={initialPromo}
-      />
+      {tier !== "free" ? (
+        <PaidDraftPanel memorialId={id} tier={tier} defaultVisibility={view.memorial.visibility} />
+      ) : (
+        <PublishPanel
+          memorialId={id}
+          canPublish={!viewer.isAnonymous}
+          prices={priced}
+          checkoutReady={checkoutReady}
+          allowFree={!alreadyPublished}
+          available={available}
+          title={alreadyPublished ? wizard.review.upgrade.choose : wizard.review.choose}
+          summary={summary}
+          defaultVisibility={view.memorial.visibility}
+          initialPromo={initialPromo}
+        />
+      )}
     </WizardFrame>
   );
 }

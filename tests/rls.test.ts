@@ -279,6 +279,18 @@ describe("preuzimanje nacrta", () => {
     expect((await stranger.client.rpc("claim_drafts", { p_token: token! })).data).toBe(0);
   });
 
+  it("s nacrtom na račun prelazi i pristanak na podsjetnike", async () => {
+    const anonymous = await createAnonymousUser();
+    const id = await createDraft(anonymous.client, "Luna");
+    expect((await admin.from("memorials").update({ tier: "memorial" }).eq("id", id)).error).toBeNull();
+    expect((await admin.from("reminder_prefs").insert({ memorial_id: id, user_id: anonymous.id, birthday: false })).error).toBeNull();
+    const account = await createUser("preuzima");
+    const { data: token } = await anonymous.client.rpc("create_draft_claim");
+    expect((await account.client.rpc("claim_drafts", { p_token: token! })).data).toBe(1);
+    const { data } = await admin.from("reminder_prefs").select("user_id, birthday, adoption").eq("memorial_id", id);
+    expect(data).toEqual([{ user_id: account.id, birthday: false, adoption: true }]);
+  });
+
   it("prijavljeni korisnik ne može izdati token za tuđe nacrte", async () => {
     const result = await owner.client.rpc("create_draft_claim");
     expect(result.error?.message).toContain("not_anonymous");

@@ -2,13 +2,16 @@ import { z } from "zod";
 import type { DatePrecision } from "@/lib/format";
 import { SPECIES_KEYS } from "@/lib/species";
 import { DEDICATION_MAX } from "@/lib/memorial";
+import { fill } from "@/lib/text";
+import { zagrebDay } from "@/lib/time";
 import { parseVideoUrl } from "@/lib/video";
+import { validation as t } from "@/messages/hr/validation";
 
 const optionalText = (max: number) =>
   z
     .string()
     .trim()
-    .max(max)
+    .max(max, fill(t.tooLong, { max }))
     .transform((value) => (value === "" ? null : value))
     .nullable()
     .optional();
@@ -18,7 +21,8 @@ export type ParsedDate = { date: string | null; precision: DatePrecision };
 
 /**
  * Datum iz tri polja. Vlasnik često zna samo godinu ili mjesec, pa se sprema i preciznost.
- * Vraća grešku za nemoguć datum, datum u budućnosti ili godinu prije 1950.
+ * Vraća grešku za nemoguć datum, datum u budućnosti ili godinu prije 1950. „Budućnost” je sve iza
+ * današnjeg dana u Zagrebu, pa se datum odmah nakon ponoći može upisati.
  */
 export function parseDateParts(parts: DateParts, now: Date = new Date()): ParsedDate | { error: string } {
   const year = (parts.year ?? "").trim();
@@ -31,7 +35,8 @@ export function parseDateParts(parts: DateParts, now: Date = new Date()): Parsed
     return { error: "Upiši godinu s četiri znamenke." };
   }
   const y = Number(year);
-  if (y < 1950 || y > now.getFullYear()) {
+  const today = zagrebDay(now);
+  if (y < 1950 || year > today.slice(0, 4)) {
     return { error: "Provjeri godinu." };
   }
   if (month === "") {
@@ -46,6 +51,9 @@ export function parseDateParts(parts: DateParts, now: Date = new Date()): Parsed
   }
   const mm = String(m).padStart(2, "0");
   if (day === "") {
+    if (`${year}-${mm}` > today.slice(0, 7)) {
+      return { error: "Datum ne može biti u budućnosti." };
+    }
     return { date: `${year}-${mm}-01`, precision: "month" };
   }
   const d = Number(day);
@@ -53,10 +61,11 @@ export function parseDateParts(parts: DateParts, now: Date = new Date()): Parsed
   if (!Number.isInteger(d) || candidate.getUTCMonth() !== m - 1 || candidate.getUTCDate() !== d) {
     return { error: "Taj datum ne postoji." };
   }
-  if (candidate.getTime() > now.getTime()) {
+  const date = `${year}-${mm}-${String(d).padStart(2, "0")}`;
+  if (date > today) {
     return { error: "Datum ne može biti u budućnosti." };
   }
-  return { date: `${year}-${mm}-${String(d).padStart(2, "0")}`, precision: "day" };
+  return { date, precision: "day" };
 }
 
 /** Obrnuto: datum iz baze u tri polja obrasca. */
@@ -82,10 +91,10 @@ export const petBasicsSchema = z.object({
     .optional(),
 });
 
-const stringList = (maxItems: number, maxLength: number) =>
+const stringList = (maxItems: number, maxLength: number, messages: { item: string; count: string }) =>
   z
-    .array(z.string().trim().min(1).max(maxLength))
-    .max(maxItems)
+    .array(z.string().trim().min(1).max(maxLength, fill(messages.item, { max: maxLength })))
+    .max(maxItems, fill(messages.count, { max: maxItems }))
     .transform((items) => Array.from(new Set(items)));
 
 /** Polja drugog koraka. Sva su neobavezna; sprema se samo ono što je poslano. */
@@ -93,8 +102,8 @@ export const storyPatchSchema = z
   .object({
     dedication: optionalText(DEDICATION_MAX),
     story_md: optionalText(20000),
-    nicknames: stringList(8, 40),
-    traits: stringList(12, 40),
+    nicknames: stringList(8, 40, t.nicknames),
+    traits: stringList(12, 40, t.traits),
     favorite_toy: optionalText(120),
     favorite_treat: optionalText(120),
     favorite_place: optionalText(120),
@@ -102,7 +111,8 @@ export const storyPatchSchema = z
     video_url: z
       .string()
       .trim()
-      .max(300)
+      .max(300, fill(t.tooLong, { max: 300 }))
+      .transform(withHttps)
       .refine((value) => value === "" || isSupportedVideoUrl(value), "Podržane su poveznice s YouTubea i Vimea.")
       .transform((value) => (value === "" ? null : value))
       .nullable(),
@@ -111,6 +121,34 @@ export const storyPatchSchema = z
   .partial();
 
 export type StoryPatch = z.infer<typeof storyPatchSchema>;
+export type StoryErrors = Partial<Record<keyof StoryPatch, string>>;
+
+/**
+ * Provjera drugog koraka polje po polje: jedno neispravno polje ne smije zaustaviti spremanje
+ * ostalih. Vraća ispravne vrijednosti za spremanje i poruku za svako polje koje nije prošlo.
+ */
+export function parseStoryPatch(patch: unknown): { values: StoryPatch; errors: StoryErrors } {
+  const input = typeof patch === "object" && patch !== null ? (patch as Record<string, unknown>) : {};
+  const values: Record<string, unknown> = {};
+  const errors: StoryErrors = {};
+  for (const key of Object.keys(storyPatchSchema.shape) as Array<keyof StoryPatch>) {
+    if (input[key] === undefined) {
+      continue;
+    }
+    const parsed = storyPatchSchema.shape[key].safeParse(input[key]);
+    if (parsed.success) {
+      values[key] = parsed.data;
+    } else {
+      errors[key] = parsed.error.issues[0]?.message ?? t.field;
+    }
+  }
+  return { values: values as StoryPatch, errors };
+}
+
+/** Poveznica zalijepljena bez protokola („youtube.com/watch?v=…”) dobiva https://. */
+function withHttps(value: string): string {
+  return value === "" || /^[a-z][a-z0-9+.-]*:/i.test(value) ? value : `https://${value}`;
+}
 
 /**
  * Video je samo poveznica; ugrađujemo jedino YouTube i Vimeo. Prolazi samo poveznica koju stranica

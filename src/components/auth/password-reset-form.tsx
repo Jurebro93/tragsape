@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 import { keepValues } from "@/lib/keep-values";
 import { PASSWORD_MIN } from "@/lib/password";
+import { withNextPath } from "@/lib/site-path";
 import { fill } from "@/lib/text";
 import { auth } from "@/messages/hr/auth";
 
@@ -14,7 +15,7 @@ const initial: ResetState = { step: "email", email: "", error: null };
 const t = auth.reset;
 
 /** Zaboravljena lozinka: e-mail, zatim kod iz e-maila i nova lozinka. */
-export function PasswordResetForm() {
+export function PasswordResetForm({ next }: { next: string }) {
   const [requested, requestAction, requesting] = useActionState(requestPasswordResetAction, initial);
   const [completed, completeAction, completing] = useActionState(completePasswordResetAction, requested);
   const state = requested.step === "code" ? { ...requested, error: completed.error } : requested;
@@ -46,6 +47,7 @@ export function PasswordResetForm() {
       <p className="text-[15px]">{fill(t.sentTo, { email: state.email })}</p>
       <form action={completeAction} onSubmit={keepValues(completeAction)} className="flex flex-col gap-4">
         <input type="hidden" name="email" value={state.email} />
+        <input type="hidden" name="next" value={next} />
         <input type="text" name="username" autoComplete="username" value={state.email} readOnly hidden />
         <Field label={t.codeLabel} htmlFor="code" hint={auth.code.spamHint}>
           <Input id="code" name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]*" maxLength={7} required />
@@ -60,7 +62,7 @@ export function PasswordResetForm() {
           {completing ? t.submitting : t.submit}
         </Button>
       </form>
-      <Link href="/prijava/nova-lozinka" className="inline-flex min-h-11 items-center self-start text-[15px] font-bold text-teal underline underline-offset-4">
+      <Link href={withNextPath("/prijava/nova-lozinka", next)} className="inline-flex min-h-11 items-center self-start text-[15px] font-bold text-teal underline underline-offset-4">
         {t.otherEmail}
       </Link>
     </div>

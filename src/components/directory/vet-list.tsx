@@ -1,6 +1,6 @@
 import { VetCard } from "@/components/directory/vet-card";
 import type { CountyGroup } from "@/lib/directory";
-import { fill } from "@/lib/text";
+import { plural } from "@/lib/text";
 import { directory as t } from "@/messages/hr/directory";
 
 /** Ustanove po županijama i gradovima, s poveznicama za skok na županiju. */
@@ -24,7 +24,7 @@ export function VetList({ groups }: { groups: CountyGroup[] }) {
             <h2 id={`${group.countySlug}-naslov`} className="font-display text-3xl font-extrabold">
               {group.county}
             </h2>
-            <p className="text-[15px] text-plum-soft">{fill(t.vets.countyCount, { count: group.count })}</p>
+            <p className="text-[15px] text-plum-soft">{plural(group.count, t.vets.countyCount)}</p>
           </div>
           {group.cities.map((city) => (
             <div key={city.city} className="flex flex-col gap-3">

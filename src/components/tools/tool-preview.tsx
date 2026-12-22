@@ -4,6 +4,7 @@ import { buildDedications } from "@/lib/tools/dedication";
 import { DOG_HUMAN_YEARS, DOG_SIZES } from "@/lib/tools/dog-age";
 import { FAREWELL_WAYS } from "@/lib/tools/farewell";
 import type { ToolSlug } from "@/lib/tools/registry";
+import { plural } from "@/lib/text";
 import { tools } from "@/messages/hr/tools";
 
 const t = tools.index.preview;
@@ -47,7 +48,7 @@ export function ToolPreview({ slug }: { slug: ToolSlug }) {
           <ul className="grid grid-cols-4 gap-2 text-center">
             {CAT_AGES.map((age) => (
               <li key={age} className="flex flex-col gap-0.5 rounded-2xl bg-white px-1 py-2.5">
-                <span className="text-xs text-plum-soft">{age === 1 ? t.catOneYear : `${age} ${t.catYears}`}</span>
+                <span className="text-xs text-plum-soft">{plural(age, t.catYears)}</span>
                 <span className="font-display text-2xl font-extrabold tabular-nums">
                   {Math.round(catToHumanYears(age * 12).humanYears)}
                 </span>

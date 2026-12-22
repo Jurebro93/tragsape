@@ -14,14 +14,24 @@ function subscribe() {
  * Tako se vidi koji je članak ili alat doveo do kupnje i kad posjetitelj putem svrati na primjer
  * ili cjenik. Adresa se čita u pregledniku, pa stranica ostaje statična.
  */
-export function AttributedLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+export function AttributedLink({
+  href,
+  className,
+  children,
+  "aria-label": ariaLabel,
+}: {
+  href: string;
+  className?: string;
+  children: ReactNode;
+  "aria-label"?: string;
+}) {
   const search = useSyncExternalStore(
     subscribe,
     () => window.location.search,
     () => "",
   );
   return (
-    <Link href={carryAttribution(href, search) as Route} className={className}>
+    <Link href={carryAttribution(href, search) as Route} className={className} aria-label={ariaLabel}>
       {children}
     </Link>
   );

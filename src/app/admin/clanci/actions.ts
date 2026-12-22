@@ -17,7 +17,6 @@ import {
   intentPermitted,
   isWorkflowIntent,
   reviewAfterEdit,
-  vetReviewMissing,
   type ReviewState,
 } from "@/lib/content/workflow";
 import { zagrebDay } from "@/lib/time";
@@ -209,8 +208,8 @@ async function updateArticle(
     vetReviewedAt: current.vet_reviewed_at,
     ownerApprovedAt: current.owner_approved_at,
   };
-  const effect = reviewAfterEdit(review, { needsVetReview: values.needsVetReview, contentChanged });
-  if (editNeedsConfirmation(review, effect) && !confirmed) {
+  const effect = reviewAfterEdit(review, { contentChanged });
+  if (editNeedsConfirmation(effect) && !confirmed) {
     // Pregledan tekst se ne mijenja neprimjetno: bez izričite potvrde se ništa ne sprema.
     return { errors: { form: editorText.confirm.required }, needsConfirm: true };
   }
@@ -224,13 +223,10 @@ async function updateArticle(
     seo_title: values.seoTitle,
     seo_description: values.seoDescription,
     needs_vet_review: values.needsVetReview,
-    status: effect.status,
     ...(effect.clearVetReview ? { vet_reviewed_by: null, vet_reviewed_at: null } : {}),
-    ...(effect.clearOwnerApproval ? { owner_approved_at: null } : {}),
   };
   const rowChanged =
     effect.clearVetReview ||
-    effect.clearOwnerApproval ||
     slug !== current.slug ||
     values.cluster !== current.cluster ||
     values.title !== current.title ||
@@ -238,11 +234,10 @@ async function updateArticle(
     values.bodyMd !== current.body_md ||
     values.seoTitle !== current.seo_title ||
     values.seoDescription !== current.seo_description ||
-    values.needsVetReview !== current.needs_vet_review ||
-    effect.status !== current.status;
+    values.needsVetReview !== current.needs_vet_review;
 
-  // Redak članka ide prvi: ako izmjena vraća članak na pregled, s objave se povlači prije nego
-  // što se izvori promijene. Izmjena samih prodajnih sekcija ne dira datum „Ažurirano".
+  // Redak članka ide prvi: ako izmjena briše pregled veterinara, briše ga prije nego što se izvori
+  // promijene. Izmjena samih prodajnih sekcija ne dira datum „Ažurirano".
   if (rowChanged || sourcesChanged) {
     const { data: updated, error } = await supabase
       .from("articles")
@@ -365,9 +360,6 @@ export async function transitionArticleAction(
       break;
     }
     case "approve":
-      if (vetReviewMissing(review)) {
-        return { error: workflowText.why.approveNeedsVet, at: Date.now() };
-      }
       patch = { status: "approved", owner_approved_at: now };
       break;
     case "publish":
@@ -390,9 +382,6 @@ export async function transitionArticleAction(
     .select("id");
   if (updateError) {
     if (updateError.code === CHECK_VIOLATION && intent === "publish") {
-      if (vetReviewMissing(review)) {
-        return { error: workflowText.errors.gateVet, at: Date.now() };
-      }
       return {
         error: row.owner_approved_at === null ? workflowText.errors.gateOwner : workflowText.errors.gate,
         at: Date.now(),

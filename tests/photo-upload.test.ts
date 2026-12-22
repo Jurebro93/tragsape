@@ -11,13 +11,15 @@ const mocks = vi.hoisted(() => ({
   withinRateLimit: vi.fn(),
   processPhoto: vi.fn(),
   check: vi.fn(),
+  /** Klijent s korisnikovom sesijom; prazan znači da test ne ide dalje od provjere prava. */
+  client: { current: null as unknown },
 }));
 
 vi.mock("next/cache", () => ({ revalidateTag: vi.fn() }));
 vi.mock("@/server/auth", () => ({ getViewer: mocks.getViewer }));
 vi.mock("@/server/public/visitor", () => ({ withinRateLimit: mocks.withinRateLimit, dailyIpHash: () => "sazetak" }));
 vi.mock("@/server/supabase/session", () => ({
-  createSessionClient: async () => ({ rpc: (name: string, args: unknown) => mocks.check(name, args) }),
+  createSessionClient: async () => mocks.client.current ?? ({ rpc: (name: string, args: unknown) => mocks.check(name, args) }),
 }));
 vi.mock("@/server/memorials/photos", () => ({
   MAX_UPLOAD_BYTES: 12 * 1024 * 1024,
@@ -27,6 +29,7 @@ vi.mock("@/server/memorials/photos", () => ({
   variantPath: (path: string, variant: string) => `${path}/${variant}.webp`,
 }));
 
+import { revalidateTag } from "next/cache";
 import { POST } from "@/app/api/fotografije/route";
 
 const MEMORIAL_ID = "11111111-2222-4333-8444-555555555555";
@@ -140,6 +143,33 @@ describe("ruta za fotografije: redoslijed provjera", () => {
   it("obrada počinje tek kad sve provjere prođu", async () => {
     expect(await result(upload())).toEqual({ status: 415, error: "type" });
     expect(mocks.processPhoto).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("objavljen spomen nakon učitavanja", () => {
+  afterAll(async () => {
+    mocks.client.current = null;
+    await cleanupUsers();
+  });
+
+  it("vlasnik odmah vidi novu stranicu, a prva fotografija osvježava i Livadu i sitemap", async () => {
+    const user = await createUser("foto-objavljen");
+    const id = await createDraft(user.client, "Objavljen");
+    const { data: slug } = await user.client.rpc("publish_memorial", { p_id: id });
+    vi.clearAllMocks();
+    mocks.client.current = user.client;
+    mocks.getViewer.mockResolvedValue({ id: user.id, email: user.email, isAnonymous: false });
+    mocks.withinRateLimit.mockResolvedValue(true);
+    mocks.processPhoto.mockResolvedValue({ width: 1, height: 1, files: [] });
+    const now = { expire: 0 };
+    const page = [[`memorial:${id}`, now], [`memorial-slug:${slug}`, now]];
+
+    expect((await result(upload(1024, id))).status).toBe(200);
+    expect(vi.mocked(revalidateTag).mock.calls).toEqual([...page, ["livada", now], ["sitemap", now]]);
+
+    vi.mocked(revalidateTag).mockClear();
+    expect((await result(upload(1024, id))).status).toBe(200);
+    expect(vi.mocked(revalidateTag).mock.calls).toEqual(page);
   });
 });
 

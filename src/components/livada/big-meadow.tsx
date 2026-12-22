@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- slike poslužuje vlastita ruta koja provjerava pristup */
 import Link from "next/link";
 import type { Route } from "next";
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { formatPetDate, type DatePrecision } from "@/lib/format";
 import { photoUrl } from "@/lib/memorial";
 import {
@@ -21,6 +21,7 @@ import {
   SCENE_COLORS,
   SEASON_COLORS,
   SPECIES_COLORS,
+  cardPlace,
   checkFlowerName,
   dayPhase,
   daysInRememberMonth,
@@ -31,6 +32,7 @@ import {
   newInLastWeek,
   parseClaimHash,
   padOutline,
+  pickLabels,
   printFrame,
   printRadius,
   printsToShow,
@@ -153,6 +155,16 @@ function filterZone(filter: Filter): MeadowZone {
   return filter === "macka" ? "macke" : filter === "kunic" ? "mali" : filter === "ptica" ? "ptice" : filter === "drugo" ? "ostali" : "psi";
 }
 
+/** Veličina slova imena ispod cvijeta visokog `flowerPx` piksela. */
+function nameFontSize(flowerPx: number): number {
+  return Math.round(Math.min(18, Math.max(11, flowerPx * 0.36)));
+}
+
+/** Je li otvoren prozor za dijeljenje: tipka Escape tada zatvara samo njega. */
+function shareOpen(): boolean {
+  return document.querySelector("dialog[open]") !== null;
+}
+
 /** Kad je cvjetova malo, crtaju se veći, da se vide i kad je prikazana cijela livada. */
 function minFlowerPx(count: number): number {
   return count < 40 ? 24 : count < 400 ? 9 : 0;
@@ -177,6 +189,7 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
   // Obrazac za trag; ime stiže iz pretrage ili iz poveznice (#trag&ime=…).
   const [claim, setClaim] = useState<{ name: string } | null>(null);
   const claimOpen = claim !== null;
+  const closeClaim = useCallback(() => setClaim(null), []);
   const [onScreen, setOnScreen] = useState(true);
   const [toast, setToast] = useState<string | null>(null);
   const [cardPos, setCardPos] = useState<{ left: number; top: number } | null>(null);
@@ -196,6 +209,9 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
   const fly = useRef<{ x: number; y: number; scale: number } | null>(null);
   const dirty = useRef(true);
   const fontFamily = useRef("system-ui, sans-serif");
+  const cardRef = useRef<HTMLDivElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const wantSearchFocus = useRef(false);
   const wantOverview = useRef(false);
   const pendingFocus = useRef<Flower | null>(null);
   const pushedFull = useRef(false);
@@ -372,15 +388,35 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
     }
   }, []);
 
+  const stopWalk = useCallback(() => {
+    if (walk.current) {
+      walk.current = null;
+      setWalking(false);
+      setWalkCaption("");
+    }
+  }, []);
+
+  // Izlazak iz cijelog zaslona, gumbom ili tipkom „natrag”: šetnja staje, a kartica se zatvara.
+  const leaveFull = useCallback(() => {
+    stopWalk();
+    setSelected(null);
+    setFull(false);
+  }, [stopWalk]);
+
   const exitFull = useCallback(() => {
     if (pushedFull.current) {
       pushedFull.current = false;
       window.history.back();
     }
-    walk.current = null;
-    setWalking(false);
-    setFull(false);
-  }, []);
+    leaveFull();
+  }, [leaveFull]);
+
+  // Pretraga na mobitelu otvara cijeli zaslon, gdje je polje na drugom mjestu u stranici. Fokus se vraća odmah,
+  // u istom dodiru, da tipkovnica ostane otvorena.
+  useLayoutEffect(() => {
+    if (full && wantSearchFocus.current) searchInput.current?.focus({ preventScroll: true });
+    wantSearchFocus.current = false;
+  }, [full]);
 
   // Veličina platna i prvi pogled (cvjetovi izbliza ili trag iz poveznice).
   const placedInitial = useRef(false);
@@ -484,12 +520,13 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
       if (!wanted) return;
       window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
       setDemo(false);
+      stopWalk();
       setClaim(wanted);
     };
     read();
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
-  }, []);
+  }, [stopWalk]);
 
   // Crtanje: prizor se iscrtava kad se nešto promijeni; njihanje, cvjetanje, šetnja i čestice godišnjeg doba
   // crtaju se do 30 puta u sekundi, i nikad kad posjetitelj traži manje kretanja.
@@ -515,6 +552,9 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
     const lastFrame = prints.reduce((top, print) => (print.frame.y < top.y ? print.frame : top), prints[0].frame);
     const matches = (f: Flower) =>
       filter === "all" ? true : filter === "spomen" ? f.slug !== "" : f.species === filter;
+
+    // Širine imena pamte se po veličini slova, jer se prizor uz njihanje crta do 30 puta u sekundi.
+    let nameWidths = { font: "", half: new Map<string, number>() };
 
     // Prizor se crta na zasebno platno; čestice godišnjeg doba i mini-karta idu povrh njega.
     const drawScene = (ctx: CanvasRenderingContext2D, now: number, sway: boolean) => {
@@ -826,6 +866,19 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
 
       const fpx = Math.max(px, minFlowerPx(flowers.length));
       const showNames = fpx >= 30 || flowers.length < 40;
+      // Imena se crtaju tek nakon svih cvjetova: niži cvijet inače glavom prekrije ime cvijeta iznad sebe.
+      const labels: Array<{ text: string; x: number; y: number; half: number; rank: number; alpha: number }> = [];
+      const fontSize = nameFontSize(fpx);
+      ctx.font = `700 ${fontSize}px ${fontFamily.current}`;
+      if (nameWidths.font !== ctx.font) nameWidths = { font: ctx.font, half: new Map() };
+      const addLabel = (f: Flower, x: number, y: number, rank: number) => {
+        let half = nameWidths.half.get(f.name);
+        if (half === undefined) {
+          half = ctx.measureText(f.name).width / 2 + 2;
+          nameWidths.half.set(f.name, half);
+        }
+        labels.push({ text: f.name, x, y, half, rank, alpha: ctx.globalAlpha });
+      };
       for (const f of visible) {
         const cx = sx(f.x);
         const cy = sy(f.y);
@@ -876,17 +929,7 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
               ctx.fill();
             }
           }
-          if (showNames || isMine || isSelected) {
-            const fontSize = Math.round(Math.min(18, Math.max(11, fpx * 0.36)));
-            ctx.font = `700 ${fontSize}px ${fontFamily.current}`;
-            ctx.textAlign = "center";
-            ctx.textBaseline = "top";
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = SCENE_COLORS.labelHalo;
-            ctx.strokeText(f.name, cx, cy + 3);
-            ctx.fillStyle = SCENE_COLORS.label;
-            ctx.fillText(f.name, cx, cy + 3);
-          }
+          if (showNames || isMine || isSelected) addLabel(f, cx, cy + 3, isSelected ? 0 : isMine ? 1 : matches(f) ? 2 : 3);
           continue;
         }
         const r = fpx * 0.32 * grow;
@@ -945,18 +988,22 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
           ctx.arc(headX, headY, r * 1.75, 0, Math.PI * 2);
           ctx.stroke();
         }
-        if (showNames || isMine || isSelected) {
-          const fontSize = Math.round(Math.min(18, Math.max(11, fpx * 0.36)));
-          ctx.font = `700 ${fontSize}px ${fontFamily.current}`;
-          ctx.textAlign = "center";
-          ctx.textBaseline = "top";
-          ctx.lineWidth = 3;
-          ctx.strokeStyle = SCENE_COLORS.labelHalo;
-          ctx.strokeText(f.name, cx, cy + 3);
-          ctx.fillStyle = SCENE_COLORS.label;
-          ctx.fillText(f.name, cx, cy + 3);
-        }
+        if (showNames || isMine || isSelected) addLabel(f, cx, cy + 3, isSelected ? 0 : isMine ? 1 : matches(f) ? 2 : 3);
       }
+      ctx.save();
+      ctx.font = `700 ${fontSize}px ${fontFamily.current}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.lineWidth = 4;
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = SCENE_COLORS.labelHalo;
+      ctx.fillStyle = SCENE_COLORS.label;
+      for (const label of pickLabels(labels, fontSize + 2)) {
+        ctx.globalAlpha = label.alpha;
+        ctx.strokeText(label.text, label.x, label.y);
+        ctx.fillText(label.text, label.x, label.y);
+      }
+      ctx.restore();
       ctx.globalAlpha = 1;
 
       // Nazivi svjetova kad je prikazan cijeli krajolik.
@@ -1181,10 +1228,17 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
       const v = view.current;
       const x = (selected.x - v.x) * v.scale + w / 2;
       const y = (selected.y - v.y) * v.scale + h / 2;
-      const cardW = Math.min(300, w - 24);
-      const left = Math.max(12, Math.min(w - cardW - 12, x - cardW / 2));
-      const above = y - FLOWER_SIZE * v.scale * 1.6 - 230;
-      const top = above > 64 ? above : Math.min(h - 250, y + 44);
+      const { left, top } = cardPlace({
+        x,
+        y,
+        head: FLOWER_SIZE * v.scale * 1.6,
+        label: Math.max(28, selected.name.length * nameFontSize(FLOWER_SIZE * v.scale) * 0.3),
+        cardW: Math.min(300, w - 24),
+        // Dok se kartica prvi put ne nacrta, vrijedi okvirna visina.
+        cardH: cardRef.current?.offsetHeight ?? 300,
+        w,
+        h,
+      });
       setCardPos((previous) => (previous && Math.abs(previous.left - left) < 0.5 && Math.abs(previous.top - top) < 0.5 ? previous : { left, top }));
       frame = window.requestAnimationFrame(follow);
     };
@@ -1196,12 +1250,12 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
     const onPop = () => {
       if (pushedFull.current) {
         pushedFull.current = false;
-        setFull(false);
+        leaveFull();
       }
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
-  }, []);
+  }, [leaveFull]);
 
   useEffect(() => {
     if (!full) return;
@@ -1213,29 +1267,26 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
       if (target) focus(target);
       else if (!walk.current) fly.current = home();
     }, 60);
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !claimOpen) exitFull();
-    };
-    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = previous;
       window.clearTimeout(timer);
-      window.removeEventListener("keydown", onKey);
     };
-  }, [full, claimOpen, exitFull, focus, home]);
+  }, [full, focus, home]);
+
+  // Tipka Escape zasebno: otvaranje i zatvaranje obrasca ne smije ponoviti ulazni let iznad.
+  useEffect(() => {
+    if (!full || claimOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !shareOpen()) exitFull();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [full, claimOpen, exitFull]);
 
   // Pomicanje, zumiranje i dodir.
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const gesture = useRef<{ x: number; y: number; vx: number; vy: number; moved: boolean; pinch: number; scale: number } | null>(null);
   const lastTap = useRef(0);
-
-  const stopWalk = useCallback(() => {
-    if (walk.current) {
-      walk.current = null;
-      setWalking(false);
-      setWalkCaption("");
-    }
-  }, []);
 
   const chooseFilter = (key: Filter) => {
     setFilter(key);
@@ -1348,10 +1399,7 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
   );
 
   const onPointerDown = (event: React.PointerEvent<HTMLCanvasElement>) => {
-    if (!interactive) {
-      gesture.current = { x: event.clientX, y: event.clientY, vx: 0, vy: 0, moved: false, pinch: 0, scale: 0 };
-      return;
-    }
+    if (!interactive) return;
     stopWalk();
     event.currentTarget.setPointerCapture(event.pointerId);
     pointers.current.set(event.pointerId, { x: event.nativeEvent.offsetX, y: event.nativeEvent.offsetY });
@@ -1368,11 +1416,6 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
     fly.current = null;
   };
   const onPointerMove = (event: React.PointerEvent<HTMLCanvasElement>) => {
-    if (!interactive) {
-      const g = gesture.current;
-      if (g && Math.abs(event.clientX - g.x) + Math.abs(event.clientY - g.y) > 8) g.moved = true;
-      return;
-    }
     if (!pointers.current.has(event.pointerId) || !gesture.current) return;
     pointers.current.set(event.pointerId, { x: event.nativeEvent.offsetX, y: event.nativeEvent.offsetY });
     const g = gesture.current;
@@ -1386,6 +1429,7 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
       g.moved = true;
       return;
     }
+    if (points.length > 1) return;
     const dx = event.nativeEvent.offsetX - g.x;
     const dy = event.nativeEvent.offsetY - g.y;
     if (Math.abs(dx) + Math.abs(dy) > 5) g.moved = true;
@@ -1396,15 +1440,7 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
     }
   };
   const onPointerUp = (event: React.PointerEvent<HTMLCanvasElement>) => {
-    if (!interactive) {
-      // Na mobitelu je livada u stranici samo pregled: dodir je otvara preko cijelog zaslona.
-      const g = gesture.current;
-      gesture.current = null;
-      if (g && !g.moved && event.type === "pointerup") {
-        enterFull(hitTest(event.nativeEvent.offsetX, event.nativeEvent.offsetY));
-      }
-      return;
-    }
+    if (!interactive) return;
     pointers.current.delete(event.pointerId);
     const g = gesture.current;
     if (g && !g.moved && pointers.current.size === 0) {
@@ -1421,7 +1457,26 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
       }
       lastTap.current = now;
     }
-    if (pointers.current.size === 0) gesture.current = null;
+    // Prst koji ostane na zaslonu nastavlja od trenutnog pogleda i mjerila; inače pogled odskoči na stanje prije zuma.
+    // `moved` ostaje, da se njegovo podizanje ne protumači kao dodir cvijeta.
+    const rest = [...pointers.current.values()];
+    gesture.current =
+      rest.length === 0
+        ? null
+        : {
+            x: rest[0].x,
+            y: rest[0].y,
+            vx: view.current.x,
+            vy: view.current.y,
+            moved: true,
+            pinch: rest.length === 2 ? Math.hypot(rest[0].x - rest[1].x, rest[0].y - rest[1].y) : 0,
+            scale: view.current.scale,
+          };
+  };
+  // Na mobitelu je livada u stranici samo pregled: dodir je otvara preko cijelog zaslona. Tek na `click`, jer bi
+  // inače isti dodir pritisnuo i gumb koji se u međuvremenu otvorio pod prstom.
+  const onCanvasClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
+    if (!interactive) enterFull(hitTest(event.nativeEvent.offsetX, event.nativeEvent.offsetY));
   };
 
   useEffect(() => {
@@ -1503,6 +1558,7 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
   }, [toast]);
 
   const startDemo = () => {
+    stopWalk();
     setSelected(null);
     setQuery("");
     wantOverview.current = true;
@@ -1510,6 +1566,7 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
     if (window.matchMedia(SMALL_SCREEN).matches) enterFull(null);
   };
   const stopDemo = () => {
+    stopWalk();
     setSelected(null);
     setQuery("");
     wantOverview.current = true;
@@ -1517,6 +1574,7 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
   };
   const openClaim = (name = "") => {
     if (demo) stopDemo();
+    stopWalk();
     setQuery("");
     setClaim({ name });
   };
@@ -1545,12 +1603,15 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
         {t.search.label}
       </label>
       <input
+        ref={searchInput}
         id="livada-trazi"
         type="search"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         onFocus={() => {
-          if (!interactive) enterFull(null);
+          if (interactive) return;
+          wantSearchFocus.current = true;
+          enterFull(null);
         }}
         placeholder={t.search.placeholder}
         autoComplete="off"
@@ -1641,6 +1702,7 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
+          onClick={onCanvasClick}
           onKeyDown={onKeyDown}
           className={`block w-full font-sans outline-none focus-visible:ring-4 focus-visible:ring-teal ${
             full ? "h-dvh" : "h-[52svh] sm:h-[min(70vh,620px)]"
@@ -1677,15 +1739,17 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
               </button>
             </p>
           ) : null}
-          <p className="pointer-events-auto self-start rounded-full bg-white/90 px-3.5 py-1.5 text-[13px] font-bold">
-            {fill(t.count, { count: count.toLocaleString("hr-HR") })}
-            {flowers && !demo && weekNew >= WEEK_THRESHOLD ? (
-              <span className="font-semibold text-plum-soft">
-                {" · "}
-                {fill(t.weekNew, { count: weekNew.toLocaleString("hr-HR") })}
-              </span>
-            ) : null}
-          </p>
+          {flowers ? (
+            <p className="pointer-events-auto self-start rounded-full bg-white/90 px-3.5 py-1.5 text-[13px] font-bold">
+              {fill(t.count, { count: count.toLocaleString("hr-HR") })}
+              {!demo && weekNew >= WEEK_THRESHOLD ? (
+                <span className="font-semibold text-plum-soft">
+                  {" · "}
+                  {fill(t.weekNew, { count: weekNew.toLocaleString("hr-HR") })}
+                </span>
+              ) : null}
+            </p>
+          ) : null}
           {interactive && flowers && count > 0 ? (
             <div className="pointer-events-auto -mx-3 flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:none]" role="group" aria-label={t.filtersLabel}>
               <button
@@ -1769,13 +1833,14 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
 
         {selected && interactive && (small || cardPos) ? (
           <div
+            ref={cardRef}
             role="dialog"
             aria-label={selected.name}
             style={small || !cardPos ? undefined : { left: cardPos.left, top: cardPos.top }}
             className={
               small
                 ? "absolute inset-x-0 bottom-0 z-20 flex max-h-[62%] flex-col gap-1.5 overflow-auto rounded-t-[28px] bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] pr-12 shadow-[0_-18px_40px_-18px_rgba(51,36,43,0.55)]"
-                : "absolute z-20 flex w-[min(300px,calc(100%-24px))] flex-col gap-1.5 rounded-3xl bg-white p-4 pr-12 shadow-[0_18px_40px_-18px_rgba(51,36,43,0.55)]"
+                : "absolute z-20 flex max-h-[calc(100%-24px)] w-[min(300px,calc(100%-24px))] flex-col gap-1.5 overflow-auto rounded-3xl bg-white p-4 pr-12 shadow-[0_18px_40px_-18px_rgba(51,36,43,0.55)]"
             }
           >
             <button
@@ -1799,7 +1864,7 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
               {freshLabel(selected) ? ` · ${freshLabel(selected)}` : ""}
             </span>
             {selectedHasMemorial ? (
-              <div className="mt-1 flex items-center gap-3 rounded-2xl bg-butter p-2.5">
+              <div className="-mr-8 mt-1 flex items-center gap-3 rounded-2xl bg-butter p-2.5">
                 <span className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-mint text-teal">
                   {selectedInfo?.coverPhotoId ? (
                     <img src={photoUrl(selectedInfo.coverPhotoId, "thumb")} alt="" className="size-full object-cover" />
@@ -1820,7 +1885,7 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
               </div>
             ) : null}
             {neighbours.length > 0 ? (
-              <div className="flex flex-wrap items-center gap-x-1.5 text-sm text-plum-soft">
+              <div className="-mr-8 flex flex-wrap items-center gap-x-1.5 text-sm text-plum-soft">
                 <span>{t.card.neighbours}</span>
                 {neighbours.map((flower) => (
                   <button
@@ -1836,7 +1901,9 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
               </div>
             ) : null}
             {!demo ? (
-              <div className="mt-2 flex flex-wrap gap-2">
+              // Desni rub kartice čuva mjesto gumbu za zatvaranje; niže ga nema, pa redovi idu do ruba i kartica je niža.
+              // Na niskom prozoru sadržaj kartice se pomiče, a gumbi ostaju vidljivi pri njezinu dnu.
+              <div className={`-mr-8 flex flex-wrap gap-2 ${small ? "mt-2" : "sticky -bottom-4 -mb-4 bg-white pb-4 pt-2"}`}>
                 {selectedHasMemorial ? (
                   <Link
                     href={`/spomen/${selected.slug}` as Route}
@@ -1887,7 +1954,7 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
           </button>
         </div>
 
-        {claim ? <ClaimSheet initialName={claim.name} onClose={() => setClaim(null)} /> : null}
+        {claim ? <ClaimSheet initialName={claim.name} onClose={closeClaim} /> : null}
       </div>
 
       {todayText && !full ? (
@@ -1988,6 +2055,8 @@ function ClaimSheet({ initialName, onClose }: { initialName: string; onClose: ()
   const [placed, setPlaced] = useState<number | null>(null);
   // „Dan kojeg se sjećaš”: ključ stiže u odgovoru na slanje traga i živi samo u ovom obrascu.
   const [dayKey, setDayKey] = useState<string | null>(null);
+  // Poveznica do cvijeta kad e-mail nije otišao; inače je samo u e-mailu.
+  const [viewUrl, setViewUrl] = useState<string | null>(null);
   const [rememberDay, setRememberDay] = useState(0);
   const [rememberMonth, setRememberMonth] = useState(0);
   const [rememberState, setRememberState] = useState<"idle" | "saving" | "saved">("idle");
@@ -1996,11 +2065,15 @@ function ClaimSheet({ initialName, onClose }: { initialName: string; onClose: ()
   const nameInput = useRef<HTMLInputElement>(null);
   const emailInput = useRef<HTMLInputElement>(null);
 
+  // Samo pri otvaranju: vrijeme ispunjavanja i fokus ne smiju se vraćati na početak dok se livada iza obrasca crta.
   useEffect(() => {
     startedAt.current = Date.now();
     nameInput.current?.focus();
+  }, []);
+
+  useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape" && !shareOpen()) onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -2050,11 +2123,13 @@ function ClaimSheet({ initialName, onClose }: { initialName: string; onClose: ()
           website: "",
         }),
       });
-      const data = (await response.json().catch(() => ({}))) as { status?: string; number?: number; error?: string; dayKey?: string };
+      const data = (await response.json().catch(() => ({}))) as { status?: string; number?: number; error?: string; dayKey?: string; emailed?: boolean; viewUrl?: string };
       if (response.ok && data.status === "visible" && typeof data.number === "number") {
         rememberMine(data.number);
         setPlaced(data.number);
-        setDayKey(typeof data.dayKey === "string" ? data.dayKey : null);
+        setViewUrl(data.emailed === false && typeof data.viewUrl === "string" ? data.viewUrl : null);
+        // Bez poslanog e-maila adresa se ne može potvrditi, pa se ne nudi ni dan godišnjeg podsjetnika.
+        setDayKey(data.emailed !== false && typeof data.dayKey === "string" ? data.dayKey : null);
         setStep(3);
         trackEvent("meadowTrail", email);
         return;
@@ -2266,9 +2341,14 @@ function ClaimSheet({ initialName, onClose }: { initialName: string; onClose: ()
               {t.claim.sentTitle}
             </h3>
             <p className="text-[16px] leading-relaxed [overflow-wrap:anywhere]">
-              {fill(t.claim.sentBody, { name, number: placed ?? "", email: email.trim() })}
+              {fill(viewUrl ? t.claim.sentBodyNoEmail : t.claim.sentBody, { name, number: placed ?? "", email: email.trim() })}
             </p>
-            {newsletter || anniversary ? <p className="text-[14px] text-plum-soft">{t.claim.sentSpam}</p> : null}
+            {viewUrl ? (
+              <a href={viewUrl} className="font-bold text-teal-deep underline underline-offset-4 [overflow-wrap:anywhere]">
+                {viewUrl}
+              </a>
+            ) : null}
+            {newsletter || anniversary ? <p className="text-[14px] text-plum-soft">{viewUrl ? t.claim.sentNoOptIn : t.claim.sentSpam}</p> : null}
             {dayKey && placed ? (
               <div className="flex flex-col gap-2 rounded-2xl bg-white p-4">
                 <p className="font-bold">{t.claim.rememberDay.title}</p>

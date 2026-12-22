@@ -72,19 +72,11 @@ export async function startMemorialCheckoutAction(
   } catch {
     // ništa
   }
-  if (formData.get("reminders") === "on" && viewer) {
-    // Podsjetnici stižu tek kad je paket plaćen i adresa potvrđena; ovdje se samo pamti pristanak.
-    const supabase = await createSessionClient();
-    await supabase
-      .from("reminder_prefs")
-      .upsert(
-        { memorial_id: memorialId, user_id: viewer.id, birthday: true, adoption: true, anniversary: true, updated_at: new Date().toISOString() },
-        { onConflict: "memorial_id,user_id" },
-      );
-  }
+  // Pristanak na podsjetnike putuje s narudžbom: baza ga prije plaćenog paketa ne prima.
+  const reminders = formData.get("reminders") === "on";
   const result = await createCheckout({
     viewer,
-    items: [{ kind: "memorial", productKey, memorialId, publish: true, visibility }],
+    items: [{ kind: "memorial", productKey, memorialId, publish: true, visibility, reminders }],
     promoCode,
     waiverAccepted: true,
     cancelPath,
@@ -140,7 +132,9 @@ export async function checkMemorialPromoAction(
     return { ok: false, error: result.message };
   }
   if (!result.quote.promoApplied) {
-    return { ok: false, error: wizard.review.paid.promoNoEffect };
+    // Popust za sljedeći spomen već je u cijeni i nije manji od popusta s koda.
+    const repeat = result.quote.lines[0]?.discountReason === "repeat";
+    return { ok: false, error: repeat ? wizard.review.paid.promoRepeat : wizard.review.paid.promoNoEffect };
   }
   return {
     ok: true,
@@ -150,10 +144,71 @@ export async function checkMemorialPromoAction(
   };
 }
 
+type SessionClient = Awaited<ReturnType<typeof createSessionClient>>;
+
+/**
+ * Objava spomena s plaćenim paketom. Vidljivost se postavlja prije objave, pa privatni spomen ni na
+ * trenutak nije javan; ako se ne može postaviti, spomen se ne objavljuje. Uspjeh vodi na spomen.
+ */
+async function publishWithVisibility(
+  supabase: SessionClient,
+  memorialId: string,
+  visibility: (typeof VISIBILITIES)[number],
+): Promise<CheckoutState> {
+  const { error: visibilityError } = await supabase.rpc("set_memorial_visibility", {
+    p_id: memorialId,
+    p_visibility: visibility,
+  });
+  if (visibilityError) {
+    return { error: common.errors.generic };
+  }
+  const { data: slug, error } = await supabase.rpc("publish_memorial", { p_id: memorialId });
+  if (error || !slug) {
+    // Objava nije uspjela (npr. nema imena); paket ostaje na spomenu i korisnik je može ponoviti.
+    const message = error?.message ?? "";
+    return { error: message.includes("name_required") ? wizard.review.missingName : common.errors.generic };
+  }
+  updateTag(`memorial:${memorialId}`);
+  updateTag(`memorial-slug:${slug}`);
+  updateTag("sitemap");
+  updateTag("livada");
+  updateTag(MEADOW_TAG);
+  redirect(`/spomen/${slug}?objavljeno=1`);
+}
+
+/**
+ * Objava nacrta koji već ima plaćeni paket (poklon primijenjen na nacrt, spomen povučen s objave).
+ * Ništa se ne naplaćuje; vlasnik bira samo tko smije vidjeti spomen.
+ */
+export async function publishPaidDraftAction(
+  memorialId: string,
+  _previous: CheckoutState,
+  formData: FormData,
+): Promise<CheckoutState> {
+  const viewer = await getViewer();
+  const visibility = VISIBILITIES.find((value) => value === formData.get("visibility"));
+  if (!viewer || !visibility) {
+    // Bez jasnog odabira se ne objavljuje: spomen je dotad mogao biti privatan.
+    return { error: common.errors.generic };
+  }
+  const supabase = await createSessionClient();
+  const { data: memorial } = await supabase
+    .from("memorials")
+    .select("owner_id, tier, status")
+    .eq("id", memorialId)
+    .maybeSingle();
+  if (!memorial || memorial.owner_id !== viewer.id || memorial.tier === "free") {
+    return { error: common.errors.generic };
+  }
+  if (memorial.status !== "draft") {
+    return { error: memorial.status === "hidden" ? wizard.review.hidden : common.errors.generic };
+  }
+  return publishWithVisibility(supabase, memorialId, visibility);
+}
+
 /**
  * Primjena već plaćenog ili poklonjenog paketa na ovaj spomen i objava, uz vidljivost koju vlasnik
  * odabere. Baza provjerava da pravo pripada korisniku i da je spomen njegov i još besplatan.
- * Vidljivost se postavlja prije objave, pa privatni spomen ni na trenutak nije javan.
  */
 export async function applyPackageAndPublishAction(
   memorialId: string,
@@ -176,23 +231,5 @@ export async function applyPackageAndPublishAction(
     return { error: common.errors.generic };
   }
   updateTag(`memorial:${memorialId}`);
-  const { error: visibilityError } = await supabase.rpc("set_memorial_visibility", {
-    p_id: memorialId,
-    p_visibility: visibility,
-  });
-  if (visibilityError) {
-    // Paket je primijenjen, ali se spomen ne objavljuje s vidljivošću koju vlasnik nije odabrao.
-    return { error: common.errors.generic };
-  }
-  const { data: slug, error } = await supabase.rpc("publish_memorial", { p_id: memorialId });
-  if (error || !slug) {
-    // Paket je primijenjen; objava nije uspjela (npr. nema imena). Korisnik je može ponoviti.
-    const message = error?.message ?? "";
-    return { error: message.includes("name_required") ? wizard.review.missingName : common.errors.generic };
-  }
-  updateTag(`memorial-slug:${slug}`);
-  updateTag("sitemap");
-  updateTag("livada");
-  updateTag(MEADOW_TAG);
-  redirect(`/spomen/${slug}?objavljeno=1`);
+  return publishWithVisibility(supabase, memorialId, visibility);
 }

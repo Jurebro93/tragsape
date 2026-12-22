@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { readConsent, subscribeConsent } from "@/components/consent/consent-store";
 import { stashPrivateHash } from "@/components/consent/private-hash";
-import { trackingAllowedPath, validPixelId } from "@/lib/consent";
+import { pageViewAllowedPath, trackingAllowedPath, validPixelId } from "@/lib/consent";
 
 type Fbq = ((...args: unknown[]) => void) & { callMethod?: (...args: unknown[]) => void; queue: unknown[]; loaded: boolean; disablePushState?: boolean; version: string; push: unknown };
 
@@ -49,7 +49,8 @@ function loadPixel(id: string): void {
 
 /**
  * Meta Pixel: samo uz privolu, samo na javnim informativnim stranicama (`trackingAllowedPath`) i samo
- * kad je postavljen NEXT_PUBLIC_META_PIXEL_ID. Na svakoj takvoj stranici šalje se PageView.
+ * kad je postavljen NEXT_PUBLIC_META_PIXEL_ID. Na svakoj takvoj stranici šalje se PageView, osim na
+ * stranici zahvale nakon plaćanja (`pageViewAllowedPath`): ondje ide samo kupnja (`trackPurchase`).
  */
 export function MetaPixel() {
   const pathname = usePathname();
@@ -61,7 +62,9 @@ export function MetaPixel() {
     // Pixel adresu čita sam: dio iza # (može nositi ime ljubimca) miče se prije učitavanja i slanja.
     stashPrivateHash();
     loadPixel(PIXEL_ID);
-    window.fbq?.("track", "PageView");
+    if (pageViewAllowedPath(pathname)) {
+      window.fbq?.("track", "PageView");
+    }
   }, [pathname, consent]);
   return null;
 }

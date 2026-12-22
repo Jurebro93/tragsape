@@ -12,6 +12,8 @@ export type CheckoutItem =
       memorialId: string;
       publish: boolean;
       visibility?: "public" | "unlisted" | "private";
+      /** Kupac je uz plaćanje uključio podsjetnike; upisuje ih `fulfill_order`, tek uz plaćeni paket. */
+      reminders?: boolean;
     }
   | { kind: "upgrade"; memorialId: string }
   | {

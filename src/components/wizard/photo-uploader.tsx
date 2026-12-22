@@ -13,6 +13,8 @@ import { wizard } from "@/messages/hr/wizard";
 
 const MAX_EDGE = 2000;
 const text = wizard.story.photos;
+/** Zahtjev nije stigao do poslužitelja (npr. prekid veze). */
+const FAILED = { ok: false as const, error: wizard.story.saveError };
 
 /**
  * Smanjuje fotografiju u pregledniku prije slanja: brže učitavanje na mobilnoj mreži.
@@ -29,7 +31,13 @@ async function downscale(file: File): Promise<Blob> {
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(bitmap.width * scale);
     canvas.height = Math.round(bitmap.height * scale);
-    canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const context = canvas.getContext("2d");
+    if (context) {
+      // JPEG nema prozirnost: bez podloge bi prozirni dijelovi (izrezan ljubimac) postali crni.
+      context.fillStyle = "white";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    }
     bitmap.close();
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.88));
     return blob ?? file;
@@ -107,7 +115,7 @@ export function PhotoUploader({
   async function makeCover(photoId: string) {
     const previous = coverId;
     setCoverId(photoId);
-    const result = await setCoverAction(memorialId, photoId);
+    const result = await setCoverAction(memorialId, photoId).catch(() => FAILED);
     if (!result.ok) {
       setCoverId(previous);
       setError(result.error);
@@ -115,7 +123,7 @@ export function PhotoUploader({
   }
 
   async function remove(photoId: string) {
-    const result = await deletePhotoAction(memorialId, photoId);
+    const result = await deletePhotoAction(memorialId, photoId).catch(() => FAILED);
     if (!result.ok) {
       setError(result.error);
       return;
@@ -162,7 +170,7 @@ export function PhotoUploader({
                     onBlur={(event) => {
                       const value = event.target.value;
                       if (value !== (photo.caption ?? "")) {
-                        void setPhotoCaptionAction(memorialId, photo.id, value).then((result) => {
+                        void setPhotoCaptionAction(memorialId, photo.id, value).catch(() => FAILED).then((result) => {
                           if (!result.ok) {
                             setError(result.error);
                           } else {

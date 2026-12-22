@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState, useId } from "react";
+import { useActionState, useEffect, useId, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
+import { keepValues } from "@/lib/keep-values";
 import { owner } from "@/messages/hr/owner";
 import { Feedback } from "./feedback";
 import { ResetWhenHidden } from "./reset-when-hidden";
@@ -12,9 +13,16 @@ const t = owner.members;
 
 function InviteFields({ action }: { action: FormAction }) {
   const id = useId();
+  const form = useRef<HTMLFormElement>(null);
   const [state, formAction, pending] = useActionState(action, idleState);
+  // Adresa ostaje upisana kad pozivnica nije otišla; prazni se tek nakon uspjeha.
+  useEffect(() => {
+    if (state.done) {
+      form.current?.reset();
+    }
+  }, [state]);
   return (
-    <form action={formAction} className="flex flex-col gap-3">
+    <form ref={form} action={formAction} onSubmit={keepValues(formAction)} className="flex flex-col gap-3">
       <Field label={t.form.email} htmlFor={`${id}-email`} hint={t.form.hint}>
         <Input
           id={`${id}-email`}

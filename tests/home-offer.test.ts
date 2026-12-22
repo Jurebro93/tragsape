@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { newsletterPopupExcluded } from "@/components/newsletter/popup-paths";
+import { newsletterPopupExcluded, popupDelay, popupWouldInterrupt } from "@/components/newsletter/popup-paths";
 import { EXAMPLE_FREE_PARTS, EXAMPLE_PAID_PARTS, exampleMemorial, examplePaidParts } from "@/lib/example-memorials";
 import { EXAMPLE_PETS } from "@/lib/examples";
 import { presentForTier } from "@/lib/memorial";
@@ -18,7 +18,7 @@ describe("skočni prozor za newsletter", () => {
   });
 
   it("ne nudi se na spomenima, izradi, računu, prijavi i plaćanju", () => {
-    for (const path of ["/spomen/medo", "/izradi", "/izradi/abc/pregled", "/moji-ljubimci", "/prijava", "/naplata/uspjeh", "/poklon", "/gesta", "/obitelj/horvat", "/admin/clanci", "/newsletter"]) {
+    for (const path of ["/spomen/medo", "/izradi", "/izradi/abc/pregled", "/moji-ljubimci", "/prijava", "/naplata/uspjeh", "/poklon", "/gesta", "/obitelj/horvat", "/admin/clanci", "/newsletter", "/popust"]) {
       expect(newsletterPopupExcluded(path)).toBe(true);
     }
   });
@@ -32,6 +32,33 @@ describe("skočni prozor za newsletter", () => {
   it("sličan početak adrese nije izuzet", () => {
     expect(newsletterPopupExcluded("/cjenik-usluga")).toBe(false);
     expect(newsletterPopupExcluded("/livadarstvo")).toBe(false);
+  });
+
+  type Page = Parameters<typeof popupWouldInterrupt>[0];
+  /** Najmanja zamjena za stranicu: koji selektori nešto nađu i što je u fokusu. */
+  const page = ({ open = "", focus = "", overflow = "" }: { open?: string; focus?: string; overflow?: string }) =>
+    ({
+      querySelector: (selector: string) => (open !== "" && selector.split(", ").includes(open) ? {} : null),
+      activeElement: focus === "" ? null : { matches: (selector: string) => selector.split(", ").includes(focus) },
+      body: { style: { overflow } },
+    }) as unknown as Page;
+
+  it("ne prekida onoga tko nešto ispunjava", () => {
+    expect(popupWouldInterrupt(page({}))).toBe(false);
+    expect(popupWouldInterrupt(page({ focus: "button" }))).toBe(false);
+    // Izvorni <dialog> otvoren sa showModal() nema atribut aria-modal.
+    expect(popupWouldInterrupt(page({ open: "dialog[open]" }))).toBe(true);
+    expect(popupWouldInterrupt(page({ open: '[aria-modal="true"]' }))).toBe(true);
+    expect(popupWouldInterrupt(page({ overflow: "hidden" }))).toBe(true);
+    for (const focus of ["input", "textarea", "select"]) {
+      expect(popupWouldInterrupt(page({ focus })), focus).toBe(true);
+    }
+  });
+
+  it("zbraja vrijeme na dopuštenim stranicama, ali ne iskače čim se stranica otvori", () => {
+    expect(popupDelay(0)).toBe(30_000);
+    expect(popupDelay(12_000)).toBe(18_000);
+    expect(popupDelay(60_000)).toBe(5_000);
   });
 });
 

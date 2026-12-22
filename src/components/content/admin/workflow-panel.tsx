@@ -65,11 +65,8 @@ function publishExplanation(state: ReviewState): string | null {
     case "draft":
       return t.why.publishDraft;
     case "in_review":
-      return vetReviewMissing(state) ? t.why.publishNeedsVet : t.why.publishNeedsOwner;
+      return t.why.publishNeedsOwner;
     case "approved":
-      if (vetReviewMissing(state)) {
-        return t.why.publishVetOnly;
-      }
       return state.ownerApprovedAt === null ? t.why.publishNeedsOwner : null;
     case "archived":
       return t.why.publishArchived;
@@ -198,30 +195,14 @@ export function WorkflowPanel({
                   required
                 />
               </Field>
-              {step("vet_review", vetMissing ? "primary" : "secondary")}
+              {step("vet_review", "secondary")}
             </form>
           ) : null}
 
           <form action={action} className="flex flex-col gap-3">
             {intents.includes("submit_review") ? step("submit_review") : null}
 
-            {article.status === "in_review" || intents.includes("approve") ? (
-              <>
-                <Button
-                  type="submit"
-                  name="intent"
-                  value="approve"
-                  size="md"
-                  disabled={blocked || !intents.includes("approve")}
-                  className="w-full"
-                >
-                  {t.actions.approve}
-                </Button>
-                {!intents.includes("approve") ? (
-                  <p className="text-sm text-plum-soft">{t.why.approveNeedsVet}</p>
-                ) : null}
-              </>
-            ) : null}
+            {intents.includes("approve") ? step("approve") : null}
 
             {article.status === "published" ? (
               <>

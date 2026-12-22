@@ -5,6 +5,7 @@ import { useActionState, useEffect, useId, useState } from "react";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field, Input, Textarea } from "@/components/ui/field";
+import { catchFailure } from "@/lib/action-failure";
 import { fill } from "@/lib/text";
 import { owner } from "@/messages/hr/owner";
 import { LETTER_BODY_MAX, LETTER_TITLE_MAX } from "./limits";
@@ -35,9 +36,23 @@ type Props = {
 
 const t = owner.letters;
 
+/** Pismo koje nije stiglo do poslužitelja: poruka i sve upisano natrag u polja. */
+function unsent(_previous: LetterFormState, formData: FormData): LetterFormState {
+  return {
+    error: t.saveFailed,
+    fieldErrors: {},
+    values: {
+      writtenOn: String(formData.get("written_on") ?? ""),
+      title: String(formData.get("title") ?? ""),
+      body: String(formData.get("body") ?? ""),
+      visibility: formData.get("visibility") === "public" ? "public" : "private",
+    },
+  };
+}
+
 function LetterFields({ action, initial, maxDate, cancelHref, arm }: Props & { arm: (armed: boolean) => void }) {
   const id = useId();
-  const [state, formAction, pending] = useActionState(action, { error: null, fieldErrors: {} });
+  const [state, formAction, pending] = useActionState(catchFailure(action, unsent), { error: null, fieldErrors: {} });
   const values = state.values ?? initial;
   const [length, setLength] = useState(values.body.length);
   // Pismo koje nije spremljeno zbog greške i dalje je nacrt koji treba sačuvati.

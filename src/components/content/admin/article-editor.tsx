@@ -320,15 +320,15 @@ function EditorForm({
     draft.needsVet !== article.needsVetReview ||
     CTA_SLOTS.some((slot) => draft.cta[slot] !== article.cta[slot]);
 
-  // Ista pravila kao na poslužitelju: što ova izmjena znači za pregled i odobrenje.
+  // Ista pravila kao na poslužitelju: briše li ova izmjena upisani pregled veterinara.
   const review: ReviewState = {
     status: article.status,
     needsVetReview: article.needsVetReview,
     vetReviewedAt: article.vetReviewedAt,
     ownerApprovedAt: article.ownerApprovedAt,
   };
-  const effect = reviewAfterEdit(review, { needsVetReview: draft.needsVet, contentChanged });
-  const needsConfirm = !isNew && (editNeedsConfirmation(review, effect) || state.needsConfirm === true);
+  const effect = reviewAfterEdit(review, { contentChanged });
+  const needsConfirm = !isNew && (editNeedsConfirmation(effect) || state.needsConfirm === true);
 
   // Zatvaranje kartice s nespremljenim tekstom traži potvrdu preglednika.
   useEffect(() => {
@@ -563,13 +563,7 @@ function EditorForm({
           {needsConfirm ? (
             <div className="flex flex-col gap-3 rounded-2xl border-2 border-sun bg-butter p-4" role="alert">
               <p className="font-display text-lg font-extrabold">{t.confirm.title}</p>
-              <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[15px] leading-relaxed">
-                {effect.clearVetReview ? <li>{t.confirm.vetCleared}</li> : null}
-                {!effect.clearVetReview && effect.clearOwnerApproval ? <li>{t.confirm.vetNeeded}</li> : null}
-                {effect.status !== article.status ? (
-                  <li>{article.status === "published" ? t.confirm.unpublished : t.confirm.backToReview}</li>
-                ) : null}
-              </ul>
+              <p className="text-[15px] leading-relaxed">{t.confirm.vetCleared}</p>
               <label className="flex cursor-pointer items-center gap-3 text-[15px] font-bold">
                 <input
                   type="checkbox"

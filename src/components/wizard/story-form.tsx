@@ -2,56 +2,38 @@
 
 import type { Route } from "next";
 import Link from "next/link";
-import { useEffect, useRef, useState, useTransition } from "react";
-import { goToReviewAction, saveStoryAction } from "@/app/izradi/actions";
+import { unstable_rethrow } from "next/navigation";
+import { useEffect, useState, useTransition } from "react";
+import { goToReviewAction, saveStoryAction, type SaveStoryResult } from "@/app/izradi/actions";
 import { PhotoUploader } from "@/components/wizard/photo-uploader";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { DEDICATION_MAX, type Photo } from "@/lib/memorial";
+import {
+  changedStoryFields,
+  mergeStoryValues,
+  storedStoryValues,
+  storyFieldErrors,
+  type StoryFieldErrors,
+  type StoryValues,
+} from "@/lib/story-values";
 import { fill } from "@/lib/text";
 import { takeHandoff } from "@/lib/tools/handoff";
 import { storyHelper } from "@/messages/hr/story-helper";
 import { wizard } from "@/messages/hr/wizard";
 import { InAppBrowserNote } from "@/components/wizard/in-app-browser-note";
 
-export type StoryInitial = {
-  dedication: string;
-  story: string;
-  nicknames: string;
-  traits: string;
-  toy: string;
-  treat: string;
-  place: string;
-  habits: string;
-  video: string;
-};
-
 const text = wizard.story;
 
-function toList(value: string): string[] {
-  return value
-    .split(",")
-    .map((item) => item.trim())
-    .filter(Boolean);
-}
+/** Polja redom kojim stoje u obrascu; ključ je i `id` polja. */
+const FIELD_ORDER: ReadonlyArray<keyof StoryValues> = ["dedication", "traits", "nicknames", "toy", "treat", "place", "habits", "story", "video"];
 
-/** Pretvara vrijednosti obrasca u oblik koji sprema baza. */
-function toPatch(values: StoryInitial) {
-  return {
-    dedication: values.dedication,
-    story_md: values.story,
-    nicknames: toList(values.nicknames).slice(0, 8),
-    traits: toList(values.traits).slice(0, 12),
-    favorite_toy: values.toy,
-    favorite_treat: values.treat,
-    favorite_place: values.place,
-    funny_habits: values.habits,
-    video_url: values.video,
-  };
-}
-
-/** Drugi korak. Svako polje se sprema kad ga korisnik napusti, pa se nacrt ne gubi. */
+/**
+ * Drugi korak. Svako polje se sprema kad ga korisnik napusti, pa se nacrt ne gubi. Šalju se samo polja
+ * koja je korisnik promijenio: Next posjećenu stranicu čuva skrivenu, pa obrazac zna biti stariji od
+ * baze, u koju u međuvremenu pišu i pomoćnik za priču, suradnik ili drugi uređaj.
+ */
 export function StoryForm({
   memorialId,
   initial,
@@ -62,7 +44,7 @@ export function StoryForm({
   canSaveLater = false,
 }: {
   memorialId: string;
-  initial: StoryInitial;
+  initial: StoryValues;
   photos: Photo[];
   coverPhotoId: string | null;
   photoLimit: number;
@@ -73,8 +55,17 @@ export function StoryForm({
   const [values, setValues] = useState(initial);
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<StoryFieldErrors>({});
   const [leaving, startLeaving] = useTransition();
-  const saved = useRef(JSON.stringify(toPatch(initial)));
+  // Zadnje poznato stanje u bazi: s poslužitelja ili nakon vlastitog spremanja.
+  const [saved, setSaved] = useState(initial);
+  const serverState = JSON.stringify(initial);
+  const [seenServerState, setSeenServerState] = useState(serverState);
+  if (seenServerState !== serverState) {
+    setSeenServerState(serverState);
+    setValues((current) => mergeStoryValues(current, saved, initial));
+    setSaved(initial);
+  }
 
   // Posveta složena u alatu za posvetu stiže kroz memoriju kartice (nikad kroz adresu) i upisuje se
   // samo u prazno polje; sprema se kao i svako drugo polje, pri napuštanju polja ili nastavku.
@@ -88,33 +79,53 @@ export function StoryForm({
     }
   }, []);
 
-  function set<K extends keyof StoryInitial>(key: K, value: string) {
+  function set<K extends keyof StoryValues>(key: K, value: string) {
     setValues((current) => ({ ...current, [key]: value }));
   }
 
-  async function save(): Promise<boolean> {
-    const patch = toPatch(values);
-    const serialized = JSON.stringify(patch);
-    if (serialized === saved.current) {
-      return true;
+  /** Ispravna polja se spremaju i kad neko drugo nije ispravno; ono dobiva poruku uz sebe. */
+  async function save(): Promise<{ ok: boolean; invalid: StoryFieldErrors }> {
+    const patch = changedStoryFields(values, saved);
+    if (Object.keys(patch).length === 0) {
+      setFieldErrors({});
+      setStatus((current) => (current === "error" ? "idle" : current));
+      return { ok: true, invalid: {} };
     }
     setStatus("saving");
-    const result = await saveStoryAction(memorialId, patch);
-    if (result.ok) {
-      saved.current = serialized;
-      setStatus("saved");
-      setError(null);
-      return true;
+    // Prekid veze ne smije zamijeniti obrazac stranicom greške: upisano ostaje, uz poruku.
+    const result: SaveStoryResult = await saveStoryAction(memorialId, patch).catch(() => ({ ok: false, error: text.saveError }));
+    if (result.ok || result.fields) {
+      const invalid = result.ok ? {} : storyFieldErrors(result.fields ?? {});
+      // Samo poslana polja: ostala su za ovog korisnika i dalje onakva kakva su bila u bazi.
+      setSaved((current) => mergeStoryValues(current, saved, storedStoryValues(values, saved, invalid)));
+      setFieldErrors(invalid);
+      setStatus(result.ok ? "saved" : "error");
+      setError(result.ok ? null : result.error);
+      return { ok: result.ok, invalid };
     }
     setStatus("error");
     setError(result.error);
-    return false;
+    return { ok: false, invalid: {} };
   }
 
-  function next() {
+  /** „Na pregled” staje na prvom neispravnom polju; „Preskoči” sprema što može i ide dalje. */
+  function next(skipInvalid: boolean) {
     startLeaving(async () => {
-      if (await save()) {
+      const { ok, invalid } = await save();
+      const first = FIELD_ORDER.find((key) => invalid[key]);
+      if (!ok && !(skipInvalid && first)) {
+        if (first) {
+          document.getElementById(first)?.focus();
+        }
+        return;
+      }
+      try {
         await goToReviewAction(memorialId);
+      } catch (failure) {
+        // Uspješan prelazak je također iznimka (preusmjeravanje), pa ide dalje.
+        unstable_rethrow(failure);
+        setStatus("error");
+        setError(text.saveError);
       }
     });
   }
@@ -124,7 +135,7 @@ export function StoryForm({
       {/* Fotografija i posveta nisu obavezne; tko zapne, ide dalje bez njih. */}
       <button
         type="button"
-        onClick={next}
+        onClick={() => next(true)}
         disabled={leaving}
         className="min-h-11 self-start text-[15px] font-bold text-teal underline underline-offset-4 disabled:opacity-60"
       >
@@ -152,6 +163,7 @@ export function StoryForm({
         <Field
           label={text.dedication}
           htmlFor="dedication"
+          error={fieldErrors.dedication}
           optional
           hint={`${text.dedicationHint} ${fill(text.counter, { n: values.dedication.length, max: DEDICATION_MAX })}`}
         >
@@ -170,7 +182,7 @@ export function StoryForm({
           <h2 className="text-2xl font-extrabold">{text.more.title}</h2>
           {isPaid ? null : <p className="text-sm text-plum-soft">{text.more.note}</p>}
         </div>
-        <Field label={text.more.traits} htmlFor="traits" optional hint={text.more.listHint}>
+        <Field label={text.more.traits} htmlFor="traits" error={fieldErrors.traits} optional hint={text.more.listHint}>
           <Input
             id="traits"
             value={values.traits}
@@ -178,7 +190,7 @@ export function StoryForm({
             placeholder={text.more.traitsPlaceholder}
           />
         </Field>
-        <Field label={text.more.nicknames} htmlFor="nicknames" optional hint={text.more.listHint}>
+        <Field label={text.more.nicknames} htmlFor="nicknames" error={fieldErrors.nicknames} optional hint={text.more.listHint}>
           <Input
             id="nicknames"
             value={values.nicknames}
@@ -186,10 +198,10 @@ export function StoryForm({
             placeholder={text.more.nicknamesPlaceholder}
           />
         </Field>
-        <Field label={text.more.toy} htmlFor="toy" optional>
+        <Field label={text.more.toy} htmlFor="toy" error={fieldErrors.toy} optional>
           <Input id="toy" maxLength={120} value={values.toy} onChange={(event) => set("toy", event.target.value)} />
         </Field>
-        <Field label={text.more.treat} htmlFor="treat" optional>
+        <Field label={text.more.treat} htmlFor="treat" error={fieldErrors.treat} optional>
           <Input
             id="treat"
             maxLength={120}
@@ -197,7 +209,7 @@ export function StoryForm({
             onChange={(event) => set("treat", event.target.value)}
           />
         </Field>
-        <Field label={text.more.place} htmlFor="place" optional>
+        <Field label={text.more.place} htmlFor="place" error={fieldErrors.place} optional>
           <Input
             id="place"
             maxLength={120}
@@ -205,7 +217,7 @@ export function StoryForm({
             onChange={(event) => set("place", event.target.value)}
           />
         </Field>
-        <Field label={text.more.habits} htmlFor="habits" optional>
+        <Field label={text.more.habits} htmlFor="habits" error={fieldErrors.habits} optional>
           <Textarea
             id="habits"
             maxLength={600}
@@ -213,7 +225,7 @@ export function StoryForm({
             onChange={(event) => set("habits", event.target.value)}
           />
         </Field>
-        <Field label={text.more.story} htmlFor="story" optional hint={text.more.storyHint}>
+        <Field label={text.more.story} htmlFor="story" error={fieldErrors.story} optional hint={text.more.storyHint}>
           <Textarea
             id="story"
             maxLength={20000}
@@ -232,7 +244,7 @@ export function StoryForm({
         ) : (
           <p className="-mt-2 text-sm text-plum-soft">{storyHelper.paidNote}</p>
         )}
-        <Field label={text.more.video} htmlFor="video" optional hint={text.more.videoHint}>
+        <Field label={text.more.video} htmlFor="video" error={fieldErrors.video} optional hint={text.more.videoHint}>
           <Input
             id="video"
             type="url"
@@ -254,7 +266,7 @@ export function StoryForm({
         {status === "saving" ? text.saving : status === "saved" ? text.saved : null}
         {status === "error" ? <span className="font-medium text-danger">{error ?? text.saveError}</span> : null}
       </p>
-      <Button onClick={next} disabled={leaving}>
+      <Button onClick={() => next(false)} disabled={leaving}>
         {leaving ? text.saving : text.next}
       </Button>
       {canSaveLater ? (

@@ -41,7 +41,7 @@ export async function draftStoryAction(id: string, _previous: HelperState, formD
     species: speciesLabel(memorial.species),
     breed: memorial.breed,
     sex: memorial.sex,
-    years: yearsBetween(memorial.birthDate, memorial.deathDate),
+    years: yearsBetween(memorial.birthDate, memorial.deathDate, memorial.birthPrecision, memorial.deathPrecision),
     answers,
   });
   if (!result.ok) {
@@ -60,7 +60,8 @@ export async function draftStoryAction(id: string, _previous: HelperState, formD
 
 /** Sprema (uređeni) nacrt kao priču spomena. */
 export async function saveDraftAsStoryAction(id: string, formData: FormData): Promise<void> {
-  const story = String(formData.get("story") ?? "").trim().slice(0, 20000);
+  // Preglednik šalje prijelome kao CRLF, a spomen odlomke dijeli po praznom retku (\n\n).
+  const story = String(formData.get("story") ?? "").replace(/\r\n?/g, "\n").trim().slice(0, 20000);
   if (story !== "") {
     const supabase = await createSessionClient();
     const { data } = await supabase

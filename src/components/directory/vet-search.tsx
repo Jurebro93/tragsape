@@ -4,7 +4,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { Input } from "@/components/ui/field";
-import { searchKey } from "@/lib/directory";
+import { searchIndexKey, searchKey } from "@/lib/directory";
 import { fill } from "@/lib/text";
 import { directory as t } from "@/messages/hr/directory";
 
@@ -16,7 +16,7 @@ const LIMIT = 30;
 export function VetSearch({ items }: { items: SearchItem[] }) {
   const id = useId();
   const [query, setQuery] = useState("");
-  const indexed = useMemo(() => items.map((item) => ({ item, key: searchKey(`${item.city} ${item.name} ${item.county}`) })), [items]);
+  const indexed = useMemo(() => items.map((item) => ({ item, key: searchIndexKey(`${item.city} ${item.name} ${item.county}`) })), [items]);
   const words = searchKey(query).split(/\s+/).filter(Boolean);
   const matches = words.length === 0 || query.trim().length < 2 ? [] : indexed.filter(({ key }) => words.every((word) => key.includes(word)));
 

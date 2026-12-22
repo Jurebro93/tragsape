@@ -114,17 +114,30 @@ export function mapsUrl(entry: Pick<VetEntry, "lat" | "lng" | "name" | "street" 
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-/** Brojevi iz upisnika bivaju odvojeni točkom-zarezom ili zarezom; za poziv treba svaki zasebno. */
-export function phoneNumbers(phone: string): Array<{ label: string; tel: string }> {
+/** Broj koji se može nazvati: +385 i sedam do devet znamenki. */
+const CALLABLE = /^\+385\d{7,9}$/;
+
+/**
+ * Brojevi iz upisnika bivaju odvojeni točkom-zarezom, zarezom ili samo razmakom ispred novog pozivnog
+ * broja („01/2915-988 091/545-7954”); za poziv treba svaki zasebno. Krnji broj, koji se ne bi mogao
+ * nazvati, nema `tel` i prikazuje se kao običan tekst.
+ */
+export function phoneNumbers(phone: string): Array<{ label: string; tel: string | null }> {
   return phone
-    .split(/[;,]|\s{2,}/)
+    .split(/[;,]|\s{2,}|\s+(?=0\d{1,2}\/)/)
     .map((part) => part.trim())
     .filter((part) => /\d{6,}/.test(part.replace(/\D/g, "")))
     .map((label) => {
       const digits = label.replace(/[^\d+]/g, "");
-      const tel = digits.startsWith("+") ? digits : digits.startsWith("0") ? `+385${digits.slice(1)}` : digits;
-      return { label, tel };
+      const tel = digits.startsWith("0") ? `+385${digits.slice(1)}` : digits.startsWith("385") ? `+${digits}` : digits;
+      return { label, tel: CALLABLE.test(tel) ? tel : null };
     });
+}
+
+/** E-mail iz upisnika samo ako ima oblik adrese; ondje stoje i krnji zapisi („ne”, „vet.amb”). */
+export function directoryEmail(email: string): string | null {
+  const clean = email.trim();
+  return /^[^\s@]+@[a-z0-9.-]+\.[a-z]{2,24}$/i.test(clean) ? clean : null;
 }
 
 /** Za pretragu: mala slova bez dijakritike, da „cakovec” nađe „Čakovec”. */
@@ -134,6 +147,11 @@ export function searchKey(text: string): string {
     .replace(/đ/g, "dj")
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "");
+}
+
+/** Ključ zapisa za pretragu: „đ” i kao „dj” i kao „d”, da Đakovo nađu i „djakovo” i „dakovo”. */
+export function searchIndexKey(text: string): string {
+  return `${searchKey(text)} ${searchKey(text.replace(/đ/gi, "d"))}`;
 }
 
 /** Krematorij, groblje ili organizator kremacije; podaci iz `content/imenik/krematoriji.json`. */

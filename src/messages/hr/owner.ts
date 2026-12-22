@@ -89,6 +89,7 @@ export const owner = {
       publicBody: "Prikazuje se uz ostala javna pisma.",
     },
     save: "Spremi pismo",
+    saveFailed: "Pismo nije spremljeno. Provjeri vezu i pokušaj ponovno; tekst je i dalje ovdje.",
     deleteConfirm: "Obrisati ovo pismo? To se ne može poništiti.",
     shared: {
       title: "Javna pisma suradnika",
@@ -162,6 +163,7 @@ export const owner = {
       member_limit: "Spomen može imati najviše 10 suradnika. Ukloni nekoga pa pokušaj ponovno.",
       ownEmail: "To je tvoja adresa. Upiši e-mail osobe koju želiš pozvati.",
       alreadyMember: "Ta osoba već surađuje na ovom spomenu.",
+      notSent: "Pozivnica je spremljena, ali e-mail nije otišao. Pokušaj ponovno za nekoliko minuta.",
     },
   },
   invite: {

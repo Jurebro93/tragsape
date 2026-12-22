@@ -69,7 +69,7 @@ export async function inviteMemberAction(
     .eq("id", context.viewer.id)
     .maybeSingle();
   const inviter = profile?.display_name?.trim() || context.viewer.email || common.brand;
-  await sendEmail(
+  const delivered = await sendEmail(
     inviteEmail({
       to: email,
       inviter,
@@ -77,7 +77,11 @@ export async function inviteMemberAction(
       inviteUrl: `${env.siteUrl}/pozivnica/${token}`,
     }),
   );
+  // Popis se osvježava i kad poruka nije otišla: pozivnica je izdana i može se poslati ponovno.
   refresh();
+  if (!delivered) {
+    return { error: t.errors.notSent };
+  }
   return { error: null, done: true, message: fill(t.sent, { email }) };
 }
 

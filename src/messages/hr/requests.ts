@@ -24,10 +24,10 @@ export const requests = {
   },
   email: {
     subject: "Članak o tvojem pitanju je objavljen",
-    heading: "Napisali smo članak o temi koju si predložio",
+    heading: "Napisali smo članak o temi iz tvojeg pitanja",
     paragraph: "Hvala na pitanju. Istražili smo temu i objavili članak „{title}”. Uz svaku tvrdnju u članku stoji izvor.",
     button: "Pročitaj članak",
-    footnote: "Ovaj e-mail šaljemo jednom, jer si uz pitanje to zatražio. Drugih poruka nećemo slati bez tvoje privole.",
+    footnote: "Ovaj e-mail šaljemo jednom, jer je uz pitanje zatraženo da se javimo. Drugih poruka nećemo slati bez tvoje privole.",
   },
   admin: {
     title: "Pitanja čitatelja",
@@ -42,6 +42,6 @@ export const requests = {
     slugLabel: "Slug objavljenog članka",
     notify: "Spremi i javi e-mailom",
     notified: "javljeno {date}",
-    errors: { slug: "Članak s tom adresom nije objavljen.", failed: "Promjena nije spremljena." },
+    errors: { slug: "Članak s tom adresom nije objavljen.", failed: "Promjena nije spremljena.", notSent: "E-mail nije poslan, pa čitatelj još ništa nije dobio. Pokušaj ponovno za nekoliko minuta." },
   },
 } as const;

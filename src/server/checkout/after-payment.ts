@@ -2,6 +2,7 @@ import "server-only";
 import { revalidateTag } from "next/cache";
 import { buildOrderNotice } from "@/lib/order-notice";
 import { fill } from "@/lib/text";
+import { zagrebDayStart } from "@/lib/time";
 import { checkout } from "@/messages/hr/checkout";
 import { renderEmail, sendEmail, type EmailInput } from "@/server/email/send";
 import { env } from "@/server/env";
@@ -11,6 +12,14 @@ import type { FulfilledGift, OrderEffects } from "./types";
 
 const KNOWN_STATUSES = ["fulfilled", "already_paid", "refunded", "already_refunded"] as const;
 const SEND_NOW_TOLERANCE_MS = 60_000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** Koliko dana nakon zakazanog dana posao još pokušava poslati poklon; neispravna adresa se ne ponavlja zauvijek. */
+const GIFT_RETRY_DAYS = 14;
+/**
+ * Plaćanje i povrat mijenjaju vidljivost, pa se zastarjeli zapis ne smije poslužiti ni jednom: uz
+ * „max" bi prvi sljedeći posjet još dobio staru javnu stranicu spomena koji je već privatan.
+ */
+const NOW = { expire: 0 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -72,15 +81,15 @@ export function parseOrderEffects(value: unknown): OrderEffects {
 export function revalidateOrderTags(effects: OrderEffects): void {
   try {
     for (const memorialId of effects.memorialIds) {
-      revalidateTag(`memorial:${memorialId}`, "max");
+      revalidateTag(`memorial:${memorialId}`, NOW);
     }
     revalidateTag("donations", "max");
     // Objava ili povrat mijenjaju i popise javnih spomena.
-    revalidateTag("livada", "max");
-    revalidateTag("sitemap", "max");
+    revalidateTag("livada", NOW);
+    revalidateTag("sitemap", NOW);
     // Spomen koji plaćanjem prestane biti javan gubi i cvijet na Velikoj livadi; popis cvjetova i
     // stranica traga imaju vlastitu oznaku.
-    revalidateTag(MEADOW_TAG, "max");
+    revalidateTag(MEADOW_TAG, NOW);
   } catch (error) {
     console.error("[checkout] predmemorija nije osvježena", error);
   }
@@ -211,7 +220,11 @@ export async function afterOrderFulfilled(result: OrderEffects, orderId: string)
       if (!row || row.sent_at || new Date(row.send_at).getTime() > dueBefore) {
         continue;
       }
-      await sendEmail(giftEmail(gift));
+      if (!(await sendEmail(giftEmail(gift)))) {
+        // Bez oznake `sent_at` poklon ostaje dospio, pa ga zakazani posao pokuša poslati ponovno.
+        console.error(`[checkout] poklon nije poslan, ponavlja ga zakazani posao (narudžba ${orderId})`);
+        continue;
+      }
       const { error: markError } = await admin
         .from("gifts")
         .update({ sent_at: new Date().toISOString() })
@@ -227,16 +240,21 @@ export async function afterOrderFulfilled(result: OrderEffects, orderId: string)
 }
 
 /**
- * Šalje poklone kojima je došao zakazani datum, a još nisu poslani. Zove ga zakazani posao.
+ * Šalje poklone kojima je došao zakazani dan, a još nisu poslani. Zove ga zakazani posao, jednom
+ * dnevno ujutro, pa dospijeva sve što je zakazano za današnji dan u Zagrebu, bez obzira na sat.
  * Poklon se prvo označi kao poslan (uvjetno, dok je `sent_at` prazan), pa tek onda šalje:
- * dva istodobna pokretanja tako ne mogu poslati isti e-mail dvaput.
+ * dva istodobna pokretanja tako ne mogu poslati isti e-mail dvaput. Kad slanje ne uspije, oznaka se
+ * poništava i poklon čeka sljedeće pokretanje.
  */
-export async function sendDueGifts(limit = 100): Promise<number> {
+export async function sendDueGifts(now: Date = new Date(), limit = 100): Promise<{ sent: number; failed: number }> {
   const admin = createAdminClient();
+  // Dan i pol nakon današnje ponoći uvijek pada u sutrašnji dan, i kad se pomiče sat.
+  const tomorrow = zagrebDayStart(new Date(zagrebDayStart(now).getTime() + 1.5 * DAY_MS));
   const { data: due, error } = await admin
     .from("gifts")
     .select("id, code, buyer_name, recipient_name, recipient_email, message, entitlement_id")
-    .lte("send_at", new Date().toISOString())
+    .lt("send_at", tomorrow.toISOString())
+    .gte("send_at", new Date(now.getTime() - GIFT_RETRY_DAYS * DAY_MS).toISOString())
     .is("sent_at", null)
     .order("send_at", { ascending: true })
     .limit(limit);
@@ -244,6 +262,7 @@ export async function sendDueGifts(limit = 100): Promise<number> {
     throw new Error(`gifts: ${error.message}`);
   }
   let sent = 0;
+  let failed = 0;
   for (const gift of due ?? []) {
     const { data: entitlement } = await admin
       .from("entitlements")
@@ -253,16 +272,17 @@ export async function sendDueGifts(limit = 100): Promise<number> {
     if (!entitlement || entitlement.status === "revoked") {
       continue;
     }
+    const claimedAt = new Date().toISOString();
     const { data: claimed } = await admin
       .from("gifts")
-      .update({ sent_at: new Date().toISOString() })
+      .update({ sent_at: claimedAt })
       .eq("id", gift.id)
       .is("sent_at", null)
       .select("id");
     if (!claimed || claimed.length === 0) {
       continue;
     }
-    await sendEmail(
+    const delivered = await sendEmail(
       giftEmail({
         code: gift.code,
         tier: entitlement.tier === "portrait" ? "portrait" : "memorial",
@@ -272,7 +292,20 @@ export async function sendDueGifts(limit = 100): Promise<number> {
         message: gift.message,
       }),
     );
-    sent += 1;
+    if (delivered) {
+      sent += 1;
+      continue;
+    }
+    failed += 1;
+    console.error(`[pokloni] poklon ${gift.id} nije poslan`);
+    const { error: releaseError } = await admin
+      .from("gifts")
+      .update({ sent_at: null })
+      .eq("id", gift.id)
+      .eq("sent_at", claimedAt);
+    if (releaseError) {
+      console.error(`[pokloni] poklon ${gift.id} je ostao označen kao poslan`, releaseError.message);
+    }
   }
-  return sent;
+  return { sent, failed };
 }

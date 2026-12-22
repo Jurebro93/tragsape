@@ -5,4 +5,6 @@ After=tragsape.service
 [Service]
 Type=oneshot
 EnvironmentFile=/etc/tragsape/env
-ExecStart=/bin/sh -c 'curl -fsS -m 600 -H "Authorization: Bearer $CRON_SECRET" http://127.0.0.1:3000/api/cron/podsjetnici'
+# Podsjetnik vrijedi samo za današnji dan, pa se poziv ponavlja kad aplikacija još ne sluša (deploy ili
+# ponovno pokretanje poslužitelja) i kad odgovori 500. Ponovljeni poziv istog dana ništa ne šalje dvaput.
+ExecStart=/bin/sh -c 'curl -fsS -m 600 --retry 10 --retry-delay 30 --retry-all-errors -H "Authorization: Bearer $CRON_SECRET" http://127.0.0.1:3000/api/cron/podsjetnici'

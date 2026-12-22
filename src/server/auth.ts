@@ -1,6 +1,8 @@
 import "server-only";
 import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
+import { sameSiteUrl } from "@/lib/site-path";
+import { env } from "@/server/env";
 import { createSessionClient } from "@/server/supabase/session";
 
 export type Viewer = {
@@ -64,8 +66,6 @@ export async function ensureViewer(): Promise<Viewer> {
 
 /** Dopušta samo putanje unutar stranice; sve ostalo vodi na zadanu. */
 export function safeNextPath(value: string | null | undefined, fallback = "/moji-ljubimci"): string {
-  if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) {
-    return fallback;
-  }
-  return value;
+  const url = sameSiteUrl(value, env.siteUrl);
+  return url ? `${url.pathname}${url.search}${url.hash}` : fallback;
 }

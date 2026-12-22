@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { readConsent, subscribeConsent } from "@/components/consent/consent-store";
 import { trackedPageLocation } from "@/components/consent/private-hash";
-import { trackingAllowedPath, validGaId } from "@/lib/consent";
+import { pageViewAllowedPath, trackingAllowedPath, validGaId } from "@/lib/consent";
 
 declare global {
   interface Window {
@@ -43,6 +43,7 @@ function loadGtag(id: string): void {
  * Google Analytics 4: samo uz privolu, samo na javnim informativnim stranicama (`trackingAllowedPath`)
  * i samo kad je postavljen NEXT_PUBLIC_GA_MEASUREMENT_ID. Kad posjetitelj iz takve stranice prijeđe na
  * spomen, račun ili drugu zatvorenu stranicu, Googleova zastavica `ga-disable-<ID>` zaustavlja svako slanje.
+ * Na stranici zahvale nakon plaćanja ide samo kupnja, bez pregleda stranice (`pageViewAllowedPath`).
  */
 export function GoogleAnalytics() {
   const pathname = usePathname();
@@ -59,11 +60,13 @@ export function GoogleAnalytics() {
     // Prije učitavanja i slanja: dio adrese iza # (može nositi ime ljubimca) nikad ne ide Googleu.
     const pageLocation = trackedPageLocation();
     loadGtag(GA_ID);
-    window.gtag?.("event", "page_view", {
-      page_location: pageLocation,
-      page_path: pathname,
-      page_title: document.title,
-    });
+    if (pageViewAllowedPath(pathname)) {
+      window.gtag?.("event", "page_view", {
+        page_location: pageLocation,
+        page_path: pathname,
+        page_title: document.title,
+      });
+    }
   }, [pathname, consent]);
   return null;
 }

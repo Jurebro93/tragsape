@@ -27,11 +27,17 @@ export function VetCard({ entry }: { entry: VetEntry }) {
         {[entry.street, `${entry.postalCode} ${entry.city}`.trim()].filter(Boolean).join(", ")}
       </p>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px]">
-        {phones.slice(0, 2).map((phone) => (
-          <a key={phone.tel} href={`tel:${phone.tel}`} className={`${external} inline-flex min-h-11 items-center`}>
-            {phone.label}
-          </a>
-        ))}
+        {phones.slice(0, 2).map((phone) =>
+          phone.tel ? (
+            <a key={phone.label} href={`tel:${phone.tel}`} className={`${external} inline-flex min-h-11 items-center`}>
+              {phone.label}
+            </a>
+          ) : (
+            <span key={phone.label} className="inline-flex min-h-11 items-center">
+              {phone.label}
+            </span>
+          ),
+        )}
         <a href={mapsUrl(entry)} target="_blank" rel="noopener noreferrer" className={`${external} inline-flex min-h-11 items-center`}>
           {t.entry.map}
         </a>

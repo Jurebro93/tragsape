@@ -661,23 +661,33 @@ describe("tijek objave", () => {
     expect(allowedIntents(state({ status: "archived" }))).toEqual(["to_draft"]);
   });
 
-  it("zdravstveni članak se ne može odobriti dok pregled veterinara nije upisan", () => {
+  it("zdravstveni članak se odobrava i objavljuje i prije pregleda veterinara (odluka vlasnika 26. 11. 2026.)", () => {
     const waiting = state({ status: "in_review", needsVetReview: true });
-    expect(allowedIntents(waiting)).toEqual(["vet_review"]);
-    expect(publishBlocker(waiting)).toBe("vet_missing");
-    const reviewed = state({ status: "in_review", needsVetReview: true, vetReviewedAt: reviewedAt });
-    expect(allowedIntents(reviewed)).toEqual(["vet_review", "approve"]);
-    expect(publishBlocker(reviewed)).toBe("not_approved");
+    expect(allowedIntents(waiting)).toEqual(["vet_review", "approve"]);
+    expect(publishBlocker(waiting)).toBe("not_approved");
+    const approved = state({ status: "approved", needsVetReview: true, ownerApprovedAt: approvedAt });
+    expect(publishBlocker(approved)).toBeNull();
+    expect(allowedIntents(approved)).toEqual(["vet_review", "publish"]);
+    const published = state({ status: "published", needsVetReview: true, ownerApprovedAt: approvedAt });
+    expect(allowedIntents(published)).toEqual(["vet_review", "unpublish"]);
   });
 
-  it("objava traži odobrenje, a zdravstvenom članku i pregled", () => {
+  it("povučen zdravstveni članak bez pregleda može se ponovno objaviti", () => {
+    const withdrawn = state({ status: "approved", needsVetReview: true, ownerApprovedAt: approvedAt });
+    expect(intentPermitted(withdrawn, "publish")).toBe(true);
+    expect(allowedIntents(withdrawn)).toContain("publish");
+  });
+
+  it("pregled se može upisati i objavljenom članku, ali ne nacrtu", () => {
+    expect(intentPermitted(state({ status: "published", needsVetReview: true }), "vet_review")).toBe(true);
+    expect(intentPermitted(state({ needsVetReview: true }), "vet_review")).toBe(false);
+  });
+
+  it("objava traži odobrenje", () => {
     expect(publishBlocker(state({ status: "approved", ownerApprovedAt: approvedAt }))).toBeNull();
     // Označen kao odobren, a odobrenja nema: nudi se odobrenje, ne objava.
     expect(publishBlocker(state({ status: "approved" }))).toBe("not_approved");
     expect(allowedIntents(state({ status: "approved" }))).toEqual(["approve"]);
-    const unreviewed = state({ status: "approved", needsVetReview: true, ownerApprovedAt: approvedAt });
-    expect(publishBlocker(unreviewed)).toBe("vet_missing");
-    expect(allowedIntents(unreviewed)).toEqual([]);
   });
 
   it("poslužitelj dopušta korak samo iz pravog stanja, a o samoj objavi odlučuje baza", () => {
@@ -691,51 +701,28 @@ describe("tijek objave", () => {
     expect(intentPermitted(state({ status: "approved", ownerApprovedAt: approvedAt }), "approve")).toBe(false);
   });
 
-  it("izmjena teksta objavljenog zdravstvenog članka briše pregled i odobrenje i vraća ga na pregled", () => {
-    const published = state({
-      status: "published",
-      needsVetReview: true,
-      vetReviewedAt: reviewedAt,
-      ownerApprovedAt: approvedAt,
-    });
-    const effect = reviewAfterEdit(published, { needsVetReview: true, contentChanged: true });
-    expect(effect).toEqual({ status: "in_review", clearVetReview: true, clearOwnerApproval: true });
-    expect(editNeedsConfirmation(published, effect)).toBe(true);
+  it("izmjena pregledanog teksta briše upisani pregled, u kojem god stanju članak bio, i traži potvrdu", () => {
+    for (const status of ["in_review", "approved", "published"] as const) {
+      const reviewed = state({ status, needsVetReview: true, vetReviewedAt: reviewedAt, ownerApprovedAt: approvedAt });
+      const effect = reviewAfterEdit(reviewed, { contentChanged: true });
+      // Samo pregled: stanje i odobrenje se izmjenom ne mijenjaju, pa članak ostaje na stranici.
+      expect(effect).toEqual({ clearVetReview: true });
+      expect(editNeedsConfirmation(effect)).toBe(true);
+    }
+  });
 
-    const approved = { ...published, status: "approved" as const };
-    expect(reviewAfterEdit(approved, { needsVetReview: true, contentChanged: true }).status).toBe("in_review");
+  it("objavljen zdravstveni članak bez pregleda sprema se bez potvrde i ostaje objavljen", () => {
+    const published = state({ status: "published", needsVetReview: true, ownerApprovedAt: approvedAt });
+    for (const contentChanged of [true, false]) {
+      const effect = reviewAfterEdit(published, { contentChanged });
+      expect(effect).toEqual({ clearVetReview: false });
+      expect(editNeedsConfirmation(effect)).toBe(false);
+    }
   });
 
   it("izmjena koja ne dira pregledani tekst ne mijenja ništa", () => {
-    const published = state({
-      status: "published",
-      needsVetReview: true,
-      vetReviewedAt: reviewedAt,
-      ownerApprovedAt: approvedAt,
-    });
-    const effect = reviewAfterEdit(published, { needsVetReview: true, contentChanged: false });
-    expect(effect).toEqual({ status: "published", clearVetReview: false, clearOwnerApproval: false });
-    expect(editNeedsConfirmation(published, effect)).toBe(false);
-  });
-
-  it("članak kojem pregled ne treba ostaje objavljen i nakon izmjene teksta", () => {
-    const published = state({ status: "published", ownerApprovedAt: approvedAt });
-    const effect = reviewAfterEdit(published, { needsVetReview: false, contentChanged: true });
-    expect(effect).toEqual({ status: "published", clearVetReview: false, clearOwnerApproval: false });
-    expect(editNeedsConfirmation(published, effect)).toBe(false);
-  });
-
-  it("pregled vrijedi za točno onaj tekst: izmjena ga briše i dok je članak na pregledu", () => {
-    const inReview = state({ status: "in_review", needsVetReview: true, vetReviewedAt: reviewedAt });
-    const effect = reviewAfterEdit(inReview, { needsVetReview: true, contentChanged: true });
-    expect(effect).toEqual({ status: "in_review", clearVetReview: true, clearOwnerApproval: false });
-    expect(editNeedsConfirmation(inReview, effect)).toBe(true);
-  });
-
-  it("objavljeni članak naknadno označen kao zdravstveni vraća se na pregled", () => {
-    const published = state({ status: "published", ownerApprovedAt: approvedAt });
-    const effect = reviewAfterEdit(published, { needsVetReview: true, contentChanged: false });
-    expect(effect).toEqual({ status: "in_review", clearVetReview: false, clearOwnerApproval: true });
+    const published = state({ status: "published", needsVetReview: true, vetReviewedAt: reviewedAt, ownerApprovedAt: approvedAt });
+    expect(editNeedsConfirmation(reviewAfterEdit(published, { contentChanged: false }))).toBe(false);
   });
 
   it("prepoznaje izmjenu pregledanog sadržaja, ali ne i razliku u prazninama", () => {

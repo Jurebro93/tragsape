@@ -2,18 +2,21 @@ import type { Metadata } from "next";
 import type { Route } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { deleteDraftAction } from "@/app/izradi/actions";
 import { signOutAction } from "@/app/prijava/actions";
 import { PawIcon } from "@/components/icons";
 import { FamilyForm } from "@/components/account/manage-forms";
+import { ConfirmDelete } from "@/components/owner/confirm-delete";
 import { AccountLink } from "@/components/owner/manage-links";
 import { PageShell } from "@/components/site-chrome";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card, Chip } from "@/components/ui/card";
-import { photoUrl } from "@/lib/memorial";
+import { isRemovableDraft, photoUrl } from "@/lib/memorial";
 import { fill } from "@/lib/text";
 import { account } from "@/messages/hr/account";
 import { auth } from "@/messages/hr/auth";
 import { livada } from "@/messages/hr/livada";
+import { wizard } from "@/messages/hr/wizard";
 import { requireMember } from "@/server/auth";
 import { listMyMemorials, listSharedMemorials } from "@/server/memorials/access";
 import { createSessionClient } from "@/server/supabase/session";
@@ -48,7 +51,7 @@ async function MyMemorials() {
               : `/moji-ljubimci/${memorial.id}`;
             return (
               <li key={memorial.id}>
-                <Card className="flex items-center gap-4">
+                <Card className="flex flex-wrap items-center gap-4">
                   <span className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-mint text-teal">
                     {memorial.coverPhotoId ? (
                       // eslint-disable-next-line @next/next/no-img-element -- vlastita ruta s provjerom pristupa
@@ -73,6 +76,15 @@ async function MyMemorials() {
                   <Link href={href as Route} className="flex min-h-11 shrink-0 items-center font-bold">
                     {isDraft ? account.continueDraft : account.manage}
                   </Link>
+                  {isRemovableDraft(memorial) ? (
+                    <div className="-mt-2 w-full">
+                      <ConfirmDelete
+                        action={deleteDraftAction.bind(null, memorial.id)}
+                        label={wizard.drafts.remove}
+                        question={fill(wizard.drafts.removeQuestion, { name: memorial.name || account.untitled })}
+                      />
+                    </div>
+                  ) : null}
                 </Card>
               </li>
             );

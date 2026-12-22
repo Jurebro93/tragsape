@@ -84,6 +84,39 @@ describe("ponuda Memorijala", () => {
     expect(data).toEqual([]);
   });
 
+  it("stariji vlasnici bez potvrđene adrese ne zauzimaju mjesto novijima", async () => {
+    const [blocked, waiting] = await Promise.all([createAnonymousUser(), createUser("ponuda-na-redu")]);
+    promoEmails.push(waiting.email.toLowerCase());
+    const olderId = await createDraft(blocked.client, "Stariji");
+    expect((await blocked.client.auth.updateUser({ email: `ponuda-ceka-${crypto.randomUUID().slice(0, 8)}@test.tragsape.local` })).error).toBeNull();
+    expect((await blocked.client.rpc("publish_memorial", { p_id: olderId })).error).toBeNull();
+    const newerId = await createDraft(waiting.client, "Noviji");
+    expect((await waiting.client.rpc("publish_memorial", { p_id: newerId })).error).toBeNull();
+    // Oba su na samom početku popisa, a mjesta je za jednu ponudu.
+    await service.from("memorials").update({ published_at: "2001-01-01T00:00:00Z" }).eq("id", olderId);
+    await service.from("memorials").update({ published_at: "2001-01-02T00:00:00Z" }).eq("id", newerId);
+    vi.mocked(sendEmail).mockClear();
+    const summary = await sendUpgradeOffers(later(), 1);
+    expect(summary.sent).toBe(1);
+    expect(sentTo(waiting.email)).toHaveLength(1);
+  });
+
+  it("neuspjelo slanje ne ponavlja se istog dana, da ponovljeni pozivi posla ne potroše sve pokušaje", async () => {
+    const user = await createUser("ponuda-isti-dan");
+    promoEmails.push(user.email.toLowerCase());
+    const id = await createDraft(user.client, "Isti dan");
+    expect((await user.client.rpc("publish_memorial", { p_id: id })).error).toBeNull();
+    const now = later();
+    expect(
+      (await service.from("upgrade_offers").insert({ user_id: user.id, memorial_id: id, failed_at: new Date(now.getTime() - 60_000).toISOString() })).error,
+    ).toBeNull();
+    vi.mocked(sendEmail).mockClear();
+    await sendUpgradeOffers(now);
+    expect(sentTo(user.email)).toHaveLength(0);
+    await sendUpgradeOffers(new Date(now.getTime() + 24 * 60 * 60 * 1000));
+    expect(sentTo(user.email)).toHaveLength(1);
+  });
+
   it("neuspjelo slanje se bilježi i ponavlja, a nakon uspjeha više ne; kod ostaje isti", async () => {
     const retryOwner = await createUser("ponuda-ponavljanje");
     promoEmails.push(retryOwner.email.toLowerCase());

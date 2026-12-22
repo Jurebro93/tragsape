@@ -9,7 +9,7 @@ vi.mock("next/cache", () => ({ revalidateTag: vi.fn(), cacheLife: vi.fn(), cache
 // E-mail se ne šalje; provjerava se samo što bi bilo poslano.
 vi.mock("@/server/email/send", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/server/email/send")>()),
-  sendEmail: vi.fn(async () => {}),
+  sendEmail: vi.fn(async () => true),
 }));
 
 // Poslužiteljske akcije čitaju prijavljenog korisnika i preusmjeravaju; u testu se oboje podmeće.
@@ -31,8 +31,10 @@ import sitemap from "@/app/sitemap";
 import ShareImage from "@/app/spomen/[slug]/opengraph-image";
 import { formatEuro } from "@/lib/format";
 import { percentOf } from "@/lib/pricing";
+import { wizard } from "@/messages/hr/wizard";
 import type { Viewer } from "@/server/auth";
 import { createCheckout, isCheckoutConfigured, quoteCart } from "@/server/checkout/create";
+import { sendDueGifts } from "@/server/checkout/after-payment";
 import type { CheckoutItem } from "@/server/checkout/types";
 import { sendEmail } from "@/server/email/send";
 import { getPublicMemorialBySlug } from "@/server/memorials/access";
@@ -59,6 +61,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const admin = createAdminClient();
 const stripe = getStripe() as Stripe;
 const sessionCreate = vi.spyOn(stripe.checkout.sessions, "create");
+const sessionExpire = vi.spyOn(stripe.checkout.sessions, "expire");
+/** Trenutno poništavanje: prvi sljedeći posjet ne smije dobiti stranicu od prije plaćanja. */
+const NOW = { expire: 0 };
 
 const run = randomUUID().slice(0, 8);
 const userIds: string[] = [];
@@ -331,6 +336,8 @@ beforeAll(async () => {
 
 beforeEach(() => {
   sessionCreate.mockReset();
+  sessionExpire.mockReset();
+  sessionExpire.mockResolvedValue({} as never);
   sessionCreate.mockImplementation((() =>
     Promise.resolve({
       id: `cs_test_${randomUUID().replaceAll("-", "")}`,
@@ -738,7 +745,7 @@ describe("webhook: potpis i idempotentnost", () => {
     const event = await storedEvent(eventId);
     expect(event).toMatchObject({ type: "checkout.session.completed", error: null });
     expect(event?.processed_at).not.toBeNull();
-    expect(revalidateTag).toHaveBeenCalledWith(`memorial:${memorialId}`, "max");
+    expect(revalidateTag).toHaveBeenCalledWith(`memorial:${memorialId}`, NOW);
     expect(revalidateTag).toHaveBeenCalledWith("donations", "max");
 
     // Vlasnik servisa dobiva jednu obavijest s iznosom, stavkom i adresom kupca.
@@ -775,7 +782,7 @@ describe("webhook: potpis i idempotentnost", () => {
     // publish je bio false: paket je primijenjen, a nacrt je ostao nacrt.
     expect(await getMemorial(memorialId)).toMatchObject({ tier: "memorial", status: "draft", slug });
     // Ponovljena isporuka smije samo osvježiti predmemoriju (ako je prvi pokušaj prekinut prije toga).
-    expect(revalidateTag).toHaveBeenCalledWith(`memorial:${memorialId}`, "max");
+    expect(revalidateTag).toHaveBeenCalledWith(`memorial:${memorialId}`, NOW);
     // Obavijest o plaćenoj narudžbi stiže jednom, s kodom koji je dao popust.
     const notices = ownerNotices();
     expect(notices).toHaveLength(1);
@@ -967,7 +974,7 @@ describe("webhook: geste, pokloni, kodovi", () => {
     });
     expect(await entitlementsOf(order.id)).toHaveLength(0);
     expect(await donationsOf(order.id)).toHaveLength(0);
-    expect(revalidateTag).toHaveBeenCalledWith(`memorial:${memorialId}`, "max");
+    expect(revalidateTag).toHaveBeenCalledWith(`memorial:${memorialId}`, NOW);
   });
 
   it("gesta ide samo na objavljen memorijal koji javnost može vidjeti", async () => {
@@ -1068,6 +1075,124 @@ describe("webhook: geste, pokloni, kodovi", () => {
     expect(now?.sent_at).not.toBeNull();
     expect(later?.sent_at).toBeNull();
     expect(new Date(String(later?.send_at)).toISOString()).toBe(future);
+  });
+
+  /** Plaćen poklon sa zadanim danom slanja; vraća kako stoji u bazi. */
+  async function paidGift(recipientEmail: string, sendAt?: string) {
+    const { order } = await placeOrder(owner, [{ kind: "gift", productKey: "memorial", recipientEmail, ...(sendAt ? { sendAt } : {}) }]);
+    await pay(order);
+    const read = async () =>
+      must(await admin.from("gifts").select("id, sent_at").eq("order_line_id", order.lines[0].id).single());
+    return { read };
+  }
+  const giftMailsTo = (address: string) => vi.mocked(sendEmail).mock.calls.filter(([input]) => input.to === address);
+
+  it("zakazani poklon odlazi na odabrani dan u 7:15 po Zagrebu, zimi i ljeti, a ne dan ranije ni kasnije", async () => {
+    for (const [label, day, before, morning] of [
+      // Obrazac sprema 7:00 UTC odabranog dana, a posao ide u 7:15 po Zagrebu: 6:15 UTC zimi, 5:15 UTC ljeti.
+      ["zima", "2031-02-14", "2031-02-13T06:15:00Z", "2031-02-14T06:15:00Z"],
+      ["ljeto", "2031-07-14", "2031-07-13T05:15:00Z", "2031-07-14T05:15:00Z"],
+    ] as const) {
+      const address = `poklon-${label}-${run}@example.com`;
+      const gift = await paidGift(address, `${day}T07:00:00+00:00`);
+      await sendDueGifts(new Date(before));
+      expect(giftMailsTo(address), label).toHaveLength(0);
+      await sendDueGifts(new Date(morning));
+      expect(giftMailsTo(address), label).toHaveLength(1);
+      expect((await gift.read()).sent_at).not.toBeNull();
+      // Drugo pokretanje istog dana ne šalje ponovno.
+      await sendDueGifts(new Date(morning));
+      expect(giftMailsTo(address), label).toHaveLength(1);
+    }
+  });
+
+  it("poklon čiji e-mail nije otišao ostaje neposlan i zakazani posao ga ponavlja, ali ne zauvijek", async () => {
+    const address = `poklon-odbijen-${run}@example.com`;
+    const silenced = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.mocked(sendEmail).mockImplementation(async (input) => input.to !== address);
+    try {
+      // Servis odbije poruku odmah nakon plaćanja.
+      const gift = await paidGift(address);
+      expect(giftMailsTo(address)).toHaveLength(1);
+      expect((await gift.read()).sent_at).toBeNull();
+
+      // Ni zakazani posao ne uspije: poklon se ne smije voditi kao poslan.
+      const failed = await sendDueGifts();
+      expect(failed.failed).toBeGreaterThanOrEqual(1);
+      expect(giftMailsTo(address)).toHaveLength(2);
+      expect((await gift.read()).sent_at).toBeNull();
+
+      // Dva tjedna nakon dospijeća se više ne pokušava.
+      await sendDueGifts(new Date(Date.now() + 15 * DAY_MS));
+      expect(giftMailsTo(address)).toHaveLength(2);
+
+      vi.mocked(sendEmail).mockImplementation(async () => true);
+      const retried = await sendDueGifts();
+      expect(retried.sent).toBeGreaterThanOrEqual(1);
+      expect(giftMailsTo(address)).toHaveLength(3);
+      expect((await gift.read()).sent_at).not.toBeNull();
+    } finally {
+      vi.mocked(sendEmail).mockImplementation(async () => true);
+      silenced.mockRestore();
+    }
+  });
+
+  it("kod za jednu upotrebu ne može se platiti na dva računa ni iskoristiti više puta besplatno", async () => {
+    const [first, second] = await Promise.all([createUser("kod-prvi"), createUser("kod-drugi")]);
+    const once = await createPromo({ discount_type: "percent", discount_value: 30, max_redemptions: 1 });
+    const firstMemorial = await createMemorial(first.id);
+    const secondMemorial = await createMemorial(second.id);
+
+    const before = Math.floor(Date.now() / 1000);
+    const opened = await placeOrder(first, [memorialItem(firstMemorial)], { promoCode: once.code });
+    // Stranica za plaćanje s takvim kodom traje pola sata, da odustajanje ne zadrži kod cijeli dan.
+    expect(opened.params.expires_at).toBeGreaterThan(before + 30 * 60);
+    expect(opened.params.expires_at).toBeLessThan(before + 35 * 60);
+    expect(await startCheckout(second, [memorialItem(secondMemorial)], { promoCode: once.code })).toMatchObject({
+      ok: false,
+      error: "promo_invalid",
+    });
+
+    // Isti kupac koji se vratio i pokušava ponovno nije blokiran; ranija stranica za plaćanje se zatvara.
+    const again = await placeOrder(first, [memorialItem(firstMemorial)], { promoCode: once.code });
+    expect(sessionExpire).toHaveBeenCalledWith(opened.order.stripe_checkout_session_id);
+    expect(await getOrder(opened.order.id)).toMatchObject({ status: "expired" });
+    await pay(again.order);
+    expect(await redeemedCount(once.id)).toBe(1);
+
+    // Kod od 100 % se ispunjava odmah, pa istodobni zahtjevi ne smiju svi proći.
+    const free = await createPromo({ discount_type: "percent", discount_value: 100, max_redemptions: 1 });
+    const memorials = await Promise.all(Array.from({ length: 4 }, () => createMemorial(second.id)));
+    const results = await Promise.all(memorials.map((id) => startCheckout(second, [memorialItem(id)], { promoCode: free.code })));
+    expect(results.filter((result) => result.ok)).toHaveLength(1);
+    for (const result of results) {
+      if (!result.ok) {
+        expect(result.error).toBe("promo_invalid");
+      }
+    }
+    expect(await redeemedCount(free.id)).toBe(1);
+    const tiers = must(await admin.from("memorials").select("tier").in("id", memorials));
+    expect(tiers.filter((row) => row.tier !== "free")).toHaveLength(1);
+  });
+
+  it("kupcu koji već ima plaćen spomen izračun prije plaćanja daje isti iznos kao i naplata, a slabiji kod dobiva objašnjenje", async () => {
+    const buyer = await createUser("ponovna");
+    await createMemorial(buyer.id, { tier: "memorial" });
+    const memorialId = await createMemorial(buyer.id);
+    const quoted = await quoteCart({ viewer: buyer, items: [memorialItem(memorialId)] });
+    const discount = percentOf(prices.memorial, repeatPct);
+    expect(quoted).toMatchObject({ ok: true, quote: { totalCents: prices.memorial - discount, lines: [{ discountReason: "repeat" }] } });
+    const { params } = await placeOrder(buyer, [memorialItem(memorialId)]);
+    expect(params.line_items?.[0].price_data?.unit_amount).toBe(prices.memorial - discount);
+
+    const weaker = await createPromo({ discount_type: "percent", discount_value: 5 });
+    actionViewer.current = buyer;
+    try {
+      const check = await checkMemorialPromoAction(memorialId, "memorial", weaker.code);
+      expect(check).toEqual({ ok: false, error: wizard.review.paid.promoRepeat });
+    } finally {
+      actionViewer.current = null;
+    }
   });
 
   it("kod za popust povećava broj iskorištenja, a partnerski kod stvara proviziju", async () => {
@@ -1216,7 +1341,7 @@ describe("webhook: geste, pokloni, kodovi", () => {
       expect.objectContaining({ status: "applied", memorial_id: memorialId, owner_id: buyer.id }),
     ]);
     expect(await redeemedCount(full.id)).toBe(1);
-    expect(revalidateTag).toHaveBeenCalledWith(`memorial:${memorialId}`, "max");
+    expect(revalidateTag).toHaveBeenCalledWith(`memorial:${memorialId}`, NOW);
     // Ništa nije naplaćeno, pa obavijesti o plaćenoj narudžbi nema.
     expect(ownerNotices()).toHaveLength(0);
   });
@@ -1290,6 +1415,43 @@ describe("privatnost plaćenog spomena", () => {
     }
   });
 
+  it("kvačica za podsjetnike uz plaćanje upisuje pristanak tek s plaćenim paketom, a bez nje ništa", async () => {
+    const buyer = await createUser("podsjetnici-obrazac");
+    actionViewer.current = buyer;
+    const prefs = async (memorialId: string) =>
+      must(await admin.from("reminder_prefs").select("user_id, birthday, adoption, anniversary").eq("memorial_id", memorialId));
+    try {
+      for (const checked of [true, false]) {
+        const memorialId = await createMemorial(buyer.id);
+        const form = new FormData();
+        form.set("product", "memorial");
+        form.set("visibility", "public");
+        form.set("waiver", "on");
+        if (checked) {
+          form.set("reminders", "on");
+        }
+        await expect(
+          startMemorialCheckoutAction(memorialId, `/izradi/${memorialId}/pregled`, { error: null }, form),
+        ).rejects.toThrow("REDIRECT:https://checkout.stripe.test/");
+        const { data } = await admin
+          .from("orders")
+          .select("id")
+          .eq("user_id", buyer.id)
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .single();
+        orderIds.add(data!.id);
+        expect(await prefs(memorialId)).toEqual([]);
+        await pay(await getOrder(data!.id));
+        expect(await prefs(memorialId)).toEqual(
+          checked ? [{ user_id: buyer.id, birthday: true, adoption: true, anniversary: true }] : [],
+        );
+      }
+    } finally {
+      actionViewer.current = null;
+    }
+  });
+
   it("spomen plaćen i objavljen kao privatan ili „samo s poveznicom” od prve sekunde nije na Livadi, u sitemapu ni u slici za dijeljenje", async () => {
     for (const visibility of ["private", "unlisted"] as const) {
       const memorialId = await fullMemorial(owner.id);
@@ -1329,12 +1491,12 @@ describe("privatnost plaćenog spomena", () => {
     // Adresa objavljenog spomena se ne mijenja.
     expect(after.slug).toBe(before.slug);
     expect(await publicPlaces(memorialId)).toEqual(nowhere);
-    expect(revalidateTag).toHaveBeenCalledWith(`memorial:${memorialId}`, "max");
-    expect(revalidateTag).toHaveBeenCalledWith("livada", "max");
-    expect(revalidateTag).toHaveBeenCalledWith("sitemap", "max");
+    expect(revalidateTag).toHaveBeenCalledWith(`memorial:${memorialId}`, NOW);
+    expect(revalidateTag).toHaveBeenCalledWith("livada", NOW);
+    expect(revalidateTag).toHaveBeenCalledWith("sitemap", NOW);
     // Popis cvjetova Velike livade i stranica traga imaju vlastitu oznaku; bez nje bi cvijet s
     // imenom i adresom spomena ostao u predmemoriji i nakon što je spomen postao privatan.
-    expect(revalidateTag).toHaveBeenCalledWith("livada-tragovi", "max");
+    expect(revalidateTag).toHaveBeenCalledWith("livada-tragovi", NOW);
   });
 });
 
@@ -1382,9 +1544,9 @@ describe("webhook: povrat novca", () => {
       await admin.from("gestures").select("status").eq("order_line_id", after.lines[1].id).single(),
     );
     expect(gesture.status).toBe("refunded");
-    expect(revalidateTag).toHaveBeenCalledWith(`memorial:${memorialId}`, "max");
+    expect(revalidateTag).toHaveBeenCalledWith(`memorial:${memorialId}`, NOW);
     // I memorijal na kojem je bila vraćena gesta mora dobiti svjež prikaz.
-    expect(revalidateTag).toHaveBeenCalledWith(`memorial:${target}`, "max");
+    expect(revalidateTag).toHaveBeenCalledWith(`memorial:${target}`, NOW);
     expect(revalidateTag).toHaveBeenCalledWith("donations", "max");
     expect((await storedEvent(refunded.id))?.processed_at).not.toBeNull();
   });
@@ -1425,5 +1587,57 @@ describe("webhook: povrat novca", () => {
     }
     expect(await getOrder(order.id)).toMatchObject({ status: "refunded" });
     expect(await getMemorial(memorialId)).toMatchObject({ tier: "free", status: "draft" });
+  });
+
+  it("povrat dvostruko plaćene nadogradnje ne skida nadogradnju koja je ispravno plaćena", async () => {
+    const buyer = await createUser("dvije-nadogradnje");
+    const memorialId = await createMemorial(buyer.id, { tier: "memorial" });
+    const first = await placeOrder(buyer, [{ kind: "upgrade", memorialId }]);
+    const second = await placeOrder(buyer, [{ kind: "upgrade", memorialId }]);
+    await pay(first.order);
+    const silenced = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      await pay(second.order);
+    } finally {
+      silenced.mockRestore();
+    }
+    expect((await admin.rpc("refund_order", { p_order_id: second.order.id })).error).toBeNull();
+    expect((await getMemorial(memorialId)).tier).toBe("portrait");
+    // Tek povrat jedine preostale plaćene nadogradnje vraća spomen na Memorijal.
+    expect((await admin.rpc("refund_order", { p_order_id: first.order.id })).error).toBeNull();
+    expect((await getMemorial(memorialId)).tier).toBe("memorial");
+  });
+
+  it("skriveni privatni spomen kojem je vraćen novac admin vraća u nacrt, a ne u javnost", async () => {
+    const buyer = await createUser("skriven-povrat");
+    const memorialId = await createMemorial(buyer.id);
+    const { order } = await placeOrder(buyer, [memorialItem(memorialId, { visibility: "private" })]);
+    await pay(order);
+
+    const email = `placanje-admin-${run}@example.com`;
+    const password = randomUUID();
+    const created = await admin.auth.admin.createUser({ email, password, email_confirm: true });
+    userIds.push(created.data.user!.id);
+    expect((await admin.from("profiles").update({ role: "admin" }).eq("id", created.data.user!.id)).error).toBeNull();
+    const adminClient = createAnonClient();
+    expect((await adminClient.auth.signInWithPassword({ email, password })).error).toBeNull();
+    const setHidden = async (hidden: boolean) =>
+      expect((await adminClient.rpc("admin_set_memorial_hidden", { p_id: memorialId, p_hidden: hidden })).error).toBeNull();
+
+    // Bez povrata se vraća onamo gdje je bio.
+    await setHidden(true);
+    await setHidden(false);
+    expect(await getMemorial(memorialId)).toMatchObject({ status: "published", visibility: "private" });
+
+    await setHidden(true);
+    expect((await admin.rpc("refund_order", { p_order_id: order.id })).error).toBeNull();
+    // Dok je skriven, ostaje skriven: vlasnik ga ne može sam objaviti.
+    expect(await getMemorial(memorialId)).toMatchObject({ tier: "free", status: "hidden" });
+    await setHidden(false);
+    expect(await getMemorial(memorialId)).toMatchObject({ tier: "free", status: "draft" });
+    const { data: anonymous } = await createAnonClient().from("memorials").select("id").eq("id", memorialId);
+    expect(anonymous).toEqual([]);
+    const { data: flower } = await admin.from("meadow_flowers").select("status").eq("memorial_id", memorialId).maybeSingle();
+    expect(flower?.status ?? "hidden").toBe("hidden");
   });
 });

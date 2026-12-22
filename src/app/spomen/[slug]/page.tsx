@@ -10,7 +10,7 @@ import { isIndexable } from "@/lib/indexing";
 import type { MemorialView } from "@/lib/memorial";
 import { speciesLabel } from "@/lib/species";
 import { common } from "@/messages/hr/common";
-import { getMemberMemorialBySlug, getPublicMemorialBySlug } from "@/server/memorials/access";
+import { getMemberMemorialBySlug, getPublicMemorialBySlug, getSharePath } from "@/server/memorials/access";
 
 function describe(view: MemorialView): string {
   const { memorial } = view;
@@ -57,11 +57,16 @@ async function Content({ params }: Pick<PageProps<"/spomen/[slug]">, "params">) 
   if (!view) {
     notFound();
   }
+  const { memorial } = view;
+  const sharePath = await getSharePath(memorial);
   return (
     <MemorialScreen
       view={view}
-      mode={view.memorial.status === "published" ? "public" : "preview"}
-      notice={<PublishedNotice name={view.memorial.name} slug={view.memorial.slug} isPublic={view.memorial.visibility === "public"} />}
+      mode={memorial.status === "published" ? "public" : "preview"}
+      sharePath={sharePath}
+      notice={
+        <PublishedNotice name={memorial.name} slug={memorial.slug} visibility={memorial.visibility} sharePath={sharePath} />
+      }
       ownerBar={
         <Suspense fallback={null}>
           <OwnerBar memorial={view.memorial} />

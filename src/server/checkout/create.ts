@@ -2,6 +2,7 @@ import "server-only";
 import type Stripe from "stripe";
 import { z } from "zod";
 import { priceCart, type CartItem, type PricedCart, type PricingProduct, type PricingPromo, type ProductKey } from "@/lib/pricing";
+import { sameSiteUrl } from "@/lib/site-path";
 import { fill } from "@/lib/text";
 import { checkout } from "@/messages/hr/checkout";
 import type { Viewer } from "@/server/auth";
@@ -19,6 +20,11 @@ const MAX_LINES = 20;
 const STRIPE_MIN_CHARGE_CENTS = 50;
 const SUCCESS_PATH = "/naplata/uspjeh";
 const DEFAULT_CANCEL_PATH = "/naplata/odustanak";
+/**
+ * Koliko vrijedi stranica za plaćanje uz kod s ograničenim brojem upotreba. Stripe traži najmanje pola
+ * sata; `create_order` takve narudžbe broji 35 minuta.
+ */
+const LIMITED_CODE_SESSION_SECONDS = 31 * 60;
 
 // ---------------------------------------------------------------------------------------------
 // Provjera ulaza. Zahtjev dolazi iz preglednika, pa se tipovima ne vjeruje; nepoznata polja
@@ -57,6 +63,7 @@ const itemSchema = z.discriminatedUnion("kind", [
     memorialId: z.uuid(),
     publish: z.boolean(),
     visibility: z.enum(["public", "unlisted", "private"]).optional(),
+    reminders: z.boolean().optional(),
   }),
   z.object({
     kind: z.literal("upgrade"),
@@ -100,22 +107,8 @@ function normalizePromoCode(value: string | null | undefined): string | null {
 
 /** Dopušta samo putanju unutar vlastite stranice; inače null. */
 function sameSitePath(path: unknown): string | null {
-  if (
-    typeof path !== "string" ||
-    path.length > 500 ||
-    !path.startsWith("/") ||
-    path.startsWith("//") ||
-    /[\\\p{Cc}]/u.test(path)
-  ) {
-    return null;
-  }
-  try {
-    const base = new URL(env.siteUrl);
-    const url = new URL(path, base);
-    return url.origin === base.origin ? `${url.pathname}${url.search}` : null;
-  } catch {
-    return null;
-  }
+  const url = typeof path === "string" && path.length <= 500 ? sameSiteUrl(path, env.siteUrl) : null;
+  return url ? `${url.pathname}${url.search}` : null;
 }
 
 /** Atribucija je slobodan JSON iz poveznice; sprema se samo ako je malen i ispravan. */
@@ -182,7 +175,7 @@ async function loadRepeatDiscountPct(admin: Admin): Promise<number> {
 }
 
 /** Kod koji trenutačno vrijedi, ili null. Kupcu se ne otkriva zašto kod ne vrijedi. */
-async function loadPromo(admin: Admin, code: string): Promise<PricingPromo | null> {
+async function loadPromo(admin: Admin, code: string): Promise<(PricingPromo & { limited: boolean }) | null> {
   if (code.length < 3 || code.length > 40) {
     return null;
   }
@@ -228,6 +221,7 @@ async function loadPromo(admin: Admin, code: string): Promise<PricingPromo | nul
     discountType: data.discount_type === "fixed" ? "fixed" : "percent",
     discountValue: data.discount_value,
     appliesTo: data.applies_to,
+    limited: data.max_redemptions !== null,
   };
 }
 
@@ -243,7 +237,7 @@ function productKeyOf(item: ParsedItem): ProductKey {
 function lineMeta(item: ParsedItem): { [key: string]: Json | undefined } {
   switch (item.kind) {
     case "memorial":
-      return { publish: item.publish, visibility: item.visibility };
+      return { publish: item.publish, visibility: item.visibility, ...(item.reminders ? { reminders: true } : {}) };
     case "upgrade":
       return {};
     case "gift":
@@ -281,6 +275,8 @@ type ResolvedCart = {
   quote: PricedCart;
   /** Kod se veže uz narudžbu samo ako je stvarno donio popust. */
   promoId: string | null;
+  /** Kod vezan uz narudžbu ima ograničen broj upotreba. */
+  promoLimited: boolean;
   metas: Array<{ [key: string]: Json | undefined }>;
 };
 
@@ -392,7 +388,8 @@ async function resolveCart(
     promo,
   });
 
-  return { ok: true, cart: { quote, promoId: promo && quote.promoApplied ? promo.id : null, metas } };
+  const applied = promo && quote.promoApplied ? promo : null;
+  return { ok: true, cart: { quote, promoId: applied?.id ?? null, promoLimited: applied?.limited ?? false, metas } };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -438,6 +435,32 @@ async function markOrderFailed(admin: Admin, orderId: string): Promise<void> {
 }
 
 /**
+ * Zatvara kupčeva ranija, neplaćena plaćanja s istim kodom ograničenog broja upotreba: kupac koji se
+ * vratio i pokušava ponovno smije koristiti svoj kod, ali ga ne smije platiti dvaput. Sesija koju
+ * Stripe ne da zatvoriti je plaćena ili istekla; o njoj odlučuje webhook.
+ */
+async function closeEarlierAttempts(admin: Admin, stripe: Stripe, userId: string, promoId: string): Promise<void> {
+  const { data, error } = await admin
+    .from("orders")
+    .select("id, stripe_checkout_session_id")
+    .eq("user_id", userId)
+    .eq("promo_code_id", promoId)
+    .eq("status", "pending")
+    .not("stripe_checkout_session_id", "is", null);
+  if (error) {
+    throw new Error(`orders: ${error.message}`);
+  }
+  for (const order of data) {
+    try {
+      await stripe.checkout.sessions.expire(order.stripe_checkout_session_id as string);
+      await admin.from("orders").update({ status: "expired" }).eq("id", order.id).eq("status", "pending");
+    } catch (failure) {
+      console.error(`[checkout] ranije plaćanje nije zatvoreno (narudžba ${order.id})`, failure);
+    }
+  }
+}
+
+/**
  * Stvara narudžbu sa snimkom cijena i otvara Stripe Checkout. Narudžbu nakon plaćanja ispunjava
  * webhook; iznimka je narudžba od 0 €, koja nema što platiti pa se ispunjava odmah.
  */
@@ -477,9 +500,13 @@ export async function createCheckout(input: {
     if (!resolved.ok) {
       return resolved;
     }
-    const { quote, promoId, metas } = resolved.cart;
+    const { quote, promoId, promoLimited, metas } = resolved.cart;
     if (quote.totalCents > 0 && quote.totalCents < STRIPE_MIN_CHARGE_CENTS) {
       return fail("failed", t.amountTooSmall);
+    }
+
+    if (promoId && promoLimited && input.viewer) {
+      await closeEarlierAttempts(admin, stripe, input.viewer.id, promoId);
     }
 
     const email = input.viewer?.email ?? pendingEmail;
@@ -505,6 +532,9 @@ export async function createCheckout(input: {
         meta: metas[index],
       })),
     });
+    if (orderError?.message.includes("promo_exhausted")) {
+      return fail("promo_invalid", t.promoInvalid);
+    }
     if (orderError || !orderId) {
       throw new Error(`create_order: ${orderError?.message ?? "bez rezultata"}`);
     }
@@ -526,6 +556,9 @@ export async function createCheckout(input: {
       });
       if (error) {
         await markOrderFailed(admin, orderId);
+        if (error.message.includes("promo_exhausted")) {
+          return fail("promo_invalid", t.promoInvalid);
+        }
         throw new Error(`fulfill_order: ${error.message}`);
       }
       const effects = parseOrderEffects(data);
@@ -555,6 +588,7 @@ export async function createCheckout(input: {
       success_url: successUrl,
       cancel_url: `${env.siteUrl}${sameSitePath(input.cancelPath) ?? DEFAULT_CANCEL_PATH}`,
       ...(email ? { customer_email: email } : {}),
+      ...(promoLimited ? { expires_at: Math.floor(Date.now() / 1000) + LIMITED_CODE_SESSION_SECONDS } : {}),
     };
 
     let session: Stripe.Checkout.Session;

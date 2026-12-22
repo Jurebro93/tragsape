@@ -1,6 +1,7 @@
 "use client";
 
 import { trackEvent } from "@/components/consent/track-event";
+import { markNewsletterOfferSeen } from "@/components/newsletter/popup-seen";
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -19,12 +20,10 @@ export function NewsletterForm({
   source,
   tone = "light",
   autoFocus = false,
-  onSent,
 }: {
   source: string;
   tone?: "light" | "dark";
   autoFocus?: boolean;
-  onSent?: () => void;
 }) {
   const id = useId();
   const [result, setResult] = useState<Result>({ kind: "idle" });
@@ -62,7 +61,8 @@ export function NewsletterForm({
       if (response.ok && data.status === "pending") {
         setResult({ kind: "sent" });
         trackEvent("emailLeft", email);
-        onSent?.();
+        // Tko se upravo prijavio, u ovom posjetu više ne dobiva skočni prozor s istom ponudom.
+        markNewsletterOfferSeen();
       } else if (data.error === "email") {
         setResult({ kind: "error", message: t.invalidEmail });
       } else if (data.error === "rate") {

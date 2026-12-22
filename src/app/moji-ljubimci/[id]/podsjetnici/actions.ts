@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 import type { AdoptionFormState } from "@/components/owner/reminder-forms";
 import type { ActionState } from "@/components/owner/types";
+import { latestDay } from "@/lib/format";
 import { parseDateParts } from "@/lib/validation";
 import { common } from "@/messages/hr/common";
 import { owner } from "@/messages/hr/owner";
@@ -85,7 +86,7 @@ export async function saveAdoptionDateAction(
   }
   const { memorial } = context;
   if (parsed.date !== null) {
-    if (memorial.deathDate && parsed.date > memorial.deathDate) {
+    if (memorial.deathDate && parsed.date > latestDay(memorial.deathDate, memorial.deathPrecision)) {
       return { error: t.adoption.errors.afterDeath, values };
     }
     if (memorial.birthDate && parsed.date < memorial.birthDate) {

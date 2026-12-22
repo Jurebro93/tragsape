@@ -13,7 +13,8 @@ import { candidateDates, dueKinds, type ReminderKind } from "./reminder-dates";
  * Pravila: samo objavljeni spomeni na plaćenom paketu; primatelj je vlasnik ili suradnik koji
  * je prihvatio pozivnicu i sam uključio tu vrstu podsjetnika (bez retka u `reminder_prefs`
  * nema e-maila); zapis u `reminder_log` nastaje prije slanja, pa ponovljeno pokretanje istog
- * dana ili iste godine ne šalje ništa dvaput.
+ * dana ili iste godine ne šalje ništa dvaput. Kad slanje ne uspije, zapis se povlači i podsjetnik se
+ * broji kao neuspio, pa ga ponovljeni poziv istog dana može poslati.
  */
 
 export type ReminderSummary = {
@@ -162,7 +163,11 @@ export async function sendDueReminders(now: Date = new Date()): Promise<Reminder
   async function emailOf(userId: string): Promise<string | null> {
     if (!emails.has(userId)) {
       const { data, error } = await admin.auth.admin.getUserById(userId);
-      const user = error ? null : data.user;
+      if (error) {
+        // Kvar pri čitanju nije isto što i račun bez adrese: broji se kao neuspjeh i ponavlja.
+        throw new Error(`adresa primatelja: ${error.message}`);
+      }
+      const user = data.user;
       emails.set(userId, user && !user.is_anonymous && user.email ? user.email : null);
     }
     return emails.get(userId) ?? null;
@@ -200,7 +205,7 @@ export async function sendDueReminders(now: Date = new Date()): Promise<Reminder
             summary.alreadySent += 1;
             continue;
           }
-          await sendEmail(
+          const delivered = await sendEmail(
             reminderEmail({
               to,
               kind,
@@ -209,6 +214,14 @@ export async function sendDueReminders(now: Date = new Date()): Promise<Reminder
               settingsUrl: `${env.siteUrl}/moji-ljubimci/${memorial.id}/podsjetnici`,
             }),
           );
+          if (!delivered) {
+            // Zapis se povlači, inače bi podsjetnik ove godine vrijedio kao poslan.
+            const { error: releaseError } = await admin
+              .from("reminder_log")
+              .delete()
+              .match({ memorial_id: memorial.id, user_id: userId, kind, year });
+            throw new Error(releaseError ? `zapis nije povučen: ${releaseError.message}` : "servis za e-mail je odbio poruku");
+          }
           summary.sent += 1;
         } catch (error) {
           summary.failed += 1;

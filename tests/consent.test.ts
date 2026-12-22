@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseConsent, trackingAllowedPath, validGaId, validPixelId } from "@/lib/consent";
+import { pageViewAllowedPath, parseConsent, trackingAllowedPath, validGaId, validPixelId } from "@/lib/consent";
 
 describe("Meta Pixel: privola i stranice", () => {
   it("učitava se samo na javnim informativnim stranicama", () => {
@@ -35,6 +35,14 @@ describe("Meta Pixel: privola i stranice", () => {
     expect(trackingAllowedPath("/naplata/uspjeh?n=abc")).toBe(true);
     expect(trackingAllowedPath("/popust?utm_source=facebook")).toBe(true);
     expect(trackingAllowedPath("/naplata/odustanak")).toBe(false);
+    // Skripte se učitaju zbog kupnje, ali pregled stranice (s oznakom narudžbe u adresi) ne ide.
+    for (const path of ["/naplata/uspjeh", "/naplata/uspjeh/", "/naplata/uspjeh?n=abc"]) {
+      expect(pageViewAllowedPath(path), path).toBe(false);
+    }
+    for (const path of ["/", "/cjenik?utm_source=fb", "/vodic/uginuo-mi-je-pas-sto-sada", "/popust"]) {
+      expect(pageViewAllowedPath(path), path).toBe(true);
+    }
+    expect(pageViewAllowedPath("/spomen/medo-a1b2c3")).toBe(false);
   });
 
   it("bez valjane privole nema Pixela", () => {

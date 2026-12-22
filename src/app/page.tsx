@@ -1,7 +1,6 @@
-import type { Metadata, Route } from "next";
+import type { Metadata } from "next";
 import { AttributedLink } from "@/components/attributed-link";
 import { CONTACT_EMAIL } from "@/lib/contact";
-import Link from "next/link";
 import { ExampleGrid } from "@/components/examples/example-card";
 import { PetArt } from "@/components/examples/pet-art";
 import {
@@ -55,8 +54,8 @@ const sectionTitle = "font-display text-3xl font-extrabold leading-tight sm:text
 function MemorialPreview() {
   const pet = examplePet("medo");
   return (
-    <Link
-      href={"/primjer" as Route}
+    <AttributedLink
+      href="/primjer"
       aria-label={t.hero.secondaryCta}
       className="relative mx-auto block w-full max-w-[21rem] pb-6 pt-2 text-plum no-underline"
     >
@@ -84,7 +83,7 @@ function MemorialPreview() {
         <p className="text-[15px] leading-snug">{t.hero.previewQuote}</p>
         <p className="mt-1 text-[13px] font-bold text-teal-deep">{t.hero.previewQuoteAuthor}</p>
       </div>
-    </Link>
+    </AttributedLink>
   );
 }
 

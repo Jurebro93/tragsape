@@ -3,11 +3,11 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 // E-mail se ne šalje; provjerava se samo što bi bilo poslano.
 vi.mock("@/server/email/send", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/server/email/send")>()),
-  sendEmail: vi.fn(async () => {}),
+  sendEmail: vi.fn(async () => true),
 }));
 // Slanje poklona pripada naplati i radi nad istom lokalnom bazom kojom se služe i drugi testovi,
 // pa se ovdje samo bilježi da ga je zakazani posao pozvao.
-vi.mock("@/server/checkout/after-payment", () => ({ sendDueGifts: vi.fn(async () => 0) }));
+vi.mock("@/server/checkout/after-payment", () => ({ sendDueGifts: vi.fn(async () => ({ sent: 0, failed: 0 })) }));
 
 import { GET, POST } from "@/app/api/cron/podsjetnici/route";
 import { parseVideoUrl } from "@/lib/video";
@@ -323,6 +323,47 @@ describe("pisma", () => {
     expect((await stranger.client.from("letters").delete().eq("id", shared.data!.id).select("id")).data ?? []).toHaveLength(0);
     expect((await owner.client.from("letters").delete().eq("id", shared.data!.id).select("id")).data).toHaveLength(1);
     expect(await bodies(anonClient())).toEqual(["Vlasnikovo privatno pismo."]);
+  });
+
+  it("pismo se ne može premjestiti na tuđi spomen, a uklonjeni suradnik svoje više ne može objaviti, samo obrisati", async () => {
+    const mine = await createPaidMemorial(owner);
+    const foreign = await createPaidMemorial(stranger, "Tuđi");
+    const letter = await owner.client
+      .from("letters")
+      .insert({ memorial_id: mine, author_id: owner.id, body: "Podmetnuto pismo." })
+      .select("id")
+      .single();
+    expect(letter.error).toBeNull();
+    const moved = await owner.client
+      .from("letters")
+      .update({ memorial_id: foreign, visibility: "public" } as never)
+      .eq("id", letter.data!.id)
+      .select("id");
+    expect(moved.error).not.toBeNull();
+    expect((await anonClient().from("letters").select("id").eq("memorial_id", foreign)).data).toEqual([]);
+
+    // Ni događaj s vremenske crte ne može promijeniti spomen.
+    const event = await owner.client.from("timeline_events").insert({ memorial_id: mine, title: "Događaj" }).select("id").single();
+    const movedEvent = await owner.client
+      .from("timeline_events")
+      .update({ memorial_id: foreign } as never)
+      .eq("id", event.data!.id)
+      .select("id");
+    expect(movedEvent.error).not.toBeNull();
+    expect((await owner.client.from("timeline_events").update({ title: "Uređen" }).eq("id", event.data!.id).select("id")).data).toHaveLength(1);
+
+    await addCollaborator(mine, collaborator);
+    const old = await collaborator.client
+      .from("letters")
+      .insert({ memorial_id: mine, author_id: collaborator.id, body: "Staro privatno pismo." })
+      .select("id")
+      .single();
+    expect(old.error).toBeNull();
+    await owner.client.from("memorial_members").delete().eq("memorial_id", mine).eq("invited_email", collaborator.email);
+    const exposed = await collaborator.client.from("letters").update({ visibility: "public" }).eq("id", old.data!.id).select("id");
+    expect(exposed.error ?? (exposed.data ?? []).length === 0).toBeTruthy();
+    expect((await anonClient().from("letters").select("id").eq("memorial_id", mine)).data).toEqual([]);
+    expect((await collaborator.client.from("letters").delete().eq("id", old.data!.id).select("id")).data).toHaveLength(1);
   });
 
   it("pisma, vremenska crta i podsjetnici traže plaćeni paket i kad se piše izravno u bazu", async () => {
@@ -649,7 +690,7 @@ describe("zakazani posao /api/cron/podsjetnici", () => {
     expect(firstBody.reminders.date).toBe(today);
     expect(firstBody.reminders.sent).toBeGreaterThanOrEqual(3);
     expect(firstBody.reminders.failed).toBe(0);
-    expect(firstBody.gifts).toEqual({ sent: 0 });
+    expect(firstBody.gifts).toEqual({ sent: 0, failed: 0 });
     expect(giftsMock).toHaveBeenCalledTimes(1);
 
     const toOwner = sentTo(owner.email);
@@ -689,5 +730,45 @@ describe("zakazani posao /api/cron/podsjetnici", () => {
     expect(third.status).toBe(200);
     expect(sentTo(owner.email)).toHaveLength(2);
     expect(sentTo(collaborator.email)).toHaveLength(0);
+  });
+
+  it("podsjetnik koji nije otišao ne vodi se kao poslan: posao vraća 500, a ponovni poziv istog dana ga šalje", async () => {
+    process.env.CRON_SECRET = SECRET;
+    const user = await createUser("odbijen-podsjetnik");
+    const id = await createPaidMemorial(user, "Uporni");
+    await admin.from("memorials").update({ birth_date: `2012-${zagrebDay().slice(5)}`, birth_precision: "day" }).eq("id", id);
+    await user.client.from("reminder_prefs").insert({ memorial_id: id, user_id: user.id });
+    const log = async () => (await admin.from("reminder_log").select("kind").eq("memorial_id", id)).data;
+
+    const silenced = vi.spyOn(console, "error").mockImplementation(() => {});
+    emailMock.mockClear();
+    emailMock.mockImplementation(async (input) => input.to !== user.email);
+    try {
+      const rejected = await call(POST, `Bearer ${SECRET}`);
+      expect(rejected.status).toBe(500);
+      const body = await rejected.json();
+      expect(body.reminders.failed).toBe(1);
+      expect(body.errors).toEqual(["reminders"]);
+      expect(sentTo(user.email)).toHaveLength(1);
+      expect(await log()).toEqual([]);
+    } finally {
+      emailMock.mockImplementation(async () => true);
+      silenced.mockRestore();
+    }
+
+    const retried = await call(POST, `Bearer ${SECRET}`);
+    expect(retried.status).toBe(200);
+    expect(sentTo(user.email)).toHaveLength(2);
+    expect(await log()).toEqual([{ kind: "birthday" }]);
+    await call(POST, `Bearer ${SECRET}`);
+    expect(sentTo(user.email)).toHaveLength(2);
+  });
+
+  it("neposlan poklon također traži ponovni poziv", async () => {
+    process.env.CRON_SECRET = SECRET;
+    giftsMock.mockResolvedValueOnce({ sent: 0, failed: 1 });
+    const response = await call(POST, `Bearer ${SECRET}`);
+    expect(response.status).toBe(500);
+    expect((await response.json()).errors).toEqual(["gifts"]);
   });
 });

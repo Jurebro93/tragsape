@@ -4,9 +4,9 @@ export const content = {
     title: "Vodič",
     metaTitle: "Vodič za vlasnike ljubimaca",
     metaDescription:
-      "Članci o kraju života ljubimca, o onome što slijedi nakon smrti i o tugovanju. Uz svaku cijenu i pravnu tvrdnju stoji izvor.",
+      "Članci o zdravlju i prehrani ljubimca, cijenama kod veterinara, kraju života i tugovanju. Uz svaku cijenu i pravnu tvrdnju stoji izvor.",
     intro:
-      "Članci o kraju života ljubimca, o onome što slijedi nakon smrti i o tugovanju. Uz svaku cijenu i pravnu tvrdnju stoji izvor s datumom pristupa.",
+      "Članci o zdravlju, prehrani i cijenama kod veterinara, o kraju života ljubimca i o tugovanju. Uz svaku cijenu i pravnu tvrdnju stoji izvor s datumom pristupa.",
     filter: {
       label: "Teme",
       count: "članaka: {count}",
@@ -89,7 +89,7 @@ export const content = {
             "Zdravstveni problemi kod pasa na jednom mjestu: probava, paraziti, cijepljenje, koža i uši, otrovanja i starost. Kada odmah veterinaru i pouzdani izvori.",
           lead: "Svi naši članci o zdravlju pasa na jednom mjestu, složeni po područjima. Svaki je sastavljen iz veterinarskih izvora koji su navedeni uz tekst.",
           how: [
-            "Ako pas izgleda loše i nisi siguran, ne traži odgovor ovdje: nazovi najbližu veterinarsku ambulantu ili dežurnu službu.",
+            "Ako pas izgleda loše i dvojiš što učiniti, ne traži odgovor ovdje: nazovi najbližu veterinarsku ambulantu ili dežurnu službu.",
             "Pronađi područje ispod i otvori članak. Svaki zdravstveni članak ima odjeljak „Kada odmah veterinaru”.",
             "Članci pomažu razumjeti što se događa i što pitati, a procjenu daje veterinar koji je psa pregledao.",
           ],
@@ -118,12 +118,12 @@ export const content = {
             "Zdravstveni problemi kod mačaka na jednom mjestu: probava, paraziti, cijepljenje, zubi, otrovanja i starost. Kada odmah veterinaru i pouzdani izvori.",
           lead: "Svi naši članci o zdravlju mačaka na jednom mjestu, složeni po područjima. Svaki je sastavljen iz veterinarskih izvora koji su navedeni uz tekst.",
           how: [
-            "Ako mačka izgleda loše i nisi siguran, ne traži odgovor ovdje: nazovi najbližu veterinarsku ambulantu ili dežurnu službu.",
+            "Ako mačka izgleda loše i dvojiš što učiniti, ne traži odgovor ovdje: nazovi najbližu veterinarsku ambulantu ili dežurnu službu.",
             "Pronađi područje ispod i otvori članak. Svaki zdravstveni članak ima odjeljak „Kada odmah veterinaru”.",
             "Članci pomažu razumjeti što se događa i što pitati, a procjenu daje veterinar koji je mačku pregledao.",
           ],
           urgent: [
-            { text: "Napinje se u pijesku, a mokraće nema ili je ima vrlo malo", slug: "zatvor-kod-psa-i-macke" },
+            { text: "Napinje se u pijesku, a mokraće nema ili je ima vrlo malo", slug: "macak-ne-moze-mokriti-hitno-stanje" },
             { text: "Ne jede dulje od jednog dana", slug: "macka-ne-jede-zasto-je-to-hitno" },
             { text: "Krv u povraćenom ili ponavljano povraćanje", slug: "macka-povraca-uzroci-i-kada-veterinaru" },
             { text: "Krv u stolici ili proljev uz klonulost", slug: "proljev-kod-macke-sto-uciniti" },
@@ -150,7 +150,7 @@ export const content = {
     },
     empty: {
       title: "Članci su u pripremi",
-      body: "Prije objave provjeravamo izvore, a tekstove o zdravlju pregledava veterinar. Zato članke objavljujemo jedan po jedan.",
+      body: "Prije objave provjeravamo izvore, pa članke objavljujemo jedan po jedan.",
     },
   },
   article: {
@@ -266,7 +266,7 @@ export const content = {
         seoDescription: "Opis za tražilice",
         seoDescriptionHint: "Ako ostane prazno, koristi se sažetak.",
         needsVet: "Članak govori o zdravlju ili eutanaziji",
-        needsVetHint: "Takav članak ne može se objaviti bez pregleda veterinara i tvog odobrenja.",
+        needsVetHint: "Takav članak traži tvoje odobrenje. Dok pregled veterinara nije upisan, uz članak stoji napomena da ga veterinar nije pregledao.",
       },
       sources: {
         title: "Izvori",
@@ -311,13 +311,9 @@ export const content = {
       confirm: {
         title: "Ova izmjena poništava pregled",
         vetCleared:
-          "Mijenja se tekst koji je pregledao veterinar. Upisani pregled se briše i treba ga ponovno upisati za novi tekst.",
-        vetNeeded: "Članak je označen kao zdravstveni, a pregled veterinara nije upisan.",
-        backToReview: "Članak se vraća na pregled i treba ga ponovno odobriti.",
-        unpublished:
-          "Članak se vraća na pregled i povlači s objave dok se pregled ponovno ne upiše i dok ga ponovno ne odobriš.",
+          "Mijenja se tekst koji je pregledao veterinar. Upisani pregled se briše, a uz članak stoji napomena da ga veterinar nije pregledao dok se pregled ne upiše za novi tekst.",
         checkbox: "Razumijem, spremi izmjenu",
-        required: "Izmjena poništava pregled ili odobrenje. Potvrdi da to želiš pa spremi ponovno.",
+        required: "Izmjena briše upisani pregled veterinara. Potvrdi da to želiš pa spremi ponovno.",
       },
       errors: {
         fix: "Provjeri označena polja.",
@@ -355,7 +351,7 @@ export const content = {
       checks: {
         vet: "Pregled veterinara",
         vetNotNeeded: "Nije potreban za ovaj članak.",
-        vetMissing: "Potreban je, a još nije upisan.",
+        vetMissing: "Nije upisan. Uz članak stoji napomena da ga veterinar nije pregledao.",
         vetDone: "{name}, {date}",
         sources: "Izvori",
         sourcesNone: "Nema nijednog. Svaka cijena i pravna tvrdnja u tekstu treba izvor s datumom pristupa.",
@@ -383,12 +379,8 @@ export const content = {
       vetAgain: "Pregled je već upisan. Novim upisom mijenjaš ime i datum.",
       why: {
         unsaved: "Prvo spremi izmjene. Koraci se odnose na spremljenu verziju teksta.",
-        approveNeedsVet:
-          "Odobriti možeš tek kad je upisan pregled veterinara. Članci o zdravlju i eutanaziji ne objavljuju se bez njega.",
         publishDraft: "Objava još nije moguća: članak prvo ide na pregled, a zatim ga odobravaš.",
-        publishNeedsVet: "Objava još nije moguća: nedostaju pregled veterinara i tvoje odobrenje.",
         publishNeedsOwner: "Objava još nije moguća: nedostaje tvoje odobrenje.",
-        publishVetOnly: "Objava nije moguća: nedostaje pregled veterinara. Spremi članak da se vrati na pregled.",
         publishArchived: "Arhivirani članak prvo vrati u nacrt.",
         unpublish: "Članak se uklanja sa stranice, a odobrenje ostaje. Možeš ga ponovno objaviti.",
       },
@@ -405,9 +397,8 @@ export const content = {
         vetNameRequired: "Upiši ime veterinara koji je pregledao tekst.",
         vetNameLong: "Ime može imati najviše 160 znakova.",
         vetNotNeeded: "Ovaj članak nije označen kao zdravstveni, pa se pregled ne upisuje.",
-        gateVet: "Baza je odbila objavu: članak o zdravlju nema upisan pregled veterinara.",
         gateOwner: "Baza je odbila objavu: članak nema tvoje odobrenje.",
-        gate: "Baza je odbila objavu: nedostaje tvoje odobrenje ili pregled veterinara.",
+        gate: "Baza je odbila objavu. Osvježi stranicu i pokušaj ponovno.",
         generic: "Promjena stanja nije uspjela. Pokušaj ponovno za trenutak.",
       },
       openPublic: "Otvori objavljeni članak",

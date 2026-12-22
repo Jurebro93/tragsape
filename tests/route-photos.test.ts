@@ -35,7 +35,8 @@ let draftId: string;
 
 /** Redak fotografije i datoteke u pohrani, kao nakon učitavanja; `variants` određuje koje inačice postoje. */
 async function addPhoto(memorialId: string, variants: string[] = ["thumb", "medium", "full"]): Promise<string> {
-  const storagePath = `${memorialId}/${crypto.randomUUID()}`;
+  const id = crypto.randomUUID();
+  const storagePath = `${memorialId}/${id}`;
   for (const variant of variants) {
     const path = `${storagePath}/${variant}.webp`;
     const { error } = await admin.storage.from(BUCKET).upload(path, BYTES, { contentType: "image/webp" });
@@ -46,7 +47,7 @@ async function addPhoto(memorialId: string, variants: string[] = ["thumb", "medi
   }
   const { data, error } = await admin
     .from("memorial_photos")
-    .insert({ memorial_id: memorialId, storage_path: storagePath, created_by: owner.id })
+    .insert({ id, memorial_id: memorialId, storage_path: storagePath, created_by: owner.id })
     .select("id")
     .single();
   if (error || !data) {
@@ -157,6 +158,18 @@ describe("/slike: nejavni spomeni", () => {
     expect(await image(photos.closed)).toMatchObject({ status: 404, bytes: 0 });
     session.client = owner.client;
     expect(await image(photos.closed)).toMatchObject({ status: 200, cache: PRIVATE_CACHE, bytes: BYTES.length });
+  });
+
+  it("redak u vlastitom nacrtu s podmetnutom putanjom ne otvara tuđu privatnu fotografiju", async () => {
+    const ownDraft = await createDraft(stranger.client, "Podmetnuti");
+    const planted = await stranger.client
+      .from("memorial_photos")
+      .insert({ memorial_id: ownDraft, storage_path: `${closed.id}/${photos.closed}`, created_by: stranger.id })
+      .select("id")
+      .single();
+    expect(planted.error).toBeNull();
+    session.client = stranger.client;
+    expect(await image(planted.data!.id, "full")).toMatchObject({ status: 404, bytes: 0 });
   });
 
   it("spomen koji je admin sakrio ne daje sliku posjetitelju", async () => {

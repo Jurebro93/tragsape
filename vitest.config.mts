@@ -12,6 +12,8 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["tests/**/*.test.ts"],
+    // Testovi pišu u bazu servisnim ključem; ovdje staju ako adresa baze nije lokalna.
+    setupFiles: ["tests/helpers/require-local-database.ts"],
     testTimeout: 30000,
     hookTimeout: 60000,
     fileParallelism: false,

@@ -54,8 +54,7 @@ export const tools = {
     preview: {
       dogCaption: "Pas od 10 godina, u ljudskim godinama",
       catCaption: "Mačka u ljudskim godinama",
-      catOneYear: "1 godina",
-      catYears: "godina",
+      catYears: { one: "godina", few: "godine", other: "godina" },
       exampleCaption: "Primjer rezultata",
       sampleName: "Medo",
       farewellCaption: "Šest pitanja, a na kraju dva do tri od ovih načina",

@@ -137,7 +137,7 @@ export const memorial = {
   },
   publishedNotice: {
     title: "Spomen je objavljen",
-    body: "Podijeli ga s obitelji i prijateljima kad budeš spreman.",
+    body: "Kad za to dođe vrijeme, podijeli ga s obitelji i prijateljima.",
     confirm:
       "Poslali smo ti e-mail za potvrdu adrese. Potvrdi je jednim klikom: tek tada ti stižu poruke iz knjige sjećanja, a spomenu se možeš vratiti s bilo kojeg uređaja.",
   },

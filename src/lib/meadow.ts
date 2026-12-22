@@ -348,6 +348,17 @@ export function meadowBounds(maxIndex: Partial<Record<MeadowZone, number>>): { m
 /** Riječi koje se ne smiju pojaviti u imenu na javnoj livadi. Popis je namjerno kratak; ostalo moderira admin. */
 const BLOCKED = ["kurac", "kurc", "pička", "picka", "pičk", "jebe", "jeb", "sranje", "govno", "peder", "kurva", "drolja", "šupak", "supak", "nigger", "fuck", "shit", "porn", "http", "www."];
 
+/**
+ * Obične riječi koje u sebi nose zabranjeni niz („uporno”, „hljeb”, „olimpička”). Prije provjere se miču, pa se
+ * psovka i dalje traži bilo gdje u tekstu, i usred riječi. Isti popis vrijedi za ime i za posvetu.
+ */
+const HARMLESS = /uporn|otporn|potporn|naporn|oporn|sporn|hljeb|žljeb|žlijeb|epičk|olimpičk|shitzu/g;
+
+function hasBlockedWord(text: string): boolean {
+  const lower = text.toLowerCase().replace(HARMLESS, " ");
+  return BLOCKED.some((word) => lower.includes(word));
+}
+
 export type NameCheck = { ok: true; name: string } | { ok: false; reason: "empty" | "long" | "chars" | "blocked" };
 
 /** Ime za javnu livadu: 1–30 znakova, slova (i č, ć, ž, š, đ), razmak, crtica, točka i apostrof. */
@@ -362,8 +373,7 @@ export function checkFlowerName(input: string): NameCheck {
   if (!/^[\p{L}][\p{L} .'’-]*$/u.test(name)) {
     return { ok: false, reason: "chars" };
   }
-  const lower = name.toLowerCase();
-  if (BLOCKED.some((word) => lower.includes(word))) {
+  if (hasBlockedWord(name)) {
     return { ok: false, reason: "blocked" };
   }
   return { ok: true, name };
@@ -383,8 +393,7 @@ export function checkDedication(input: unknown): DedicationCheck {
   if (/[<>{}\[\]\\]/.test(text)) {
     return { ok: false, reason: "dedicationChars" };
   }
-  const lower = text.toLowerCase();
-  if (BLOCKED.some((word) => lower.includes(word)) || /\b[a-z0-9-]+\.(hr|com|net|org|eu)\b/.test(lower)) {
+  if (hasBlockedWord(text) || /\b[a-z0-9-]+\.(hr|com|net|org|eu)\b/.test(text.toLowerCase())) {
     return { ok: false, reason: "dedicationBlocked" };
   }
   return { ok: true, text };
@@ -689,4 +698,62 @@ export function parseClaimHash(hash: string): { name: string } | null {
   if (!params.has("trag") && !params.has("ime")) return null;
   const name = [...(params.get("ime") ?? "").replace(/\s+/g, " ").trim()].slice(0, 30).join("");
   return { name };
+}
+
+/**
+ * Imena cvjetova koja se crtaju povrh cvjetova: ime koje bi prekrilo već odabrano preskače se. Manji `rank` ima
+ * prednost, a odabrani i vlastiti cvijet (0 i 1) ime dobivaju uvijek. `y` je gornji rub imena, `half` pola širine.
+ */
+export function pickLabels<T extends { x: number; y: number; half: number; rank: number }>(labels: T[], height: number): T[] {
+  // Zauzeta mjesta po redovima visine jednog imena, da provjera ostane brza i s tisuću cvjetova u pogledu.
+  const rows = new Map<number, Array<{ x0: number; x1: number; y: number }>>();
+  return [...labels]
+    .sort((a, b) => a.rank - b.rank)
+    .filter((label) => {
+      const x0 = label.x - label.half;
+      const x1 = label.x + label.half;
+      const row = Math.floor(label.y / height);
+      const taken = [row - 1, row, row + 1].some((key) =>
+        (rows.get(key) ?? []).some((box) => x0 < box.x1 && x1 > box.x0 && Math.abs(label.y - box.y) < height),
+      );
+      if (taken && label.rank > 1) return false;
+      const boxes = rows.get(row);
+      if (boxes) boxes.push({ x0, x1, y: label.y });
+      else rows.set(row, [{ x0, x1, y: label.y }]);
+      return true;
+    });
+}
+
+/** Rub oko kartice cvijeta i visina pretrage pri vrhu livade koju kartica ne prekriva kad ima mjesta. */
+const CARD_EDGE = 12;
+const CARD_TOP = 64;
+
+/**
+ * Mjesto kartice cvijeta na računalu, iz njezine stvarne visine: iznad cvijeta, a kad ondje nema mjesta, sa strane,
+ * da ne prekrije cvijet ni ime. Cijela kartica uvijek ostaje unutar platna. `x`, `y` je točka sadnje na zaslonu,
+ * `head` visina cvijeta iznad nje, `label` pola širine imena ispod nje.
+ */
+export function cardPlace(input: {
+  x: number;
+  y: number;
+  head: number;
+  label: number;
+  cardW: number;
+  cardH: number;
+  w: number;
+  h: number;
+}): { left: number; top: number } {
+  const { x, y, head, label, cardW, cardH, w, h } = input;
+  const maxLeft = Math.max(CARD_EDGE, w - cardW - CARD_EDGE);
+  const maxTop = Math.max(CARD_EDGE, h - cardH - CARD_EDGE);
+  const minTop = Math.min(CARD_TOP, maxTop);
+  const clampLeft = (left: number) => Math.min(maxLeft, Math.max(CARD_EDGE, left));
+  const clampTop = (top: number) => Math.min(maxTop, Math.max(minTop, top));
+  const above = y - head - cardH;
+  if (above >= minTop) {
+    return { left: clampLeft(x - cardW / 2), top: clampTop(above) };
+  }
+  const right = x + label + CARD_EDGE;
+  const left = x - label - CARD_EDGE - cardW;
+  return { left: clampLeft(right <= maxLeft || left < CARD_EDGE ? right : left), top: clampTop(y - cardH / 2) };
 }

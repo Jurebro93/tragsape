@@ -1,7 +1,7 @@
 /** Izrada spomena u tri koraka. */
 export const wizard = {
   title: "Izradi spomen",
-  intro: "Tri kratka koraka. Nacrt se sprema putem, a ništa se ne objavljuje dok sam ne odlučiš.",
+  intro: "Tri kratka koraka. Nacrt se sprema putem, a ništa se ne objavljuje bez tvoje odluke.",
   steps: ["Ljubimac", "Priča i fotografije", "Pregled"],
   stepOf: "Korak {n} od 3",
   saveLater: "Spremi i nastavi kasnije",
@@ -15,10 +15,12 @@ export const wizard = {
     title: "Nastavi započeto",
     untitled: "Spomen bez imena",
     continue: "Nastavi",
+    remove: "Obriši nacrt",
+    removeQuestion: "Obrisati nacrt „{name}”? Tekst i fotografije u njemu trajno se brišu.",
   },
   pet: {
     heading: "Tko je tvoj ljubimac?",
-    intro: "Za početak su dovoljni ime i vrsta. Nacrt se sprema putem, a ništa se ne objavljuje dok sam ne odlučiš.",
+    intro: "Za početak su dovoljni ime i vrsta. Nacrt se sprema putem, a ništa se ne objavljuje bez tvoje odluke.",
     optional: "(neobavezno)",
     more: "Pasmina, spol i datumi (neobavezno)",
     moreHint: "Možeš ih upisati sada ili kasnije, i nakon objave.",
@@ -42,6 +44,8 @@ export const wizard = {
     submit: "Spremi i nastavi",
     submitting: "Spremam…",
     datesOrder: "Dan odlaska ne može biti prije rođenja.",
+    tooManyStarts: "Previše novih spomena u kratkom vremenu. Pokušaj ponovno za sat vremena; upisano ostaje ovdje.",
+    submitFailed: "Podaci nisu spremljeni. Provjeri vezu i pokušaj ponovno; upisano je i dalje ovdje.",
     tooManyDrafts: "Imaš već pet započetih nacrta. Dovrši ili obriši neki od njih pa nastavi.",
   },
   months: [
@@ -175,6 +179,8 @@ export const wizard = {
       promoChecking: "Provjeravam…",
       promoEmpty: "Upiši kod pa klikni „Primijeni”.",
       promoNoEffect: "Ovaj kod ne mijenja cijenu ovog paketa.",
+      promoRepeat: "U cijeni je već popust za sljedeći spomen. Popusti se ne zbrajaju; vrijedi veći.",
+      repeatPrice: "Popust {pct} % za sljedeći spomen. Bez popusta {before}.",
       promoApplied: "Kod {code} je primijenjen. Nova cijena stoji uz paket.",
       promoPrice: "S kodom {code}. Bez koda {before}.",
       promoFree: {
@@ -197,6 +203,13 @@ export const wizard = {
       },
       visibilityLater: "Ovo možeš promijeniti kad god želiš.",
     },
+    /** Nacrt koji već ima plaćeni paket: bez cijena, bira se samo vidljivost. */
+    ready: {
+      title: "Paket je već aktivan",
+      body: "Na ovom spomenu već je {tier}. Ništa se ne naplaćuje: odaberi tko smije vidjeti spomen i objavi ga.",
+      action: "Objavi",
+      publishing: "Objavljujem…",
+    },
     emailField: {
       label: "Tvoj e-mail",
       hint: "Na njega stižu poruke iz knjige sjećanja, podsjetnici i poveznica za povratak spomenu. Nakon objave potvrdi ga jednim klikom. Adresa se nigdje ne prikazuje.",
@@ -215,6 +228,6 @@ export const wizard = {
   },
   published: {
     title: "Spomen je objavljen",
-    body: "Podijeli ga s obitelji i prijateljima kad budeš spreman.",
+    body: "Kad za to dođe vrijeme, podijeli ga s obitelji i prijateljima.",
   },
 } as const;

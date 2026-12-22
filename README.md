@@ -81,6 +81,7 @@ Trag šape ima vlastite račune kod svih pružatelja (Supabase, Stripe, Resend, 
 
 3. U **Authentication** postavi (nazivi u sučelju mogu se razlikovati):
    - uključi anonimne prijave („Allow anonymous sign-ins”); na njima počiva nacrt prije upisa e-maila
+   - u **Rate Limits** podigni ograničenje anonimnih prijava (npr. na 300 na sat): Supabase ga broji po adresi, a sve prijave dolaze s adrese poslužitelja, pa je kvota zajednička svim posjetiteljima; po posjetitelju ograničava aplikacija
    - uključi potvrdu e-maila („Confirm email”); ovo je obavezno, jer bi se bez toga spomen mogao objaviti pod tuđom adresom
    - **Site URL**: `https://DOMENA`
    - **Redirect URLs**: `https://DOMENA/**`

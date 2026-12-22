@@ -19,7 +19,7 @@ export async function GET(request: Request, context: RouteContext<"/slike/[id]/[
   const supabase = await createSessionClient({ shareKey });
   const { data: photo } = await supabase
     .from("memorial_photos")
-    .select("id, memorial_id, storage_path")
+    .select("id, memorial_id")
     .eq("id", id)
     .maybeSingle();
   if (!photo) {
@@ -33,7 +33,9 @@ export async function GET(request: Request, context: RouteContext<"/slike/[id]/[
 
   const { data: file, error } = await createAdminClient()
     .storage.from(MEDIA_BUCKET)
-    .download(variantPath(photo.storage_path, variant as PhotoVariant));
+    // Putanja se slaže iz oznaka koje je RLS potvrdio, a ne iz stupca `storage_path`: njega korisnik
+    // upisuje sam, pa bi redak u vlastitom nacrtu mogao pokazivati na tuđu privatnu fotografiju.
+    .download(variantPath(`${photo.memorial_id}/${photo.id}`, variant as PhotoVariant));
   if (error || !file) {
     return new Response(null, { status: 404 });
   }

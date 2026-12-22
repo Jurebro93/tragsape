@@ -3,7 +3,10 @@ import type { ArticleStatus } from "@/lib/content/types";
 /**
  * Tijek objave članka: nacrt → na pregledu → odobreno → objavljeno. Čista logika koju dijele
  * poslužiteljske akcije i sučelje, pa obje strane uvijek odlučuju isto. Bazu ovo ne zamjenjuje:
- * ograničenje `articles_publish_gate` odbija objavu bez odobrenja i bez potrebnog pregleda.
+ * ograničenje `articles_publish_gate` odbija objavu bez vlasnikova odobrenja.
+ *
+ * Pregled veterinara je neobavezan (odluka vlasnika 26. 11. 2026.): zdravstveni članak se objavljuje i
+ * prije njega, a stranica tada sama prikazuje napomenu da ga veterinar nije pregledao.
  */
 
 export type ReviewState = {
@@ -31,14 +34,14 @@ export function isWorkflowIntent(value: string): value is WorkflowIntent {
   return (WORKFLOW_INTENTS as readonly string[]).includes(value);
 }
 
-/** Status iz kojeg korak redovito kreće. */
-const INTENT_FROM: Record<WorkflowIntent, ArticleStatus> = {
-  submit_review: "draft",
-  vet_review: "in_review",
-  approve: "in_review",
-  publish: "approved",
-  unpublish: "published",
-  to_draft: "archived",
+/** Stanja iz kojih korak redovito kreće. Pregled veterinara može se upisati i objavljenom članku. */
+const INTENT_FROM: Record<WorkflowIntent, readonly ArticleStatus[]> = {
+  submit_review: ["draft"],
+  vet_review: ["in_review", "approved", "published"],
+  approve: ["in_review"],
+  publish: ["approved"],
+  unpublish: ["published"],
+  to_draft: ["archived"],
 };
 
 /**
@@ -50,75 +53,48 @@ export function intentPermitted(state: ReviewState, intent: WorkflowIntent): boo
   if (intent === "approve" && state.status === "approved") {
     return state.ownerApprovedAt === null;
   }
-  return state.status === INTENT_FROM[intent];
+  return INTENT_FROM[intent].includes(state.status);
 }
 
-/** Koraci koje sučelje nudi u zadanom stanju. Odobrenje uz pregled koji nedostaje nije među njima. */
+/** Koraci koje sučelje nudi u zadanom stanju. Zdravstvenom članku uz njih se nudi i upis pregleda. */
 export function allowedIntents(state: ReviewState): WorkflowIntent[] {
+  const vetReview: WorkflowIntent[] = state.needsVetReview ? ["vet_review"] : [];
   switch (state.status) {
     case "draft":
       return ["submit_review"];
     case "in_review":
-      if (!state.needsVetReview) {
-        return ["approve"];
-      }
-      return vetReviewMissing(state) ? ["vet_review"] : ["vet_review", "approve"];
-    case "approved": {
-      const blocker = publishBlocker(state);
-      if (blocker === null) {
-        return ["publish"];
-      }
-      // Bez pregleda nema ni odobrenja: takav se članak spremanjem vraća na pregled.
-      return blocker === "not_approved" ? ["approve"] : [];
-    }
+      return [...vetReview, "approve"];
+    case "approved":
+      return [...vetReview, publishBlocker(state) === null ? "publish" : "approve"];
     case "published":
-      return ["unpublish"];
+      return [...vetReview, "unpublish"];
     case "archived":
       return ["to_draft"];
   }
 }
 
-export type PublishBlocker = "vet_missing" | "not_approved";
+export type PublishBlocker = "not_approved";
 
 /** Zašto se članak još ne može objaviti; null znači da je sve na mjestu. */
 export function publishBlocker(state: ReviewState): PublishBlocker | null {
-  if (vetReviewMissing(state)) {
-    return "vet_missing";
-  }
   if (state.ownerApprovedAt === null || (state.status !== "approved" && state.status !== "published")) {
     return "not_approved";
   }
   return null;
 }
 
-export type EditEffect = {
-  status: ArticleStatus;
-  clearVetReview: boolean;
-  clearOwnerApproval: boolean;
-};
+export type EditEffect = { clearVetReview: boolean };
 
 /**
- * Što izmjena znači za pregled i odobrenje. Pregledan tekst se ne smije promijeniti neprimjetno:
- * - Pregled veterinara vrijedi za točno onaj tekst koji je pregledan, pa ga izmjena teksta ili
- *   izvora briše, u kojem god stanju članak bio.
- * - Odobren ili objavljen članak kojem treba pregled, a više ga nema, vraća se na pregled i gubi
- *   odobrenje (time se i povlači s objave).
- * - Članak kojem pregled ne treba ostaje u svom stanju; objavljen ostaje objavljen.
+ * Što izmjena znači za pregled: vrijedi za točno onaj tekst koji je pregledan, pa ga izmjena teksta
+ * ili izvora briše, u kojem god stanju članak bio. Stanje članka i vlasnikovo odobrenje se ne mijenjaju:
+ * objavljen članak ostaje objavljen, a stranica opet prikazuje napomenu da pregleda nema.
  */
-export function reviewAfterEdit(
-  current: ReviewState,
-  edit: { needsVetReview: boolean; contentChanged: boolean },
-): EditEffect {
-  const clearVetReview = edit.contentChanged && current.vetReviewedAt !== null;
-  const vetMissing = edit.needsVetReview && (current.vetReviewedAt === null || clearVetReview);
-  const wasCleared = current.status === "approved" || current.status === "published";
-  if (wasCleared && vetMissing) {
-    return { status: "in_review", clearVetReview, clearOwnerApproval: true };
-  }
-  return { status: current.status, clearVetReview, clearOwnerApproval: false };
+export function reviewAfterEdit(current: ReviewState, edit: { contentChanged: boolean }): EditEffect {
+  return { clearVetReview: edit.contentChanged && current.vetReviewedAt !== null };
 }
 
-/** Izmjena koja briše pregled ili odobrenje traži izričitu potvrdu prije spremanja. */
-export function editNeedsConfirmation(current: ReviewState, effect: EditEffect): boolean {
-  return effect.clearVetReview || effect.clearOwnerApproval || effect.status !== current.status;
+/** Izmjena koja briše upisani pregled traži izričitu potvrdu prije spremanja. */
+export function editNeedsConfirmation(effect: EditEffect): boolean {
+  return effect.clearVetReview;
 }

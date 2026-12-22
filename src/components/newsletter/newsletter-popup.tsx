@@ -3,61 +3,46 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NewsletterForm } from "@/components/newsletter/newsletter-form";
-import { newsletterPopupExcluded } from "@/components/newsletter/popup-paths";
+import { newsletterPopupExcluded, popupDelay, popupWouldInterrupt } from "@/components/newsletter/popup-paths";
+import { markNewsletterOfferSeen, newsletterOfferSeen } from "@/components/newsletter/popup-seen";
 import { newsletter as t } from "@/messages/hr/newsletter";
 
-/** Nakon koliko provedenog vremena na stranici se nudi prijava. */
-const DELAY_MS = 30_000;
-const SEEN_KEY = "ts-newsletter-ponuda";
-
-function alreadySeen(): boolean {
-  try {
-    return window.sessionStorage.getItem(SEEN_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function markSeen(): void {
-  try {
-    window.sessionStorage.setItem(SEEN_KEY, "1");
-  } catch {
-    // Bez pohrane se ponuda samo može ponoviti u istom posjetu.
-  }
-}
+/** Razmak između pokušaja dok posjetitelj nešto ispunjava. */
+const RETRY_MS = 15_000;
 
 /**
- * Skočni prozor s prijavom na newsletter nakon 30 sekundi na stranici. Pokazuje se najviše jednom po
- * posjetu (oznaka u sessionStorage nestaje zatvaranjem preglednika) i zatvara se tipkom Esc.
+ * Skočni prozor s prijavom na newsletter nakon 30 sekundi na stranicama na kojima se nudi; vrijeme na
+ * ostalim stranicama se ne broji. Pokazuje se najviše jednom po posjetu (oznaka u sessionStorage nestaje
+ * zatvaranjem preglednika), ne pokazuje se nakon poslane prijave i zatvara se tipkom Esc.
  */
 export function NewsletterPopup() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const pathRef = useRef(pathname);
-  useEffect(() => {
-    pathRef.current = pathname;
-  }, [pathname]);
+  /** Vrijeme već provedeno na stranicama na kojima se prozor nudi. */
+  const spent = useRef(0);
 
   useEffect(() => {
-    if (alreadySeen()) {
+    if (newsletterPopupExcluded(pathname) || newsletterOfferSeen()) {
       return;
     }
-    let timer = 0;
+    const since = Date.now();
     const tryOpen = () => {
-      if (newsletterPopupExcluded(pathRef.current) || alreadySeen()) {
+      if (newsletterOfferSeen()) {
         return;
       }
-      // Ne prekida posjetitelja koji nešto ispunjava (obrazac u dijalogu) ili je na livadi preko cijelog zaslona.
-      if (document.querySelector('[aria-modal="true"]') || document.body.style.overflow === "hidden") {
-        timer = window.setTimeout(tryOpen, 15_000);
+      if (popupWouldInterrupt(document)) {
+        timer = window.setTimeout(tryOpen, RETRY_MS);
         return;
       }
-      markSeen();
+      markNewsletterOfferSeen();
       setOpen(true);
     };
-    timer = window.setTimeout(tryOpen, DELAY_MS);
-    return () => window.clearTimeout(timer);
-  }, []);
+    let timer = window.setTimeout(tryOpen, popupDelay(spent.current));
+    return () => {
+      window.clearTimeout(timer);
+      spent.current += Date.now() - since;
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) {

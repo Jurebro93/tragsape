@@ -26,6 +26,15 @@ export function trackingAllowedPath(path: string): boolean {
   return ALLOWED_EXACT.has(clean) || ALLOWED_PREFIXES.some((prefix) => clean.startsWith(prefix));
 }
 
+/**
+ * Stranice s kojih se šalje pregled stranice (PageView, page_view). Na stranici zahvale nakon plaćanja
+ * skripte se učitaju samo zbog događaja kupnje: pregled bi Meti i Googleu poslao oznaku narudžbe iz
+ * adrese i kad kupnje nema (narudžba na čekanju ili s vraćenim novcem).
+ */
+export function pageViewAllowedPath(path: string): boolean {
+  return trackingAllowedPath(path) && !/^\/naplata(\/|$)/.test(path.split(/[?#]/)[0]);
+}
+
 /** ID Pixela je javan (vidi se u izvoru stranice), ali mora biti samo znamenke. */
 export function validPixelId(value: string | undefined): string | null {
   return value && /^\d{10,20}$/.test(value.trim()) ? value.trim() : null;

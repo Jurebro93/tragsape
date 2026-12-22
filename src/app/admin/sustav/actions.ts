@@ -21,7 +21,14 @@ export async function sendTestEmailAction(_previous: TestEmailState): Promise<Te
       `Poslano s adrese ${env.emailFrom} za stranicu ${env.siteUrl}.`,
     ],
   });
-  await sendEmail({ to: viewer.email, subject: "Trag šape: probna poruka", ...mail });
+  const accepted = await sendEmail({ to: viewer.email, subject: "Trag šape: probna poruka", ...mail });
+  if (!accepted && (env.resendApiKey || env.mailpitUrl)) {
+    return {
+      message: env.resendApiKey
+        ? "Servis za slanje nije prihvatio poruku, pa e-mailovi ne odlaze. Provjeri Resend ključ i je li domena pošiljatelja potvrđena; razlog je u dnevniku poslužitelja."
+        : "Lokalni testni sandučić (Mailpit) nije prihvatio poruku.",
+    };
+  }
   return {
     message: env.resendApiKey
       ? `Poruka je predana servisu za slanje na ${viewer.email}. Ako ne stigne, pogledaj dnevnik poslužitelja.`

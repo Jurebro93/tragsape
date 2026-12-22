@@ -995,6 +995,7 @@ export type Database = {
           theme: string
           tier: string
           traits: string[]
+          unhide_to_draft: boolean
           updated_at: string
           video_url: string | null
           visibility: string
@@ -1032,6 +1033,7 @@ export type Database = {
           theme?: string
           tier?: string
           traits?: string[]
+          unhide_to_draft?: boolean
           updated_at?: string
           video_url?: string | null
           visibility?: string
@@ -1068,6 +1070,7 @@ export type Database = {
           theme?: string
           tier?: string
           traits?: string[]
+          unhide_to_draft?: boolean
           updated_at?: string
           video_url?: string | null
           visibility?: string

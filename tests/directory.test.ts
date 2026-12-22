@@ -6,13 +6,19 @@ import {
   groupByCounty,
   groupOfEntry,
   groupOfKind,
+  directoryEmail,
   mapsUrl,
   phoneNumbers,
+  searchIndexKey,
   searchKey,
   VET_ENTRY_PAGES_INDEXED,
   VET_GROUPS,
   type VetEntry,
 } from "@/lib/directory";
+
+import { plural } from "@/lib/text";
+import { directory as messages } from "@/messages/hr/directory";
+import { listVets } from "@/server/directory";
 
 const entries = data.entries as VetEntry[];
 
@@ -68,6 +74,42 @@ describe("imenik veterinara", () => {
     expect(phoneNumbers("")).toEqual([]);
   });
 
+  it("brojevi odvojeni samo razmakom su zasebni, a razmak unutar broja ga ne dijeli", () => {
+    expect(phoneNumbers("01/2915-988 091/545-7954").map((phone) => phone.tel)).toEqual(["+38512915988", "+385915457954"]);
+    expect(phoneNumbers("091/568 0572")).toEqual([{ label: "091/568 0572", tel: "+385915680572" }]);
+    expect(phoneNumbers("385/3526-9444")[0].tel).toBe("+38535269444");
+    expect(phoneNumbers("+385 1 2092 136")[0].tel).toBe("+38512092136");
+  });
+
+  it("krnji broj se prikazuje, ali bez poveznice za poziv", () => {
+    expect(phoneNumbers("051/703-060 091/603")).toEqual([
+      { label: "051/703-060", tel: "+38551703060" },
+      { label: "091/603", tel: null },
+    ]);
+  });
+
+  it("u cijelom imeniku svaka poveznica za poziv je broj koji se može nazvati, a e-mail prava adresa", () => {
+    let withoutTel = 0;
+    let withEmail = 0;
+    for (const vet of listVets()) {
+      for (const phone of phoneNumbers(vet.phone)) {
+        if (phone.tel === null) withoutTel += 1;
+        else expect(phone.tel, `${vet.id}: ${vet.phone}`).toMatch(/^\+385\d{7,9}$/);
+      }
+      const email = directoryEmail(vet.email);
+      if (email) {
+        withEmail += 1;
+        expect(email, vet.id).toMatch(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i);
+      }
+    }
+    // Upisnik ima samo nekoliko krnjih brojeva; velik broj bi značio da dijeljenje ne radi.
+    expect(withoutTel).toBeLessThan(10);
+    expect(withEmail).toBeGreaterThan(300);
+    for (const broken of ["ne", "vet.amb", "vetnovska@gmail", "ambulanta@vu.", "stanica.dd@", "vet.st.pk.@po.t-com-hr", ""]) {
+      expect(directoryEmail(broken), broken).toBeNull();
+    }
+  });
+
   it("karta koristi koordinate, a bez njih adresu", () => {
     const base = { name: "Ambulanta", street: "Ilica 1", postalCode: "10000", city: "Zagreb" };
     expect(mapsUrl({ ...base, lat: 45.8, lng: 15.9 })).toContain("query=45.8,15.9");
@@ -76,6 +118,18 @@ describe("imenik veterinara", () => {
 
   it("pretraga ne ovisi o dijakritici", () => {
     expect(searchKey("Čakovec Đakovo")).toBe("cakovec djakovo");
+    for (const query of ["Đakovo", "djakovo", "dakovo"]) {
+      expect(searchIndexKey("Đakovo")).toContain(searchKey(query));
+    }
+    for (const query of ["Đurđevac", "djurdjevac", "durdevac"]) {
+      expect(searchIndexKey("Đurđevac")).toContain(searchKey(query));
+    }
+  });
+
+  it("broj ustanova stoji uz pravi oblik riječi", () => {
+    expect(plural(532, messages.vets.countyCount)).toBe("532 ustanove");
+    expect(plural(21, messages.vets.countyCount)).toBe("21 ustanova");
+    expect(plural(12, messages.vets.countyCount)).toBe("12 ustanova");
   });
 
   it("stranice pojedinih ustanova zasad nisu za tražilice", () => {

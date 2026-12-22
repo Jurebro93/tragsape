@@ -6,13 +6,16 @@ import { publishFreeAction } from "@/app/izradi/actions";
 import {
   applyPackageAndPublishAction,
   checkMemorialPromoAction,
+  publishPaidDraftAction,
   startMemorialCheckoutAction,
+  type CheckoutState,
   type PromoCheck,
 } from "@/app/izradi/checkout-actions";
 import { EmailCodeForm } from "@/components/auth/email-code-form";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field, Input } from "@/components/ui/field";
+import { catchFailure } from "@/lib/action-failure";
 import { cn } from "@/lib/cn";
 import { formatEuro } from "@/lib/format";
 import { fill } from "@/lib/text";
@@ -24,10 +27,17 @@ import { wizard } from "@/messages/hr/wizard";
 
 const text = wizard.review;
 
+const failed = () => ({ error: common.errors.generic });
+
+/** Popust za sljedeći plaćeni spomen: iznos za naplatu i postotak. Računa ga poslužitelj. */
+export type RepeatPrice = { totalCents: number; pct: number };
+
 /** Cijene paketa u centima. `memorialPortrait` je null dok se taj paket ne prodaje. */
 export type PackagePrices = {
   memorial: number;
   memorialPortrait: number | null;
+  /** Kupac već ima plaćen spomen, pa plaća manje od cijene iz cjenika. */
+  repeat?: { memorial: RepeatPrice | null; memorialPortrait: RepeatPrice | null };
   /** Bazne cijene istih paketa; ističu se uz cijenu. */
   base?: { memorial: number; memorialPortrait: number | null };
 };
@@ -76,9 +86,12 @@ export function PublishPanel({
   const path = `/izradi/${memorialId}/pregled`;
   const [choice, setChoice] = useState<Choice>(allowFree ? "free" : "memorial");
   const product: "memorial" | "memorial_portrait" = choice === "memorial_portrait" ? "memorial_portrait" : "memorial";
-  const [freeState, freeAction, publishing] = useActionState(publishFreeAction.bind(null, memorialId), { error: null });
+  const [freeState, freeAction, publishing] = useActionState(
+    catchFailure(publishFreeAction.bind(null, memorialId), failed),
+    { error: null },
+  );
   const [paidState, paidAction, redirecting] = useActionState(
-    startMemorialCheckoutAction.bind(null, memorialId, path),
+    catchFailure(startMemorialCheckoutAction.bind(null, memorialId, path), failed),
     { error: null },
   );
   const [visibility, setVisibility] = useState<Visibility>(defaultVisibility);
@@ -93,7 +106,9 @@ export function PublishPanel({
 
   function applyPromo() {
     startPromoCheck(async () => {
-      setPromoCheck(await checkMemorialPromoAction(memorialId, product, promo));
+      setPromoCheck(
+        await checkMemorialPromoAction(memorialId, product, promo).catch(() => ({ ok: false as const, error: common.errors.generic })),
+      );
     });
   }
 
@@ -113,7 +128,15 @@ export function PublishPanel({
     return <AvailablePackage memorialId={memorialId} available={available} defaultVisibility={defaultVisibility} />;
   }
 
-  const options: Array<{ key: Choice; name: string; body: string; price: number | null; base?: number }> = [];
+  const options: Array<{
+    key: Choice;
+    name: string;
+    body: string;
+    /** Iznos za naplatu bez koda. */
+    price: number | null;
+    repeat?: { pct: number; before: number } | null;
+    base?: number;
+  }> = [];
   if (allowFree) {
     options.push({ key: "free", name: text.free.name, body: text.free.body, price: null });
   }
@@ -122,7 +145,8 @@ export function PublishPanel({
       key: "memorial",
       name: text.paid.memorial,
       body: text.paid.memorialBody,
-      price: prices.memorial,
+      price: prices.repeat?.memorial?.totalCents ?? prices.memorial,
+      repeat: prices.repeat?.memorial ? { pct: prices.repeat.memorial.pct, before: prices.memorial } : null,
       base: prices.base?.memorial,
     });
     if (prices.memorialPortrait !== null) {
@@ -130,7 +154,10 @@ export function PublishPanel({
         key: "memorial_portrait",
         name: text.paid.portrait,
         body: text.paid.portraitBody,
-        price: prices.memorialPortrait,
+        price: prices.repeat?.memorialPortrait?.totalCents ?? prices.memorialPortrait,
+        repeat: prices.repeat?.memorialPortrait
+          ? { pct: prices.repeat.memorialPortrait.pct, before: prices.memorialPortrait }
+          : null,
         base: prices.base?.memorialPortrait ?? undefined,
       });
     }
@@ -188,7 +215,14 @@ export function PublishPanel({
                 </span>
                 {option.key === choice && promoCheck?.ok ? (
                   <span className="self-end text-[13px] text-plum-soft">
-                    {fill(text.paid.promoPrice, { code: promoCheck.code, before: formatEuro(promoCheck.subtotalCents) })}
+                    {fill(text.paid.promoPrice, {
+                      code: promoCheck.code,
+                      before: formatEuro(option.price ?? promoCheck.subtotalCents),
+                    })}
+                  </span>
+                ) : option.repeat ? (
+                  <span className="self-end text-[13px] text-plum-soft">
+                    {fill(text.paid.repeatPrice, { pct: option.repeat.pct, before: formatEuro(option.repeat.before) })}
                   </span>
                 ) : null}
                 {option.base !== undefined ? (
@@ -384,16 +418,64 @@ function AvailablePackage({
   available: { id: string; tier: "memorial" | "portrait" };
   defaultVisibility: Visibility;
 }) {
-  const [state, action, pending] = useActionState(
-    applyPackageAndPublishAction.bind(null, memorialId, available.id),
-    { error: null },
+  return (
+    <VisibilityAndPublish
+      action={applyPackageAndPublishAction.bind(null, memorialId, available.id)}
+      title={gift.available.title}
+      body={fill(gift.available.body, { tier: account.tier[available.tier] })}
+      submitLabel={gift.available.apply}
+      pendingLabel={gift.available.applying}
+      defaultVisibility={defaultVisibility}
+    />
   );
+}
+
+/** Nacrt koji već ima plaćeni paket: bez cijena i bez besplatnog spomena, samo vidljivost i objava. */
+export function PaidDraftPanel({
+  memorialId,
+  tier,
+  defaultVisibility,
+}: {
+  memorialId: string;
+  tier: "memorial" | "portrait";
+  /** Vidljivost koju spomen već ima: povučeni privatni spomen kreće od privatnog. */
+  defaultVisibility: Visibility;
+}) {
+  return (
+    <VisibilityAndPublish
+      action={publishPaidDraftAction.bind(null, memorialId)}
+      title={text.ready.title}
+      body={fill(text.ready.body, { tier: account.tier[tier] })}
+      submitLabel={text.ready.action}
+      pendingLabel={text.ready.publishing}
+      defaultVisibility={defaultVisibility}
+    />
+  );
+}
+
+/** Zajednički obrazac za objavu bez plaćanja: obavijest o paketu, izbor vidljivosti i gumb. */
+function VisibilityAndPublish({
+  action: publish,
+  title,
+  body,
+  submitLabel,
+  pendingLabel,
+  defaultVisibility,
+}: {
+  action: (state: CheckoutState, formData: FormData) => Promise<CheckoutState>;
+  title: string;
+  body: string;
+  submitLabel: string;
+  pendingLabel: string;
+  defaultVisibility: Visibility;
+}) {
+  const [state, action, pending] = useActionState(catchFailure(publish, failed), { error: null });
   const [visibility, setVisibility] = useState<Visibility>(defaultVisibility);
   return (
     <Card className="flex flex-col gap-4">
       <div className="flex flex-col gap-1 rounded-2xl bg-mint px-4 py-3">
-        <h2 className="text-2xl font-extrabold">{gift.available.title}</h2>
-        <p>{fill(gift.available.body, { tier: account.tier[available.tier] })}</p>
+        <h2 className="text-2xl font-extrabold">{title}</h2>
+        <p>{body}</p>
       </div>
       <form action={action} onSubmit={keepValues(action)} className="flex flex-col gap-4">
         <VisibilityChoice value={visibility} onChange={setVisibility} />
@@ -403,7 +485,7 @@ function AvailablePackage({
           </p>
         ) : null}
         <Button type="submit" disabled={pending}>
-          {pending ? gift.available.applying : gift.available.apply}
+          {pending ? pendingLabel : submitLabel}
         </Button>
       </form>
     </Card>

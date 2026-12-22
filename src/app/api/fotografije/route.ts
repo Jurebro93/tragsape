@@ -165,8 +165,14 @@ export async function POST(request: Request) {
     isCover = true;
   }
   if (memorial && memorial.status === "published") {
-    revalidateTag(`memorial:${memorial.id}`, "max");
-    revalidateTag(`memorial-slug:${memorial.slug}`, "max");
+    // Vlasnik spomen otvara odmah nakon učitavanja, pa stara stranica ne smije poslužiti ni jednom.
+    revalidateTag(`memorial:${memorial.id}`, { expire: 0 });
+    revalidateTag(`memorial-slug:${memorial.slug}`, { expire: 0 });
+    if (isCover) {
+      // Naslovna fotografija stoji i na Livadi, a o njoj ovisi i je li spomen u sitemapu.
+      revalidateTag("livada", { expire: 0 });
+      revalidateTag("sitemap", { expire: 0 });
+    }
   }
 
   return NextResponse.json({

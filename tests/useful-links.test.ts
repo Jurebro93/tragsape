@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isInternalPath } from "@/lib/content/attribution";
 import { CLUSTERS } from "@/lib/content/types";
-import { isLivingPetTopic, MEMORIAL_LINKS, NO_MEMORIAL_SLUGS, USEFUL_LINK_PATHS, USEFUL_LINKS, usefulLinks } from "@/lib/content/useful";
+import { isLivingPetTopic, MEMORIAL_LINKS, NO_MEMORIAL_SLUGS, USEFUL_LINK_PATHS, USEFUL_LINKS, usefulLinkHref, usefulLinks } from "@/lib/content/useful";
 import { content } from "@/messages/hr/content";
 import { adminClient, anonClient } from "./helpers/supabase";
 
@@ -76,6 +76,15 @@ describe("korisne poveznice prema temi članka", () => {
       expect(content.article.more.items[key].body).not.toBe("");
       expect(isInternalPath(USEFUL_LINK_PATHS[key])).toBe(true);
       expect(USEFUL_LINK_PATHS[key]).not.toContain("?");
+    }
+  });
+});
+
+describe("izvor posjeta u bloku „Korisno”", () => {
+  it("poveznica na izradu nosi oznaku članka, ostale vode na svoju stranicu", () => {
+    expect(usefulLinkHref("memorial", "znakovi-da-pas-umire")).toBe("/izradi?iz=znakovi-da-pas-umire&cta=korisno");
+    for (const key of USEFUL_LINKS.filter((item) => item !== "memorial")) {
+      expect(usefulLinkHref(key, "znakovi-da-pas-umire")).toBe(USEFUL_LINK_PATHS[key]);
     }
   });
 });

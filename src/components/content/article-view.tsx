@@ -1,5 +1,6 @@
 import type { Route } from "next";
 import Link from "next/link";
+import { AttributedLink } from "@/components/attributed-link";
 import { topicPath } from "@/components/content/article-card";
 import { ArticleBody } from "@/components/content/article-body";
 import { FactsBar } from "@/components/content/facts-bar";
@@ -10,7 +11,7 @@ import { ArrowRightIcon, CheckIcon } from "@/components/icons";
 import { Eyebrow } from "@/components/ui/card";
 import { extractHeadings, type ArticleHeading } from "@/lib/content/headings";
 import { hubPath, hubsForArticle } from "@/lib/content/hubs";
-import { USEFUL_LINK_PATHS, usefulLinks } from "@/lib/content/useful";
+import { usefulLinkHref, usefulLinks } from "@/lib/content/useful";
 import type { ArticleSummary, ArticleView as ArticleViewData } from "@/lib/content/types";
 import { formatDateTime, formatPetDate } from "@/lib/format";
 import { fill } from "@/lib/text";
@@ -163,13 +164,13 @@ function More({ article }: { article: ArticleViewData }) {
       <ul className="grid gap-3 sm:grid-cols-2">
         {links.map((key) => (
           <li key={key}>
-            <Link
-              href={USEFUL_LINK_PATHS[key] as Route}
+            <AttributedLink
+              href={usefulLinkHref(key, article.slug)}
               className="flex h-full min-h-14 flex-col justify-center gap-1 rounded-3xl bg-white p-4 text-plum no-underline hover:bg-butter"
             >
               <span className="font-bold">{t.more.items[key].label}</span>
               <span className="text-sm text-plum-soft">{t.more.items[key].body}</span>
-            </Link>
+            </AttributedLink>
           </li>
         ))}
       </ul>

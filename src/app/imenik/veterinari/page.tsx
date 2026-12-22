@@ -6,7 +6,7 @@ import { VetSearch } from "@/components/directory/vet-search";
 import { ArrowRightIcon } from "@/components/icons";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { entriesOfGroup, groupByCounty, groupOfEntry, VET_GROUPS } from "@/lib/directory";
-import { fill } from "@/lib/text";
+import { fill, plural } from "@/lib/text";
 import { common } from "@/messages/hr/common";
 import { directory as t } from "@/messages/hr/directory";
 import { listVets, vetSource, vetSourceVersion } from "@/server/directory";
@@ -52,7 +52,7 @@ export default function VetsPage() {
                 <span className="font-display text-xl font-extrabold">{t.groups[group].title}</span>
                 <span className="text-[15px] leading-relaxed text-plum-soft">{t.groups[group].lead}</span>
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-1 font-bold text-teal">
-                  {fill(t.vets.countyCount, { count: entriesOfGroup(vets, group).length })}
+                  {plural(entriesOfGroup(vets, group).length, t.vets.countyCount)}
                   <ArrowRightIcon size={18} />
                 </span>
               </Link>

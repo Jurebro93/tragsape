@@ -19,7 +19,10 @@ function formatDay(iso: string): string {
   return new Intl.DateTimeFormat("hr-HR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Zagreb" }).format(new Date(iso));
 }
 
-/** Kod uz potvrđenu prijavu na newsletter. E-mail s kodom šalje se samo kad je kod novi. */
+/**
+ * Kod uz potvrđenu prijavu na newsletter. Stranica potvrde kaže da je kod poslan, pa se e-mail šalje i
+ * kad adresa već ima neiskorišten kod (npr. uz prijavu netočnog podatka): stiže taj isti, bez novog.
+ */
 export async function issueNewsletterCoupon(email: string): Promise<void> {
   const admin = createAdminClient();
   const validTo = new Date(Date.now() + EMAIL_COUPON_DAYS * 24 * 60 * 60 * 1000).toISOString();
@@ -39,7 +42,7 @@ export async function issueNewsletterCoupon(email: string): Promise<void> {
     }
     issued = data?.[0] ?? null;
   }
-  if (!issued || issued.reused) {
+  if (!issued) {
     return;
   }
   const vars = { percent: EMAIL_COUPON_PCT, code: issued.code, date: formatDay(issued.valid_to ?? validTo) };

@@ -69,7 +69,13 @@ export async function POST(request: Request) {
     }
     revalidateTag(MEADOW_TAG, "max");
     // dayKey (samo uz uključen godišnji podsjetnik) služi isključivo upisu „dana kojeg se sjećaš”.
-    return NextResponse.json({ status: "visible", number: result.number, ...(result.dayKey ? { dayKey: result.dayKey } : {}) });
+    return NextResponse.json({
+      status: "visible",
+      number: result.number,
+      emailed: result.emailed,
+      ...(result.viewUrl ? { viewUrl: result.viewUrl } : {}),
+      ...(result.dayKey ? { dayKey: result.dayKey } : {}),
+    });
   } catch (error) {
     console.error(error);
     return NextResponse.json({ error: "failed" }, { status: 500 });
