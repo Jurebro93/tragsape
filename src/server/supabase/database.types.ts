@@ -106,6 +106,33 @@ export type Database = {
           },
         ]
       }
+      article_views_daily: {
+        Row: {
+          article_id: string
+          day: string
+          views: number
+        }
+        ComputedFields: never
+        Insert: {
+          article_id: string
+          day: string
+          views?: number
+        }
+        Update: {
+          article_id?: string
+          day?: string
+          views?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "article_views_daily_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "articles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       articles: {
         Row: {
           animals: string[]
@@ -2005,6 +2032,8 @@ export type Database = {
         Args: { p_hidden: boolean; p_id: string }
         Returns: undefined
       }
+      admin_statistics_days: { Args: { p_from: string; p_to: string }; Returns: Json }
+      admin_statistics_period: { Args: { p_from: string; p_to: string }; Returns: Json }
       admin_storage_usage: { Args: Record<PropertyKey, never>; Returns: Json }
       apply_entitlement: {
         Args: { p_entitlement_id: string; p_memorial_id: string }
@@ -2063,6 +2092,7 @@ export type Database = {
           zone_index: number
         }[]
       }
+      count_article_view: { Args: { p_slug: string }; Returns: undefined }
       count_page_view: { Args: { p_page: string }; Returns: undefined }
       create_draft_claim: { Args: Record<PropertyKey, never>; Returns: string }
       create_memorial_draft: { Args: { p_attribution?: Json }; Returns: string }
@@ -2119,6 +2149,8 @@ export type Database = {
         Returns: string
       }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      internal_email_list: { Args: Record<PropertyKey, never>; Returns: string[] }
+      internal_user_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
       is_internal_email: { Args: { p_email: string }; Returns: boolean }
       is_internal_user: { Args: { p_user_id: string }; Returns: boolean }
       is_member: { Args: { p_memorial_id: string }; Returns: boolean }

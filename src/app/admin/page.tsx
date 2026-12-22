@@ -7,6 +7,7 @@ import { formatEuro } from "@/lib/format";
 import { speciesLabel } from "@/lib/species";
 import { fill, plural } from "@/lib/text";
 import { adminPanel } from "@/messages/hr/admin-panel";
+import { adminStatistics } from "@/messages/hr/admin-statistics";
 import { loadAttention } from "@/server/admin/attention";
 import { loadDashboard } from "@/server/admin/dashboard";
 import { FUNNEL_PERIODS, parseFunnelPeriod } from "@/server/admin/funnel";
@@ -164,6 +165,12 @@ async function DashboardData({ searchParams }: { searchParams: SearchParams }) {
             detail={`${plural(numbers.engagement.messages, n.messages)} · ${plural(numbers.engagement.gestures, n.gestures)}`}
           />
         </div>
+        <Link
+          href={`/admin/statistika?dana=${days}` as Route}
+          className="inline-flex min-h-11 items-center self-start font-bold underline underline-offset-4"
+        >
+          {adminStatistics.overviewLink}
+        </Link>
       </section>
 
       <div className="grid gap-8 lg:grid-cols-2">

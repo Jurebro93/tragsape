@@ -5,6 +5,7 @@ import { MemorialScreen } from "@/components/memorial/memorial-screen";
 import { OwnerBar } from "@/components/memorial/owner-bar";
 import { OwnerUpgradeCard } from "@/components/memorial/owner-upgrade-card";
 import { PublishedNotice } from "@/components/memorial/published-notice";
+import { PageBeacon } from "@/components/page-beacon";
 import { formatLifespan } from "@/lib/format";
 import { isIndexable } from "@/lib/indexing";
 import type { MemorialView } from "@/lib/memorial";
@@ -60,30 +61,34 @@ async function Content({ params }: Pick<PageProps<"/spomen/[slug]">, "params">) 
   const { memorial } = view;
   const sharePath = await getSharePath(memorial);
   return (
-    <MemorialScreen
-      view={view}
-      mode={memorial.status === "published" ? "public" : "preview"}
-      sharePath={sharePath}
-      notice={
-        <PublishedNotice name={memorial.name} slug={memorial.slug} visibility={memorial.visibility} sharePath={sharePath} />
-      }
-      ownerBar={
-        <Suspense fallback={null}>
-          <OwnerBar memorial={view.memorial} />
-        </Suspense>
-      }
-      ownerCard={
-        // Samo vlasnik besplatnog spomena; za sve druge komponenta ne ispisuje ništa.
-        view.memorial.tier === "free" && view.memorial.status === "published" ? (
+    <>
+      {/* Broje se samo javni spomeni, jednim zajedničkim zbrojem: ne šalje se koji je spomen otvoren. */}
+      {publicView ? <PageBeacon page="/spomen" /> : null}
+      <MemorialScreen
+        view={view}
+        mode={memorial.status === "published" ? "public" : "preview"}
+        sharePath={sharePath}
+        notice={
+          <PublishedNotice name={memorial.name} slug={memorial.slug} visibility={memorial.visibility} sharePath={sharePath} />
+        }
+        ownerBar={
           <Suspense fallback={null}>
-            <OwnerUpgradeCard
-              memorial={view.memorial}
-              photoCount={view.photos.filter((photo) => photo.kind === "photo").length}
-            />
+            <OwnerBar memorial={view.memorial} />
           </Suspense>
-        ) : null
-      }
-    />
+        }
+        ownerCard={
+          // Samo vlasnik besplatnog spomena; za sve druge komponenta ne ispisuje ništa.
+          view.memorial.tier === "free" && view.memorial.status === "published" ? (
+            <Suspense fallback={null}>
+              <OwnerUpgradeCard
+                memorial={view.memorial}
+                photoCount={view.photos.filter((photo) => photo.kind === "photo").length}
+              />
+            </Suspense>
+          ) : null
+        }
+      />
+    </>
   );
 }
 

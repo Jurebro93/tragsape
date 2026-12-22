@@ -15,7 +15,7 @@ vi.mock("@/server/supabase/session", () => ({ createSessionClient: async () => (
 vi.mock("@/server/supabase/admin", () => ({ createAdminClient: () => ({ rpc: mocks.count }) }));
 
 import { POST } from "@/app/api/brojac/route";
-import { COUNTED_PAGES } from "@/lib/counted-pages";
+import { articleSlugFromPath, COUNTED_PAGES, COUNTED_SECTIONS, isKnownBot } from "@/lib/counted-pages";
 
 function beacon(body: unknown): Request {
   return new Request("http://localhost/api/brojac", {
@@ -83,6 +83,68 @@ describe("brojač otvaranja stranica", () => {
     mocks.getViewer.mockRejectedValue(new Error("sesija"));
     expect((await POST(beacon({ page: "/" }))).status).toBe(204);
     expect(mocks.count).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("skupine stranica", () => {
+  it("Vodič, imenik i javni spomeni broje se jednim zbrojem, uz više otvaranja po posjetitelju", async () => {
+    expect([...COUNTED_SECTIONS]).toEqual(["/vodic", "/imenik", "/spomen"]);
+    for (const page of COUNTED_SECTIONS) {
+      await POST(beacon({ page }));
+      expect(mocks.withinRateLimit).toHaveBeenLastCalledWith(`brojac:${page}:sazetak`, 3600, 60);
+    }
+    expect(mocks.count.mock.calls).toEqual(COUNTED_SECTIONS.map((page) => ["count_page_view", { p_page: page }]));
+  });
+
+  it("uz Vodič smije ići samo adresa članka, a uz spomen ništa", async () => {
+    await POST(beacon({ page: "/vodic", clanak: "kremiranje-psa-cijena" }));
+    await POST(beacon({ page: "/spomen", clanak: "medo-a1b2c3", slug: "medo-a1b2c3" }));
+    // Stranica zdravlja nije članak, a neispravna adresa se ne prosljeđuje bazi.
+    await POST(beacon({ page: "/vodic", clanak: "zdravlje-pasa" }));
+    await POST(beacon({ page: "/vodic", clanak: "Nije adresa; drop" }));
+    expect(mocks.count.mock.calls).toEqual([
+      ["count_article_view", { p_slug: "kremiranje-psa-cijena" }],
+      ["count_page_view", { p_page: "/spomen" }],
+      ["count_page_view", { p_page: "/vodic" }],
+      ["count_page_view", { p_page: "/vodic" }],
+    ]);
+  });
+
+  it("adresa članka čita se samo s putanje članka", () => {
+    expect(["/vodic/kremiranje-psa-cijena", "/vodic", "/vodic/tema/tugovanje", "/spomen/medo-a1b2c3", "/imenik/veterinari"].map(articleSlugFromPath)).toEqual([
+      "kremiranje-psa-cijena", null, null, null, null,
+    ]);
+  });
+
+  it("roboti koji se predstave ne broje se, a stvarni preglednici da", async () => {
+    const people = [
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1",
+      "Mozilla/5.0 (Linux; Android 13; CUBOT NOTE 21) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36",
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) Mobile/15E148 [FBAN/FBIOS;FBAV/490.0;FBDV/iPhone14,5]",
+    ];
+    const bots = [
+      "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+      "meta-externalagent/1.1", "Mozilla/5.0 HeadlessChrome/130.0", "curl/8.5.0", "", null,
+    ];
+    expect(people.map(isKnownBot)).toEqual(people.map(() => false));
+    expect(bots.map(isKnownBot)).toEqual(bots.map(() => true));
+    const request = beacon({ page: "/spomen" });
+    request.headers.set("user-agent", bots[0] as string);
+    expect((await POST(request)).status).toBe(204);
+    expect(mocks.withinRateLimit).not.toHaveBeenCalled();
+    expect(mocks.count).not.toHaveBeenCalled();
+  });
+
+  it("brojač stoji u Vodiču i imeniku, a od spomena samo na javnom", async () => {
+    const { readFileSync } = await import("node:fs");
+    const source = (path: string) => readFileSync(`${process.cwd()}/src/${path}`, "utf8");
+    expect(source("app/vodic/layout.tsx")).toContain('<SectionBeacon section="/vodic" />');
+    expect(source("app/imenik/layout.tsx")).toContain('<SectionBeacon section="/imenik" />');
+    expect(source("app/spomen/[slug]/page.tsx")).toContain('{publicView ? <PageBeacon page="/spomen" /> : null}');
+    // Zajednički prikaz spomena vide i privatni i „samo s poveznicom”, pa u njemu brojača ne smije biti.
+    expect(source("components/memorial/memorial-screen.tsx")).not.toContain("Beacon");
+    expect(source("app/s/[kljuc]/page.tsx")).not.toContain("Beacon");
   });
 });
 
