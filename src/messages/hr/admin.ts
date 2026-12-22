@@ -3,6 +3,7 @@ export const admin = {
   title: "Admin",
   nav: [
     { href: "/admin", label: "Pregled" },
+    { href: "/admin/statistika", label: "Statistika" },
     { href: "/admin/narudzbe", label: "Narudžbe" },
     { href: "/admin/lijevak", label: "Lijevak i atribucija" },
     { href: "/admin/geste", label: "Geste" },
