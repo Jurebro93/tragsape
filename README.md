@@ -153,7 +153,7 @@ Nakon toga je admin na adresi `/admin`. Stranica **Stanje sustava** (`/admin/sus
 
 ### g) Zakazani posao: podsjetnici i odgođeni pokloni
 
-Jednom dnevno treba pozvati `https://DOMENA/api/cron/podsjetnici` s tajnom iz `CRON_SECRET`. Taj poziv šalje podsjetnike (rođendan, dan dolaska u obitelj, godišnjica) i poklone kojima je došao zakazani datum. Ponovljeni poziv istog dana ne šalje ništa dvaput.
+Jednom dnevno treba pozvati `https://DOMENA/api/cron/podsjetnici` s tajnom iz `CRON_SECRET`. Taj poziv šalje podsjetnike (rođendan, dan dolaska u obitelj, godišnjica) i poklone kojima je došao zakazani datum, ponavlja potvrde kupnje koje nisu otišle i narudžbe na čekanju uspoređuje sa Stripeom. Ponovljeni poziv istog dana ne šalje ništa dvaput. Zadnje pokretanje vidi se u adminu na Stanje sustava, a neuspjeh stiže i na `ORDER_NOTIFY_EMAIL` (zadano `info@tragsape.com`).
 
 Najjednostavnije je to zakazati u samom Supabaseu (Integrations → Cron), bez dodatnog servisa. U SQL uređivaču, sa svojom domenom i istom tajnom koju si upisao u `CRON_SECRET` na Renderu:
 

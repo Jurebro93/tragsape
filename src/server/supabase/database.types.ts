@@ -721,6 +721,37 @@ export type Database = {
           },
         ]
       }
+      job_runs: {
+        Row: {
+          failed_parts: string[]
+          finished_at: string
+          job: string
+          last_ok_at: string | null
+          ok: boolean
+          started_at: string
+          summary: Json
+        }
+        ComputedFields: never
+        Insert: {
+          failed_parts?: string[]
+          finished_at: string
+          job: string
+          last_ok_at?: string | null
+          ok: boolean
+          started_at: string
+          summary?: Json
+        }
+        Update: {
+          failed_parts?: string[]
+          finished_at?: string
+          job?: string
+          last_ok_at?: string | null
+          ok?: boolean
+          started_at?: string
+          summary?: Json
+        }
+        Relationships: []
+      }
       letters: {
         Row: {
           author_id: string
@@ -1647,6 +1678,31 @@ export type Database = {
           },
         ]
       }
+      service_notices: {
+        Row: {
+          attempts: number
+          claimed_at: string | null
+          failed_at: string | null
+          key: string
+          sent_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          claimed_at?: string | null
+          failed_at?: string | null
+          key: string
+          sent_at?: string | null
+        }
+        Update: {
+          attempts?: number
+          claimed_at?: string | null
+          failed_at?: string | null
+          key?: string
+          sent_at?: string | null
+        }
+        Relationships: []
+      }
       settings: {
         Row: {
           active_shelter_id: string | null
@@ -1709,23 +1765,35 @@ export type Database = {
         Row: {
           error: string | null
           event_id: string
+          order_id: string | null
           processed_at: string | null
           received_at: string
+          resolution_note: string | null
+          resolved_at: string | null
+          resolved_by: string | null
           type: string
         }
         ComputedFields: never
         Insert: {
           error?: string | null
           event_id: string
+          order_id?: string | null
           processed_at?: string | null
           received_at?: string
+          resolution_note?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
           type: string
         }
         Update: {
           error?: string | null
           event_id?: string
+          order_id?: string | null
           processed_at?: string | null
           received_at?: string
+          resolution_note?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
           type?: string
         }
         Relationships: []
@@ -1967,6 +2035,14 @@ export type Database = {
         }[]
       }
       claim_drafts: { Args: { p_token: string }; Returns: number }
+      claim_service_notice: {
+        Args: {
+          p_key: string
+          p_max_attempts: number
+          p_retry_minutes: number
+        }
+        Returns: boolean
+      }
       confirm_meadow_email: {
         Args: { p_token: string }
         Returns: {
@@ -2106,6 +2182,10 @@ export type Database = {
       memorial_share_key: { Args: { p_id: string }; Returns: string }
       next_meadow_zone_index: { Args: { p_species: string }; Returns: number }
       order_memorials: { Args: { p_order_id: string }; Returns: Json }
+      orders_awaiting_receipt: {
+        Args: { p_limit: number; p_max_attempts: number; p_since: string }
+        Returns: string[]
+      }
       owner_upgrade_card: {
         Args: { p_memorial_id: string }
         Returns: {
@@ -2155,6 +2235,14 @@ export type Database = {
       set_memorial_visibility: {
         Args: { p_id: string; p_visibility: string }
         Returns: undefined
+      }
+      set_photo_order: {
+        Args: {
+          p_at_end?: boolean
+          p_memorial_id: string
+          p_photo_ids: string[]
+        }
+        Returns: boolean
       }
       slugify: { Args: { p: string }; Returns: string }
       track_checkout_started: {

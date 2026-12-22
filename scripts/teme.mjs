@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Popis tema iz content/teme.txt: koje su napisane, a koje su sljedeće na redu.
 //   node scripts/teme.mjs            sažetak
-//   node scripts/teme.mjs --next 30  sljedećih 30 nenapisanih (adresa|tema|zdravstvena|naslov)
+//   node scripts/teme.mjs --next 30  sljedećih 30 nenapisanih (adresa|tema|zdravstvena|naslov),
+//                                    bez onih koje su spojene u drugi članak (preusmjerenja.json)
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -40,7 +41,11 @@ for (const topic of topics) {
   seen.add(topic.slug);
 }
 
-const pending = topics.filter((topic) => !existsSync(join(ROOT, "content", "clanci", `${topic.slug}.md`)));
+const ARTICLES = join(ROOT, "content", "clanci");
+// Spojeni članci: stara adresa trajno vodi na drugi članak, pa se tema ne piše ponovno.
+const merged = JSON.parse(readFileSync(join(ARTICLES, "preusmjerenja.json"), "utf8")).map;
+const unwritten = topics.filter((topic) => !existsSync(join(ARTICLES, `${topic.slug}.md`)));
+const pending = unwritten.filter((topic) => !Object.hasOwn(merged, topic.slug));
 const nextAt = process.argv.indexOf("--next");
 if (nextAt !== -1) {
   const count = Number(process.argv[nextAt + 1] ?? 10);
@@ -48,5 +53,7 @@ if (nextAt !== -1) {
     console.log(`${topic.slug}|${topic.cluster}|${topic.vet ? "zdravstvena" : "opća"}|${topic.title}`);
   }
 } else {
-  console.log(`Tema: ${topics.length} | napisano: ${topics.length - pending.length} | preostalo: ${pending.length}`);
+  console.log(
+    `Tema: ${topics.length} | napisano: ${topics.length - unwritten.length} | spojeno: ${unwritten.length - pending.length} | preostalo: ${pending.length}`,
+  );
 }

@@ -1,6 +1,9 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
+import { NewsletterPopup } from "@/components/newsletter/newsletter-popup";
 import { remarkNewsletter } from "@/lib/content/remark-newsletter";
 
 type Node = { type: string; depth?: number; children?: Node[]; value?: string };
@@ -28,5 +31,13 @@ describe("prijava na newsletter u članku", () => {
   it("kratak članak nema prijavu", () => {
     const nodes = run([heading("Jedan"), heading("Dva"), heading("Tri")].join("\n"));
     expect(nodes.some((node) => node.type === "newsletterSlot")).toBe(false);
+  });
+});
+
+describe("skočna prijava na newsletter", () => {
+  it("je izvorni <dialog>, zatvoren i prazan dok ga stranica ne otvori", () => {
+    const html = renderToStaticMarkup(createElement(NewsletterPopup));
+    expect(html).toMatch(/^<dialog [^>]*><\/dialog>$/);
+    expect(html).not.toMatch(/ open[ =>]|aria-modal/);
   });
 });

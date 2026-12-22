@@ -42,7 +42,7 @@ export const env = {
   get emailFrom() {
     return optional("EMAIL_FROM") ?? "Trag šape <info@tragsape.com>";
   },
-  /** Adresa na koju stiže obavijest o svakoj plaćenoj narudžbi (odluka vlasnika 15. 12. 2026.). */
+  /** Adresa vlasnika servisa: obavijest o svakoj plaćenoj narudžbi (odluka vlasnika 15. 12. 2026.) i dojave o kvarovima. */
   get orderNotifyEmail() {
     return optional("ORDER_NOTIFY_EMAIL") ?? "info@tragsape.com";
   },

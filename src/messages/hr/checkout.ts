@@ -17,6 +17,7 @@ export const checkout = {
     amountTooSmall: "Iznos nakon popusta je premalen za kartično plaćanje. Javi nam se pa ćemo to riješiti.",
     failed: "Plaćanje nije pokrenuto i ništa nije naplaćeno. Pokušaj ponovno za trenutak.",
     quoteFailed: "Cijenu trenutačno ne možemo izračunati. Pokušaj ponovno za trenutak.",
+    tooManyCodes: "Previše provjera koda u kratkom vremenu. Pričekaj malo pa pokušaj ponovno.",
   },
 
   /** Nazivi stavki na Stripeovoj stranici za plaćanje. */
@@ -114,6 +115,72 @@ export const checkout = {
     paidAt: "Plaćeno: {time}",
     cta: "Otvori narudžbe u adminu",
     footnote: "Ova obavijest stiže za svaku plaćenu narudžbu. Iznos je naplaćen preko Stripea.",
+  },
+
+  /**
+   * Potvrda kupcu nakon plaćanja: servisna poruka o ugovoru. Bez ponude i bez tvrdnje o računu, osim da
+   * ova poruka to nije.
+   */
+  receipt: {
+    subject: "Potvrda kupnje na Tragu šape",
+    heading: "Potvrda kupnje",
+    intro: "Hvala ti. Tvoja kupnja je potvrđena, a ovdje su njezini podaci. Sačuvaj ovu poruku, možda ti zatreba.",
+    items: "Kupljeno: {items}",
+    amount: "Plaćeno: {amount}",
+    amountWithCode: "Plaćeno: {amount} (kod {code}, popust {discount})",
+    amountWithDiscount: "Plaćeno: {amount} (popust {discount})",
+    free: "Plaćeno: {amount}. Popust je pokrio cijeli iznos, pa ništa nije naplaćeno.",
+    freeWithCode: "Plaćeno: {amount}. Kod {code} pokrio je cijeli iznos, pa ništa nije naplaćeno.",
+    paidAt: "Datum: {time}",
+    orderId: "Oznaka narudžbe: {id}",
+    giftNow: "Poklon za {recipient}: e-mail s poveznicom šalje se odmah nakon kupnje.",
+    giftLater: "Poklon za {recipient}: e-mail s poveznicom šalje se {date}",
+    giftCode: "Kod poklona: {code}. Ako primatelju e-mail ne stigne, proslijedi mu ovu poveznicu: {url}",
+    waiver:
+      "Pristanak na početak isporuke zabilježen je {time}: isporuka digitalnog sadržaja počinje odmah, čime prestaje pravo na jednostrani raskid ugovora.",
+    notInvoice: "Ovo je potvrda kupnje, a ne račun.",
+    openMemorial: "Otvori spomen",
+    myPets: "Moji ljubimci",
+    footnote: "Za pitanja o kupnji piši na info@tragsape.com i navedi oznaku narudžbe.",
+  },
+
+  /** Dojava vlasniku servisa: plaćeno, a nije primijenjeno kako je naručeno. */
+  issueNotice: {
+    subject: "Plaćanje traži pažnju: narudžba nije primijenjena kako treba",
+    heading: "Plaćanje traži pažnju",
+    reasons: {
+      memorial_not_free:
+        "Paket je plaćen za spomen koji već ima plaćeni paket. Na računu kupca sada čeka slobodan paket, koji se može primijeniti na drugi spomen. Ako je isto plaćeno dvaput, vrati novac u Stripeu.",
+      upgrade_not_applied:
+        "Nadogradnja na Portret je plaćena, ali spomen nije na paketu Memorijal, pa nije primijenjena. Vrati novac u Stripeu ili se dogovori s kupcem.",
+      amount_mismatch: "Plaćeni iznos ne odgovara iznosu narudžbe, pa narudžba nije ispunjena.",
+      gesture_without_memorial: "Plaćena je gesta za spomen kojeg više nema.",
+      session_mismatch:
+        "Plaćanje je stiglo iz druge Stripe sesije od one zapisane uz narudžbu, pa narudžba nije ispunjena.",
+      paid_but_order: "Plaćanje je stiglo nakon što je narudžba zatvorena, pa nije ispunjena.",
+      order_not_found: "Plaćanje navodi narudžbu koje nema u bazi.",
+      session_without_order: "Plaćanje ne navodi narudžbu.",
+    },
+    other: "Narudžba nije primijenjena kako je naručena.",
+    record: "Zapis: {error}",
+    event: "Stripe događaj: {id}",
+    cta: "Otvori u adminu",
+    footnote: "Kad je slučaj riješen, označi ga u adminu na stranici Stanje sustava.",
+  },
+
+  /** Dojava vlasniku servisa: Stripe je naplatio, a webhook narudžbu nije ispunio. */
+  unfulfilledNotice: {
+    subject: "Plaćeno u Stripeu, a narudžba još čeka: {amount}",
+    heading: "Plaćeno, a narudžba još čeka",
+    intro:
+      "Dnevna provjera našla je narudžbu koju je Stripe naplatio, a kod nas nije ispunjena. Netko je platio i još nije dobio što je kupio.",
+    action:
+      "Narudžbu ispunjava samo Stripeova obavijest (webhook). U Stripeu otvori Webhooks, pronađi događaj checkout.session.completed za ovu sesiju i pošalji ga ponovno.",
+    order: "Oznaka narudžbe: {id}",
+    session: "Stripe sesija: {id}",
+    created: "Narudžba stvorena: {time}",
+    cta: "Otvori narudžbu",
+    footnote: "Ova obavijest stiže jednom po narudžbi.",
   },
 
   giftEmail: {

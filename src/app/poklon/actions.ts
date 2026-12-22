@@ -5,9 +5,11 @@ import { redirect } from "next/navigation";
 import { readAttribution } from "@/lib/attribution";
 import { emailSchema } from "@/lib/validation";
 import { zagrebDay } from "@/lib/time";
+import { checkout } from "@/messages/hr/checkout";
 import { gift as messages } from "@/messages/hr/gift";
 import { getViewer } from "@/server/auth";
 import { createCheckout } from "@/server/checkout/create";
+import { actionIpHash, withinRateLimit } from "@/server/public/visitor";
 import { createSessionClient } from "@/server/supabase/session";
 
 export type GiftState = { error: string | null };
@@ -30,6 +32,11 @@ export async function startGiftCheckoutAction(_previous: GiftState, formData: Fo
     // Jutro odabranog dana po hrvatskom vremenu (7:00 UTC je 8:00 zimi, 9:00 ljeti).
     sendAt = date === zagrebDay() ? undefined : `${date}T07:00:00+00:00`;
   }
+  const promoCode = String(formData.get("promo") ?? "").trim() || null;
+  // Isti brojač i ista granica kao kod plaćanja spomena s kodom, da se kodovi ne mogu pogađati ni ovdje.
+  if (promoCode && !(await withinRateLimit(`kod:${await actionIpHash()}`, 3600, 60))) {
+    return { error: checkout.errors.tooManyCodes };
+  }
   const viewer = await getViewer();
   const result = await createCheckout({
     viewer,
@@ -44,7 +51,7 @@ export async function startGiftCheckoutAction(_previous: GiftState, formData: Fo
         sendAt,
       },
     ],
-    promoCode: String(formData.get("promo") ?? "").trim() || null,
+    promoCode,
     waiverAccepted: true,
     cancelPath: "/poklon",
     attribution: readAttribution(formData),

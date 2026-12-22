@@ -1,10 +1,15 @@
 "use server";
 
+import { refresh } from "next/cache";
+import { adminPanel } from "@/messages/hr/admin-panel";
+import { formText, type AdminActionState } from "@/server/admin/forms";
+import { RESOLUTION_NOTE_MAX, resolveStripeIssue } from "@/server/admin/system";
 import { requireAdmin } from "@/server/auth";
 import { renderEmail, sendEmail } from "@/server/email/send";
 import { env } from "@/server/env";
 import { validateSecrets, type SecretName } from "@/lib/secret-keys";
 import { saveSecrets } from "@/server/secrets";
+import { createSessionClient } from "@/server/supabase/session";
 
 export type TestEmailState = { message: string | null };
 
@@ -78,4 +83,23 @@ export async function saveSecretsAction(_previous: SecretsState, formData: FormD
     ok: true,
     message: `Spremljeno: ${names.map((name) => SECRET_LABELS[name]).join(", ")}. Aplikacija se ponovno pokreće; osvježi stranicu za desetak sekundi.`,
   };
+}
+
+/** Zatvara Stripe događaj s greškom, uz neobaveznu napomenu; zvono ga više ne broji. */
+export async function resolveStripeIssueAction(
+  eventId: string,
+  _previous: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  const viewer = await requireAdmin("/admin/sustav");
+  const note = formText(formData, "note");
+  if (note.length > RESOLUTION_NOTE_MAX) {
+    return { error: adminPanel.system.stripe.noteError };
+  }
+  const outcome = await resolveStripeIssue(await createSessionClient(), String(eventId), viewer.id, note);
+  if (outcome !== "done") {
+    return { error: outcome === "not_found" ? adminPanel.common.notFound : adminPanel.common.failed };
+  }
+  refresh();
+  return { error: null, done: true };
 }

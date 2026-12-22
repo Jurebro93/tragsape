@@ -43,6 +43,23 @@ export const owner = {
       adoptionMissing: "Datum se upisuje ovdje, uz Memorijal.",
     },
   },
+  /** Popis „Moji ljubimci”: što čeka vlasnika. */
+  overview: {
+    pendingMessages: {
+      one: "poruka čeka odobrenje",
+      few: "poruke čekaju odobrenje",
+      other: "poruka čeka odobrenje",
+    },
+    package: {
+      title: "Imaš spreman paket",
+      titleMany: "Imaš spremne pakete",
+      body: "Na tvom računu čeka {tier}. Vrijedi za jedan spomen, nema roka i ne naplaćuje se ponovno.",
+      bodyMany: "Čekaju na tvom računu. Svaki vrijedi za jedan spomen, nema roka i ne naplaćuje se ponovno.",
+      how: "Odaberi spomen za koji ga želiš iskoristiti ili izradi novi. Paket se primjenjuje jednim gumbom, na pregledu spomena.",
+      howNew: "Izradi novi spomen, a paket ćeš primijeniti jednim gumbom, na pregledu prije objave.",
+      use: "Iskoristi za spomen: {name}",
+    },
+  },
   links: {
     title: "Više uz spomen",
     paidChip: "Uz Memorijal",

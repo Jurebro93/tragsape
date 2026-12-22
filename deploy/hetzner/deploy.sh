@@ -48,6 +48,19 @@ ensure_actions_key() {
   echo "stvoren je stalan ključ poslužiteljskih akcija"
 }
 
+# Javlja aplikaciji koja i dalje radi da nova verzija nije objavljena, a ona pošalje e-mail na info@tragsape.com
+# (jednom po commitu). Šalju se samo oznaka commita i korak koji je pao, nikad zapis izgradnje. Tajna ide kroz
+# ulaz naredbe, da se ne vidi u popisu procesa. Zove se tek kad je sve ostalo gotovo i ne smije utjecati na
+# deploy: ishod se zanemaruje, a pokušaj traje najviše minutu.
+notify_failure() {
+  timeout 60 sudo -u app -H bash -c "set -a; . /etc/tragsape/env; set +a
+    [ -n \"\${CRON_SECRET:-}\" ] || exit 0
+    printf 'Authorization: Bearer %s\n' \"\$CRON_SECRET\" |
+      curl -fsS -m 20 --retry 5 --retry-delay 3 --retry-connrefused --retry-max-time 40 -H @- \\
+        -H 'Content-Type: application/json' -d '{\"commit\":\"$NEW\",\"step\":\"$1\"}' \\
+        http://127.0.0.1:3000/api/cron/deploy" > /dev/null 2>&1 < /dev/null || true
+}
+
 NEW=$(git ls-remote "$REPO" "refs/heads/$BRANCH" | cut -f1)
 [ -n "$NEW" ] || { echo "grana $BRANCH nije pronađena"; exit 1; }
 CUR=$(cat "$BASE/current/.release" 2>/dev/null || true)
@@ -71,6 +84,7 @@ if ! sudo -u app -H bash -c "set -euo pipefail
   echo "$NEW" > "$BASE/failed"
   rm -rf "$DIR"
   echo "izgradnja nije uspjela, ostaje $CUR"
+  notify_failure izgradnja
   exit 1
 fi
 
@@ -87,6 +101,7 @@ for check in "npx tsc --noEmit" "npm run lint"; do
     echo "$NEW" > "$BASE/failed"
     rm -rf "$DIR"
     echo "PROVJERA NIJE PROŠLA ($check), nova verzija se ne objavljuje, ostaje $CUR"
+    case "$check" in *tsc*) notify_failure tipovi ;; *) notify_failure lint ;; esac
     exit 1
   fi
 done
@@ -114,4 +129,5 @@ if [ -n "$PREV" ] && [ -d "$PREV" ]; then
   ln -sfn "$PREV" "$BASE/current.tmp" && mv -Tf "$BASE/current.tmp" "$BASE/current"
   systemctl restart tragsape
 fi
+notify_failure pokretanje
 exit 1

@@ -173,6 +173,64 @@ describe("objavljen spomen nakon učitavanja", () => {
   });
 });
 
+describe("dvije istodobne prve fotografije", () => {
+  afterAll(async () => {
+    mocks.client.current = null;
+    await cleanupUsers();
+  });
+
+  it("naslovna postaje samo jedna, i to ona koju obrazac dobije kao naslovnu", async () => {
+    const user = await createUser("foto-istodobno");
+    const id = await createDraft(user.client, "Istodobno");
+    vi.clearAllMocks();
+    // Oba zahtjeva prvo pročitaju da naslovne nema, a tek onda je postavljaju.
+    let reads = 0;
+    let release = () => {};
+    const bothRead = new Promise<void>((resolve) => (release = resolve));
+    mocks.client.current = new Proxy(user.client, {
+      get(target, key) {
+        if (key !== "from") {
+          const value = Reflect.get(target, key) as unknown;
+          return typeof value === "function" ? value.bind(target) : value;
+        }
+        return (table: string) => {
+          const query = target.from(table as "memorials");
+          if (table !== "memorials") {
+            return query;
+          }
+          return {
+            update: query.update.bind(query),
+            select: (columns: string) => ({
+              eq: (_column: string, value: string) => ({
+                maybeSingle: async () => {
+                  const result = await query.select(columns as "id").eq("id", value).maybeSingle();
+                  reads += 1;
+                  if (reads === 2) {
+                    release();
+                  }
+                  await bothRead;
+                  return result;
+                },
+              }),
+            }),
+          };
+        };
+      },
+    });
+    mocks.getViewer.mockResolvedValue({ id: user.id, email: user.email, isAnonymous: false });
+    mocks.withinRateLimit.mockResolvedValue(true);
+    mocks.processPhoto.mockResolvedValue({ width: 1, height: 1, files: [] });
+
+    const answers = await Promise.all(
+      [1, 2].map(async () => (await (await POST(upload(1024, id))).json()) as { photo: { id: string }; isCover: boolean }),
+    );
+    const covers = answers.filter((answer) => answer.isCover);
+    expect(covers).toHaveLength(1);
+    const { data } = await adminClient().from("memorials").select("cover_photo_id").eq("id", id).single();
+    expect(data!.cover_photo_id).toBe(covers[0].photo.id);
+  });
+});
+
 describe("photo_upload_check u bazi", () => {
   const service = adminClient();
   let owner: TestUser;

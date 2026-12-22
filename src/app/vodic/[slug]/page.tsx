@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/content/article-view";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { extractFaq } from "@/lib/content/faq";
+import { articleJsonLd } from "@/lib/content/json-ld";
 import { pickRelated } from "@/lib/content/related";
 import { isValidSlug } from "@/lib/content/slug";
 import type { ArticleView as ArticleViewData } from "@/lib/content/types";
@@ -57,21 +58,9 @@ export async function generateMetadata({ params }: PageProps<"/vodic/[slug]">): 
 /** Strukturirani podaci za tražilice. Znak < se zamjenjuje da tekst ne može zatvoriti oznaku script. */
 function ArticleJsonLd({ article }: { article: ArticleViewData }) {
   const url = `${env.siteUrl}/vodic/${article.slug}`;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: article.title,
-    description: article.seoDescription ?? article.excerpt ?? undefined,
-    datePublished: article.publishedAt ?? undefined,
-    dateModified: article.updatedAt,
-    inLanguage: "hr",
-    url,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    publisher: { "@type": "Organization", name: common.brand, url: env.siteUrl },
-  };
   const faq = extractFaq(article.bodyMd);
   const graph: object[] = [
-    jsonLd,
+    articleJsonLd(article, env.siteUrl),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",

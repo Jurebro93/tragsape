@@ -12,11 +12,10 @@ import {
   Th,
 } from "@/components/admin/ui";
 import { Field, Input } from "@/components/ui/field";
-import { formatDateTime } from "@/lib/format";
 import { fill } from "@/lib/text";
 import { adminPanel } from "@/messages/hr/admin-panel";
 import { centsToEuroInput } from "@/server/admin/forms";
-import { STRIPE_ERROR_LIMIT, loadSettings } from "@/server/admin/settings";
+import { loadSettings } from "@/server/admin/settings";
 import { requireAdmin } from "@/server/auth";
 
 const t = adminPanel.settings;
@@ -25,7 +24,7 @@ export const metadata: Metadata = { title: t.title };
 
 async function SettingsData() {
   await requireAdmin("/admin/postavke");
-  const { products, repeatDiscountPct, stripeErrors } = await loadSettings();
+  const { products, repeatDiscountPct } = await loadSettings();
 
   return (
     <div className="flex flex-col gap-5">
@@ -117,38 +116,6 @@ async function SettingsData() {
             </Field>
           </div>
         </ActionForm>
-      </Section>
-
-      <Section title={t.stripe.title} id="stripe" description={t.stripe.explanation}>
-        {stripeErrors.length === 0 ? (
-          <EmptyState>{t.stripe.empty}</EmptyState>
-        ) : (
-          <>
-            <DataTable className="min-w-[760px]">
-              <thead>
-                <tr>
-                  <Th>{t.stripe.columns.event}</Th>
-                  <Th>{t.stripe.columns.type}</Th>
-                  <Th>{t.stripe.columns.received}</Th>
-                  <Th>{t.stripe.columns.error}</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {stripeErrors.map((event) => (
-                  <tr key={event.eventId}>
-                    <Td className="font-mono text-sm [overflow-wrap:anywhere]">{event.eventId}</Td>
-                    <Td className="[overflow-wrap:anywhere]">{event.type}</Td>
-                    <Td className="whitespace-nowrap">{formatDateTime(event.receivedAt)}</Td>
-                    <Td className="[overflow-wrap:anywhere]">{event.error}</Td>
-                  </tr>
-                ))}
-              </tbody>
-            </DataTable>
-            {stripeErrors.length === STRIPE_ERROR_LIMIT ? (
-              <p className="text-sm text-plum-soft">{fill(t.stripe.limit, { count: STRIPE_ERROR_LIMIT })}</p>
-            ) : null}
-          </>
-        )}
       </Section>
     </div>
   );

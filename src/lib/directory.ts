@@ -114,8 +114,8 @@ export function mapsUrl(entry: Pick<VetEntry, "lat" | "lng" | "name" | "street" 
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-/** Broj koji se može nazvati: +385 i sedam do devet znamenki. */
-const CALLABLE = /^\+385\d{7,9}$/;
+/** Broj koji se može nazvati: +385 i sedam do devet znamenki; iza zagrebačkog 1 uvijek ih je točno sedam. */
+const CALLABLE = /^\+385(?:1\d{7}|[2-9]\d{6,8})$/;
 
 /**
  * Brojevi iz upisnika bivaju odvojeni točkom-zarezom, zarezom ili samo razmakom ispred novog pozivnog
@@ -134,10 +134,10 @@ export function phoneNumbers(phone: string): Array<{ label: string; tel: string 
     });
 }
 
-/** E-mail iz upisnika samo ako ima oblik adrese; ondje stoje i krnji zapisi („ne”, „vet.amb”). */
+/** E-mail iz upisnika samo ako ima oblik adrese; ondje stoje i krnji zapisi („ne”, „vet.amb”, točka ispred znaka @). */
 export function directoryEmail(email: string): string | null {
   const clean = email.trim();
-  return /^[^\s@]+@[a-z0-9.-]+\.[a-z]{2,24}$/i.test(clean) ? clean : null;
+  return /^[^\s@]*[^\s@.]@[a-z0-9.-]+\.[a-z]{2,24}$/i.test(clean) ? clean : null;
 }
 
 /** Za pretragu: mala slova bez dijakritike, da „cakovec” nađe „Čakovec”. */

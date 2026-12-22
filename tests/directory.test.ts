@@ -86,6 +86,8 @@ describe("imenik veterinara", () => {
       { label: "051/703-060", tel: "+38551703060" },
       { label: "091/603", tel: null },
     ]);
+    // Zagrebački broj ima sedam znamenki iza pozivnog; ovom jedna nedostaje.
+    expect(phoneNumbers("01/638-433")).toEqual([{ label: "01/638-433", tel: null }]);
   });
 
   it("u cijelom imeniku svaka poveznica za poziv je broj koji se može nazvati, a e-mail prava adresa", () => {
@@ -105,7 +107,7 @@ describe("imenik veterinara", () => {
     // Upisnik ima samo nekoliko krnjih brojeva; velik broj bi značio da dijeljenje ne radi.
     expect(withoutTel).toBeLessThan(10);
     expect(withEmail).toBeGreaterThan(300);
-    for (const broken of ["ne", "vet.amb", "vetnovska@gmail", "ambulanta@vu.", "stanica.dd@", "vet.st.pk.@po.t-com-hr", ""]) {
+    for (const broken of ["ne", "vet.amb", "vetnovska@gmail", "ambulanta@vu.", "stanica.dd@", "vet.st.pk.@po.t-com-hr", "stanica.d.o.o.@vz.t-com.hr", ""]) {
       expect(directoryEmail(broken), broken).toBeNull();
     }
   });

@@ -700,18 +700,69 @@ export const adminPanel = {
       hint: "Cijeli broj od 0 do 100. 0 isključuje popust.",
       error: "Popust mora biti cijeli broj od 0 do 100.",
     },
-    stripe: {
-      title: "Stripe događaji s greškom",
-      explanation:
-        "Ovo su plaćene narudžbe koje se nisu mogle primijeniti kako su naručene; svaku treba ručno provjeriti u Stripeu i riješiti s kupcem.",
-      empty: "Nema događaja s greškom.",
-      limit: "Prikazano je zadnjih {count} događaja.",
-      columns: {
-        event: "Događaj",
-        type: "Vrsta",
-        received: "Primljeno",
-        error: "Greška",
+  },
+
+  /** Stanje sustava: dnevni posao, Stripe događaji i dojave na info@tragsape.com. */
+  system: {
+    daily: {
+      name: "Dnevni posao",
+      noSecret: "Nema CRON_SECRET: podsjetnici i odgođeni pokloni se ne šalju.",
+      never: "Tajna je postavljena, ali posao još nije zapisao nijedno pokretanje. Prvi zapis stiže nakon sljedećeg pokretanja u 7:15.",
+      ran: "Zadnje pokretanje: {time}.",
+      stale: "Od tada je prošlo više od jednog dana, pa posao vjerojatno nije pokrenut.",
+      failed: "Nije prošlo do kraja: {parts}. Razlog je u dnevniku poslužitelja.",
+      lastOk: "Zadnji put bez greške: {time}.",
+      neverOk: "Još nijednom nije prošlo bez greške.",
+      sent: "U tom pokretanju poslano: godišnji podsjetnici {reminders}, pokloni {gifts}, podsjetnici s Livade {meadow}, ponude Memorijala {offers}, potvrde kupnje {receipts}.",
+      stripe: "Provjera sa Stripeom: pregledano narudžbi na čekanju {checked}, plaćeno a neispunjeno {paid}.",
+      parts: {
+        reminders: "godišnji podsjetnici",
+        gifts: "pokloni",
+        "meadow-anniversaries": "podsjetnici s Livade",
+        meadow: "brisanje nepotvrđenih tragova",
+        offers: "ponude Memorijala",
+        receipts: "potvrde kupnje",
+        "order-issues": "dojave o plaćanjima",
+        stripe: "provjera sa Stripeom",
       },
+      email: {
+        subject: "Dnevni posao nije prošao do kraja",
+        heading: "Dnevni posao nije prošao do kraja",
+        failed: "Nije prošlo: {parts}.",
+        retry:
+          "Posao se nakon greške nekoliko puta sam ponavlja u idućih nekoliko minuta, pa je možda u međuvremenu sve prošlo. Zadnje stanje je u adminu.",
+        cta: "Otvori stanje sustava",
+        footnote: "Ova obavijest stiže najviše jednom dnevno.",
+      },
+    },
+    deploy: {
+      subject: "Nova verzija nije objavljena",
+      heading: "Nova verzija nije objavljena",
+      steps: {
+        izgradnja: "Izgradnja nije uspjela.",
+        tipovi: "Provjera tipova nije prošla.",
+        lint: "Provjera koda (lint) nije prošla.",
+        pokretanje: "Izgrađena verzija se nije javila nakon pokretanja.",
+      },
+      stays: "Na stranici i dalje radi prethodna verzija, pa posjetitelji ništa ne primjećuju. Dok se greška ne ispravi, nove izmjene ne izlaze uživo.",
+      restored:
+        "Vraćena je prethodna verzija i stranica opet radi, ali se minutu ili više nije otvarala. Dok se greška ne ispravi, nove izmjene ne izlaze uživo.",
+      commit: "Verzija: {commit}",
+      footnote: "Razlog je na poslužitelju: journalctl -u tragsape-deploy. Ova obavijest stiže jednom po verziji.",
+    },
+    stripe: {
+      title: "Plaćanja koja traže pažnju",
+      explanation:
+        "Stripe događaji s greškom: najčešće plaćena narudžba koja nije primijenjena kako je naručena. Provjeri je u Stripeu, riješi s kupcem i označi ovdje. Zvono broji samo neriješene.",
+      empty: "Nema neriješenih događaja.",
+      limit: "Prikazano je zadnjih {count} događaja.",
+      openOrder: "Otvori narudžbu",
+      noteLabel: "Kratka napomena",
+      noteError: "Napomena može imati najviše 500 znakova.",
+      resolve: "Riješeno",
+      resolvedTitle: "Zadnje riješeno",
+      resolvedItem: "{time}: {note}",
+      noNote: "bez napomene",
     },
   },
 } as const;

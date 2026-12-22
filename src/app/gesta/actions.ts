@@ -1,16 +1,12 @@
 "use server";
 
-import { createHmac } from "node:crypto";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { readAttribution } from "@/lib/attribution";
-import { zagrebDay } from "@/lib/time";
 import { gesture as messages } from "@/messages/hr/gesture";
 import { getViewer } from "@/server/auth";
 import { createCheckout } from "@/server/checkout/create";
 import type { CheckoutItem } from "@/server/checkout/types";
-import { env } from "@/server/env";
-import { withinRateLimit } from "@/server/public/visitor";
+import { actionIpHash, withinRateLimit } from "@/server/public/visitor";
 
 export type GestureState = { error: string | null };
 
@@ -31,10 +27,7 @@ export async function startGestureCheckoutAction(
   if (formData.get("waiver") !== "on") {
     return { error: messages.waiverRequired };
   }
-  const headerList = await headers();
-  const ip = headerList.get("x-forwarded-for")?.split(",")[0]?.trim() || headerList.get("x-real-ip") || "nepoznato";
-  const ipHash = createHmac("sha256", env.hashSecret).update(`ip|${zagrebDay()}|${ip}`).digest("hex").slice(0, 40);
-  if (!(await withinRateLimit(`geste:${ipHash}`, 3600, 12))) {
+  if (!(await withinRateLimit(`geste:${await actionIpHash()}`, 3600, 12))) {
     return { error: messages.tooMany };
   }
 

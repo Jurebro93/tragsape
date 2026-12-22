@@ -1,4 +1,4 @@
-import { formatEuro } from "@/lib/format";
+import { formatDateTime, formatEuro } from "@/lib/format";
 import { fill } from "@/lib/text";
 import { checkout } from "@/messages/hr/checkout";
 
@@ -46,7 +46,8 @@ export function noticeLineLabel(line: NoticeLine): string {
   return name ? fill(checkout.ownerNotice.itemForMemorial, { item: label, name }) : label;
 }
 
-function formatPaidAt(value: string): string {
+/** Datum i sat u hrvatskoj zoni: „15. prosinca 2026. u 16:05". */
+export function formatMoment(value: string): string {
   return new Intl.DateTimeFormat("hr-HR", {
     day: "numeric",
     month: "long",
@@ -69,7 +70,68 @@ export function buildOrderNotice(order: NoticeOrder, lines: NoticeLine[]): { sub
     order.email ? fill(t.buyer, { email: order.email }) : t.noBuyer,
   ];
   if (order.paidAt) {
-    paragraphs.push(fill(t.paidAt, { time: formatPaidAt(order.paidAt) }));
+    paragraphs.push(fill(t.paidAt, { time: formatMoment(order.paidAt) }));
   }
   return { subject: fill(t.subject, { amount }), paragraphs };
+}
+
+export type ReceiptOrder = NoticeOrder & {
+  id: string;
+  /** Kad je kupac pristao na početak isporuke; null kad pristanak nije zatražen. */
+  waiverAt: string | null;
+};
+
+export type ReceiptGift = { code: string; recipientEmail: string; sendAt: string };
+
+/** Poklon zakazan barem minutu nakon plaćanja ide na odabrani dan; ostali odmah. */
+const GIFT_NOW_TOLERANCE_MS = 60_000;
+
+/**
+ * Odlomci potvrde kupcu. Navodi samo ono što je zapisano uz narudžbu: bez ponude, i bez ijedne riječi o
+ * računu osim da ova poruka to nije.
+ */
+export function buildOrderReceipt(
+  order: ReceiptOrder,
+  lines: NoticeLine[],
+  gifts: ReceiptGift[],
+  siteUrl: string,
+): string[] {
+  const t = checkout.receipt;
+  const amount = formatEuro(order.totalCents);
+  const discount = formatEuro(order.discountCents);
+  const code = order.promoCode ?? "";
+  let paid: string;
+  if (order.totalCents === 0) {
+    paid = code ? fill(t.freeWithCode, { amount, code }) : fill(t.free, { amount });
+  } else if (order.discountCents > 0) {
+    paid = code ? fill(t.amountWithCode, { amount, code, discount }) : fill(t.amountWithDiscount, { amount, discount });
+  } else {
+    paid = fill(t.amount, { amount });
+  }
+  const paragraphs = [t.intro, fill(t.items, { items: lines.map(noticeLineLabel).join(", ") }), paid];
+  if (order.paidAt) {
+    paragraphs.push(fill(t.paidAt, { time: formatMoment(order.paidAt) }));
+  }
+  paragraphs.push(fill(t.orderId, { id: order.id }));
+  const paidAt = order.paidAt ? new Date(order.paidAt).getTime() : 0;
+  for (const gift of gifts) {
+    const later = new Date(gift.sendAt).getTime() > paidAt + GIFT_NOW_TOLERANCE_MS;
+    paragraphs.push(
+      later
+        ? fill(t.giftLater, { recipient: gift.recipientEmail, date: formatDateTime(gift.sendAt) })
+        : fill(t.giftNow, { recipient: gift.recipientEmail }),
+      fill(t.giftCode, { code: gift.code, url: `${siteUrl}/poklon/${gift.code}` }),
+    );
+  }
+  // Uz kod koji pokriva cijeli iznos obrazac ne traži pristanak, pa ga potvrda ne smije ni navesti.
+  if (order.waiverAt && order.totalCents > 0) {
+    paragraphs.push(fill(t.waiver, { time: formatMoment(order.waiverAt) }));
+  }
+  paragraphs.push(t.notInvoice);
+  return paragraphs;
+}
+
+/** Objašnjenja poznatih razloga iz `stripe_events.error`; prazno kad razlog nije poznat. */
+export function issueReasons(error: string): string[] {
+  return Object.entries(checkout.issueNotice.reasons).flatMap(([key, text]) => (error.includes(key) ? [text] : []));
 }

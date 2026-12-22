@@ -147,6 +147,11 @@ export const content = {
       count: "Članaka u ovoj temi: {count}",
       otherTopics: "Ostale teme",
       seeAll: "Svi članci: {name} ({count})",
+      jumpLabel: "Skoči na područje",
+      searchLabel: "Potraži članak po naslovu",
+      searchPlaceholder: "npr. krpelj ili proljev",
+      searchCount: { one: "članak", few: "članka", other: "članaka" },
+      searchEmpty: "Nema članka s tim riječima u naslovu. Pokušaj s jednom, kraćom riječi ili obriši upit i pogledaj područja.",
     },
     empty: {
       title: "Članci su u pripremi",

@@ -203,6 +203,9 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
   const [memorialInfo, setMemorialInfo] = useState<{ number: number; info: MemorialInfo | null } | null>(null);
   const [todayText, setTodayText] = useState("");
   const interactive = full || !small;
+  // Livada u stranici na tabletu i računalu ne preuzima kotačić ni jedan prst: oni pomiču stranicu.
+  const embedded = interactive && !full;
+  const [hint, setHint] = useState<{ key: keyof typeof t.hints; shown: boolean } | null>(null);
 
   const view = useRef({ x: 0, y: 0, scale: 1 });
   const size = useRef({ w: 0, h: 0, dpr: 1 });
@@ -297,9 +300,8 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
     const wanted = Number(new URLSearchParams(window.location.search).get("trag"));
     load(false)
       .then(async (rows) => {
-        // Upravo potvrđen trag može kratko nedostajati u predmemoriranom popisu: jednom se dohvati svjež.
+        // Preglednik popis pamti nekoliko minuta, pa upravo poslanog traga u njemu nema: odmah se traži svjež.
         if (Number.isInteger(wanted) && wanted > 0 && !rows.some((row) => row[0] === wanted)) {
-          await new Promise((resolve) => window.setTimeout(resolve, 1500));
           rows = await load(true).catch(() => rows);
           if (!cancelled && !rows.some((row) => row[0] === wanted)) setMissing(wanted);
         }
@@ -441,7 +443,10 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
       const wanted = Number(new URLSearchParams(window.location.search).get("trag"));
       const target = Number.isInteger(wanted) ? byNumber.get(wanted) : undefined;
       if (target) {
-        bloom.current = { number: target.number, start: performance.now() + 700 };
+        // Uz „smanji pokrete” platno se ne crta stalno, pa bi cvijet ostao na početku rasta i ne bi se vidio.
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          bloom.current = { number: target.number, start: performance.now() + 700 };
+        }
         // Poveznica na trag: na mobitelu se livada otvara preko cijelog zaslona, na računalu se pomakne u pogled.
         if (window.matchMedia(SMALL_SCREEN).matches) {
           window.setTimeout(() => enterFull(target), 0);
@@ -1287,6 +1292,16 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const gesture = useRef<{ x: number; y: number; vx: number; vy: number; moved: boolean; pinch: number; scale: number } | null>(null);
   const lastTap = useRef(0);
+  const hintTimer = useRef(0);
+
+  // Kratka uputa kad netko nad livadom u stranici okrene kotačić ili povuče jednim prstom.
+  const showHint = useCallback((key: keyof typeof t.hints) => {
+    window.clearTimeout(hintTimer.current);
+    // Kotačić javlja i desetke događaja u sekundi: dok uputa stoji, stanje ostaje isto i ništa se ne crta iznova.
+    setHint((current) => (current?.shown && current.key === key ? current : { key, shown: true }));
+    hintTimer.current = window.setTimeout(() => setHint((current) => current && { ...current, shown: false }), 1600);
+  }, []);
+  useEffect(() => () => window.clearTimeout(hintTimer.current), []);
 
   const chooseFilter = (key: Filter) => {
     setFilter(key);
@@ -1398,21 +1413,36 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
     [grid, flowers],
   );
 
+  /** Početak geste od trenutnog pogleda i mjerila; `x` i `y` su prst, a uz dva prsta sredina među njima. */
+  const beginGesture = (moved: boolean) => {
+    const points = [...pointers.current.values()];
+    const [a, b] = points;
+    const two = points.length === 2;
+    gesture.current =
+      points.length === 0
+        ? null
+        : {
+            x: two ? (a.x + b.x) / 2 : points[points.length - 1].x,
+            y: two ? (a.y + b.y) / 2 : points[points.length - 1].y,
+            vx: view.current.x,
+            vy: view.current.y,
+            moved,
+            pinch: two ? Math.hypot(a.x - b.x, a.y - b.y) : 0,
+            scale: view.current.scale,
+          };
+  };
+  /** Jedan prst (ili olovka) nad livadom u stranici pomiče stranicu, ne livadu. */
+  const pageOwnsTouch = (event: React.PointerEvent<HTMLCanvasElement>) =>
+    embedded && event.pointerType !== "mouse" && pointers.current.size === 1;
+
   const onPointerDown = (event: React.PointerEvent<HTMLCanvasElement>) => {
     if (!interactive) return;
-    stopWalk();
     event.currentTarget.setPointerCapture(event.pointerId);
     pointers.current.set(event.pointerId, { x: event.nativeEvent.offsetX, y: event.nativeEvent.offsetY });
-    const points = [...pointers.current.values()];
-    gesture.current = {
-      x: event.nativeEvent.offsetX,
-      y: event.nativeEvent.offsetY,
-      vx: view.current.x,
-      vy: view.current.y,
-      moved: false,
-      pinch: points.length === 2 ? Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y) : 0,
-      scale: view.current.scale,
-    };
+    beginGesture(false);
+    // Prst koji samo prolazi niz stranicu ne prekida šetnju ni let.
+    if (pageOwnsTouch(event)) return;
+    stopWalk();
     fly.current = null;
   };
   const onPointerMove = (event: React.PointerEvent<HTMLCanvasElement>) => {
@@ -1424,6 +1454,11 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
       const distance = Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
       const cx = (points[0].x + points[1].x) / 2;
       const cy = (points[0].y + points[1].y) / 2;
+      // Pomak sredine među prstima pomiče livadu, a razmak među njima je približava.
+      view.current.x -= (cx - g.x) / view.current.scale;
+      view.current.y -= (cy - g.y) / view.current.scale;
+      g.x = cx;
+      g.y = cy;
       const target = g.scale * (distance / g.pinch);
       zoomAt(cx, cy, target / view.current.scale);
       g.moved = true;
@@ -1434,20 +1469,23 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
     const dy = event.nativeEvent.offsetY - g.y;
     if (Math.abs(dx) + Math.abs(dy) > 5) g.moved = true;
     if (g.moved) {
+      if (pageOwnsTouch(event)) return;
       view.current.x = g.vx - dx / view.current.scale;
       view.current.y = g.vy - dy / view.current.scale;
       clamp();
     }
   };
   const onPointerUp = (event: React.PointerEvent<HTMLCanvasElement>) => {
-    if (!interactive) return;
+    // Prst se briše i kad je livada u međuvremenu postala pregled (natrag, zakretanje): zaostali bi blokirao geste.
     pointers.current.delete(event.pointerId);
+    if (!interactive) return;
     const g = gesture.current;
     if (g && !g.moved && pointers.current.size === 0) {
       const x = event.nativeEvent.offsetX;
       const y = event.nativeEvent.offsetY;
       const hit = hitTest(x, y);
       const now = Date.now();
+      stopWalk();
       if (hit) {
         focus(hit);
       } else if (now - lastTap.current < 320) {
@@ -1459,19 +1497,13 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
     }
     // Prst koji ostane na zaslonu nastavlja od trenutnog pogleda i mjerila; inače pogled odskoči na stanje prije zuma.
     // `moved` ostaje, da se njegovo podizanje ne protumači kao dodir cvijeta.
-    const rest = [...pointers.current.values()];
-    gesture.current =
-      rest.length === 0
-        ? null
-        : {
-            x: rest[0].x,
-            y: rest[0].y,
-            vx: view.current.x,
-            vy: view.current.y,
-            moved: true,
-            pinch: rest.length === 2 ? Math.hypot(rest[0].x - rest[1].x, rest[0].y - rest[1].y) : 0,
-            scale: view.current.scale,
-          };
+    beginGesture(true);
+  };
+  // Preglednik prekida dodir kad njime počne pomicati stranicu; to nikad nije dodir cvijeta.
+  const onPointerCancel = (event: React.PointerEvent<HTMLCanvasElement>) => {
+    if (pageOwnsTouch(event)) showHint("touch");
+    pointers.current.delete(event.pointerId);
+    beginGesture(true);
   };
   // Na mobitelu je livada u stranici samo pregled: dodir je otvara preko cijelog zaslona. Tek na `click`, jer bi
   // inače isti dodir pritisnuo i gumb koji se u međuvremenu otvorio pod prstom.
@@ -1483,13 +1515,32 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
     const canvas = canvasRef.current;
     if (!canvas || !interactive) return;
     const onWheel = (event: WheelEvent) => {
+      // U stranici kotačić pomiče stranicu, a približava tek uz Ctrl ili ⌘ (tako stiže i zum na touchpadu).
+      if (embedded && !event.ctrlKey && !event.metaKey) {
+        showHint(/Mac/.test(navigator.platform) ? "wheelMac" : "wheel");
+        return;
+      }
       event.preventDefault();
       stopWalk();
-      zoomAt(event.offsetX, event.offsetY, Math.exp(-event.deltaY * 0.0015));
+      // Zum prstima na touchpadu stiže kao Ctrl + kotačić, ali u sitnim koracima (100 · ln mjerila), pa mu treba jači omjer.
+      const pinch = event.ctrlKey && Math.abs(event.deltaY) < 25;
+      zoomAt(event.offsetX, event.offsetY, Math.exp(-event.deltaY * (pinch ? 0.01 : 0.0015)));
+    };
+    // Dva prsta pripadaju livadi, pa preglednik njima ne smije pomaknuti ni uvećati stranicu.
+    const onTouch = (event: TouchEvent) => {
+      if (event.targetTouches.length > 1 && event.cancelable) event.preventDefault();
     };
     canvas.addEventListener("wheel", onWheel, { passive: false });
-    return () => canvas.removeEventListener("wheel", onWheel);
-  }, [zoomAt, flowers, interactive, stopWalk]);
+    if (embedded) {
+      canvas.addEventListener("touchstart", onTouch, { passive: false });
+      canvas.addEventListener("touchmove", onTouch, { passive: false });
+    }
+    return () => {
+      canvas.removeEventListener("wheel", onWheel);
+      canvas.removeEventListener("touchstart", onTouch);
+      canvas.removeEventListener("touchmove", onTouch);
+    };
+  }, [zoomAt, flowers, interactive, embedded, stopWalk, showHint]);
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLCanvasElement>) => {
     stopWalk();
@@ -1701,12 +1752,12 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
-          onPointerCancel={onPointerUp}
+          onPointerCancel={onPointerCancel}
           onClick={onCanvasClick}
           onKeyDown={onKeyDown}
           className={`block w-full font-sans outline-none focus-visible:ring-4 focus-visible:ring-teal ${
             full ? "h-dvh" : "h-[52svh] sm:h-[min(70vh,620px)]"
-          } ${interactive ? "cursor-grab touch-none" : "cursor-pointer touch-pan-y"}`}
+          } ${full ? "cursor-grab touch-none" : interactive ? "cursor-grab touch-pan-x touch-pan-y" : "cursor-pointer touch-pan-y"}`}
         />
         {!flowers ? (
           <p className="absolute inset-0 flex items-center justify-center p-6 text-center font-semibold text-plum-soft" role="status">
@@ -1936,6 +1987,16 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
               </div>
             ) : null}
           </div>
+        ) : null}
+
+        {hint && embedded ? (
+          // Uputa vrijedi samo za kotačić i prste; za čitače zaslona isto piše u opisu livade.
+          <p
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-x-3 top-1/2 z-10 mx-auto w-fit -translate-y-1/2 rounded-full bg-plum/85 px-5 py-2.5 text-center text-[15px] font-bold text-white transition-opacity duration-300 motion-reduce:transition-none ${hint.shown ? "opacity-100" : "opacity-0"}`}
+          >
+            {t.hints[hint.key]}
+          </p>
         ) : null}
 
         {toast ? (

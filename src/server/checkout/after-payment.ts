@@ -8,6 +8,7 @@ import { renderEmail, sendEmail, type EmailInput } from "@/server/email/send";
 import { env } from "@/server/env";
 import { MEADOW_TAG } from "@/server/meadow";
 import { createAdminClient } from "@/server/supabase/admin";
+import { sendOrderReceipt } from "./receipt";
 import type { FulfilledGift, OrderEffects } from "./types";
 
 const KNOWN_STATUSES = ["fulfilled", "already_paid", "refunded", "already_refunded"] as const;
@@ -188,11 +189,13 @@ export async function notifyOwnerOfPaidOrder(orderId: string): Promise<void> {
 }
 
 /**
- * Radnje nakon što je narudžba ispunjena: obavijest o plaćenoj narudžbi i e-mail primatelju poklona.
+ * Radnje nakon što je narudžba ispunjena: obavijest o plaćenoj narudžbi, potvrda kupcu i e-mail
+ * primatelju poklona.
  * Nikad ne baca grešku, jer neuspjela obavijest ne smije poništiti ispunjenu narudžbu.
  */
 export async function afterOrderFulfilled(result: OrderEffects, orderId: string): Promise<void> {
   await notifyOwnerOfPaidOrder(orderId);
+  await sendOrderReceipt(orderId);
   if (result.gifts.length === 0) {
     return;
   }

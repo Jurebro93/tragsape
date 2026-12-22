@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { moderateEntryAction, moderateGestureAction, unpublishAction } from "@/app/moji-ljubimci/actions";
 import { DeleteMemorialForm, GuestbookModeForm, ThemeForm, VisibilityForm } from "@/components/account/manage-forms";
 import { ManageLinks } from "@/components/owner/manage-links";
+import { ScrollToHash } from "@/components/owner/scroll-to-hash";
 import { PageShell } from "@/components/site-chrome";
 import { Button, ButtonLink, buttonClass } from "@/components/ui/button";
 import { Card, Chip } from "@/components/ui/card";
@@ -44,12 +45,20 @@ async function Manage({ params }: Pick<PageProps<"/moji-ljubimci/[id]">, "params
       .from("guestbook_entries")
       .select("id, author_name, body, status, created_at")
       .eq("memorial_id", id)
+      // Uklonjenu poruku kroz RLS vidi samo admin; na vlastitom spomenu ne smije izgledati kao da čeka.
+      .neq("status", "removed")
+      // Abecedno „pending” je zadnji, pa poruke koje čekaju stanu na popis i kad ih je ukupno više od granice.
+      .order("status", { ascending: false })
       .order("created_at", { ascending: false })
       .limit(200),
     memorial.visibility === "unlisted"
       ? supabase.rpc("memorial_share_key", { p_id: id })
       : Promise.resolve({ data: null }),
   ]);
+  // Prvo one koje čekaju odobrenje, zatim ostale; unutar toga najnovije na vrhu.
+  const messages = (entries ?? []).sort(
+    (a, b) => Number(b.status === "pending") - Number(a.status === "pending") || b.created_at.localeCompare(a.created_at),
+  );
   const paid = isPaid(memorial.tier);
   const publicPath =
     memorial.status !== "published"
@@ -129,12 +138,13 @@ async function Manage({ params }: Pick<PageProps<"/moji-ljubimci/[id]">, "params
       ) : null}
 
       <Card className="flex scroll-mt-6 flex-col gap-4" id="poruke">
+        <ScrollToHash id="poruke" />
         <h2 className="text-2xl font-extrabold">{account.sections.messages}</h2>
-        {(entries ?? []).length === 0 ? (
+        {messages.length === 0 ? (
           <p className="text-plum-soft">{account.messages.empty}</p>
         ) : (
           <ul className="flex flex-col gap-3">
-            {(entries ?? []).map((entry) => (
+            {messages.map((entry) => (
               <li key={entry.id} className="flex flex-col gap-2 rounded-2xl border-2 border-line p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-bold">{entry.author_name}</span>

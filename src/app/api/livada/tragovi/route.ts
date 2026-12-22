@@ -67,7 +67,8 @@ export async function POST(request: Request) {
     if (result === "limit") {
       return NextResponse.json({ error: "limit" }, { status: 429 });
     }
-    revalidateTag(MEADOW_TAG, "max");
+    // Odmah, bez posluživanja starog popisa: vlasnik traga iz obrasca ide ravno na svoj cvijet.
+    revalidateTag(MEADOW_TAG, { expire: 0 });
     // dayKey (samo uz uključen godišnji podsjetnik) služi isključivo upisu „dana kojeg se sjećaš”.
     return NextResponse.json({
       status: "visible",

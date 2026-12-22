@@ -1,5 +1,6 @@
 import type Stripe from "stripe";
 import { afterOrderFulfilled, parseOrderEffects, revalidateOrderTags } from "@/server/checkout/after-payment";
+import { alertOrderIssue } from "@/server/checkout/order-alerts";
 import { env } from "@/server/env";
 import { getStripe } from "@/server/stripe/client";
 import { createAdminClient } from "@/server/supabase/admin";
@@ -23,6 +24,9 @@ const HANDLED_TYPES: ReadonlySet<string> = new Set([
   "charge.refunded",
 ]);
 
+/** Početak zapisa u `stripe_events.error` kad je narudžba ispunjena, ali ne kako je naručena. */
+const ISSUES_PREFIX = "issues: ";
+
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function received(): Response {
@@ -42,7 +46,7 @@ async function handleEvent(admin: Admin, event: Stripe.Event): Promise<string | 
   switch (event.type) {
     case "checkout.session.completed":
     case "checkout.session.async_payment_succeeded":
-      return fulfillFromSession(admin, event.data.object);
+      return fulfillFromSession(admin, event.data.object, event.id);
     case "checkout.session.expired":
       return closeOrder(admin, event.data.object, "expired");
     case "checkout.session.async_payment_failed":
@@ -54,7 +58,11 @@ async function handleEvent(admin: Admin, event: Stripe.Event): Promise<string | 
   }
 }
 
-async function fulfillFromSession(admin: Admin, session: Stripe.Checkout.Session): Promise<string | null> {
+async function fulfillFromSession(
+  admin: Admin,
+  session: Stripe.Checkout.Session,
+  eventId: string,
+): Promise<string | null> {
   // Odgođena plaćanja prvo jave „completed" bez novca; tada se čeka async_payment_succeeded.
   if (session.payment_status !== "paid") {
     return null;
@@ -98,16 +106,24 @@ async function fulfillFromSession(admin: Admin, session: Stripe.Checkout.Session
   }
 
   const effects = parseOrderEffects(data);
+  // Plaćeno, a nije primijenjeno kako je naručeno (npr. spomen je u međuvremenu već nadograđen):
+  // bilježi se uz događaj da admin može postupiti.
+  const issues = effects.issues.length > 0 ? `${ISSUES_PREFIX}${effects.issues.join(", ")}` : null;
   if (effects.status === "fulfilled") {
     revalidateOrderTags(effects);
+    if (issues) {
+      // Baza razlog kaže samo pri ispunjenju, pa se bilježi prije slanja e-mailova: prekid usred slanja
+      // inače bi ga izgubio.
+      await admin.from("stripe_events").update({ error: issues }).eq("event_id", eventId);
+    }
     await afterOrderFulfilled(effects, order.id);
   } else if (effects.status === "already_paid") {
     // Ponovljena isporuka nakon prekida: narudžba je ispunjena, ali predmemorija možda nije osvježena.
     revalidateOrderTags(effects);
+    const { data: earlier } = await admin.from("stripe_events").select("error").eq("event_id", eventId).maybeSingle();
+    return earlier?.error?.startsWith(ISSUES_PREFIX) ? earlier.error : null;
   }
-  // Plaćeno, a nije primijenjeno kako je naručeno (npr. spomen je u međuvremenu već nadograđen):
-  // bilježi se uz događaj da admin može postupiti.
-  return effects.issues.length > 0 ? `issues: ${effects.issues.join(", ")}` : null;
+  return issues;
 }
 
 /** Sesija je istekla ili odgođeno plaćanje nije prošlo: narudžba koja još čeka se zatvara. */
@@ -206,7 +222,11 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const admin = createAdminClient();
-  const { error: claimError } = await admin.from("stripe_events").insert({ event_id: event.id, type: event.type });
+  // Narudžba se bilježi uz događaj, da je admin nađe i kad obrada ne uspije.
+  const orderId = orderIdOf(event.data.object as Stripe.Checkout.Session | Stripe.Charge);
+  const { error: claimError } = await admin
+    .from("stripe_events")
+    .insert({ event_id: event.id, type: event.type, order_id: orderId });
   if (claimError) {
     if (claimError.code !== "23505") {
       console.error("[stripe] događaj nije zabilježen", event.id, claimError.message);
@@ -242,10 +262,16 @@ export async function POST(request: Request): Promise<Response> {
   }
   const { error: doneError } = await admin
     .from("stripe_events")
-    .update({ processed_at: new Date().toISOString(), error: note })
+    .update({
+      processed_at: new Date().toISOString(),
+      error: note,
+      // Konačan razlog je nov slučaj, i ako je admin raniji neuspjeli pokušaj već označio riješenim.
+      ...(note ? { resolved_at: null, resolved_by: null, resolution_note: null } : {}),
+    })
     .eq("event_id", event.id);
   if (doneError) {
     console.error("[stripe] događaj nije označen kao obrađen", event.id, doneError.message);
   }
+  await alertOrderIssue({ event_id: event.id, type: event.type, order_id: orderId, error: note });
   return received();
 }

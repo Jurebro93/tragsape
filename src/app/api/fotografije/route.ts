@@ -161,8 +161,14 @@ export async function POST(request: Request) {
     .maybeSingle();
   let isCover = false;
   if (memorial && memorial.cover_photo_id === null) {
-    await supabase.from("memorials").update({ cover_photo_id: photoId }).eq("id", memorialId);
-    isCover = true;
+    // Uvjet stoji i u upisu: od dva istodobna učitavanja naslovnu postavlja samo jedno.
+    const { data: covered } = await supabase
+      .from("memorials")
+      .update({ cover_photo_id: photoId })
+      .eq("id", memorialId)
+      .is("cover_photo_id", null)
+      .select("id");
+    isCover = (covered ?? []).length > 0;
   }
   if (memorial && memorial.status === "published") {
     // Vlasnik spomen otvara odmah nakon učitavanja, pa stara stranica ne smije poslužiti ni jednom.

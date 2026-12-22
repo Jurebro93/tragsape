@@ -3,9 +3,7 @@ import { createSessionClient } from "@/server/supabase/session";
 import { must } from "./queries";
 import { PRODUCT_KEYS } from "./schemas";
 
-/** Cjenik, popust za drugi memorijal i Stripe događaji koji traže ručnu provjeru. */
-
-export const STRIPE_ERROR_LIMIT = 50;
+/** Cjenik i popust za drugi memorijal. */
 
 export type AdminProduct = {
   key: string;
@@ -17,12 +15,9 @@ export type AdminProduct = {
   active: boolean;
 };
 
-export type StripeErrorEvent = { eventId: string; type: string; receivedAt: string; error: string };
-
 export type SettingsData = {
   products: AdminProduct[];
   repeatDiscountPct: number;
-  stripeErrors: StripeErrorEvent[];
 };
 
 /** Poznati proizvodi idu redom iz cjenika; nepoznati (dodani izravno u bazi) iza njih po ključu. */
@@ -33,7 +28,7 @@ function productOrder(key: string): number {
 
 export async function loadSettings(): Promise<SettingsData> {
   const supabase = await createSessionClient();
-  const [products, settings, stripeErrors] = await Promise.all([
+  const [products, settings] = await Promise.all([
     supabase
       .from("products")
       .select("key, name, unit_amount_cents, base_amount_cents, offered_on, active")
@@ -44,13 +39,6 @@ export async function loadSettings(): Promise<SettingsData> {
       .eq("id", true)
       .single()
       .then((result) => must(result, "postavke")),
-    supabase
-      .from("stripe_events")
-      .select("event_id, type, received_at, error")
-      .not("error", "is", null)
-      .order("received_at", { ascending: false })
-      .limit(STRIPE_ERROR_LIMIT)
-      .then((result) => must(result, "Stripe događaji")),
   ]);
 
   return {
@@ -65,11 +53,5 @@ export async function loadSettings(): Promise<SettingsData> {
       }))
       .sort((a, b) => productOrder(a.key) - productOrder(b.key) || a.key.localeCompare(b.key)),
     repeatDiscountPct: settings.repeat_discount_pct,
-    stripeErrors: stripeErrors.map((row) => ({
-      eventId: row.event_id,
-      type: row.type,
-      receivedAt: row.received_at,
-      error: row.error ?? "",
-    })),
   };
 }

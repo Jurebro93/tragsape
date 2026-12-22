@@ -873,7 +873,11 @@ describe("povezani članci", () => {
       summary("e", "tugovanje"),
       summary("f", "tugovanje"),
     ];
-    expect(pickRelated(all, { id: "c", cluster: "tugovanje" }).map((article) => article.id)).toEqual(["a", "d", "e"]);
-    expect(pickRelated(all, { id: "b", cluster: "nakon-smrti" })).toEqual([]);
+    // Prvi iza samog članka, a iza zadnjeg ponovno od početka; izbor nad stvarnim člancima je u related.test.ts.
+    const pick = (id: string, cluster: ArticleSummary["cluster"]) =>
+      pickRelated(all, { id, slug: id, cluster, animals: [] }).map((article) => article.id);
+    expect(pick("c", "tugovanje")).toEqual(["d", "e", "f"]);
+    expect(pick("e", "tugovanje")).toEqual(["f", "a", "c"]);
+    expect(pick("b", "nakon-smrti")).toEqual([]);
   });
 });

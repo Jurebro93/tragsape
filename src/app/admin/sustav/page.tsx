@@ -1,8 +1,22 @@
 import { headers } from "next/headers";
 import { Suspense } from "react";
+import { resolveStripeIssueAction } from "@/app/admin/sustav/actions";
 import { SecretsForm } from "@/app/admin/sustav/secrets-form";
 import { TestEmailForm } from "@/app/admin/sustav/test-email-form";
+import { ActionButton } from "@/components/admin/action-form";
+import { EmptyState, RowLink, Section } from "@/components/admin/ui";
 import { Card, Chip } from "@/components/ui/card";
+import { formatMoment, issueReasons } from "@/lib/order-notice";
+import { fill } from "@/lib/text";
+import { adminPanel } from "@/messages/hr/admin-panel";
+import {
+  RESOLUTION_NOTE_MAX,
+  STRIPE_ISSUE_LIMIT,
+  describeDailyRun,
+  loadDailyRun,
+  loadStripeIssues,
+  type StripeIssue,
+} from "@/server/admin/system";
 import { requireAdmin } from "@/server/auth";
 import { stripeKeyMode } from "@/lib/secret-keys";
 import { formatBytes, STORAGE_PLAN_BYTES, STORAGE_WARN_BYTES, usedPercent } from "@/lib/storage-usage";
@@ -22,13 +36,74 @@ function has(name: string): boolean {
   return typeof value === "string" && value.trim() !== "";
 }
 
+const t = adminPanel.system;
+
+/** Razlog riječima kad je poznat; inače ono što je zapisano uz događaj. */
+function issueText(issue: StripeIssue): string {
+  return issueReasons(issue.error).join(" ") || issue.error;
+}
+
+/** Plaćanja koja traže pažnju: adminov popis s gumbom „Riješeno". */
+function StripeIssues({ open, resolved }: { open: StripeIssue[]; resolved: StripeIssue[] }) {
+  return (
+    <Section title={t.stripe.title} id="stripe" description={t.stripe.explanation}>
+      {open.length === 0 ? (
+        <EmptyState>{t.stripe.empty}</EmptyState>
+      ) : (
+        <ul className="flex flex-col">
+          {open.map((issue) => (
+            <li key={issue.eventId} className="flex flex-col gap-2 border-b border-line py-3.5 [overflow-wrap:anywhere] last:border-b-0">
+              <span className="text-[15px] text-plum-soft">{formatMoment(issue.receivedAt)}</span>
+              <span>{issueText(issue)}</span>
+              <span className="font-mono text-sm text-plum-soft">
+                {issue.type} · {issue.eventId} · {issue.error}
+              </span>
+              {issue.orderId ? <RowLink href={`/admin/narudzbe/${issue.orderId}`}>{t.stripe.openOrder}</RowLink> : null}
+              <ActionButton action={resolveStripeIssueAction.bind(null, issue.eventId)} label={t.stripe.resolve}>
+                <input
+                  name="note"
+                  maxLength={RESOLUTION_NOTE_MAX}
+                  aria-label={t.stripe.noteLabel}
+                  placeholder={t.stripe.noteLabel}
+                  autoComplete="off"
+                  className="min-h-11 w-64 max-w-full rounded-2xl border-2 border-line bg-white px-3 text-[16px] text-plum placeholder:text-plum-soft/70 focus:border-teal focus:outline-none"
+                />
+              </ActionButton>
+            </li>
+          ))}
+        </ul>
+      )}
+      {open.length === STRIPE_ISSUE_LIMIT ? (
+        <p className="text-sm text-plum-soft">{fill(t.stripe.limit, { count: STRIPE_ISSUE_LIMIT })}</p>
+      ) : null}
+      {resolved.length > 0 ? (
+        <div className="flex flex-col gap-1.5">
+          <h3 className="text-lg font-extrabold">{t.stripe.resolvedTitle}</h3>
+          <ul className="flex flex-col gap-2 text-[15px] [overflow-wrap:anywhere]">
+            {resolved.map((issue) => (
+              <li key={issue.eventId}>
+                {fill(t.stripe.resolvedItem, {
+                  time: formatMoment(issue.resolvedAt ?? issue.receivedAt),
+                  note: issue.note ?? t.stripe.noNote,
+                })}
+                <span className="block text-plum-soft">{issueText(issue)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </Section>
+  );
+}
+
 async function Status() {
   await requireAdmin("/admin/sustav");
   const supabase = await createSessionClient();
-  const [{ data: products, error: productsError }, { data: settings }, { data: events }, storage] = await Promise.all([
+  const [{ data: products, error: productsError }, { data: settings }, issues, dailyRun, storage] = await Promise.all([
     supabase.from("products").select("key, active, offered_on").order("key"),
     supabase.from("settings").select("donation_per_memorial_cents, active_shelter_id").maybeSingle(),
-    supabase.from("stripe_events").select("event_id, error").not("error", "is", null).limit(1),
+    loadStripeIssues(supabase),
+    loadDailyRun(supabase),
     supabase.rpc("admin_storage_usage"),
   ]);
   const usage = storage.data as { bytes?: number; files?: number } | null;
@@ -91,11 +166,8 @@ async function Status() {
         : "Nema RESEND_API_KEY: obavijesti se samo zapisuju u dnevnik poslužitelja.",
     },
     {
-      name: "Zakazani posao",
-      ok: has("CRON_SECRET"),
-      detail: has("CRON_SECRET")
-        ? "Tajna je postavljena. Provjeri da je posao zakazan (README, korak g)."
-        : "Nema CRON_SECRET: podsjetnici i odgođeni pokloni se ne šalju.",
+      name: t.daily.name,
+      ...(has("CRON_SECRET") ? describeDailyRun(dailyRun) : { ok: false, detail: t.daily.noSecret }),
     },
     {
       name: "Zaštita obrazaca (Turnstile)",
@@ -149,14 +221,6 @@ async function Status() {
               : "Prešli smo 700 MB: prijeđi na Supabase Pro (25 USD mjesečno, 100 GB) prije nego se popuni besplatnih 1 GB.",
           ].join(" "),
     },
-    {
-      name: "Plaćanja koja traže pažnju",
-      ok: (events ?? []).length === 0,
-      detail:
-        (events ?? []).length === 0
-          ? "Nema zabilježenih problema."
-          : "Postoje Stripe događaji s napomenom. Pogledaj Cijene i postavke.",
-    },
   ];
 
   return (
@@ -176,6 +240,7 @@ async function Status() {
           ))}
         </ul>
       </Card>
+      <StripeIssues open={issues.open} resolved={issues.resolved} />
       <Card className="flex flex-col gap-3">
         <h2 className="text-2xl font-extrabold">Stripe ključevi</h2>
         <p className="text-plum-soft">

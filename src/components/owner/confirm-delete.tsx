@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { owner } from "@/messages/hr/owner";
 import { ResetWhenHidden } from "./reset-when-hidden";
@@ -11,11 +11,25 @@ type Props = {
   question: string;
   label?: string;
   yes?: string;
+  /** Uz usku stavku (fotografija) prvi gumb je ikona, a `label` ostaje njezin naziv za čitač zaslona. */
+  icon?: ReactNode;
 };
 
-function Confirm({ action, question, label = owner.remove.action, yes = owner.remove.yes }: Props) {
+function Confirm({ action, question, label = owner.remove.action, yes = owner.remove.yes, icon }: Props) {
   const [open, setOpen] = useState(false);
   const [state, formAction, pending] = useActionState(action, idleState);
+  if (!open && icon) {
+    return (
+      <button
+        type="button"
+        aria-label={label}
+        onClick={() => setOpen(true)}
+        className="flex size-11 shrink-0 items-center justify-center rounded-full text-plum-soft hover:bg-butter hover:text-plum"
+      >
+        {icon}
+      </button>
+    );
+  }
   if (!open) {
     return (
       <Button variant="quiet" className="text-danger! hover:text-danger!" onClick={() => setOpen(true)}>
@@ -23,8 +37,10 @@ function Confirm({ action, question, label = owner.remove.action, yes = owner.re
       </Button>
     );
   }
+  // U uskoj stavci gumbi stoje jedan ispod drugoga, preko cijele širine.
+  const narrow = icon ? "w-full px-2!" : "";
   return (
-    <form action={formAction} className="flex w-full flex-col gap-3 rounded-2xl bg-butter p-3.5">
+    <form action={formAction} className={`flex w-full flex-col gap-3 rounded-2xl bg-butter ${icon ? "p-2.5" : "p-3.5"}`}>
       <p className="text-[15px] font-medium [overflow-wrap:anywhere]">{question}</p>
       {state.error ? (
         <p className="text-sm font-medium text-danger" role="alert">
@@ -32,10 +48,10 @@ function Confirm({ action, question, label = owner.remove.action, yes = owner.re
         </p>
       ) : null}
       <div className="flex flex-wrap gap-2">
-        <Button type="submit" size="md" disabled={pending} className="bg-danger! hover:bg-danger!">
+        <Button type="submit" size="md" disabled={pending} className={`bg-danger! hover:bg-danger! ${narrow}`}>
           {yes}
         </Button>
-        <Button variant="secondary" size="md" autoFocus onClick={() => setOpen(false)}>
+        <Button variant="secondary" size="md" className={narrow} autoFocus onClick={() => setOpen(false)}>
           {owner.cancel}
         </Button>
       </div>

@@ -1,8 +1,8 @@
-import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { HUBS, hubGroupOf, hubGroups, hubsForArticle } from "@/lib/content/hubs";
 import { content } from "@/messages/hr/content";
 import type { ArticleSummary, Cluster } from "@/lib/content/types";
+import { readArticleFiles } from "./helpers/article-files";
 
 const article = (slug: string, cluster: Cluster, animals: string[]): ArticleSummary => ({
   id: slug,
@@ -38,15 +38,7 @@ describe("stranice zdravlja po životinjama", () => {
 });
 
 describe("područja nad stvarnim člancima iz content/clanci", () => {
-  const folder = new URL("../content/clanci/", import.meta.url);
-  const field = (text: string, name: string) => new RegExp(`^${name}:\\s*"?([^"\\n]*)"?\\s*$`, "m").exec(text)?.[1]?.trim() ?? "";
-  const files = readdirSync(folder)
-    .filter((name) => name.endsWith(".md"))
-    .map((name) => {
-      const head = readFileSync(new URL(name, folder), "utf8").split("\n---")[0];
-      const animals = field(head, "animals").split(",").map((item) => item.trim()).filter(Boolean);
-      return article(field(head, "slug"), field(head, "cluster") as Cluster, animals);
-    });
+  const files = readArticleFiles();
   const slugs = new Set(files.map((item) => item.slug));
 
   it("hitna stanja i otrovanja nisu u „Ostalo”", () => {

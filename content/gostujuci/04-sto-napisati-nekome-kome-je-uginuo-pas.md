@@ -3,7 +3,7 @@ Meta naslov: Što napisati nekome kome je uginuo pas: 12 primjera
 Meta opis: Što napisati nekome kome je uginuo pas: dvanaest kratkih poruka sućuti, što prema savjetnicima izostaviti i zašto se vrijedi javiti ponovno.
 Ciljna fraza: što napisati nekome kome je uginuo pas
 Sporedne fraze: poruka sućuti za psa; izrazi sućuti za ljubimca; što reći prijatelju kojem je uginuo pas
-Poveznice: https://tragsape.com (sidro: „Trag šape”); https://tragsape.com/vodic/poruka-sucuti-za-psa (sidro: „trideset primjera poruke sućuti za psa”)
+Poveznice: https://tragsape.com (sidro: „Trag šape”); https://tragsape.com/vodic/sto-reci-nekome-kome-je-uginuo-ljubimac (sidro: „primjere poruka sućuti za ljubimca”)
 
 ---
 
@@ -64,7 +64,7 @@ Poruke u nastavku napisane su za ovaj tekst i nisu citati stvarnih ljudi. Umjest
 
 Poruke nakon uspavljivanja namjerno ne ocjenjuju odluku. Prema brošuri Američke veterinarske medicinske udruge (AVMA), sumnja u vlastitu odluku nakon eutanazije česta je i normalna.
 
-Tko traži širi izbor, razvrstan prema primatelju, može pogledati [trideset primjera poruke sućuti za psa](https://tragsape.com/vodic/poruka-sucuti-za-psa).
+Tko traži širi izbor, razvrstan prema primatelju, može pogledati [primjere poruka sućuti za ljubimca](https://tragsape.com/vodic/sto-reci-nekome-kome-je-uginuo-ljubimac).
 
 ## Što reći prijatelju kojem je uginuo pas, a što izostaviti
 

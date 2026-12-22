@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { readAttribution } from "@/lib/attribution";
 import type { ActionState } from "@/components/owner/types";
 import { latestDay } from "@/lib/format";
+import { PAID_PHOTO_LIMIT } from "@/lib/memorial";
 import { parseDateParts, parseStoryPatch, petBasicsSchema, type StoryErrors } from "@/lib/validation";
 import { common } from "@/messages/hr/common";
 import { validation } from "@/messages/hr/validation";
@@ -260,7 +261,32 @@ export async function setPhotoCaptionAction(memorialId: string, photoId: string,
   return { ok: true };
 }
 
-export async function deletePhotoAction(memorialId: string, photoId: string): Promise<SaveResult> {
+/**
+ * Novi redoslijed fotografija, od prve do zadnje. Tko smije uređivati, odlučuje baza; naslovna se ne mijenja.
+ * Uz `atEnd` popis sadrži samo upravo učitane: one idu na kraj, a redoslijed ostalih ostaje kakav je u bazi.
+ */
+export async function setPhotoOrderAction(memorialId: string, photoIds: string[], atEnd = false): Promise<SaveResult> {
+  if (!Array.isArray(photoIds) || photoIds.length > PAID_PHOTO_LIMIT) {
+    return { ok: false, error: wizard.story.photos.errorOrder };
+  }
+  const supabase = await createSessionClient();
+  const { data, error } = await supabase.rpc("set_photo_order", {
+    p_memorial_id: memorialId,
+    p_photo_ids: photoIds,
+    p_at_end: atEnd,
+  });
+  if (error || data !== true) {
+    return { ok: false, error: wizard.story.photos.errorOrder };
+  }
+  await refreshIfPublished(memorialId);
+  return { ok: true };
+}
+
+/** Vraća i naslovnu nakon brisanja: redoslijed u obrascu zna biti drukčiji od spremljenog, a zamjenu bira baza. */
+export async function deletePhotoAction(
+  memorialId: string,
+  photoId: string,
+): Promise<{ ok: true; coverId: string | null } | { ok: false; error: string }> {
   const supabase = await createSessionClient();
   const { data, error } = await supabase
     .from("memorial_photos")
@@ -278,7 +304,8 @@ export async function deletePhotoAction(memorialId: string, photoId: string): Pr
     .select("cover_photo_id")
     .eq("id", memorialId)
     .maybeSingle();
-  if (memorial && memorial.cover_photo_id === null) {
+  let coverId = memorial?.cover_photo_id ?? null;
+  if (memorial && coverId === null) {
     const { data: next } = await supabase
       .from("memorial_photos")
       .select("id")
@@ -289,10 +316,11 @@ export async function deletePhotoAction(memorialId: string, photoId: string): Pr
       .limit(1);
     if (next && next.length > 0) {
       await supabase.from("memorials").update({ cover_photo_id: next[0].id }).eq("id", memorialId);
+      coverId = next[0].id;
     }
   }
   await refreshIfPublished(memorialId);
-  return { ok: true };
+  return { ok: true, coverId };
 }
 
 export type PublishState = {

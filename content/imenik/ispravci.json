@@ -229,6 +229,10 @@
       "website": "https://www.vskutina.hr/index.php/ambulante/ambulanta-kutina",
       "reason": "neispravna poveznica u upisniku"
     },
+    "veterinarska-stanica-novska": {
+      "email": "vetnovska@gmail.com",
+      "reason": "Upisnik (veljača 2026.) navodi krnju adresu „vetnovska@gmail”; puna adresa stoji uz područnu ambulantu iste stanice (veterinarska-stanica-novska-podrucna-novska)."
+    },
     "veterinarska-stanica-pakrac-ambulanta-u-sjedistu-pakrac": {
       "website": "",
       "reason": "domena vs-pakrac.hr ne postoji ili je stranica ugašena (provjereno 13. 12. 2026.)"

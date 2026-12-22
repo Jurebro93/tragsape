@@ -20,7 +20,13 @@ export const meadow = {
   weekNew: "novih u zadnjih 7 dana: {count}",
   explainTitle: "Kako livada radi",
   count: "Na livadi: {count}",
-  canvasLabel: "Livada s cvjetovima ljubimaca. Povuci za pomicanje, kotačić ili dva prsta za približavanje, dodirni cvijet za pojedinosti.",
+  canvasLabel:
+    "Livada s cvjetovima ljubimaca. Mišem, strelicama ili s dva prsta pomičeš livadu, a gumbima + i − ili kotačićem uz tipku Ctrl je približavaš. Dodirni cvijet za pojedinosti.",
+  hints: {
+    wheel: "Za približavanje drži Ctrl i okreći kotačić.",
+    wheelMac: "Za približavanje drži ⌘ i okreći kotačić.",
+    touch: "Livadu pomiči s dva prsta.",
+  },
   loading: "Livada se učitava…",
   loadError: "Livada se nije učitala. Osvježi stranicu za trenutak.",
   firstPrint: "Ovdje nastaje prvi otisak",

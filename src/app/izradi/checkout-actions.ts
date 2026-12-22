@@ -2,11 +2,13 @@
 
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
+import { checkout } from "@/messages/hr/checkout";
 import { common } from "@/messages/hr/common";
 import { wizard } from "@/messages/hr/wizard";
 import { getViewer } from "@/server/auth";
 import { createCheckout, quoteCart } from "@/server/checkout/create";
 import { MEADOW_TAG } from "@/server/meadow";
+import { actionIpHash, withinRateLimit } from "@/server/public/visitor";
 import { attachPublishEmail } from "@/server/publish-email";
 import { createSessionClient } from "@/server/supabase/session";
 
@@ -22,6 +24,17 @@ export type PromoCheck =
   | { ok: false; error: string };
 
 const VISIBILITIES = ["public", "unlisted", "private"] as const;
+
+/**
+ * Upisa koda po posjetitelju na sat, da se kodovi ne mogu pogađati. I plaćanje s kodom kaže vrijedi li
+ * kod, pa troši isti brojač, ali uz višu granicu: tko je potrošio provjere, još može platiti.
+ */
+const PROMO_CHECKS_PER_HOUR = 30;
+const PROMO_CHECKOUTS_PER_HOUR = 60;
+
+async function promoAttemptAllowed(max: number): Promise<boolean> {
+  return withinRateLimit(`kod:${await actionIpHash()}`, 3600, max);
+}
 
 /**
  * Bilježi da je vlasnik na pregledu otvorio karticu Memorijala (lijevak u adminu). Baza bilježi jednom
@@ -47,6 +60,9 @@ export async function startMemorialCheckoutAction(
   const requested = String(formData.get("visibility") ?? "public");
   const visibility = VISIBILITIES.find((value) => value === requested) ?? "public";
   const promoCode = String(formData.get("promo") ?? "").trim() || null;
+  if (promoCode && !(await promoAttemptAllowed(PROMO_CHECKOUTS_PER_HOUR))) {
+    return { error: checkout.errors.tooManyCodes };
+  }
   if (formData.get("waiver") !== "on") {
     // Suglasnost o odricanju od prava na raskid traži se samo kad se nešto plaća. Kod koji pokriva
     // cijeli iznos ne otvara plaćanje, pa kvačica tada nije potrebna; iznos uvijek računa poslužitelj.
@@ -98,11 +114,15 @@ export async function startUpgradeCheckoutAction(
   if (formData.get("waiver") !== "on") {
     return { error: wizard.review.paid.waiverRequired };
   }
+  const promoCode = String(formData.get("promo") ?? "").trim() || null;
+  if (promoCode && !(await promoAttemptAllowed(PROMO_CHECKOUTS_PER_HOUR))) {
+    return { error: checkout.errors.tooManyCodes };
+  }
   const viewer = await getViewer();
   const result = await createCheckout({
     viewer,
     items: [{ kind: "upgrade", memorialId }],
-    promoCode: String(formData.get("promo") ?? "").trim() || null,
+    promoCode,
     waiverAccepted: true,
     cancelPath,
   });
@@ -121,6 +141,9 @@ export async function checkMemorialPromoAction(
   const promoCode = code.trim();
   if (promoCode === "") {
     return { ok: false, error: wizard.review.paid.promoEmpty };
+  }
+  if (!(await promoAttemptAllowed(PROMO_CHECKS_PER_HOUR))) {
+    return { ok: false, error: checkout.errors.tooManyCodes };
   }
   const productKey = product === "memorial_portrait" ? "memorial_portrait" : "memorial";
   const result = await quoteCart({

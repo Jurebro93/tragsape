@@ -52,6 +52,8 @@ describe("brojke na ploči", () => {
       ["articles", 3],
     ]);
     expect(attentionItems(attention).find((item) => item.key === "corrections")?.href).toBe("/admin/ispravci");
+    // Ondje je popis s gumbom „Riješeno”.
+    expect(attentionItems(attention)[0].href).toBe("/admin/sustav#stripe");
     // Novi tragovi i spomeni su za pregled, ne čekaju odluku, pa ne ulaze u broj obavijesti.
     expect(recentItems(attention).map((item) => [item.key, item.count])).toEqual([["trails", 5]]);
   });

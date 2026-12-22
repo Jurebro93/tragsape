@@ -144,10 +144,16 @@ async function loadView(client: Client, memorial: Memorial, shareKey: string | n
   };
 }
 
-/** Javni, objavljeni memorijal po adresi. Predmemorira se i osvježava oznakom nakon izmjene. */
+/**
+ * Javni, objavljeni memorijal po adresi. Predmemorira se i osvježava oznakom nakon izmjene.
+ *
+ * Oznaka `livada` je ovdje zbog privatnosti. Kupnja mijenja vidljivost i briše samo `memorial:{id}`, a svijeća i poruka
+ * istu oznaku osvježavaju s "max", što u Nextu poništi ranije brisanje: stara javna stranica tada bi se još jednom
+ * poslužila. `livada` se osvježava pri svakoj promjeni vidljivosti, i uvijek odmah.
+ */
 export async function getPublicMemorialBySlug(slug: string): Promise<MemorialView | null> {
   "use cache";
-  cacheTag(`memorial-slug:${slug}`);
+  cacheTag(`memorial-slug:${slug}`, "livada");
   const client = createAnonClient();
   const data = dataOf(
     await client

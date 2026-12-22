@@ -116,7 +116,8 @@ describe("/api/livada/tragovi: novi trag", () => {
     expect(result.status).toBe(200);
     expect(result.body.status).toBe("visible");
     expect(typeof result.body.number).toBe("number");
-    expect(mocks.revalidateTag).toHaveBeenCalledWith(MEADOW_TAG, "max");
+    // Bez posluživanja starog popisa: poveznica iz obrasca vodi ravno na novi cvijet.
+    expect(mocks.revalidateTag).toHaveBeenCalledWith(MEADOW_TAG, { expire: 0 });
 
     const rows = await flowersOf(input.email as string);
     expect(rows).toHaveLength(1);

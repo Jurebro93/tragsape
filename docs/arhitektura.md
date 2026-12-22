@@ -84,7 +84,9 @@ RLS je uključen na svakoj tablici. Kratice: V = vlasnik, S = suradnik, A = admi
 - **order_lines** — `order_id`, `kind` (memorial | upgrade | gift | gesture), `product_key`, `memorial_id`, `unit_amount_cents`, `discount_cents`, `total_cents`, `discount_reason`.
 - **entitlements** — `order_line_id`, `tier`, `owner_id`, `memorial_id`, `status` (available | applied | revoked). Plaćeni paket je pravo koje se primjenjuje na memorijal; tako isto radi i kupnja, i nadogradnja, i poklon.
 - **gifts** — `order_line_id`, `entitlement_id`, `buyer_name`, `recipient_email`, `message`, `code_hash`, `send_at`, `sent_at`, `redeemed_by`, `redeemed_at`.
-- **stripe_events** — `event_id` (primarni ključ), `type`, `processed_at`. Isti događaj se obrađuje najviše jednom.
+- **stripe_events** — `event_id` (primarni ključ), `type`, `processed_at`, `order_id`, `error` (plaćeno, a nije primijenjeno kako je naručeno), `resolved_at`, `resolved_by`, `resolution_note`. Isti događaj se obrađuje najviše jednom. Admin kroz RLS mijenja samo oznaku „riješeno”.
+- **service_notices** — `key` (primarni ključ, npr. `potvrda:<narudžba>`), `attempts`, `claimed_at`, `sent_at`, `failed_at`. Potvrda kupcu i dojave na info@tragsape.com šalju se jednom; ponavlja se samo izričito neuspjelo slanje. Bez adresa i sadržaja poruke; čita i piše samo servisna uloga.
+- **job_runs** — `job` (primarni ključ), `started_at`, `finished_at`, `ok`, `last_ok_at`, `summary`, `failed_parts`. Zadnje pokretanje dnevnog posla; čita A.
 - **promo_codes** — `code`, `kind` (promo | partner), `partner_id`, `discount_type`, `discount_value`, `applies_to[]`, `max_redemptions`, `valid_from`, `valid_to`.
 - **partners** — `name`, `type` (vet | crematorium | other), `commission_type`, `commission_value`.
 - **partner_commissions** — `partner_id`, `order_id`, `base_cents`, `commission_cents`, `status` (accrued | paid | void).

@@ -19,8 +19,11 @@ function tool(name: string, body: string): void {
   chmodSync(path, 0o755);
 }
 
-function deploy(options: { commit?: string; force?: boolean; build?: "ok" | "fail" } = {}): { ok: boolean; output: string } {
-  tool("npm", options.build === "fail" ? 'if [ "$2" = build ]; then exit 1; fi' : "exit 0");
+type Options = { commit?: string; force?: boolean; build?: "ok" | "fail"; lint?: "ok" | "fail" };
+
+function deploy(options: Options = {}): { ok: boolean; output: string } {
+  const failing = [options.build === "fail" ? "build" : "", options.lint === "fail" ? "lint" : ""].filter(Boolean);
+  tool("npm", [...failing.map((step) => `[ "$2" = ${step} ] && exit 1`), "exit 0"].join("\n"));
   tool("git", `if [ "$1" = ls-remote ]; then printf '${options.commit ?? COMMIT}\\trefs/heads/x\\n'; else mkdir -p "\${@: -1}"; fi`);
   try {
     const output = execFileSync("bash", [join(root, "deploy.sh"), ...(options.force ? ["--force"] : [])], {
@@ -93,5 +96,73 @@ describe("deploy.sh", () => {
     const saved = envFile();
     deploy({ commit: OTHER, force: true });
     expect(envFile()).toBe(saved);
+  });
+
+  describe("dojava o neuspjelom deployu", () => {
+    const SECRET = "tajna posla $HOME";
+    /** Pozivi aplikaciji: argumenti naredbe i ono što je dobila na ulaz. */
+    const calls = () => (existsSync(join(root, "calls")) ? readFileSync(join(root, "calls"), "utf8") : "");
+    /** Zamjena za curl koja bilježi samo dojavu i vraća zadani ishod. */
+    const app = (exit: number, health = 0) =>
+      tool("curl", `case "$*" in *api/cron/deploy*) { printf '%s\\n' "$*"; cat; } >> "${root}/calls"; echo odgovor; echo greska >&2; exit ${exit} ;; *) exit ${health} ;; esac`);
+
+    beforeEach(() => writeFileSync(join(root, "etc/env"), `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=x\nCRON_SECRET='${SECRET}'\n`));
+
+    it("izgradnja i provjere koje padnu javljaju se s commitom i korakom, a tajna nije u naredbi ni u zapisu", () => {
+      app(0);
+      expect(deploy({ commit: OTHER, build: "fail" }).ok).toBe(false);
+      expect(calls()).toContain(`{"commit":"${OTHER}","step":"izgradnja"}`);
+      expect(calls()).toContain("http://127.0.0.1:3000/api/cron/deploy");
+      const [command, stdin] = calls().trim().split("\n");
+      expect(command).not.toContain(SECRET);
+      expect(stdin).toBe(`Authorization: Bearer ${SECRET}`);
+
+      // Isti commit se ne gradi ponovno, pa se i ne javlja ponovno.
+      expect(deploy({ commit: OTHER }).ok).toBe(true);
+      expect(calls().match(/api\/cron\/deploy/g)).toHaveLength(1);
+
+      const lint = deploy({ commit: "c".repeat(40), lint: "fail" });
+      expect(calls()).toContain(`{"commit":"${"c".repeat(40)}","step":"lint"}`);
+      tool("npx", "exit 1");
+      const types = deploy({ commit: "d".repeat(40) });
+      expect(calls()).toContain(`{"commit":"${"d".repeat(40)}","step":"tipovi"}`);
+      for (const { ok, output } of [lint, types]) {
+        expect(ok).toBe(false);
+        expect(output).not.toContain(SECRET);
+      }
+      // Uspješan deploy ne javlja ništa.
+      tool("npx", "exit 0");
+      rmSync(join(root, "calls"));
+      expect(deploy({ commit: "e".repeat(40) }).ok).toBe(true);
+      expect(calls()).toBe("");
+    });
+
+    it("kad ni dojava ne uspije ili tajne nema, skripta radi i ispisuje isto kao bez nje", () => {
+      const state = () => ({ current: current(), failed: readFileSync(join(root, "srv/failed"), "utf8"), releases: readdirSync(join(root, "srv/releases")) });
+      const attempt = () => {
+        rmSync(join(root, "srv/failed"), { force: true });
+        return { result: deploy({ commit: OTHER, build: "fail" }), state: state() };
+      };
+      app(0);
+      const reported = attempt();
+      expect(reported.state).toEqual({ current: join(root, "srv/releases", COMMIT), failed: `${OTHER}\n`, releases: [COMMIT] });
+      expect(reported.result.output).toMatch(/izgradnja nije uspjela, ostaje a{40}\n$/);
+      app(22);
+      expect(attempt()).toEqual(reported);
+      const saved = envFile();
+      writeFileSync(join(root, "etc/env"), saved.replace(/^CRON_SECRET=.*$/m, ""));
+      rmSync(join(root, "calls"));
+      expect(attempt()).toEqual(reported);
+      expect(calls()).toBe("");
+    });
+
+    it("verzija koja se ne javi nakon pokretanja vraća prethodnu i javlja to", () => {
+      app(0, 1);
+      tool("sleep", "exit 0");
+      const before = current();
+      expect(deploy({ commit: OTHER }).ok).toBe(false);
+      expect(current()).toBe(before);
+      expect(calls()).toContain(`{"commit":"${OTHER}","step":"pokretanje"}`);
+    });
   });
 });

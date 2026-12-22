@@ -8,6 +8,7 @@ import { PawIcon } from "@/components/icons";
 import { FamilyForm } from "@/components/account/manage-forms";
 import { ConfirmDelete } from "@/components/owner/confirm-delete";
 import { AccountLink } from "@/components/owner/manage-links";
+import { PendingMessages, WaitingPackages } from "@/components/owner/overview";
 import { PageShell } from "@/components/site-chrome";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card, Chip } from "@/components/ui/card";
@@ -19,6 +20,7 @@ import { livada } from "@/messages/hr/livada";
 import { wizard } from "@/messages/hr/wizard";
 import { requireMember } from "@/server/auth";
 import { listMyMemorials, listSharedMemorials } from "@/server/memorials/access";
+import { pendingMessageCounts, waitingPackages } from "@/server/owner/overview";
 import { createSessionClient } from "@/server/supabase/session";
 
 export const metadata: Metadata = { title: account.title, robots: { index: false } };
@@ -29,19 +31,25 @@ async function MyMemorials() {
   const viewer = await requireMember("/moji-ljubimci");
   const [memorials, sharedMemorials] = await Promise.all([listMyMemorials(), listSharedMemorials()]);
   const supabase = await createSessionClient();
-  const [{ data: family }, { data: isAdmin }] = await Promise.all([
+  const [{ data: family }, { data: isAdmin }, pending, packages] = await Promise.all([
     supabase.from("families").select("slug, title, intro, is_public").eq("owner_id", viewer.id).maybeSingle(),
     supabase.rpc("is_admin"),
+    pendingMessageCounts(supabase, [...memorials, ...sharedMemorials].map((memorial) => memorial.id)),
+    waitingPackages(supabase, viewer.id),
   ]);
   const hasPublished = memorials.some((memorial) => memorial.status === "published");
   return (
     <div className="flex flex-col gap-5">
+      <WaitingPackages packages={packages} memorials={memorials} />
       {memorials.length === 0 ? (
-        <Card className="flex flex-col gap-3 bg-butter">
-          <h2 className="text-2xl font-extrabold">{account.empty.title}</h2>
-          <p>{account.empty.body}</p>
-          <ButtonLink href="/izradi">{account.empty.action}</ButtonLink>
-        </Card>
+        // Uz paket koji čeka kartica iznad već vodi na izradu.
+        packages.length > 0 ? null : (
+          <Card className="flex flex-col gap-3 bg-butter">
+            <h2 className="text-2xl font-extrabold">{account.empty.title}</h2>
+            <p>{account.empty.body}</p>
+            <ButtonLink href="/izradi">{account.empty.action}</ButtonLink>
+          </Card>
+        )
       ) : (
         <ul className="flex flex-col gap-3">
           {memorials.map((memorial) => {
@@ -76,6 +84,11 @@ async function MyMemorials() {
                   <Link href={href as Route} className="flex min-h-11 shrink-0 items-center font-bold">
                     {isDraft ? account.continueDraft : account.manage}
                   </Link>
+                  <PendingMessages
+                    memorialId={memorial.id}
+                    petName={memorial.name || account.untitled}
+                    count={pending.get(memorial.id) ?? 0}
+                  />
                   {isRemovableDraft(memorial) ? (
                     <div className="-mt-2 w-full">
                       <ConfirmDelete
@@ -105,7 +118,7 @@ async function MyMemorials() {
           <ul className="flex flex-col gap-3">
             {sharedMemorials.map((memorial) => (
               <li key={memorial.id}>
-                <Card className="flex items-center gap-4">
+                <Card className="flex flex-wrap items-center gap-4">
                   <span className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-mint text-teal">
                     {memorial.coverPhotoId ? (
                       // eslint-disable-next-line @next/next/no-img-element -- vlastita ruta s provjerom pristupa
@@ -125,6 +138,11 @@ async function MyMemorials() {
                   <Link href={`/moji-ljubimci/${memorial.id}` as Route} className="flex min-h-11 shrink-0 items-center font-bold">
                     {account.shared.open}
                   </Link>
+                  <PendingMessages
+                    memorialId={memorial.id}
+                    petName={memorial.name || account.untitled}
+                    count={pending.get(memorial.id) ?? 0}
+                  />
                 </Card>
               </li>
             ))}

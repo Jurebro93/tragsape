@@ -89,7 +89,7 @@ export type RecentKey = "trails" | "memorials";
 /** Samo ono što stvarno čeka odluku, redom važnosti; prazan popis znači da ništa ne čeka. */
 export function attentionItems(numbers: AttentionNumbers): Array<{ key: AttentionKey; count: number; href: string }> {
   const items: Array<{ key: AttentionKey; count: number; href: string }> = [
-    { key: "stripe", count: numbers.stripeErrors, href: "/admin/postavke#stripe" },
+    { key: "stripe", count: numbers.stripeErrors, href: "/admin/sustav#stripe" },
     { key: "reports", count: numbers.reports, href: "/admin/moderacija" },
     { key: "corrections", count: numbers.corrections, href: "/admin/ispravci" },
     { key: "questions", count: numbers.questions, href: "/admin/pitanja" },

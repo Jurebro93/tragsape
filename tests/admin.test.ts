@@ -8,6 +8,7 @@ import {
   zagrebDayStartIso,
 } from "@/server/admin/forms";
 import { parsePartnerForm, parsePayoutForm, parsePromoForm, parseShelterForm } from "@/server/admin/schemas";
+import { loadStripeIssues, resolveStripeIssue } from "@/server/admin/system";
 import {
   adminClient,
   anonClient,
@@ -490,6 +491,55 @@ describe("izmjene koje smije samo admin", () => {
       .eq("status", "open")
       .select("status, handled_by");
     expect(byAdmin.data).toEqual([{ status: "actioned", handled_by: adminUser.id }]);
+  });
+
+  it("Stripe događaj zatvara samo admin, i mijenja samo oznaku; zvono ga tada više ne broji", async () => {
+    const stripeErrors = async () => {
+      const { data } = await adminUser.client.rpc("admin_attention");
+      return (data as { stripeErrors: number }).stripeErrors;
+    };
+    const stored = async () =>
+      must(await service.from("stripe_events").select("error, resolved_at, resolved_by, resolution_note").eq("event_id", created.stripeEventId).single());
+    const before = await stripeErrors();
+    expect(before).toBeGreaterThan(0);
+
+    expect(await resolveStripeIssue(user.client, created.stripeEventId, user.id, "podmetnuto")).toBe("not_found");
+    expect(await resolveStripeIssue(anonymous, created.stripeEventId, user.id, "podmetnuto")).toBe("failed");
+    expect((await stored()).resolved_at).toBeNull();
+    // Ni admin ne može prepraviti što je Stripe javio, ni obrisati događaj.
+    expect((await adminUser.client.from("stripe_events").update({ error: null }).eq("event_id", created.stripeEventId)).error).not.toBeNull();
+    expect((await adminUser.client.from("stripe_events").delete().eq("event_id", created.stripeEventId)).error).not.toBeNull();
+
+    expect((await loadStripeIssues(adminUser.client)).open.map((issue) => issue.eventId)).toContain(created.stripeEventId);
+    expect(await resolveStripeIssue(adminUser.client, created.stripeEventId, adminUser.id, "Vraćen novac")).toBe("done");
+    expect(await stored()).toMatchObject({ error: "upgrade_not_applied", resolved_by: adminUser.id, resolution_note: "Vraćen novac" });
+    expect(await stripeErrors()).toBe(before - 1);
+    const { open, resolved } = await loadStripeIssues(adminUser.client);
+    expect(open.map((issue) => issue.eventId)).not.toContain(created.stripeEventId);
+    expect(resolved[0]).toMatchObject({ eventId: created.stripeEventId, note: "Vraćen novac" });
+    // Već riješen se ne prepisuje.
+    expect(await resolveStripeIssue(adminUser.client, created.stripeEventId, adminUser.id, "opet")).toBe("not_found");
+  });
+
+  it("zapis dnevnog posla vidi samo admin i nitko ga ne mijenja; zapisi servisnih poruka nisu ničiji", async () => {
+    const job = `test-${run}`;
+    const now = new Date().toISOString();
+    must(await service.from("job_runs").insert({ job, started_at: now, finished_at: now, ok: true }).select("job"));
+    try {
+      expect((await adminUser.client.from("job_runs").select("job").eq("job", job)).data).toEqual([{ job }]);
+      expect((await user.client.from("job_runs").select("job").eq("job", job)).data).toEqual([]);
+      expect((await anonymous.from("job_runs").select("job").eq("job", job)).error).not.toBeNull();
+      expect((await adminUser.client.from("job_runs").update({ ok: false }).eq("job", job)).error).not.toBeNull();
+      for (const client of [adminUser.client, user.client, anonymous]) {
+        expect((await client.from("service_notices").select("key").limit(1)).error).not.toBeNull();
+        const claim = await client.rpc("claim_service_notice", { p_key: `test:${run}`, p_max_attempts: 1, p_retry_minutes: 0 });
+        expect(claim.error).not.toBeNull();
+        const waiting = await client.rpc("orders_awaiting_receipt", { p_since: now, p_max_attempts: 1, p_limit: 1 });
+        expect(waiting.error).not.toBeNull();
+      }
+    } finally {
+      await service.from("job_runs").delete().eq("job", job);
+    }
   });
 
   it("poruku iz knjige sjećanja uklanja samo admin", async () => {

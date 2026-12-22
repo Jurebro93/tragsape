@@ -18,6 +18,12 @@ vi.mock("@/server/auth", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/server/auth")>()),
   getViewer: vi.fn(async () => actionViewer.current),
 }));
+// Zaglavlja zahtjeva za poslužiteljske akcije: adresa posjetitelja po kojoj se broje pokušaji.
+const actionHeaders = vi.hoisted(() => ({ current: {} as Record<string, string> }));
+vi.mock("next/headers", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/headers")>()),
+  headers: vi.fn(async () => new Headers(actionHeaders.current)),
+}));
 vi.mock("next/navigation", () => ({
   redirect: vi.fn((url: string) => {
     throw new Error(`REDIRECT:${url}`);
@@ -25,7 +31,9 @@ vi.mock("next/navigation", () => ({
 }));
 
 import { revalidateTag } from "next/cache";
+import { startGestureCheckoutAction } from "@/app/gesta/actions";
 import { checkMemorialPromoAction, startMemorialCheckoutAction } from "@/app/izradi/checkout-actions";
+import { startGiftCheckoutAction } from "@/app/poklon/actions";
 import { POST } from "@/app/api/stripe/webhook/route";
 import sitemap from "@/app/sitemap";
 import ShareImage from "@/app/spomen/[slug]/opengraph-image";
@@ -35,15 +43,23 @@ import { wizard } from "@/messages/hr/wizard";
 import type { Viewer } from "@/server/auth";
 import { createCheckout, isCheckoutConfigured, quoteCart } from "@/server/checkout/create";
 import { sendDueGifts } from "@/server/checkout/after-payment";
+import { checkPendingOrders, sendDueOrderIssues } from "@/server/checkout/order-alerts";
+import { sendDueReceipts, sendOrderReceipt } from "@/server/checkout/receipt";
 import type { CheckoutItem } from "@/server/checkout/types";
 import { sendEmail } from "@/server/email/send";
+import { checkout } from "@/messages/hr/checkout";
+import { gesture as gestureMessages } from "@/messages/hr/gesture";
+import { randomIp, spendRateLimit } from "./helpers/public-routes";
+import { dailyIpHash } from "@/server/public/visitor";
 import { getPublicMemorialBySlug } from "@/server/memorials/access";
 import { listLivada } from "@/server/memorials/livada";
 
-/** Obavijesti o plaćenoj narudžbi poslane na adresu servisa (info@tragsape.com). */
-function ownerNotices() {
-  return vi.mocked(sendEmail).mock.calls.map(([input]) => input).filter((input) => input.to === "info@tragsape.com");
+/** Poruke s tim naslovom; obavijesti, dojave i potvrde idu istim putem. */
+function mailsWithSubject(subject: string) {
+  return vi.mocked(sendEmail).mock.calls.map(([input]) => input).filter((input) => input.subject.startsWith(subject));
 }
+const ownerNotices = () => mailsWithSubject(checkout.ownerNotice.heading);
+const receipts = () => mailsWithSubject(checkout.receipt.subject);
 import { getStripe } from "@/server/stripe/client";
 import { createAdminClient } from "@/server/supabase/admin";
 import { createAnonClient } from "@/server/supabase/anon";
@@ -53,6 +69,7 @@ process.loadEnvFile(fileURLToPath(new URL("../.env.local", import.meta.url)));
 const WEBHOOK_SECRET = "whsec_test_dummy";
 process.env.STRIPE_SECRET_KEY = "sk_test_dummy";
 process.env.STRIPE_WEBHOOK_SECRET = WEBHOOK_SECRET;
+process.env.HASH_SECRET ??= "testna-tajna-za-sazetke";
 delete process.env.RESEND_API_KEY;
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
@@ -62,6 +79,7 @@ const admin = createAdminClient();
 const stripe = getStripe() as Stripe;
 const sessionCreate = vi.spyOn(stripe.checkout.sessions, "create");
 const sessionExpire = vi.spyOn(stripe.checkout.sessions, "expire");
+const sessionRetrieve = vi.spyOn(stripe.checkout.sessions, "retrieve");
 /** Trenutno poništavanje: prvi sljedeći posjet ne smije dobiti stranicu od prije plaćanja. */
 const NOW = { expire: 0 };
 
@@ -338,6 +356,8 @@ beforeEach(() => {
   sessionCreate.mockReset();
   sessionExpire.mockReset();
   sessionExpire.mockResolvedValue({} as never);
+  sessionRetrieve.mockReset();
+  actionHeaders.current = { "x-forwarded-for": randomIp() };
   sessionCreate.mockImplementation((() =>
     Promise.resolve({
       id: `cs_test_${randomUUID().replaceAll("-", "")}`,
@@ -369,6 +389,11 @@ afterAll(async () => {
     }
     await admin.from("partner_commissions").delete().in("order_id", ids);
     await admin.from("orders").delete().in("id", ids);
+    // U dijelovima: popis svih ključeva ne stane u adresu jednog upita.
+    const keys = ids.flatMap((id) => [`potvrda:${id}`, `stripe-placeno:${id}`]);
+    for (let from = 0; from < keys.length; from += 40) {
+      await admin.from("service_notices").delete().in("key", keys.slice(from, from + 40));
+    }
   }
   if (promoIds.length > 0) {
     await admin.from("promo_codes").delete().in("id", promoIds);
@@ -378,6 +403,7 @@ afterAll(async () => {
   }
   if (eventIds.length > 0) {
     await admin.from("stripe_events").delete().in("event_id", eventIds);
+    await admin.from("service_notices").delete().in("key", eventIds.map((id) => `stripe-dogadaj:${id}`));
   }
   for (const id of userIds) {
     await admin.auth.admin.deleteUser(id);
@@ -1059,8 +1085,8 @@ describe("webhook: geste, pokloni, kodovi", () => {
     expect((await donationsOf(order.id)).map((entry) => entry.amount_cents)).toEqual([donationCents, donationCents]);
 
     // Odmah se šalje samo poklon bez zakazanog datuma; zakazani ostaje neposlan.
-    // (Uz to ide i obavijest o plaćenoj narudžbi na adresu servisa.)
-    const giftEmails = vi.mocked(sendEmail).mock.calls.filter(([input]) => input.to !== "info@tragsape.com");
+    // (Uz to ide i obavijest o plaćenoj narudžbi na adresu servisa i potvrda kupcu.)
+    const giftEmails = vi.mocked(sendEmail).mock.calls.filter(([input]) => input.text.includes(checkout.giftEmail.heading));
     expect(giftEmails).toHaveLength(1);
     expect(ownerNotices()).toHaveLength(1);
     const email = giftEmails[0][0];
@@ -1639,5 +1665,425 @@ describe("webhook: povrat novca", () => {
     expect(anonymous).toEqual([]);
     const { data: flower } = await admin.from("meadow_flowers").select("status").eq("memorial_id", memorialId).maybeSingle();
     expect(flower?.status ?? "hidden").toBe("hidden");
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+
+describe("potvrda kupcu", () => {
+  const notice = async (key: string) =>
+    (await admin.from("service_notices").select("attempts, sent_at, failed_at").eq("key", key).maybeSingle()).data;
+
+  it("nakon plaćanja stiže jednom: što je kupljeno, iznos, datum, oznaka, pristanak i kontakt, bez ponude i bez tvrdnje o računu", async () => {
+    const buyer = await createUser("potvrda");
+    const memorialId = await createMemorial(buyer.id, { name: "Nicky" });
+    const code = await createPromo({ discount_type: "percent", discount_value: 10 });
+    const { order } = await placeOrder(buyer, [memorialItem(memorialId)], { promoCode: code.code });
+    const session = paidSession(order, { customer_details: { email: buyer.email } });
+    await deliver({ type: "checkout.session.completed", object: session });
+    // Drugi događaj za istu sesiju i dnevni posao ne šalju drugu potvrdu.
+    await deliver({ type: "checkout.session.async_payment_succeeded", object: session });
+    await sendDueReceipts();
+
+    const mails = receipts().filter((mail) => mail.text.includes(order.id));
+    expect(mails).toHaveLength(1);
+    const { slug } = await getMemorial(memorialId);
+    expect(mails[0].to).toBe(buyer.email);
+    for (const part of [
+      "Kupljeno: Memorijal (spomen „Nicky”)",
+      `Plaćeno: ${formatEuro(order.total_cents)} (kod ${code.code}, popust ${formatEuro(order.discount_cents)})`,
+      `Oznaka narudžbe: ${order.id}`,
+      "Datum: ",
+      "Pristanak na početak isporuke zabilježen je",
+      "Ovo je potvrda kupnje, a ne račun.",
+      "info@tragsape.com",
+      `${SITE_URL}/spomen/${slug}`,
+    ]) {
+      expect(mails[0].text).toContain(part);
+    }
+    expect(await notice(`potvrda:${order.id}`)).toMatchObject({ attempts: 1, failed_at: null, sent_at: expect.any(String) });
+  });
+
+  it("nejavni spomen: poveznica vodi u račun, ne na adresu ni ključ spomena", async () => {
+    const buyer = await createUser("potvrda-nejavni");
+    for (const visibility of ["unlisted", "private"] as const) {
+      const memorialId = await createMemorial(buyer.id);
+      const { order } = await placeOrder(buyer, [memorialItem(memorialId, { visibility })]);
+      await pay(order);
+      const [mail] = receipts().filter((item) => item.text.includes(order.id));
+      const { data } = await admin.from("memorials").select("slug, share_key, status").eq("id", memorialId).single();
+      expect(data!.status).toBe("published");
+      expect(mail.html).toContain(`href="${SITE_URL}/moji-ljubimci"`);
+      expect(mail.html).not.toContain(data!.slug);
+      expect(mail.html).not.toContain(data!.share_key);
+    }
+  });
+
+  it("poklon: kod, poveznica i kad se šalje; gesta na tuđem spomenu nema poveznicu na račun", async () => {
+    const { order } = await placeOrder(owner, [
+      { kind: "gift", productKey: "memorial", recipientEmail: "odmah@example.com" },
+      { kind: "gift", productKey: "memorial", recipientEmail: "poslije@example.com", sendAt: "2031-02-14T07:00:00+00:00" },
+    ]);
+    await pay(order);
+    const [mail] = receipts();
+    const { data: gifts } = await admin.from("gifts").select("code, recipient_email").in("order_line_id", order.lines.map((line) => line.id));
+    for (const gift of gifts!) {
+      expect(mail.text).toContain(`Kod poklona: ${gift.code}`);
+      expect(mail.text).toContain(`${SITE_URL}/poklon/${gift.code}`);
+    }
+    expect(mail.text).toContain("Poklon za odmah@example.com: e-mail s poveznicom šalje se odmah nakon kupnje.");
+    expect(mail.text).toContain("Poklon za poslije@example.com: e-mail s poveznicom šalje se 14. veljače 2031.");
+
+    vi.mocked(sendEmail).mockClear();
+    const memorialId = await createMemorial(stranger.id, { status: "published" });
+    const gesture = await placeOrder(null, [
+      { kind: "gesture", productKey: "gesture_30d", memorialId, gestureKind: "svijeca", displayName: "Ana" },
+    ]);
+    await pay(gesture.order);
+    expect(receipts()[0].text).toContain("Kupljeno: Svijeća, 30 dana");
+    expect(receipts()[0].text).not.toContain("/moji-ljubimci");
+  });
+
+  it("narudžba od 0 € dobiva istu potvrdu, ali bez pristanka koji obrazac tada ne traži", async () => {
+    const buyer = await createUser("potvrda-nula");
+    const memorialId = await createMemorial(buyer.id);
+    const full = await createPromo({ discount_type: "percent", discount_value: 100 });
+    const result = await startCheckout(buyer, [memorialItem(memorialId)], { promoCode: full.code });
+    orderIds.add(String(new URL(result.ok ? result.url : "http://x").searchParams.get("n")));
+    expect(receipts()).toHaveLength(1);
+    expect(receipts()[0].to).toBe(buyer.email);
+    expect(receipts()[0].text).toContain(`Kod ${full.code} pokrio je cijeli iznos, pa ništa nije naplaćeno.`);
+    expect(receipts()[0].text).not.toContain("Pristanak");
+  });
+
+  it("neuspjelo slanje ne ruši webhook; dnevni posao ga ponavlja s razmakom i ograničen broj puta", async () => {
+    const buyer = await createUser("potvrda-odbijena");
+    const memorialId = await createMemorial(buyer.id);
+    const { order } = await placeOrder(buyer, [memorialItem(memorialId)]);
+    const key = `potvrda:${order.id}`;
+    const own = () => receipts().filter((mail) => mail.text.includes(order.id));
+    /** Kao da je od zadnjeg neuspjeha prošao dan. */
+    const nextDay = () => admin.from("service_notices").update({ failed_at: new Date(Date.now() - DAY_MS).toISOString() }).eq("key", key);
+    const silenced = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.mocked(sendEmail).mockImplementation(async (input) => input.subject !== checkout.receipt.subject);
+    try {
+      await pay(order);
+      expect(await getOrder(order.id)).toMatchObject({ status: "paid" });
+      expect(own()).toHaveLength(1);
+      expect(await notice(key)).toMatchObject({ attempts: 1, sent_at: null, failed_at: expect.any(String) });
+
+      // Posao koji se ponavlja svakih pola minute ne troši odmah sve pokušaje.
+      await sendDueReceipts();
+      expect(own()).toHaveLength(1);
+      // Ali ni ne tvrdi da je sve prošlo: potvrda koja čeka svoj razmak i dalje je neposlana.
+      expect((await sendDueReceipts()).failed).toBeGreaterThan(0);
+
+      for (let day = 2; day <= 7; day += 1) {
+        await nextDay();
+        await sendDueReceipts();
+      }
+      expect(own()).toHaveLength(5);
+      expect(await notice(key)).toMatchObject({ attempts: 5, sent_at: null });
+    } finally {
+      vi.mocked(sendEmail).mockImplementation(async () => true);
+      silenced.mockRestore();
+    }
+  });
+
+  it("prekid odmah nakon ispunjenja: dnevni posao šalje potvrdu koja nije ni pokušana; vraćen novac i neplaćeno ne dobivaju ništa", async () => {
+    const buyer = await createUser("potvrda-prekid");
+    const create = async () => (await placeOrder(buyer, [memorialItem(await createMemorial(buyer.id))])).order;
+    const [interrupted, refunded, pending] = [await create(), await create(), await create()];
+    for (const order of [interrupted, refunded]) {
+      must(await admin.rpc("fulfill_order", { p_order_id: order.id, p_payment_intent: paymentIntentId(), p_email: "" }));
+    }
+    must(await admin.rpc("refund_order", { p_order_id: refunded.id }));
+    vi.mocked(sendEmail).mockClear();
+
+    // I dva istodobna pokretanja šalju samo jednu.
+    await Promise.all([sendDueReceipts(), sendDueReceipts()]);
+    expect(receipts().filter((mail) => mail.text.includes(interrupted.id))).toHaveLength(1);
+    for (const order of [refunded, pending]) {
+      expect(await sendOrderReceipt(order.id)).toBe("skipped");
+      expect(receipts().filter((mail) => mail.text.includes(order.id))).toHaveLength(0);
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+
+describe("dojave o plaćanjima koja nisu primijenjena", () => {
+  const issues = () => mailsWithSubject(checkout.issueNotice.subject);
+
+  it("plaćeno za spomen koji već ima paket i pogrešan iznos javljaju se jednom, s razlogom i narudžbom", async () => {
+    const buyer = await createUser("dojava");
+    const memorialId = await createMemorial(buyer.id);
+    const first = await placeOrder(buyer, [memorialItem(memorialId, { publish: false })]);
+    const second = await placeOrder(buyer, [memorialItem(memorialId, { publish: false })]);
+    await pay(first.order);
+    expect(issues()).toHaveLength(0);
+
+    const silenced = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const { eventId } = await pay(second.order);
+      expect(issues()).toHaveLength(1);
+      expect(issues()[0].to).toBe("info@tragsape.com");
+      expect(issues()[0].text).toContain(checkout.issueNotice.reasons.memorial_not_free);
+      expect(issues()[0].text).toContain(second.order.id);
+      expect((await admin.from("stripe_events").select("order_id").eq("event_id", eventId).single()).data).toEqual({
+        order_id: second.order.id,
+      });
+
+      vi.mocked(sendEmail).mockClear();
+      const third = await placeOrder(owner, [memorialItem(await createMemorial(owner.id))]);
+      const wrong = await deliver({
+        type: "checkout.session.completed",
+        object: paidSession(third.order, { amount_total: third.order.total_cents - 1 }),
+      });
+      expect(wrong.response.status).toBe(200);
+      expect(issues().map((mail) => mail.text)).toEqual([expect.stringContaining(checkout.issueNotice.reasons.amount_mismatch)]);
+      // Narudžba nije ispunjena, pa ni potvrde kupcu nema.
+      expect(receipts()).toHaveLength(0);
+      await sendDueOrderIssues();
+      // U bazi mogu biti i tuđi neriješeni događaji; o ovoj narudžbi ne ide druga dojava.
+      expect(issues().filter((mail) => mail.text.includes(third.order.id))).toHaveLength(1);
+
+      // Istu narudžbu dnevna usporedba ne prijavljuje još jednom: webhook je stigao i razlog je poznat.
+      await admin.from("orders").update({ created_at: new Date(Date.now() - 2 * 3600_000).toISOString() }).eq("id", third.order.id);
+      sessionRetrieve.mockResolvedValue(paidSession(third.order) as never);
+      await checkPendingOrders();
+      expect(mailsWithSubject("Plaćeno u Stripeu").filter((mail) => mail.text.includes(third.order.id))).toHaveLength(0);
+    } finally {
+      silenced.mockRestore();
+    }
+  });
+
+  it("prekid usred slanja e-mailova ne gubi razlog: zapisan je prije slanja i preživi ponovljenu isporuku", async () => {
+    const buyer = await createUser("dojava-prekid");
+    const memorialId = await createMemorial(buyer.id);
+    const first = await placeOrder(buyer, [memorialItem(memorialId, { publish: false })]);
+    const second = await placeOrder(buyer, [memorialItem(memorialId, { publish: false })]);
+    await pay(first.order);
+    const event = {
+      id: `evt_test_${randomUUID().replaceAll("-", "")}`,
+      type: "checkout.session.completed",
+      object: paidSession(second.order),
+    };
+    const silenced = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      let whileSending: string | null | undefined;
+      vi.mocked(sendEmail).mockImplementationOnce(async () => {
+        whileSending = (await storedEvent(event.id))?.error;
+        return true;
+      });
+      await deliver(event);
+      expect(whileSending).toContain("memorial_not_free");
+
+      // Kao da je obrada stala prije kraja: događaj nije označen obrađenim, a dojava nije ni krenula.
+      await admin.from("stripe_events").update({ processed_at: null }).eq("event_id", event.id);
+      await admin.from("service_notices").delete().eq("key", `stripe-dogadaj:${event.id}`);
+      vi.mocked(sendEmail).mockClear();
+      expect((await deliver(event)).response.status).toBe(200);
+      expect((await storedEvent(event.id))?.error).toContain("memorial_not_free");
+      expect(issues()).toHaveLength(1);
+      expect(receipts()).toHaveLength(0);
+    } finally {
+      silenced.mockRestore();
+    }
+  });
+
+  it("dojava koja nije otišla ponavlja se u dnevnom poslu, osim ako je slučaj već riješen", async () => {
+    const silenced = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.mocked(sendEmail).mockImplementation(async (input) => input.to !== "info@tragsape.com");
+    try {
+      const wrong = async () => {
+        const { order } = await placeOrder(owner, [memorialItem(await createMemorial(owner.id))]);
+        const { id, response } = await deliver({ type: "checkout.session.completed", object: paidSession(order, { currency: "usd" }) });
+        expect(response.status).toBe(200);
+        return id;
+      };
+      const [open, resolved] = [await wrong(), await wrong()];
+      await admin.from("stripe_events").update({ resolved_at: new Date().toISOString() }).eq("event_id", resolved);
+      await admin
+        .from("service_notices")
+        .update({ failed_at: new Date(Date.now() - DAY_MS).toISOString() })
+        .in("key", [`stripe-dogadaj:${open}`, `stripe-dogadaj:${resolved}`]);
+      vi.mocked(sendEmail).mockReset();
+      vi.mocked(sendEmail).mockImplementation(async () => true);
+      await sendDueOrderIssues();
+      expect(issues().filter((mail) => mail.text.includes(open))).toHaveLength(1);
+      expect(issues().filter((mail) => mail.text.includes(resolved))).toHaveLength(0);
+    } finally {
+      vi.mocked(sendEmail).mockImplementation(async () => true);
+      silenced.mockRestore();
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+
+describe("dnevna usporedba sa Stripeom", () => {
+  const alerts = (orderId: string) => mailsWithSubject("Plaćeno u Stripeu").filter((mail) => mail.text.includes(orderId));
+  /** Narudžba na čekanju stvorena prije zadanog broja sati. */
+  async function pendingOrder(ageHours: number) {
+    const { order } = await placeOrder(owner, [memorialItem(await createMemorial(owner.id))]);
+    must(
+      await admin
+        .from("orders")
+        .update({ created_at: new Date(Date.now() - ageHours * 3600_000).toISOString() })
+        .eq("id", order.id)
+        .select("id"),
+    );
+    return order;
+  }
+  /** Stripe koji za svaku sesiju vraća zadano; sve ostale (iz drugih testova) su neplaćene. */
+  function stripeKnows(answers: Record<string, () => unknown>) {
+    sessionRetrieve.mockImplementation((async (id: string) =>
+      answers[id]?.() ?? { id, payment_status: "unpaid", amount_total: 0 }) as never);
+  }
+
+  it("plaćena sesija uz narudžbu na čekanju: dojava jednom, a narudžbu ispunjava samo webhook", async () => {
+    const [paid, unpaid, fresh, ancient] = [await pendingOrder(3), await pendingOrder(3), await pendingOrder(0.5), await pendingOrder(15 * 24)];
+    stripeKnows(
+      Object.fromEntries([paid, fresh, ancient].map((order) => [order.stripe_checkout_session_id!, () => paidSession(order)])),
+    );
+    const silenced = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      expect(await checkPendingOrders()).toMatchObject({ paid: 1, failed: 0 });
+      expect(await checkPendingOrders()).toMatchObject({ paid: 1, failed: 0 });
+    } finally {
+      silenced.mockRestore();
+    }
+    expect(alerts(paid.id)).toHaveLength(1);
+    expect(alerts(paid.id)[0]).toMatchObject({ to: "info@tragsape.com" });
+    expect(alerts(paid.id)[0].html).toContain(`${SITE_URL}/admin/narudzbe/${paid.id}`);
+    const asked = sessionRetrieve.mock.calls.map(([id]) => id);
+    expect(asked).toContain(unpaid.stripe_checkout_session_id);
+    for (const order of [unpaid, fresh, ancient]) {
+      expect(alerts(order.id)).toHaveLength(0);
+    }
+    expect(asked).not.toContain(fresh.stripe_checkout_session_id);
+    expect(asked).not.toContain(ancient.stripe_checkout_session_id);
+    // Ništa se ne ispunjava.
+    expect(await getOrder(paid.id)).toMatchObject({ status: "pending", paid_at: null });
+    expect(await entitlementsOf(paid.id)).toHaveLength(0);
+  });
+
+  it("kupac koji plati dok provjera traje i slučaj koji je admin riješio ne javljaju se kao neispunjeni", async () => {
+    const [meanwhile, handled] = [await pendingOrder(3), await pendingOrder(3)];
+    const silenced = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      stripeKnows({
+        // Webhook ispuni narudžbu između čitanja popisa i Stripeova odgovora.
+        [meanwhile.stripe_checkout_session_id!]: async () => {
+          must(await admin.rpc("fulfill_order", { p_order_id: meanwhile.id, p_payment_intent: paymentIntentId(), p_email: "" }));
+          return paidSession(meanwhile);
+        },
+        [handled.stripe_checkout_session_id!]: () => paidSession(handled),
+      });
+      const { id } = await deliver({ type: "checkout.session.completed", object: paidSession(handled, { currency: "usd" }) });
+      const before = (await checkPendingOrders())!.paid;
+      expect(alerts(meanwhile.id)).toHaveLength(0);
+      expect(alerts(handled.id)).toHaveLength(0);
+      await admin.from("stripe_events").update({ resolved_at: new Date().toISOString() }).eq("event_id", id);
+      expect((await checkPendingOrders())!.paid).toBe(before - 1);
+    } finally {
+      silenced.mockRestore();
+    }
+  });
+
+  it("greška na jednoj sesiji ne zaustavlja ostale, a sesija koje pod ključem nema nije kvar", async () => {
+    // Najnovije se pitaju prve, pa plaćena dolazi na red nakon greške.
+    const [broken, missing, paid] = [await pendingOrder(1.1), await pendingOrder(1.2), await pendingOrder(1.3)];
+    stripeKnows({
+      [broken.stripe_checkout_session_id!]: () => {
+        throw new Error("Stripe ne odgovara");
+      },
+      [missing.stripe_checkout_session_id!]: () => {
+        throw Object.assign(new Error("No such checkout.session"), { code: "resource_missing" });
+      },
+      [paid.stripe_checkout_session_id!]: () => paidSession(paid),
+    });
+    const silenced = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      expect(await checkPendingOrders()).toMatchObject({ paid: 1, failed: 1 });
+    } finally {
+      silenced.mockRestore();
+    }
+    expect(alerts(paid.id)).toHaveLength(1);
+  });
+
+  it("kad Stripe uopće ne odgovara, ne pita se za svaku narudžbu", async () => {
+    for (let index = 0; index < 4; index += 1) {
+      await pendingOrder(2);
+    }
+    sessionRetrieve.mockImplementation((async () => {
+      throw new Error("Stripe ne odgovara");
+    }) as never);
+    const silenced = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      expect(await checkPendingOrders()).toEqual({ checked: 0, paid: 0, failed: 3 });
+    } finally {
+      silenced.mockRestore();
+    }
+    expect(sessionRetrieve).toHaveBeenCalledTimes(3);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+
+describe("ograničenje učestalosti po posjetitelju", () => {
+  const ipKey = (headers: Record<string, string>) => dailyIpHash(new Request("https://x.local/", { headers }));
+
+  it("kodovi se ne mogu pogađati: ni provjerom ni plaćanjem, a potrošene provjere ne blokiraju plaćanje", async () => {
+    const buyer = await createUser("pogadanje");
+    const memorialId = await createMemorial(buyer.id);
+    const half = await createPromo({ discount_type: "percent", discount_value: 50 });
+    const form = new FormData();
+    form.set("product", "memorial");
+    form.set("promo", half.code);
+    form.set("waiver", "on");
+    const start = () => startMemorialCheckoutAction(memorialId, "/x", { error: null }, form);
+    actionViewer.current = buyer;
+    try {
+      expect(await checkMemorialPromoAction(memorialId, "memorial", half.code)).toMatchObject({ ok: true });
+      const key = `kod:${ipKey(actionHeaders.current)}`;
+      await spendRateLimit(key, 30);
+      expect(await checkMemorialPromoAction(memorialId, "memorial", half.code)).toEqual({ ok: false, error: checkout.errors.tooManyCodes });
+      await expect(start()).rejects.toThrow("REDIRECT:https://checkout.stripe.test/");
+      const giftForm = new FormData();
+      giftForm.set("recipient_email", `poklon-${randomUUID()}@primjer.hr`);
+      giftForm.set("promo", half.code);
+      giftForm.set("waiver", "on");
+      const startGift = () => startGiftCheckoutAction({ error: null }, giftForm);
+      await expect(startGift()).rejects.toThrow("REDIRECT:https://checkout.stripe.test/");
+      await spendRateLimit(key, 30);
+      expect(await start()).toEqual({ error: checkout.errors.tooManyCodes });
+      expect(await startGift()).toEqual({ error: checkout.errors.tooManyCodes });
+      // Bez koda ograničenje ne vrijedi.
+      form.delete("promo");
+      await expect(start()).rejects.toThrow("REDIRECT:https://checkout.stripe.test/");
+      // Drugi posjetitelj ima svoj brojač.
+      actionHeaders.current = { "x-forwarded-for": randomIp() };
+      expect(await checkMemorialPromoAction(memorialId, "memorial", half.code)).toMatchObject({ ok: true });
+    } finally {
+      actionViewer.current = null;
+    }
+  });
+
+  it("geste: podmetnut x-forwarded-for ne zaobilazi ograničenje kad je zadano pouzdano zaglavlje", async () => {
+    process.env.CLIENT_IP_HEADER = "x-real-ip";
+    try {
+      const ip = randomIp();
+      await spendRateLimit(`geste:${ipKey({ "x-real-ip": ip })}`, 12);
+      const form = new FormData();
+      form.set("waiver", "on");
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        actionHeaders.current = { "x-real-ip": ip, "x-forwarded-for": randomIp() };
+        expect(await startGestureCheckoutAction(randomUUID(), "/x", { error: null }, form)).toEqual({ error: gestureMessages.tooMany });
+      }
+    } finally {
+      delete process.env.CLIENT_IP_HEADER;
+    }
   });
 });

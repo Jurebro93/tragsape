@@ -8,6 +8,28 @@ const mergedFile: { aktivno: boolean; map: Record<string, string> } = JSON.parse
 );
 const mergedArticles = mergedFile.aktivno ? mergedFile.map : {};
 
+type HeaderRule = Awaited<ReturnType<NonNullable<NextConfig["headers"]>>>[number];
+
+/**
+ * Stranice koje u adresi nose tajnu: ključ spomena, kod poklona ili popusta, pozivnicu ili ključ iz e-maila.
+ * S njih se adresa ne šalje dalje, pa je ni mjerenje na sljedećoj stranici ne vidi u `document.referrer`.
+ * Prijava je ovdje jer u `dalje` nosi adresu poklona ili pozivnice.
+ */
+const secretUrls: Array<Pick<HeaderRule, "source" | "has">> = [
+  { source: "/s/:path*" },
+  { source: "/poklon/:kod" },
+  { source: "/pozivnica/:token" },
+  { source: "/auth/potvrda" },
+  { source: "/prijava/:path*" },
+  { source: "/livada/potvrda" },
+  { source: "/livada/moj" },
+  { source: "/livada/podsjetnik-odjava" },
+  { source: "/newsletter/potvrda" },
+  { source: "/newsletter/odjava" },
+  { source: "/gesta", has: [{ type: "query", key: "k" }] },
+  { source: "/izradi/:id/pregled", has: [{ type: "query", key: "kod" }] },
+];
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
@@ -26,6 +48,8 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
+      // Zadnje podudaranje pobjeđuje, pa ovo mora ostati iza općeg pravila.
+      ...secretUrls.map((match) => ({ ...match, headers: [{ key: "Referrer-Policy", value: "no-referrer" }] })),
     ];
   },
   async redirects() {

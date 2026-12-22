@@ -336,34 +336,65 @@ export async function getPublicTrail(number: number): Promise<PublicTrail | null
 }
 
 /**
+ * Svi tragovi s uključenim godišnjim podsjetnikom, stranicu po stranicu po `id`. API u jednom odgovoru vraća
+ * ograničen broj redaka (zadano 1000) i to ne javlja, pa se čita dok ne stigne prazna stranica.
+ */
+async function* anniversaryFlowers(admin: ReturnType<typeof createAdminClient>) {
+  for (let after: string | null = null; ; ) {
+    let query = admin
+      .from("meadow_flowers")
+      .select("id, number, name, email, claim_token, confirmed_at, anniversary_last_year, remember_month, remember_day")
+      .eq("status", "visible")
+      .eq("anniversary_opt_in", true)
+      .not("email", "is", null)
+      .not("confirmed_at", "is", null)
+      .not("email_confirmed_at", "is", null)
+      .order("id")
+      .limit(PAGE);
+    if (after !== null) query = query.gt("id", after);
+    const { data, error } = await query;
+    if (error) {
+      throw new Error(`Livada: čitanje podsjetnika: ${error.message}`);
+    }
+    if (data.length === 0) return;
+    yield* data;
+    after = data[data.length - 1].id;
+  }
+}
+
+/**
  * Godišnji podsjetnik: jednom godišnje poveznica na cvijet. Stiže na „dan kojeg se sjećaš” ako ga je
  * posjetitelj upisao, inače na dan kad je trag potvrđen. Samo uz privolu i potvrđenu adresu;
- * 29. veljače se u običnoj godini šalje 28. veljače. Ponovni poziv istog dana ne šalje dvaput.
- * U poruci nema ni riječi o spomenu ni o Memorijalu.
+ * 29. veljače se u običnoj godini šalje 28. veljače. Ponovni ili istodobni poziv istog dana ne šalje dvaput.
+ * U poruci nema ni riječi o spomenu ni o Memorijalu. Baca grešku kad neka poruka nije otišla, da se poziv ponovi.
  */
 export async function sendDueAnniversaries(now: Date = new Date()): Promise<number> {
   const admin = createAdminClient();
   const year = Number(zagrebDay(now).slice(0, 4));
-  const { data, error } = await admin
-    .from("meadow_flowers")
-    .select("id, number, name, email, claim_token, confirmed_at, anniversary_last_year, remember_month, remember_day")
-    .eq("status", "visible")
-    .eq("anniversary_opt_in", true)
-    .not("email", "is", null)
-    .not("confirmed_at", "is", null)
-    .not("email_confirmed_at", "is", null)
-    .limit(5000);
-  if (error) {
-    throw new Error(`Livada: čitanje podsjetnika: ${error.message}`);
-  }
   let sent = 0;
-  for (const row of data ?? []) {
+  let failed = 0;
+  for await (const row of anniversaryFlowers(admin)) {
     if (!row.email || !row.confirmed_at || row.number === null) continue;
     const due = anniversaryDue(
       { placedAt: row.confirmed_at, rememberMonth: row.remember_month, rememberDay: row.remember_day, lastYear: row.anniversary_last_year },
       now,
     );
     if (!due) continue;
+    // Prvo zapis, zatim slanje: bez retka je poruku u međuvremenu preuzeo drugi poziv, trag je skriven ili je
+    // podsjetnik odjavljen.
+    const { data: claimed, error: claimError } = await admin
+      .from("meadow_flowers")
+      .update({ anniversary_last_year: year })
+      .eq("id", row.id)
+      .eq("status", "visible")
+      .eq("anniversary_opt_in", true)
+      .or(`anniversary_last_year.is.null,anniversary_last_year.lt.${year}`)
+      .select("id");
+    if (claimError) {
+      failed += 1;
+      continue;
+    }
+    if (claimed.length === 0) continue;
     const opening =
       due.kind === "day"
         ? t.anniversaryEmail.rememberedDay
@@ -374,11 +405,17 @@ export async function sendDueAnniversaries(now: Date = new Date()): Promise<numb
       button: { label: t.anniversaryEmail.button, url: trailUrl(row.number) },
       footnote: fill(t.anniversaryEmail.footnote, { url: `${env.siteUrl}/livada/podsjetnik-odjava?t=${row.claim_token}` }),
     });
-    // Neuspjelo slanje se ne bilježi kao poslano, pa ga sljedeći poziv istog dana može ponoviti.
     const delivered = await sendEmail({ to: row.email, subject: fill(t.anniversaryEmail.subject, { name: row.name }), html, text });
-    if (!delivered) continue;
-    await admin.from("meadow_flowers").update({ anniversary_last_year: year }).eq("id", row.id);
-    sent += 1;
+    if (delivered) {
+      sent += 1;
+      continue;
+    }
+    // Zapis se povlači, inače bi poruka ove godine vrijedila kao poslana.
+    failed += 1;
+    await admin.from("meadow_flowers").update({ anniversary_last_year: row.anniversary_last_year }).eq("id", row.id);
+  }
+  if (failed > 0) {
+    throw new Error(`Livada: godišnji podsjetnici koji nisu poslani: ${failed}`);
   }
   return sent;
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleCard, CLUSTER_ART, TopicTiles, topicPath } from "@/components/content/article-card";
 import { HubTiles } from "@/components/content/hub-page";
+import { TopicAreas } from "@/components/content/topic-areas";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { cn } from "@/lib/cn";
 import { CLUSTERS, isCluster, type Cluster } from "@/lib/content/types";
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/vodic/tema/[tema]
   };
 }
 
-/** Stranica teme: opis, sve teme kao pločice i svi objavljeni članci te teme. */
+/** Stranica teme: opis, svi objavljeni članci te teme (Zdravlje po područjima, uz pretragu) i ostale teme. */
 export default async function TopicPage({ params }: PageProps<"/vodic/tema/[tema]">) {
   const { tema } = await params;
   if (!isCluster(tema)) {
@@ -82,6 +83,8 @@ export default async function TopicPage({ params }: PageProps<"/vodic/tema/[tema
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 px-5 pb-16 pt-8">
         {inTopic.length === 0 ? (
           <p className="text-plum-soft">{t.empty.body}</p>
+        ) : tema === "zdravlje" ? (
+          <TopicAreas articles={inTopic} />
         ) : (
           <ul className="grid gap-3 md:grid-cols-2">
             {inTopic.map((article) => (

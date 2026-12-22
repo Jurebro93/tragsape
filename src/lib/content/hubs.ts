@@ -2,7 +2,8 @@ import type { ArticleSummary, Cluster } from "@/lib/content/types";
 
 /**
  * Stranice „Zdravstveni problemi kod pasa” i „… kod mačaka”: svi članci o zdravlju jedne životinje
- * na jednom mjestu, složeni po područjima. Članak ulazi po oznaci životinje (polje `animals`), a u
+ * na jednom mjestu, složeni po područjima. Ista podjela vrijedi i na stranici teme „Zdravlje” te za
+ * „Iz iste teme” na dnu članka (`related.ts`). Članak ulazi po oznaci životinje (polje `animals`), a u
  * područje po popisu `GROUP_BY_SLUG`; za članak kojeg na popisu nema odlučuju riječi iz adrese.
  * Test (`tests/hubs.test.ts`) nad datotekama iz `content/clanci` čuva da hitni članci ne padnu u „Ostalo”.
  */
@@ -23,6 +24,7 @@ const GROUP_BY_SLUG: Readonly<Record<string, HubGroup>> = {
   "macak-ne-moze-mokriti-hitno-stanje": "hitno",
   "macja-kuga-panleukopenija": "hitno",
   "parvoviroza-kod-psa": "hitno",
+  "stenecak-kod-psa": "hitno",
   "pas-je-progutao-strano-tijelo": "hitno",
   "toplinski-udar-kod-psa": "hitno",
   "epilepsija-kod-psa-sto-uciniti-tijekom-napadaja": "hitno",
@@ -86,15 +88,25 @@ export function hubGroupOf(slug: string): HubGroup {
   );
 }
 
-/** Članci stranice, po područjima; područja bez članaka se izostavljaju. */
-export function hubGroups(hub: Hub, articles: ArticleSummary[]): Array<{ group: HubGroup; articles: ArticleSummary[] }> {
+/** Područje članka za povezivanje; teme izvan stranica zdravlja nemaju područja. */
+export function articleArea(article: { slug: string; cluster: Cluster }): HubGroup | null {
+  return HUB_CLUSTERS.includes(article.cluster) ? hubGroupOf(article.slug) : null;
+}
+
+export type AreaGroup = { group: HubGroup; articles: ArticleSummary[] };
+
+/** Zadani članci po područjima, istim redom kojim su zadani; područja bez članaka se izostavljaju. */
+export function areaGroups(articles: readonly ArticleSummary[]): AreaGroup[] {
+  return HUB_GROUPS.map((group) => ({
+    group,
+    articles: articles.filter((article) => hubGroupOf(article.slug) === group),
+  })).filter((entry) => entry.articles.length > 0);
+}
+
+/** Članci stranice zdravlja jedne životinje, po područjima. */
+export function hubGroups(hub: Hub, articles: ArticleSummary[]): AreaGroup[] {
   const animal = HUB_ANIMAL[hub];
-  const own = articles.filter((article) => HUB_CLUSTERS.includes(article.cluster) && article.animals.includes(animal));
-  const groups = new Map<HubGroup, ArticleSummary[]>(HUB_GROUPS.map((group) => [group, []]));
-  for (const article of own) {
-    groups.get(hubGroupOf(article.slug))?.push(article);
-  }
-  return HUB_GROUPS.map((group) => ({ group, articles: groups.get(group) ?? [] })).filter((entry) => entry.articles.length > 0);
+  return areaGroups(articles.filter((article) => HUB_CLUSTERS.includes(article.cluster) && article.animals.includes(animal)));
 }
 
 /** Stranice zdravlja na koje članak pripada (za poveznicu na dnu zdravstvenih članaka). */

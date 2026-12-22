@@ -5,7 +5,7 @@ import { ArrowRightIcon } from "@/components/icons";
 import { TopicRequest } from "@/components/requests/topic-request";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { cn } from "@/lib/cn";
-import { HUBS, hubGroups, hubPath, type Hub } from "@/lib/content/hubs";
+import { HUBS, hubGroups, hubPath, type AreaGroup, type Hub } from "@/lib/content/hubs";
 import type { ArticleSummary } from "@/lib/content/types";
 import { fill } from "@/lib/text";
 import { common } from "@/messages/hr/common";
@@ -116,28 +116,8 @@ export function HubPage({ hub, articles }: { hub: Hub; articles: ArticleSummary[
 
         </div>
 
-        {groups.map(({ group, articles: list }) => (
-          <section key={group} aria-labelledby={`podrucje-${group}`} className="flex flex-col gap-3">
-            <div className="flex flex-col gap-1">
-              <h2 id={`podrucje-${group}`} className="font-display text-3xl font-extrabold">
-                {t.groups[group].title}
-              </h2>
-              <p className="text-plum-soft">{t.groups[group].lead}</p>
-            </div>
-            <ul className="grid gap-2 md:grid-cols-2">
-              {list.map((article) => (
-                <li key={article.id}>
-                  <Link
-                    href={`/vodic/${article.slug}` as Route}
-                    className="group flex h-full flex-col gap-1 rounded-3xl bg-white p-4 text-plum no-underline hover:bg-butter"
-                  >
-                    <span className="font-display text-lg font-extrabold leading-snug group-hover:underline">{article.title}</span>
-                    {article.excerpt ? <span className="line-clamp-2 text-[15px] leading-relaxed text-plum-soft">{article.excerpt}</span> : null}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+        {groups.map((area) => (
+          <AreaSection key={area.group} area={area} />
         ))}
 
         <section aria-labelledby="izvori" className="flex flex-col gap-3 rounded-3xl bg-white p-5">
@@ -163,6 +143,33 @@ export function HubPage({ hub, articles }: { hub: Hub; articles: ArticleSummary[
       </main>
       <SiteFooter />
     </>
+  );
+}
+
+/** Jedno područje: naslov (cilj skoka `#podrucje-…`), kratki opis i članci bez slika. */
+export function AreaSection({ area: { group, articles } }: { area: AreaGroup }) {
+  return (
+    <section aria-labelledby={`podrucje-${group}`} className="flex flex-col gap-3">
+      <div className="flex flex-col gap-1">
+        <h2 id={`podrucje-${group}`} className="scroll-mt-6 font-display text-3xl font-extrabold">
+          {t.groups[group].title}
+        </h2>
+        <p className="text-plum-soft">{t.groups[group].lead}</p>
+      </div>
+      <ul className="grid gap-2 md:grid-cols-2">
+        {articles.map((article) => (
+          <li key={article.id}>
+            <Link
+              href={`/vodic/${article.slug}` as Route}
+              className="group flex h-full flex-col gap-1 rounded-3xl bg-white p-4 text-plum no-underline hover:bg-butter"
+            >
+              <span className="font-display text-lg font-extrabold leading-snug group-hover:underline">{article.title}</span>
+              {article.excerpt ? <span className="line-clamp-2 text-[15px] leading-relaxed text-plum-soft">{article.excerpt}</span> : null}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
