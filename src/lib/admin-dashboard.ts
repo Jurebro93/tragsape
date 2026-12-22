@@ -12,6 +12,8 @@ export type DashboardNumbers = {
     paidTotal: number;
     openDrafts: number;
   };
+  /** Plaćene narudžbe u razdoblju, bez internih računa. */
+  sales: { orders: number; revenueCents: number };
   /** Objavljeni spomeni po vrsti, od najbrojnije. */
   species: Array<{ key: string; count: number }>;
   trails: { new: number; total: number; waitingEmail: number; dedicationsPending: number };
@@ -43,6 +45,7 @@ export function readDashboard(data: Json | undefined): DashboardNumbers {
   const root = record(data);
   return {
     memorials: pick(root.memorials, ["created", "published", "publishedTotal", "onMeadow", "paidTotal", "openDrafts"]),
+    sales: pick(root.sales, ["orders", "revenueCents"]),
     species: Object.entries(record(root.species))
       .map(([key, value]) => ({ key, count: count(value) }))
       .filter((row) => row.count > 0)

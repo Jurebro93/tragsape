@@ -117,6 +117,30 @@ describe("tko smije čitati", () => {
     const emails = (await ok(service.rpc("internal_email_list"))).data ?? [];
     expect([emails.includes(admin.email.toLowerCase()), emails.includes(owner.email.toLowerCase())]).toEqual([true, false]);
   });
+
+  it("račun za probe ispada iz statistike i s ploče, a ne dobiva admin prava", async () => {
+    const tester = await createUser("stat-proba");
+    await memorial(tester);
+    const order = { paid_at: "2003-11-12T12:00:00Z", total: 1900, user_id: tester.id, email: tester.email };
+    await paidOrder(order);
+    const board = async () =>
+      ((await ok(admin.client.rpc("admin_dashboard", { p_since: "2003-01-01T00:00:00Z" }))).data ?? {}) as {
+        sales: { orders: number; revenueCents: number };
+      };
+    const before = await board();
+    expect(on(await days("2003-11-12", "2003-11-12"), "revenue", "2003-11-12")).toBe(1900);
+
+    await ok(service.from("internal_accounts").insert({ user_id: tester.id, note: "proba" }));
+    expect(on(await days("2003-11-12", "2003-11-12"), "revenue", "2003-11-12")).toBe(0);
+    const after = await board();
+    expect(before.sales.orders - after.sales.orders).toBeGreaterThanOrEqual(1);
+    expect((await service.rpc("is_internal_user", { p_user_id: tester.id })).data).toBe(true);
+    expect((await service.rpc("is_internal_email", { p_email: tester.email.toUpperCase() })).data).toBe(true);
+    // Nema admin prava i ne može se sam upisati ni ispisati.
+    expect((await tester.client.rpc("admin_dashboard", { p_since: "2003-01-01T00:00:00Z" })).error?.message).toContain("forbidden");
+    expect((await tester.client.from("internal_accounts").select("user_id")).data ?? []).toEqual([]);
+    expect((await owner.client.from("internal_accounts").insert({ user_id: owner.id })).error).not.toBeNull();
+  });
 });
 
 describe("zagrebački dan", () => {

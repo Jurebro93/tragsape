@@ -253,7 +253,7 @@ export const adminPanel = {
     title: "Lijevak i atribucija",
     intro: "Koliko nacrta dođe do objave i plaćanja te odakle posjetitelji dolaze.",
     internalNote:
-      "Interni računi se ne broje: računi s ulogom admina i adrese s popisa admina isključeni su iz koraka, izvora i tragova. Otvaranja stranica ne broje se dok je u pregledniku prijavljen admin; ranija otvaranja i otvaranja bez prijave ostaju u zbroju.",
+      "Interni računi se ne broje: računi s ulogom admina, adrese s popisa admina i računi za probe isključeni su iz koraka, izvora i tragova. Otvaranja stranica ne broje se dok je u pregledniku prijavljen admin; ranija otvaranja i otvaranja bez prijave ostaju u zbroju.",
     offer: {
       title: "Ponuda",
       description: "Koliko se puta otvore stranice na kojima se vidi ponuda. Broji se bez kolačića i bez podataka o posjetitelju.",

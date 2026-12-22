@@ -55,7 +55,7 @@ async function Period({ searchParams }: { searchParams: SearchParams }) {
 async function DashboardData({ searchParams }: { searchParams: SearchParams }) {
   await requireAdmin("/admin");
   const days = parseFunnelPeriod(firstParam((await searchParams).dana));
-  const [{ numbers, sales, funnel }, attentionNumbers] = await Promise.all([loadDashboard(days), loadAttention()]);
+  const [{ numbers, funnel }, attentionNumbers] = await Promise.all([loadDashboard(days), loadAttention()]);
   const n = t.numbers;
   const attention = attentionItems(attentionNumbers);
   const recent = recentItems(attentionNumbers);
@@ -141,8 +141,8 @@ async function DashboardData({ searchParams }: { searchParams: SearchParams }) {
           <Stat
             href="/admin/narudzbe?status=paid"
             label={n.revenue}
-            value={formatEuro(sales.revenueCents)}
-            detail={plural(sales.orders, n.orders)}
+            value={formatEuro(numbers.sales.revenueCents)}
+            detail={plural(numbers.sales.orders, n.orders)}
           />
           <Stat
             href="/admin/newsletter"

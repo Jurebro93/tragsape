@@ -8,7 +8,7 @@ export const adminStatistics = {
   range: "Zadnjih {days} cijelih dana: {from} – {to} Usporedba s {days} dana prije: {previousFrom} – {previousTo}",
   todayNote: "Današnji dan još traje, pa nije u zbrojevima: piše zasebno, kao „danas dosad”.",
   internalNote:
-    "Interni računi (admin i adrese s popisa admina) se ne broje, kao ni svijeće i poruke na njihovim spomenima. Dok si prijavljen kao admin, ne broje se ni tvoja otvaranja stranica. Brojke se mogu malo razlikovati od onih na stranici Pregled, gdje se broji i današnji dan.",
+    "Interni računi (admin, adrese s popisa admina i računi za probe) se ne broje, kao ni svijeće i poruke na njihovim spomenima. Dok si prijavljen kao admin, ne broje se ni tvoja otvaranja stranica. Brojke se mogu malo razlikovati od onih na stranici Pregled, gdje se broji i današnji dan.",
   none: "–",
 
   metrics: {

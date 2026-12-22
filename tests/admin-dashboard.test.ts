@@ -9,6 +9,7 @@ describe("brojke na ploči", () => {
   it("odgovor baze pretvara u brojke, a sve neispravno u nulu", () => {
     const numbers = readDashboard({
       memorials: { created: 4, published: "2", publishedTotal: 7, onMeadow: -1, paidTotal: null, openDrafts: 2.7 },
+      sales: { orders: 2, revenueCents: 3230 },
       species: { pas: 5, macka: 2, zec: 0, kunic: "x" },
       trails: { new: 1, total: 3 },
       attention: { reports: 2, questions: 1, articlesInReview: 0, stripeErrors: 0 },
@@ -18,6 +19,7 @@ describe("brojke na ploči", () => {
       { key: "pas", count: 5 },
       { key: "macka", count: 2 },
     ]);
+    expect(numbers.sales).toEqual({ orders: 2, revenueCents: 3230 });
     expect(numbers.trails).toEqual({ new: 1, total: 3, waitingEmail: 0, dedicationsPending: 0 });
     expect(numbers.newsletter).toEqual({ confirmed: 0, newConfirmed: 0, pending: 0, unsubscribed: 0 });
   });
