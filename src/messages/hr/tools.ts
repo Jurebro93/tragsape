@@ -743,6 +743,13 @@ export const tools = {
       title: "Polazne rečenice",
       intro: "Svaku možeš mijenjati. Kad ti jedna odgovara, kopiraj je.",
       itemLabel: "Prijedlog {index}",
+      /** Nastavak u izradu: ime ide u obrazac, posveta se kopira (nikad u adresi). */
+      continueCta: "Nastavi sa spomenom",
+      continueNote:
+        "S odabranom rečenicom možeš odmah nastaviti u izradu besplatnog spomena. Ime i posvetu prenosimo u obrazac. Posvetu pritom pokušamo i kopirati, za slučaj da se stranica putem ponovno učita. Ako kopiranje ne uspije, reći ćemo ti prije nastavka.",
+      /** Kopiranje pri nastavku nije uspjelo: prvi dodir samo upozori, drugi vodi dalje. */
+      continueCopyFailed:
+        "Kopiranje nije uspjelo. Posvetu prenosimo u izradu, ali ne stigne ako se stranica putem ponovno učita. Tekst je označen: kopiraj ga ručno, pa ponovno dodirni „Nastavi sa spomenom”.",
     },
     nextStep: {
       body: "Posvetu možeš zalijepiti u spomen-stranicu. Osnovni spomen je besplatan.",
@@ -870,6 +877,9 @@ export const tools = {
       title: "Poruke",
       intro: "Svaku možeš mijenjati. Dodaj nešto svoje ako želiš: jedna prava uspomena vrijedi više od lijepe fraze.",
       itemLabel: "Poruka {index}",
+      /** Miran redak ispod poruka; poruka putuje do obrasca za poklon bez adrese. */
+      giftNote: "Uz poruku možeš pokloniti i mjesto za sjećanje, koje se ispuni kad za to dođe vrijeme.",
+      giftCta: "Pokloni Memorijal uz poruku",
     },
     helps: {
       title: "Što pomaže",

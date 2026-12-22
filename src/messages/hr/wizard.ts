@@ -175,7 +175,7 @@ export const wizard = {
       promoChecking: "Provjeravam…",
       promoEmpty: "Upiši kod pa klikni „Primijeni”.",
       promoNoEffect: "Ovaj kod ne mijenja cijenu ovog paketa.",
-      promoDiscount: "Kod {code} vrijedi: {product} umjesto {before} stoji {after}.",
+      promoApplied: "Kod {code} je primijenjen. Nova cijena stoji uz paket.",
       promoPrice: "S kodom {code}. Bez koda {before}.",
       promoFree: {
         title: "Kod {code} daje besplatnu objavu",

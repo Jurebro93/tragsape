@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ExampleIllustration } from "@/components/memorial/example-illustration";
-import { MemorialScreen } from "@/components/memorial/memorial-screen";
 import { exampleMemorial, examplePath, isExamplePetKey } from "@/lib/example-memorials";
 import { EXAMPLE_PETS } from "@/lib/examples";
-import { ExamplePaidNote } from "../paid-note";
+import { ExampleView } from "../example-view";
 
 /** Primjeri osim Meda, koji je na /primjer. Svi su izmišljeni i označeni kao primjer. */
 export function generateStaticParams(): Array<{ ljubimac: string }> {
@@ -29,12 +27,5 @@ export default async function ExamplePetPage({ params }: PageProps<"/primjer/[lj
   if (!isExamplePetKey(ljubimac) || ljubimac === "medo") {
     notFound();
   }
-  return (
-    <MemorialScreen
-      view={exampleMemorial(ljubimac)}
-      mode="example"
-      notice={<ExamplePaidNote view={exampleMemorial(ljubimac)} />}
-      illustration={<ExampleIllustration pet={ljubimac} />}
-    />
-  );
+  return <ExampleView pet={ljubimac} />;
 }

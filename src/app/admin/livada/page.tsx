@@ -49,7 +49,7 @@ async function Flowers({ searchParams }: Pick<PageProps<"/admin/livada">, "searc
               <tr key={row.id}>
                 <Td>{row.number ?? "–"}</Td>
                 <Td>{row.name}</Td>
-                <Td>{row.memorialSlug ? t.fromMemorial : t.fromVisitor}</Td>
+                <Td>{!row.fromVisitor ? t.fromMemorial : row.memorialSlug ? t.fromVisitorLinked : t.fromVisitor}</Td>
                 <Td>{formatDateTime(row.createdAt)}</Td>
                 <Td>
                   <Badge tone={row.status === "visible" ? "good" : row.status === "pending" ? "neutral" : "warn"}>
@@ -57,8 +57,8 @@ async function Flowers({ searchParams }: Pick<PageProps<"/admin/livada">, "searc
                   </Badge>
                 </Td>
                 <Td>
-                  {row.memorialSlug || row.status === "pending" ? (
-                    <span className="text-sm text-plum-soft">{row.memorialSlug ? t.memorialNote : "–"}</span>
+                  {!row.fromVisitor || row.status === "pending" ? (
+                    <span className="text-sm text-plum-soft">{row.fromVisitor ? "–" : t.memorialNote}</span>
                   ) : (
                     <form action={setFlowerStatusAction}>
                       <input type="hidden" name="id" value={row.id} />

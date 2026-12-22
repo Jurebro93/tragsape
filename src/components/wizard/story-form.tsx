@@ -2,7 +2,7 @@
 
 import type { Route } from "next";
 import Link from "next/link";
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { goToReviewAction, saveStoryAction } from "@/app/izradi/actions";
 import { PhotoUploader } from "@/components/wizard/photo-uploader";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/card";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { DEDICATION_MAX, type Photo } from "@/lib/memorial";
 import { fill } from "@/lib/text";
+import { takeHandoff } from "@/lib/tools/handoff";
 import { storyHelper } from "@/messages/hr/story-helper";
 import { wizard } from "@/messages/hr/wizard";
 import { InAppBrowserNote } from "@/components/wizard/in-app-browser-note";
@@ -74,6 +75,18 @@ export function StoryForm({
   const [error, setError] = useState<string | null>(null);
   const [leaving, startLeaving] = useTransition();
   const saved = useRef(JSON.stringify(toPatch(initial)));
+
+  // Posveta složena u alatu za posvetu stiže kroz memoriju kartice (nikad kroz adresu) i upisuje se
+  // samo u prazno polje; sprema se kao i svako drugo polje, pri napuštanju polja ili nastavku.
+  useEffect(() => {
+    const carried = takeHandoff("dedication");
+    if (carried !== "") {
+      // Nakon iscrtavanja, da se stanje ne mijenja usred samog efekta.
+      queueMicrotask(() =>
+        setValues((current) => (current.dedication.trim() === "" ? { ...current, dedication: carried } : current)),
+      );
+    }
+  }, []);
 
   function set<K extends keyof StoryInitial>(key: K, value: string) {
     setValues((current) => ({ ...current, [key]: value }));

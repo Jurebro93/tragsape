@@ -263,13 +263,9 @@ export function PublishPanel({
             <div aria-live="polite">
               {promoCheck && !promoCheck.ok ? <p className="text-sm font-medium text-danger">{promoCheck.error}</p> : null}
               {promoCheck?.ok && !promoFree ? (
+                // Iznosi stoje jednom, uz paket; ovdje samo potvrda da je kod prihvaćen.
                 <p className="rounded-2xl bg-mint px-4 py-3 text-[15px] font-medium">
-                  {fill(text.paid.promoDiscount, {
-                    code: promoCheck.code,
-                    product: productName,
-                    before: formatEuro(promoCheck.subtotalCents),
-                    after: formatEuro(promoCheck.totalCents),
-                  })}
+                  {fill(text.paid.promoApplied, { code: promoCheck.code })}
                 </p>
               ) : null}
               {promoCheck?.ok && promoFree ? (

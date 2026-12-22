@@ -175,7 +175,7 @@ export const content = {
         "cat-years": { label: "Mačje godine u ljudskima", body: "Dob i životna faza mačke." },
         farewell: { label: "Koji oproštaj odgovara obitelji", body: "Šest kratkih pitanja, bez ocjene što je ispravno." },
         meadow: { label: "Velika livada", body: "Cvijet s imenom ljubimca. Besplatno je." },
-        memorial: { label: "Besplatni spomen", body: "Fotografija, posveta i knjiga sjećanja." },
+        memorial: { label: "Besplatni spomen", body: "Do 2 fotografije, posveta i knjiga sjećanja." },
         dedication: { label: "Pomoćnik za posvetu", body: "Složi nekoliko rečenica za spomen." },
         condolence: { label: "Riječi sućuti", body: "Što napisati nekome tko je izgubio ljubimca." },
       },

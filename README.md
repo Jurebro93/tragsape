@@ -53,7 +53,9 @@ npm test           # Vitest
 npm run smoke      # dimni test cijelog besplatnog toka u pregledniku (treba pokrenuta aplikacija i Playwright)
 ```
 
-Testovi dozvola i plaćanja rade nad lokalnim Supabaseom, pa on mora biti pokrenut, a `.env.local` popunjen.
+Testovi dozvola, plaćanja i javnih ruta rade nad lokalnim Supabaseom, pa on mora biti pokrenut, a `.env.local` popunjen lokalnim ključevima. Testovi i dimni test stvaraju i brišu podatke: ako `.env.local` pokazuje na drugu bazu, lokalne ključeve (`npx supabase status`) treba navesti u samoj naredbi.
+
+Dimni test prolazi tok: nacrt bez računa, fotografije, objava uz upisanu adresu (bez koda), potvrda adrese poveznicom iz e-maila, svijeća, poruka i moderacija, kartice za dijeljenje te privatnost „samo s poveznicom”. Radi samo nad lokalnim adresama i ne čita `.env.local`; adresa aplikacije ide u `SMOKE_BASE_URL`, a za dio o privatnosti treba `SUPABASE_SECRET_KEY` lokalnog Supabasea. Aplikaciji pritom trebaju `HASH_SECRET` i `MAILPIT_URL`.
 
 Nakon nove migracije osvježi tipove baze: `npm run db:types`.
 

@@ -1,6 +1,17 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { MEADOW_PETALS, MEADOW_SPECIES, type MeadowPetal, type MeadowRow, type MeadowSpecies } from "@/lib/meadow";
+import type { DatePrecision } from "@/lib/format";
+import {
+  MEADOW_PETALS,
+  MEADOW_SPECIES,
+  anniversaryDue,
+  freshness,
+  isRememberDay,
+  zagrebDay,
+  type MeadowPetal,
+  type MeadowRow,
+  type MeadowSpecies,
+} from "@/lib/meadow";
 import { fill } from "@/lib/text";
 import { meadow as t } from "@/messages/hr/meadow";
 import { renderEmail, sendEmail } from "@/server/email/send";
@@ -8,6 +19,7 @@ import { env } from "@/server/env";
 import { createAdminClient } from "@/server/supabase/admin";
 import { createAnonClient } from "@/server/supabase/anon";
 import { subscribeConfirmed } from "@/server/newsletter";
+import { LIVADA_PAGE_SIZE, type MemorialCard } from "@/server/memorials/livada";
 
 export const MEADOW_TAG = "livada-tragovi";
 const PAGE = 1000;
@@ -16,12 +28,16 @@ const MAX_ROWS = 200_000;
 /**
  * Svi vidljivi cvjetovi u sažetom obliku. Čita se anonimnim klijentom, pa RLS i ovlasti stupaca
  * jamče da izlaze samo javni podaci (ime, vrsta, boja, broj, datum, adresa spomena).
+ * Oznaka „danas” ili „jučer” računa se ovdje, po zagrebačkom kalendaru; popis se osvježava svake minute,
+ * pa oznaka nakon ponoći kasni najviše toliko. Nosi i oznaku `livada`: svaka promjena objave ili
+ * vidljivosti spomena odmah osvježi i vezu cvijeta na spomen.
  */
 export async function listMeadowRows(): Promise<MeadowRow[]> {
   "use cache";
   cacheLife("minutes");
-  cacheTag(MEADOW_TAG);
+  cacheTag(MEADOW_TAG, "livada");
   const supabase = createAnonClient();
+  const today = zagrebDay(new Date());
   const rows: MeadowRow[] = [];
   for (let from = 0; from < MAX_ROWS; from += PAGE) {
     const { data, error } = await supabase
@@ -35,14 +51,16 @@ export async function listMeadowRows(): Promise<MeadowRow[]> {
     }
     for (const row of data) {
       if (row.number === null || row.zone_index === null) continue;
+      const day = zagrebDay(new Date(row.created_at));
       rows.push([
         row.number,
         row.name,
         Math.max(0, MEADOW_SPECIES.indexOf(row.species as MeadowSpecies)),
         Math.max(0, MEADOW_PETALS.indexOf(row.petal as MeadowPetal)),
         row.memorial_slug ?? "",
-        row.created_at.slice(0, 10),
+        day,
         row.zone_index,
+        freshness(day, today),
       ]);
     }
     if (data.length < PAGE) {
@@ -69,7 +87,7 @@ export async function createFlower(input: {
   anniversary: boolean;
   dedication: string | null;
   ipHash: string;
-}): Promise<{ number: number } | "limit"> {
+}): Promise<{ number: number; dayKey: string | null } | "limit"> {
   const admin = createAdminClient();
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const { count, error: countError } = await admin
@@ -103,7 +121,7 @@ export async function createFlower(input: {
       dedication_status: input.dedication ? "pending" : "none",
       ip_hash: input.ipHash,
     })
-    .select("claim_token, view_key")
+    .select("claim_token, view_key, day_key")
     .single();
   if (error) {
     throw new Error(`Livada: upis traga: ${error.message}`);
@@ -125,7 +143,111 @@ export async function createFlower(input: {
   await sendEmail({ to: input.email, subject: t.email.subject, html, text }).catch((failure) => {
     console.error("[livada] e-mail uz novi trag nije poslan", failure);
   });
-  return { number: row.number };
+  // Ključ za upis „dana kojeg se sjećaš” ide samo onome tko je uključio godišnji podsjetnik.
+  return { number: row.number, dayKey: input.anniversary ? data.day_key : null };
+}
+
+const DAY_KEY = /^[0-9a-f]{32}$/;
+
+/**
+ * „Dan kojeg se sjećaš”: dan i mjesec na koji stiže godišnji podsjetnik, umjesto datuma upisa.
+ * Upisuje se ključem iz odgovora na slanje traga, samo prvi dan i samo uz uključen podsjetnik.
+ */
+export async function saveRememberDay(input: { number: number; key: string; month: number; day: number }): Promise<boolean> {
+  if (!DAY_KEY.test(input.key) || !Number.isInteger(input.number) || input.number < 1 || !isRememberDay(input.month, input.day)) {
+    return false;
+  }
+  const { data, error } = await createAdminClient().rpc("set_meadow_remember_day", {
+    p_number: input.number,
+    p_key: input.key,
+    p_month: input.month,
+    p_day: input.day,
+    p_consent: t.claim.rememberDay.consent,
+  });
+  if (error) {
+    throw new Error(`Livada: dan sjećanja: ${error.message}`);
+  }
+  return data === true;
+}
+
+export type FlowerCard = {
+  slug: string;
+  coverPhotoId: string | null;
+  birthDate: string | null;
+  birthPrecision: DatePrecision;
+  deathDate: string | null;
+  deathPrecision: DatePrecision;
+  candleCount: number;
+};
+
+/**
+ * Podaci spomena za karticu cvijeta: naslovna fotografija, godine i broj svijeća. Baza ih vraća samo
+ * za vidljiv cvijet čiji je spomen objavljen i javan; čita se tek kad posjetitelj otvori karticu.
+ */
+export async function getFlowerCard(number: number): Promise<FlowerCard | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(MEADOW_TAG, "livada");
+  if (!Number.isInteger(number) || number < 1 || number > 1e12) {
+    return null;
+  }
+  const { data, error } = await createAnonClient().rpc("meadow_flower_card", { p_number: number });
+  if (error) {
+    throw new Error(`Livada: kartica cvijeta: ${error.message}`);
+  }
+  const row = data?.[0];
+  if (!row) {
+    return null;
+  }
+  return {
+    slug: row.slug,
+    coverPhotoId: row.cover_photo_id,
+    birthDate: row.birth_date,
+    birthPrecision: row.birth_precision as DatePrecision,
+    deathDate: row.death_date,
+    deathPrecision: row.death_precision as DatePrecision,
+    candleCount: row.candle_count,
+  };
+}
+
+/**
+ * Javni objavljeni spomeni jedne skupine pasmina (ista pasmina pisana na više načina), najnoviji prvi.
+ * `variants` su zapisi iz javnog popisa pasmina; baza i ovdje vraća samo objavljene javne spomene.
+ */
+export async function listLivadaByBreeds(
+  species: string | null,
+  variants: string[],
+  page: number,
+): Promise<{ items: MemorialCard[]; hasMore: boolean }> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("livada");
+  const { data, error } = await createAnonClient().rpc("livada_by_breeds", {
+    p_breeds: variants,
+    ...(species ? { p_species: species } : {}),
+    p_offset: page * LIVADA_PAGE_SIZE,
+    p_limit: LIVADA_PAGE_SIZE + 1,
+  });
+  if (error) {
+    throw new Error(`Livada: spomeni po pasmini: ${error.message}`);
+  }
+  const rows = data ?? [];
+  return {
+    items: rows.slice(0, LIVADA_PAGE_SIZE).map((row) => ({
+      id: row.id,
+      slug: row.slug,
+      name: row.name,
+      species: row.species,
+      breed: row.breed,
+      coverPhotoId: row.cover_photo_id,
+      birthDate: row.birth_date,
+      birthPrecision: row.birth_precision as DatePrecision,
+      deathDate: row.death_date,
+      deathPrecision: row.death_precision as DatePrecision,
+      candleCount: row.candle_count,
+    })),
+    hasMore: rows.length > LIVADA_PAGE_SIZE,
+  };
 }
 
 export function trailUrl(number: number): string {
@@ -186,7 +308,8 @@ export type PublicTrail = {
 export async function getPublicTrail(number: number): Promise<PublicTrail | null> {
   "use cache";
   cacheLife("minutes");
-  cacheTag(MEADOW_TAG, `livada-trag:${number}`);
+  // I oznaka `livada`: skrivanje spomena odveže cvijet, pa stranica traga ne smije dalje nuditi spomen.
+  cacheTag(MEADOW_TAG, "livada", `livada-trag:${number}`);
   if (!Number.isInteger(number) || number < 1 || number > 1e12) {
     return null;
   }
@@ -205,29 +328,23 @@ export async function getPublicTrail(number: number): Promise<PublicTrail | null
     species: (MEADOW_SPECIES as readonly string[]).includes(row.species) ? (row.species as MeadowSpecies) : "drugo",
     petal: (MEADOW_PETALS as readonly string[]).includes(row.petal) ? (row.petal as MeadowPetal) : "terakota",
     memorialSlug: row.memorial_slug,
-    day: (row.confirmed_at ?? row.created_at).slice(0, 10),
+    day: zagrebDay(new Date(row.confirmed_at ?? row.created_at)),
     dedication: row.dedication,
   };
 }
 
-/** Datum u Zagrebu kao [godina, mjesec, dan]. */
-function zagrebDate(date: Date): [number, number, number] {
-  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Zagreb", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(date);
-  const get = (type: string) => Number(parts.find((part) => part.type === type)?.value ?? 0);
-  return [get("year"), get("month"), get("day")];
-}
-
 /**
- * Godišnji podsjetnik: jednom godišnje, na dan kad je trag potvrđen, poveznica na cvijet.
- * Samo uz privolu; 29. veljače se u običnoj godini šalje 28. veljače. Ponovni poziv istog dana ne šalje dvaput.
+ * Godišnji podsjetnik: jednom godišnje poveznica na cvijet. Stiže na „dan kojeg se sjećaš” ako ga je
+ * posjetitelj upisao, inače na dan kad je trag potvrđen. Samo uz privolu i potvrđenu adresu;
+ * 29. veljače se u običnoj godini šalje 28. veljače. Ponovni poziv istog dana ne šalje dvaput.
+ * U poruci nema ni riječi o spomenu ni o Memorijalu.
  */
 export async function sendDueAnniversaries(now: Date = new Date()): Promise<number> {
   const admin = createAdminClient();
-  const [year, month, day] = zagrebDate(now);
-  const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  const year = Number(zagrebDay(now).slice(0, 4));
   const { data, error } = await admin
     .from("meadow_flowers")
-    .select("id, number, name, email, claim_token, confirmed_at, anniversary_last_year")
+    .select("id, number, name, email, claim_token, confirmed_at, anniversary_last_year, remember_month, remember_day")
     .eq("status", "visible")
     .eq("anniversary_opt_in", true)
     .not("email", "is", null)
@@ -240,17 +357,24 @@ export async function sendDueAnniversaries(now: Date = new Date()): Promise<numb
   let sent = 0;
   for (const row of data ?? []) {
     if (!row.email || !row.confirmed_at || row.number === null) continue;
-    const [y, m, d] = zagrebDate(new Date(row.confirmed_at));
-    const dueDay = m === 2 && d === 29 && !leap ? 28 : d;
-    if (y >= year || m !== month || dueDay !== day || (row.anniversary_last_year ?? 0) >= year) continue;
-    const years = year - y;
+    const due = anniversaryDue(
+      { placedAt: row.confirmed_at, rememberMonth: row.remember_month, rememberDay: row.remember_day, lastYear: row.anniversary_last_year },
+      now,
+    );
+    if (!due) continue;
+    const opening =
+      due.kind === "day"
+        ? t.anniversaryEmail.rememberedDay
+        : fill(due.years === 1 ? t.anniversaryEmail.oneYear : t.anniversaryEmail.years, { years: due.years });
     const { html, text } = renderEmail({
       heading: fill(t.anniversaryEmail.heading, { name: row.name }),
-      paragraphs: [fill(years === 1 ? t.anniversaryEmail.oneYear : t.anniversaryEmail.years, { years }), t.anniversaryEmail.paragraph],
+      paragraphs: [opening, t.anniversaryEmail.paragraph],
       button: { label: t.anniversaryEmail.button, url: trailUrl(row.number) },
       footnote: fill(t.anniversaryEmail.footnote, { url: `${env.siteUrl}/livada/podsjetnik-odjava?t=${row.claim_token}` }),
     });
-    await sendEmail({ to: row.email, subject: fill(t.anniversaryEmail.subject, { name: row.name }), html, text });
+    // Neuspjelo slanje se ne bilježi kao poslano, pa ga sljedeći poziv istog dana može ponoviti.
+    const delivered = await sendEmail({ to: row.email, subject: fill(t.anniversaryEmail.subject, { name: row.name }), html, text });
+    if (!delivered) continue;
     await admin.from("meadow_flowers").update({ anniversary_last_year: year }).eq("id", row.id);
     sent += 1;
   }

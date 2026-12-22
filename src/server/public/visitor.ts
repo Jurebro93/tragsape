@@ -99,6 +99,20 @@ export async function withinRateLimit(key: string, windowSeconds: number, max: n
   }
 }
 
+/**
+ * Vraća pokušaj koji je `withinRateLimit` upravo potrošio, kad zahtjev nije izvršen iz razloga na
+ * koji posjetitelj ne utječe (npr. vanjska usluga odgovori „pričekaj"). Smije se zvati samo za
+ * pokušaj potrošen u istom zahtjevu. Ako vraćanje zakaže, pokušaj ostaje potrošen: ograničenje je
+ * tada strože, nikad blaže.
+ */
+export async function releaseRateLimit(key: string, windowSeconds: number): Promise<void> {
+  try {
+    await createAdminClient().rpc("release_rate_limit", { p_key: key, p_window_seconds: windowSeconds });
+  } catch {
+    // Namjerno tiho: vidi opis iznad.
+  }
+}
+
 /** Provjera Turnstile tokena. Bez ključa je isključena i oslanjamo se na zamku i ograničenja. */
 export async function passesTurnstile(token: string | null | undefined, request: Request): Promise<boolean> {
   const secret = env.turnstileSecretKey;

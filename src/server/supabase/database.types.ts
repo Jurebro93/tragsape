@@ -774,6 +774,7 @@ export type Database = {
           confirmed_at: string | null
           consent_text: string | null
           created_at: string
+          day_key: string
           dedication: string | null
           dedication_status: string
           email: string | null
@@ -787,6 +788,8 @@ export type Database = {
           newsletter_opt_in: boolean
           number: number | null
           petal: string
+          remember_day: number | null
+          remember_month: number | null
           species: string
           status: string
           view_key: string
@@ -800,6 +803,7 @@ export type Database = {
           confirmed_at?: string | null
           consent_text?: string | null
           created_at?: string
+          day_key?: string
           dedication?: string | null
           dedication_status?: string
           email?: string | null
@@ -813,6 +817,8 @@ export type Database = {
           newsletter_opt_in?: boolean
           number?: number | null
           petal: string
+          remember_day?: number | null
+          remember_month?: number | null
           species: string
           status?: string
           view_key?: string
@@ -825,6 +831,7 @@ export type Database = {
           confirmed_at?: string | null
           consent_text?: string | null
           created_at?: string
+          day_key?: string
           dedication?: string | null
           dedication_status?: string
           email?: string | null
@@ -838,6 +845,8 @@ export type Database = {
           newsletter_opt_in?: boolean
           number?: number | null
           petal?: string
+          remember_day?: number | null
+          remember_month?: number | null
           species?: string
           status?: string
           view_key?: string
@@ -1911,6 +1920,7 @@ export type Database = {
         }[]
       }
       admin_meadow_funnel: { Args: { p_since: string }; Returns: Json }
+      admin_meadow_visitor_flowers: { Args: { p_ids: string[] }; Returns: string[] }
       admin_memorial_counts: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -2055,7 +2065,40 @@ export type Database = {
           total: number
         }[]
       }
+      livada_by_breeds: {
+        Args: {
+          p_breeds: string[]
+          p_limit?: number
+          p_offset?: number
+          p_species?: string
+        }
+        Returns: {
+          birth_date: string
+          birth_precision: string
+          breed: string
+          candle_count: number
+          cover_photo_id: string
+          death_date: string
+          death_precision: string
+          id: string
+          name: string
+          slug: string
+          species: string
+        }[]
+      }
       meadow_flower_by_view_key: { Args: { p_key: string }; Returns: number }
+      meadow_flower_card: {
+        Args: { p_number: number }
+        Returns: {
+          birth_date: string
+          birth_precision: string
+          candle_count: number
+          cover_photo_id: string
+          death_date: string
+          death_precision: string
+          slug: string
+        }[]
+      }
       meadow_zone: { Args: { p_species: string }; Returns: string }
       memorial_share_key: { Args: { p_id: string }; Returns: string }
       next_meadow_zone_index: { Args: { p_species: string }; Returns: number }
@@ -2087,10 +2130,24 @@ export type Database = {
       publish_memorial: { Args: { p_id: string }; Returns: string }
       redeem_gift: { Args: { p_code: string }; Returns: string }
       refund_order: { Args: { p_order_id: string }; Returns: Json }
+      release_rate_limit: {
+        Args: { p_key: string; p_window_seconds: number }
+        Returns: undefined
+      }
       request_share_key: { Args: Record<PropertyKey, never>; Returns: string }
       save_family: {
         Args: { p_intro: string; p_is_public: boolean; p_title: string }
         Returns: string
+      }
+      set_meadow_remember_day: {
+        Args: {
+          p_consent: string
+          p_day: number
+          p_key: string
+          p_month: number
+          p_number: number
+        }
+        Returns: boolean
       }
       set_memorial_visibility: {
         Args: { p_id: string; p_visibility: string }

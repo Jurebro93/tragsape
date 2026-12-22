@@ -4,20 +4,30 @@ import {
   MEADOW_ZONES,
   POND,
   ZONE_CAPACITY,
+  anniversaryDue,
+  breedGroupKey,
+  breedKey,
   checkDedication,
   checkFlowerName,
   claimHref,
   dayPhase,
   flowerPlace,
   flowerPosition,
+  freshness,
+  groupBreeds,
   homeView,
+  isRememberDay,
   meadowBounds,
   memorialStartHref,
   newInLastWeek,
   parseClaimHash,
+  seasonOf,
+  zagrebDay,
   zoneOf,
   type MeadowZone,
 } from "@/lib/meadow";
+import { todayLine } from "@/lib/meadow-text";
+import { meadow } from "@/messages/hr/meadow";
 
 describe("Velika livada", () => {
   it("cvjetovi se ne preklapaju, ni unutar svijeta ni između svjetova, i ostaju unutar granica", () => {
@@ -147,5 +157,83 @@ describe("Velika livada: poveznice, početni pogled i tjedni broj", () => {
     expect(view!.scale).toBeGreaterThanOrEqual(1.2);
     expect(Math.abs(view!.x - 5051)).toBeLessThan(40);
     expect(Math.abs(view!.y + 2966)).toBeLessThan(40);
+  });
+});
+
+describe("Velika livada: danas i jučer, dan sjećanja, redak dana i pasmine", () => {
+  it("oznaka „danas” i „jučer” računa se po zagrebačkom kalendaru", () => {
+    // 21. 12. u 23:30 UTC u Zagrebu je već 22. 12.; ljeti je pomak dva sata.
+    expect(zagrebDay(new Date("2026-12-21T23:30:00Z"))).toBe("2026-12-22");
+    expect(zagrebDay(new Date("2026-12-21T22:30:00Z"))).toBe("2026-12-21");
+    expect(zagrebDay(new Date("2026-07-01T22:30:00Z"))).toBe("2026-07-02");
+    expect(freshness("2026-12-22", "2026-12-22")).toBe(1);
+    expect(freshness("2026-12-21", "2026-12-22")).toBe(2);
+    expect(freshness("2026-12-20", "2026-12-22")).toBe(0);
+    // Preko granice mjeseca i godine, i dan u budućnosti nije „danas”.
+    expect(freshness("2026-12-31", "2027-01-01")).toBe(2);
+    expect(freshness("2027-02-28", "2027-03-01")).toBe(2);
+    expect(freshness("2026-12-23", "2026-12-22")).toBe(0);
+  });
+
+  it("godišnji podsjetnik stiže na dan sjećanja ako je upisan, inače na godišnjicu mjesta", () => {
+    const placed = { placedAt: "2026-12-22T10:00:00Z", rememberMonth: null, rememberDay: null, lastYear: null };
+    expect(anniversaryDue(placed, new Date("2027-12-22T07:00:00Z"))).toEqual({ kind: "placed", years: 1 });
+    expect(anniversaryDue(placed, new Date("2029-12-22T07:00:00Z"))).toEqual({ kind: "placed", years: 3 });
+    expect(anniversaryDue(placed, new Date("2027-12-21T07:00:00Z"))).toBeNull();
+    // Iste godine i isti dan kad je trag ostavljen ne šalje se ništa; u jednoj godini nikad dvaput.
+    expect(anniversaryDue(placed, new Date("2026-12-22T12:00:00Z"))).toBeNull();
+    expect(anniversaryDue({ ...placed, lastYear: 2027 }, new Date("2027-12-22T07:00:00Z"))).toBeNull();
+
+    const remembered = { ...placed, rememberMonth: 3, rememberDay: 5 };
+    // Uz upisan dan godišnjica mjesta više ne vrijedi; prvi put stiže već sljedećeg 5. ožujka.
+    expect(anniversaryDue(remembered, new Date("2027-12-22T07:00:00Z"))).toBeNull();
+    expect(anniversaryDue(remembered, new Date("2027-03-05T07:00:00Z"))).toEqual({ kind: "day" });
+    expect(anniversaryDue(remembered, new Date("2027-03-04T07:00:00Z"))).toBeNull();
+    expect(anniversaryDue({ ...remembered, lastYear: 2027 }, new Date("2027-03-05T07:00:00Z"))).toBeNull();
+    expect(anniversaryDue({ ...remembered, lastYear: 2027 }, new Date("2028-03-05T07:00:00Z"))).toEqual({ kind: "day" });
+    // Dan sjećanja jednak danu ostavljanja: ne šalje se isti dan, nego tek dogodine.
+    const sameDay = { ...placed, rememberMonth: 12, rememberDay: 22 };
+    expect(anniversaryDue(sameDay, new Date("2026-12-22T15:00:00Z"))).toBeNull();
+    expect(anniversaryDue(sameDay, new Date("2027-12-22T07:00:00Z"))).toEqual({ kind: "day" });
+    // 29. veljače se u običnoj godini šalje 28., u prijestupnoj 29.
+    const leapDay = { ...placed, rememberMonth: 2, rememberDay: 29 };
+    expect(anniversaryDue(leapDay, new Date("2027-02-28T07:00:00Z"))).toEqual({ kind: "day" });
+    expect(anniversaryDue(leapDay, new Date("2028-02-28T07:00:00Z"))).toBeNull();
+    expect(anniversaryDue(leapDay, new Date("2028-02-29T07:00:00Z"))).toEqual({ kind: "day" });
+
+    expect(isRememberDay(2, 29)).toBe(true);
+    expect(isRememberDay(2, 30)).toBe(false);
+    expect(isRememberDay(4, 31)).toBe(false);
+    expect(isRememberDay(12, 31)).toBe(true);
+    expect(isRememberDay(0, 1)).toBe(false);
+    expect(isRememberDay("3", 5)).toBe(false);
+    expect(isRememberDay(3.5, 5)).toBe(false);
+  });
+
+  it("redak „Danas na livadi” postoji za svako godišnje doba i doba dana, bez prodaje", () => {
+    const lines = Object.values(meadow.today.lines).flatMap((season) => Object.values(season));
+    expect(lines).toHaveLength(16);
+    expect(new Set(lines).size).toBe(16);
+    for (const line of lines) {
+      expect(line).not.toMatch(/memorijal|spomen|cijen|€|kupi/i);
+    }
+    // Zimsko podne i ljetna noć u Zagrebu.
+    expect(seasonOf(new Date("2026-12-22T11:00:00Z"))).toBe("zima");
+    expect(todayLine(new Date("2026-12-22T11:00:00Z"))).toBe(meadow.today.lines.zima.day);
+    expect(todayLine(new Date("2026-07-10T23:30:00Z"))).toBe(meadow.today.lines.ljeto.night);
+  });
+
+  it("ista pasmina pisana na više načina u filtru je jedna stavka, a zapisi se čuvaju", () => {
+    expect(breedKey("  Mješanac ")).toBe("mjesanac");
+    expect(breedKey("zlatni-retriver")).toBe(breedKey("Zlatni  Retriver"));
+    expect(breedGroupKey("Križanac")).toBe("mjesanac");
+    const groups = groupBreeds(["mješanac", "labrador", "mjesanac", "mix", "mješanka", "križanac", "zlatni retriver", "zlatni-retriver", "", "labrador"]);
+    expect(groups.map((group) => group.key)).toEqual(["mjesanac", "labrador", "zlatni retriver"]);
+    // Naziv je prvi (najčešći) zapis; svi izvorni zapisi ostaju za traženje spomena.
+    expect(groups[0]).toEqual({ key: "mjesanac", label: "mješanac", variants: ["mješanac", "mjesanac", "mix", "mješanka", "križanac"] });
+    expect(groups[1].variants).toEqual(["labrador"]);
+    expect(groups[2].variants).toEqual(["zlatni retriver", "zlatni-retriver"]);
+    // Različite pasmine se ne spajaju.
+    expect(groupBreeds(["njemački ovčar", "belgijski ovčar"])).toHaveLength(2);
   });
 });

@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { ExampleIllustration } from "@/components/memorial/example-illustration";
-import { MemorialScreen } from "@/components/memorial/memorial-screen";
 import { PageBeacon } from "@/components/page-beacon";
-import { exampleMemorial } from "@/lib/example-memorials";
-import { ExamplePaidNote } from "./paid-note";
+import { ExampleView } from "./example-view";
 
 export const metadata: Metadata = {
   title: "Primjer memorijala",
@@ -11,19 +8,13 @@ export const metadata: Metadata = {
 };
 
 /**
- * Izmišljeni ljubimac, jasno označen kao primjer. Podaci spomena ne dolaze iz baze; iz nje je samo
- * cijena Memorijala u napomeni o tome što je na primjeru plaćeno.
+ * Izmišljeni ljubimac, jasno označen kao primjer, s prekidačem „besplatni spomen / Memorijal".
+ * Podaci spomena ne dolaze iz baze; iz nje su samo cijene.
  */
 export default function ExamplePage() {
-  const view = exampleMemorial("medo");
   return (
     <>
-      <MemorialScreen
-        view={view}
-        mode="example"
-        notice={<ExamplePaidNote view={view} />}
-        illustration={<ExampleIllustration pet="medo" />}
-      />
+      <ExampleView pet="medo" />
       <PageBeacon page="/primjer" />
     </>
   );

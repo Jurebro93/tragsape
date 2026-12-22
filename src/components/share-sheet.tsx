@@ -7,7 +7,20 @@ import { fill } from "@/lib/text";
 import { share as t } from "@/messages/hr/share";
 
 /**
- * Dijeljenje na jednom mjestu: WhatsApp, Viber, Facebook, Messenger (mobitel), slika za Instagram,
+ * Slike za dijeljenje koje pripadaju putanji kartice. Kartica spomena (`/kartica/{slug}/story`) ima i
+ * oblik 4:5 za objavu na istoj adresi (`…/objava`); obje postoje samo za javne spomene, pa se bez
+ * `imagePath` (spomen „samo s poveznicom”) ne nudi nijedna.
+ */
+export function shareImages(imagePath: string | undefined): { story: string; post: string | null } | null {
+  if (!imagePath) {
+    return null;
+  }
+  const card = /^(\/kartica\/[^/?#]+)\/story$/.exec(imagePath);
+  return { story: imagePath, post: card ? `${card[1]}/objava` : null };
+}
+
+/**
+ * Dijeljenje na jednom mjestu: WhatsApp, Viber, Facebook, Messenger (mobitel), slika za priču i objavu,
  * e-mail i kopiranje poveznice. Sve su obične poveznice, bez skripti društvenih mreža, pa se ništa
  * ne učitava dok posjetitelj sam ne klikne.
  */
@@ -24,7 +37,7 @@ export function ShareSheet({
   path?: string;
   title: string;
   text: string;
-  /** Slika za Instagram (npr. /kartica/{slug}/story); bez nje te mogućnosti nema. */
+  /** Slika za priču (npr. /kartica/{slug}/story); bez nje nema slika. Uz karticu spomena nudi se i objava 4:5. */
   imagePath?: string;
   label?: string;
   variant?: "pill" | "primary" | "secondary";
@@ -68,15 +81,18 @@ export function ShareSheet({
     }
   }
 
-  async function instagram() {
-    if (!imagePath) return;
+  const images = shareImages(imagePath);
+
+  /** Slika se preuzima tek na klik: na mobitelu ide u sustavni izbornik, drugdje se sprema. */
+  async function shareImage(source: string, kind: "story" | "post") {
+    const filename = kind === "post" ? "trag-sape-objava.png" : "trag-sape.png";
     setBusy(true);
     setStatus(null);
     try {
-      const response = await fetch(imagePath);
+      const response = await fetch(source);
       if (!response.ok) throw new Error(String(response.status));
       const blob = await response.blob();
-      const file = new File([blob], "trag-sape.png", { type: blob.type || "image/png" });
+      const file = new File([blob], filename, { type: blob.type || "image/png" });
       // Na mobitelu sustavni izbornik nudi i Instagram; drugdje se slika sprema.
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.clipboard?.writeText(url).catch(() => {});
@@ -84,11 +100,11 @@ export function ShareSheet({
       } else {
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
-        link.download = "trag-sape.png";
+        link.download = filename;
         link.click();
         URL.revokeObjectURL(link.href);
         await navigator.clipboard?.writeText(url).catch(() => {});
-        setStatus(t.instagramSaved);
+        setStatus(kind === "post" ? t.postSaved : t.instagramSaved);
       }
     } catch {
       setStatus(t.instagramFailed);
@@ -151,9 +167,24 @@ export function ShareSheet({
                   {item.label}
                 </a>
               ))}
-            {imagePath ? (
-              <button type="button" onClick={instagram} disabled={busy} className={cn(option, "cursor-pointer disabled:opacity-60")}>
+            {images ? (
+              <button
+                type="button"
+                onClick={() => shareImage(images.story, "story")}
+                disabled={busy}
+                className={cn(option, "cursor-pointer disabled:opacity-60")}
+              >
                 {t.instagram}
+              </button>
+            ) : null}
+            {images?.post ? (
+              <button
+                type="button"
+                onClick={() => shareImage(images.post as string, "post")}
+                disabled={busy}
+                className={cn(option, "cursor-pointer disabled:opacity-60")}
+              >
+                {t.post}
               </button>
             ) : null}
             <button type="button" onClick={copy} className={cn(option, "cursor-pointer")}>

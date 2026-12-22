@@ -52,7 +52,8 @@ async function Content({ params }: Pick<PageProps<"/livada/trag/[broj]">, "param
             species={trail.species}
             number={trail.number}
             size={96}
-            label={fill(t.flowerLabel, { petal: meadow.petals[trail.petal] })}
+            memorial={Boolean(trail.memorialSlug)}
+            label={fill(trail.memorialSlug ? t.flowerLabelMemorial : t.flowerLabel, { petal: meadow.petals[trail.petal] })}
           />
           <span className="text-[13px] font-bold uppercase tracking-[0.08em] text-terracotta-deep">
             {fill(t.eyebrow, { number: trail.number.toLocaleString("hr-HR") })}

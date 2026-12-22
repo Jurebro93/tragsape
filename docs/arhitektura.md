@@ -122,6 +122,8 @@ RLS je uključen na svakoj tablici. Kratice: V = vlasnik, S = suradnik, A = admi
 - **Javni unosi.** Poruke, svijeće, geste i prijave idu kroz poslužiteljske endpointove: validacija, zaštita od spama, zatim upis. Primatelj obavijesti izvodi se iz `memorials.owner_id`, nikad iz zahtjeva. Anonimna uloga nema pravo upisa ni u jednu od tih tablica.
 - **Fotografije.** Jedna privatna pohrana. Slike se poslužuju kroz rutu koja provjerava pristup: za javne memorijale s predmemorijom, za privatne bez nje i samo uz sesiju. Pri učitavanju se briše EXIF (uključujući GPS lokaciju) i generiraju manje inačice.
 - **Indeksiranje.** `is_indexable` vrijedi samo za javni objavljeni memorijal s fotografijom i dovoljno teksta (prijedlog: posveta od barem 80 znakova ili priča od barem 100 riječi). Ostali javni dobivaju `noindex`. „Samo s linkom" i privatni nikad nisu u sitemapu, na Livadi, na obiteljskoj stranici ni u OG slici sa sadržajem.
+- **Besplatni spomen i fotografije.** Besplatni spomen javno prikazuje obje svoje fotografije. Što je vlasnik spremio iznad besplatnog paketa (priča, osobine, video) vidi se tek uz Memorijal; dotad to na spomenu vidi samo vlasnik, u kartici koju može trajno sakriti.
+- **Vidljivost uz Memorijal.** Kupac je bira pri plaćanju (javno, samo s poveznicom, privatno) i odabir putuje s narudžbom, pa plaćeni nejavni spomen ni u jednom trenutku nije na Livadi, u sitemapu ni u slikama za dijeljenje. Besplatna objava je uvijek javna.
 - **Nacrt prije prijave.** Posjetitelj počinje bez računa kao anonimni korisnik Supabasea, pa nacrt i fotografije od prve sekunde štiti isti RLS. Upisom e-maila taj korisnik postaje trajan; link ili kod iz e-maila nastavlja nacrt na bilo kojem uređaju.
 - **Prijava bez lozinke** linkom i šesteroznamenkastim kodom. Kod je nužan jer se linkovi iz e-maila u preglednicima unutar Instagrama i Facebooka otvaraju u drugom pregledniku.
 - **Spam.** Zamka (honeypot), minimalno vrijeme ispunjavanja, ograničenje učestalosti i provjera Turnstile na javnim obrascima i na anonimnoj prijavi.
@@ -150,6 +152,9 @@ Prije plaćanja kupac izričito pristaje da isporuka digitalnog sadržaja počne
 - Alati su komponente u kodu; tekstovi su im u središnjim porukama.
 - Upitnik kvalitete života radim prema objavljenim veterinarskim ljestvicama, s navedenim izvorima i napomenom da ne zamjenjuje veterinara. Izvore provjeravam prije izrade, ne iz sjećanja.
 - **Atribucija bez kolačića za praćenje.** Poveznica iz članka ili alata nosi oznaku izvora, koja se sprema na nacrt i zatim na narudžbu. Admin tako vidi koji je članak doveo do kupnje, a posjetitelja se ne prati.
+- **Ime ljubimca nikad u upitu adrese.** `/livada` i `/izradi` su praćene stranice, a mjerenje čita cijelu adresu. Ime i vrsta se zato prenose iza znaka `#` (npr. `/izradi#ime=…&vrsta=…`) ili skrivenim poljem obrasca. `src/components/consent/private-hash.ts` dio iza `#` miče iz adrese prije svakog slanja mjerenju i pamti ga samo u memoriji, za obrazac.
+- **Brojač stranica i lijevak.** `/api/brojac` broji otvaranja stranica s popisa `COUNTED_PAGES` (`src/lib/counted-pages.ts`; isti popis čuva i baza). Lijevak u adminu ne broji interne račune (admin i adrese s `admin_emails`); događaj oznaku `internal` dobiva pri upisu, pa ostaje isključen i kad se spomen ili narudžba kasnije obrišu.
+- **Predmemorija Livade.** Popisi javnih spomena nose oznaku `livada`, a cvjetovi Velike livade zasebnu oznaku `livada-tragovi` (`MEADOW_TAG` u `src/server/meadow.ts`); novi trag osvježava samo drugu.
 
 ## 8. GDPR i kolačići
 

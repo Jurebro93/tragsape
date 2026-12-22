@@ -10,7 +10,7 @@ import { VideoEmbed } from "@/components/memorial/video-embed";
 import { Logo, SiteMenu, SiteMiniLinks } from "@/components/site-chrome";
 import { ButtonLink, buttonClass } from "@/components/ui/button";
 import { Chip, Eyebrow } from "@/components/ui/card";
-import { formatDateTime, formatLifespan, formatPetDate, formatYears, yearsBetween } from "@/lib/format";
+import { formatDateTime, formatEuro, formatLifespan, formatPetDate, formatYears, yearsBetween } from "@/lib/format";
 import { isPaid, photoUrl, presentForTier, type GestureKind, type MemorialView, type Photo } from "@/lib/memorial";
 import { speciesLabel } from "@/lib/species";
 import { DEFAULT_THEME, toThemeKey } from "@/lib/themes";
@@ -20,6 +20,7 @@ import { gesture as gestureMessages } from "@/messages/hr/gesture";
 import { memorial as messages } from "@/messages/hr/memorial";
 import { ShareSheet } from "@/components/share-sheet";
 import { share as shareText } from "@/messages/hr/share";
+import { getProducts, type Product } from "@/server/catalog";
 
 const gestureIcons: Record<GestureKind, ReactNode> = {
   svijeca: <CandleIcon size={22} />,
@@ -31,11 +32,67 @@ const gestureIcons: Record<GestureKind, ReactNode> = {
 
 const gestureTones = ["bg-sun", "bg-mint", "bg-butter"];
 
-function SectionHeading({ children, id }: { children: ReactNode; id?: string }) {
+/** Tiha oznaka uz dio spomena koji dolazi s Memorijalom; prikazuje se samo gdje je stranica zatraži. */
+function PaidMark() {
   return (
+    <span className="rounded-full border border-line bg-white px-2.5 py-0.5 text-[12px] font-semibold text-plum-soft">
+      {messages.paidMark}
+    </span>
+  );
+}
+
+function SectionHeading({ children, id, paidMark = false }: { children: ReactNode; id?: string; paidMark?: boolean }) {
+  const heading = (
     <h2 id={id} className="text-[28px] font-extrabold leading-tight">
       {children}
     </h2>
+  );
+  if (!paidMark) {
+    return heading;
+  }
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      {heading}
+      <PaidMark />
+    </div>
+  );
+}
+
+const GESTURE_PRODUCTS = ["gesture_7d", "gesture_30d", "gesture_365d"] as const;
+
+/**
+ * Jedna rečenica o gestama i cijena „od" s baznom cijenom. Iznosi dolaze iz cjenika na poslužitelju;
+ * ako se cjenik ne može pročitati ili geste nisu u prodaji, ostaje samo rečenica.
+ */
+async function GestureOffer() {
+  let cheapest: Product | null = null;
+  try {
+    const products = await getProducts();
+    // Isti uvjet kao na stranici geste: bez sva tri proizvoda gesta se ne može ostaviti, pa nema ni cijene.
+    if (GESTURE_PRODUCTS.every((key) => products[key])) {
+      for (const key of GESTURE_PRODUCTS) {
+        const product = products[key];
+        if (product && (cheapest === null || product.unitAmountCents < cheapest.unitAmountCents)) {
+          cheapest = product;
+        }
+      }
+    }
+  } catch {
+    cheapest = null;
+  }
+  return (
+    <p className="text-[15px] text-plum-soft">
+      {messages.gestureOffer.about}
+      {cheapest ? (
+        <>
+          {" "}
+          <span className="font-bold text-plum">
+            {fill(messages.gestureOffer.from, { price: formatEuro(cheapest.unitAmountCents) })}
+          </span>{" "}
+          <span className="text-[13px]">{fill(common.price.base, { amount: formatEuro(cheapest.baseAmountCents) })}</span>
+        </>
+      ) : null}
+    </p>
   );
 }
 
@@ -94,6 +151,8 @@ export function MemorialScreen({
   ownerCard,
   notice,
   illustration,
+  closing,
+  markPaid = false,
 }: {
   view: MemorialView;
   mode?: "public" | "preview" | "example";
@@ -102,10 +161,16 @@ export function MemorialScreen({
   ownerCard?: ReactNode;
   notice?: ReactNode;
   illustration?: ReactNode;
+  /** Kartica na kraju sadržaja, iznad podnožja (na primjeru: što je u kojem paketu i cijena). */
+  closing?: ReactNode;
+  /** Uz sekcije koje dolaze s Memorijalom stoji tiha oznaka „dio Memorijala". Koristi je primjer. */
+  markPaid?: boolean;
 }) {
   const view = presentForTier(rawView);
   const { memorial, photos, guestbook, gestures, timeline, letters, shareKey } = view;
   const interactive = mode === "public";
+  const paidMark = markPaid && isPaid(memorial.tier);
+  const canLeaveGesture = interactive && memorial.visibility !== "private";
   const cover = photos.find((photo) => photo.id === memorial.coverPhotoId) ?? photos[0] ?? null;
   const gallery = photos.filter((photo) => photo.id !== cover?.id);
   const lifespan = formatLifespan(
@@ -208,7 +273,7 @@ export function MemorialScreen({
 
         {memorial.traits.length > 0 || favorites.length > 0 || memorial.nicknames.length > 0 || memorial.funnyHabits ? (
           <section className="flex flex-col gap-4">
-            <SectionHeading>{messages.sections.character}</SectionHeading>
+            <SectionHeading paidMark={paidMark}>{messages.sections.character}</SectionHeading>
             {memorial.traits.length > 0 ? (
               <ul className="flex flex-wrap gap-2">
                 {memorial.traits.map((trait, index) => (
@@ -248,7 +313,7 @@ export function MemorialScreen({
 
         {storyParagraphs.length > 0 ? (
           <section className="flex flex-col gap-3">
-            <SectionHeading>{messages.sections.story}</SectionHeading>
+            <SectionHeading paidMark={paidMark}>{messages.sections.story}</SectionHeading>
             {storyParagraphs.map((paragraph, index) => (
               <p key={index} className="whitespace-pre-line text-[17px] leading-[1.6]">
                 {paragraph}
@@ -257,7 +322,18 @@ export function MemorialScreen({
           </section>
         ) : null}
 
-        {memorial.videoUrl ? <VideoEmbed url={memorial.videoUrl} /> : null}
+        {memorial.videoUrl ? (
+          paidMark ? (
+            <div className="flex flex-col items-start gap-2">
+              <PaidMark />
+              <div className="w-full">
+                <VideoEmbed url={memorial.videoUrl} />
+              </div>
+            </div>
+          ) : (
+            <VideoEmbed url={memorial.videoUrl} />
+          )
+        ) : null}
 
         {gallery.length === 1 ? (
           // Jedna fotografija uz naslovnu (besplatni spomen): velika, preko cijele širine.
@@ -267,7 +343,7 @@ export function MemorialScreen({
           </section>
         ) : gallery.length > 1 ? (
           <section className="flex flex-col gap-4">
-            <SectionHeading>{messages.sections.photos}</SectionHeading>
+            <SectionHeading paidMark={paidMark}>{messages.sections.photos}</SectionHeading>
             <ul className="grid grid-cols-2 gap-2.5">
               {gallery.map((photo) => (
                 <li key={photo.id}>
@@ -280,7 +356,7 @@ export function MemorialScreen({
 
         {timeline.length > 0 ? (
           <section className="flex scroll-mt-6 flex-col gap-4" id="vremenska-crta">
-            <SectionHeading>{messages.sections.timeline}</SectionHeading>
+            <SectionHeading paidMark={paidMark}>{messages.sections.timeline}</SectionHeading>
             <ol className="flex flex-col">
               {timeline.map((event, index) => (
                 <li key={event.id} className="flex gap-4">
@@ -307,7 +383,7 @@ export function MemorialScreen({
 
         {letters.length > 0 ? (
           <section className="flex scroll-mt-6 flex-col gap-4" id="pisma">
-            <SectionHeading>{messages.sections.letters}</SectionHeading>
+            <SectionHeading paidMark={paidMark}>{messages.sections.letters}</SectionHeading>
             <ul className="flex flex-col gap-2.5">
               {letters.map((letter) => (
                 <li key={letter.id} className="flex flex-col gap-2 rounded-3xl bg-white p-5">
@@ -322,9 +398,11 @@ export function MemorialScreen({
           </section>
         ) : null}
 
-        {gestures.length > 0 || (interactive && memorial.visibility !== "private") ? (
+        {gestures.length > 0 || canLeaveGesture ? (
           <section className="flex flex-col gap-4">
             <SectionHeading>{messages.sections.gestures}</SectionHeading>
+            {/* Objašnjenje i cijena stoje gdje se gesta može ostaviti i na primjeru; cijena uvijek s baznom. */}
+            {canLeaveGesture || mode === "example" ? <GestureOffer /> : null}
             <ul className="flex flex-col gap-2.5 empty:hidden">
               {gestures.map((gesture, index) => (
                 <li key={gesture.id} className="flex items-start gap-3.5 rounded-3xl bg-white px-4 py-3.5">
@@ -342,7 +420,7 @@ export function MemorialScreen({
                 </li>
               ))}
             </ul>
-            {interactive && memorial.visibility !== "private" ? (
+            {canLeaveGesture ? (
               <ButtonLink
                 href={
                   `/gesta?m=${memorial.id}${shareKey ? `&k=${encodeURIComponent(shareKey)}` : ""}` as Route
@@ -397,6 +475,8 @@ export function MemorialScreen({
             <ReportButton memorialId={memorial.id} shareKey={shareKey} />
           </div>
         ) : null}
+
+        {closing}
       </div>
 
       {mode === "preview" ? null : (

@@ -1,9 +1,12 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import type { Route } from "next";
 import { useState, type FormEvent } from "react";
 import { ChoiceGroup } from "@/components/tools/choice-group";
 import { EditableSuggestion } from "@/components/tools/editable-suggestion";
 import { Note } from "@/components/tools/note";
+import { ArrowRightIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field, Input } from "@/components/ui/field";
@@ -21,6 +24,7 @@ import {
   type CondolenceRelation,
   type CondolenceTone,
 } from "@/lib/tools/condolence";
+import { condolenceGiftHref, stashHandoff } from "@/lib/tools/handoff";
 import { useHydrated } from "@/lib/use-hydrated";
 import { tools } from "@/messages/hr/tools";
 
@@ -31,11 +35,13 @@ const addressOptions = CONDOLENCE_ADDRESSES.map((value) => ({ value, label: t.fo
 const familiarityOptions = CONDOLENCE_FAMILIARITIES.map((value) => ({ value, label: t.form.familiarities[value] }));
 const toneOptions = CONDOLENCE_TONES.map((value) => ({ value, label: t.form.tones[value] }));
 
-type Shown = { round: number; messages: string[] };
+/** `picked` je poruka koju je posjetitelj zadnju mijenjao ili kopirao; ona putuje uz poklon. */
+type Shown = { round: number; messages: string[]; picked: string };
 
 /** Pomoćnik za poruku sućuti: nekoliko izbora, nekoliko kratkih poruka koje se mogu doraditi. */
 export function CondolenceHelper() {
   const hydrated = useHydrated();
+  const router = useRouter();
   const [relation, setRelation] = useState<CondolenceRelation>("friend");
   const [address, setAddress] = useState<CondolenceAddress>("ti");
   const [familiarity, setFamiliarity] = useState<CondolenceFamiliarity>("little");
@@ -47,7 +53,16 @@ export function CondolenceHelper() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const messages = buildCondolences({ relation, address, familiarity, tone, petName, memory });
-    setShown({ round: (shown?.round ?? 0) + 1, messages });
+    setShown({ round: (shown?.round ?? 0) + 1, messages, picked: messages[0] ?? "" });
+  }
+
+  /**
+   * Poklon uz poruku: poruka (u njoj je i ime ljubimca) pamti se samo u memoriji do obrasca za
+   * poklon, gdje postaje polje osobne poruke. U adresi je samo oznaka alata.
+   */
+  function continueToGift() {
+    stashHandoff("giftMessage", shown?.picked ?? "");
+    router.push(condolenceGiftHref() as Route);
   }
 
   return (
@@ -115,8 +130,20 @@ export function CondolenceHelper() {
                 id={`sucut-poruka-${index + 1}`}
                 label={fill(t.result.itemLabel, { index: index + 1 })}
                 initial={message}
+                onTextChange={(text) => setShown((current) => (current ? { ...current, picked: text } : current))}
               />
             ))}
+            <p className="flex flex-wrap items-center gap-x-2 leading-relaxed text-plum-soft">
+              <span>{t.result.giftNote}</span>
+              <button
+                type="button"
+                onClick={continueToGift}
+                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-bold text-teal-deep underline underline-offset-4 hover:text-teal"
+              >
+                {t.result.giftCta}
+                <ArrowRightIcon size={18} />
+              </button>
+            </p>
           </section>
         ) : null}
       </div>

@@ -58,6 +58,17 @@ export const checkout = {
       confirmEmail:
         "Poslali smo ti e-mail za potvrdu adrese. Potvrdi je jednim klikom: tek tada ti stižu podsjetnici i poruke iz knjige sjećanja, a spomenu se možeš vratiti s bilo kojeg uređaja.",
     },
+    /** Sljedeći koraci za kupca Memorijala. Mirno: ništa nije obvezno i nema roka. */
+    nextSteps: {
+      title: "Što sada možeš",
+      intro: "Ništa od ovoga nije hitno. Sve možeš dodati kad za to dođe vrijeme.",
+      story: { title: "Dodaj priču i karakter", body: "Dolazak u obitelj, nadimci, navike i sve po čemu se pamti." },
+      photos: { title: "Dodaj fotografije", body: "U Memorijal ih stane do 50, uz poveznicu na video." },
+      reminders: { title: "Pogledaj podsjetnike", body: "E-mail za rođendan, dan dolaska i godišnjicu. Isključuješ ih kad god želiš." },
+      share: { title: "Podijeli spomen", body: "S obitelji i prijateljima, kad za to dođe vrijeme." },
+      invite: { title: "Pozovi obitelj", body: "Privatni spomen vide samo oni koje pozoveš." },
+      afterConfirm: "Otvara se u računu, nakon što potvrdiš adresu.",
+    },
     free: {
       title: "Kod je iskorišten",
       body: "Kod je pokrio cijeli iznos, pa ništa nije naplaćeno. Sve iz narudžbe aktivno je odmah.",

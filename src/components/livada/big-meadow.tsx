@@ -1,9 +1,11 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element -- slike poslužuje vlastita ruta koja provjerava pristup */
 import Link from "next/link";
 import type { Route } from "next";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { formatPetDate } from "@/lib/format";
+import { formatPetDate, type DatePrecision } from "@/lib/format";
+import { photoUrl } from "@/lib/memorial";
 import {
   MEADOW_PETALS,
   MEADOW_SPECIES,
@@ -21,6 +23,7 @@ import {
   SPECIES_COLORS,
   checkFlowerName,
   dayPhase,
+  daysInRememberMonth,
   flowerPosition,
   homeView,
   meadowBounds,
@@ -33,15 +36,16 @@ import {
   printsToShow,
   seasonOf,
   zoneOf,
+  type Freshness,
   type MeadowPetal,
   type MeadowRow,
   type MeadowSpecies,
   type MeadowZone,
 } from "@/lib/meadow";
-import { placeText } from "@/lib/meadow-text";
-import { fill } from "@/lib/text";
+import { placeText, todayLine } from "@/lib/meadow-text";
+import { fill, plural } from "@/lib/text";
 import { meadow as t } from "@/messages/hr/meadow";
-import { FitIcon } from "@/components/icons";
+import { CandleIcon, FitIcon, PawIcon } from "@/components/icons";
 import { takePrivateHash } from "@/components/consent/private-hash";
 import { trackEvent } from "@/components/consent/track-event";
 import { readMine, rememberMine } from "./mine";
@@ -60,6 +64,18 @@ type Flower = {
   x: number;
   y: number;
   search: string;
+  fresh: Freshness;
+};
+
+/** Podaci spomena za karticu cvijeta; stižu s poslužitelja tek kad se kartica otvori. */
+type MemorialInfo = {
+  slug: string;
+  coverPhotoId: string | null;
+  birthDate: string | null;
+  birthPrecision: DatePrecision;
+  deathDate: string | null;
+  deathPrecision: DatePrecision;
+  candleCount: number;
 };
 
 const FLOWER_SIZE = 26;
@@ -77,7 +93,7 @@ function plainSearch(text: string): string {
 }
 
 function toFlower(row: MeadowRow): Flower {
-  const [number, name, speciesIndex, petalIndex, slug, day, zoneIndex] = row;
+  const [number, name, speciesIndex, petalIndex, slug, day, zoneIndex, fresh] = row;
   const species = MEADOW_SPECIES[speciesIndex] ?? "drugo";
   const zone = zoneOf(species);
   const { x, y } = flowerPosition(zone, zoneIndex);
@@ -93,6 +109,7 @@ function toFlower(row: MeadowRow): Flower {
     x,
     y,
     search: plainSearch(name),
+    fresh: fresh === 1 || fresh === 2 ? fresh : 0,
   };
 }
 
@@ -126,6 +143,7 @@ function demoRows(): MeadowRow[] {
       "",
       day,
       counters[zone],
+      0,
     ];
   });
 }
@@ -168,6 +186,9 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
   const [walking, setWalking] = useState(false);
   const [walkCaption, setWalkCaption] = useState("");
   const [zoomedIn, setZoomedIn] = useState(false);
+  // Podaci spomena za otvorenu karticu: undefined dok se čekaju, null kad spomen (više) nije javan.
+  const [memorialInfo, setMemorialInfo] = useState<{ number: number; info: MemorialInfo | null } | null>(null);
+  const [todayText, setTodayText] = useState("");
   const interactive = full || !small;
 
   const view = useRef({ x: 0, y: 0, scale: 1 });
@@ -425,6 +446,34 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
       document.removeEventListener("visibilitychange", update);
     };
   }, []);
+
+  // Redak „Danas na livadi”: računa se u pregledniku nakon učitavanja (po zagrebačkom vremenu), pa prerenderirana
+  // stranica ne nosi zastarjelo doba dana; provjerava se svakih pet minuta.
+  useEffect(() => {
+    const update = () => setTodayText(todayLine(new Date()));
+    update();
+    const timer = window.setInterval(update, 5 * 60 * 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  // Kartica cvijeta sa spomenom: fotografija, godine i svijeće dohvaćaju se tek kad se kartica otvori.
+  const selectedNumber = selected?.number ?? 0;
+  const selectedSlug = selected?.slug ?? "";
+  useEffect(() => {
+    if (demo || selectedNumber === 0 || selectedSlug === "") return;
+    let cancelled = false;
+    fetch(`/api/livada/kartica/${selectedNumber}`)
+      .then((response) => (response.ok ? (response.json() as Promise<MemorialInfo>) : response.status === 404 ? null : Promise.reject(new Error(String(response.status)))))
+      .then((info) => {
+        if (!cancelled) setMemorialInfo({ number: selectedNumber, info });
+      })
+      .catch(() => {
+        // Bez podataka kartica ostaje kakva je: ime, mjesto i poveznica na spomen.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [demo, selectedNumber, selectedSlug]);
 
   // Poveznica #trag ili #trag&ime=Medo (npr. iz odgovora na komentar) odmah otvara obrazac s upisanim imenom.
   // Dio iza znaka # odmah se miče iz adrese, da ime ljubimca ne ostane u njoj.
@@ -818,6 +867,15 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
           ctx.lineTo(0, -fpx * 0.95 * grow);
           ctx.stroke();
           ctx.restore();
+          if (f.slug) {
+            // Ptica sa spomenom: dva lista uz dno pera.
+            ctx.fillStyle = SCENE_COLORS.leaf;
+            for (const side of [-1, 1]) {
+              ctx.beginPath();
+              ctx.ellipse(cx + side * fpx * 0.16 * grow, cy - fpx * 0.02, Math.max(0.5, fpx * 0.17 * grow), Math.max(0.5, fpx * 0.075 * grow), side * -0.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
           if (showNames || isMine || isSelected) {
             const fontSize = Math.round(Math.min(18, Math.max(11, fpx * 0.36)));
             ctx.font = `700 ${fontSize}px ${fontFamily.current}`;
@@ -852,6 +910,17 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
         ctx.moveTo(cx, cy);
         ctx.quadraticCurveTo(cx + r * 0.3 + lean * 0.3, cy - stem * 0.5, headX, headY);
         ctx.stroke();
+        if (f.slug) {
+          // Cvijet sa spomenom: dva lista na stabljici. Jedina razlika u obliku, ista za besplatne i plaćene.
+          ctx.fillStyle = SCENE_COLORS.leaf;
+          const leafX = cx + r * 0.14 + lean * 0.15;
+          const leafY = cy - stem * 0.42;
+          for (const side of [-1, 1]) {
+            ctx.beginPath();
+            ctx.ellipse(leafX + side * fpx * 0.17 * grow, leafY - fpx * 0.05 * grow, Math.max(0.5, fpx * 0.19 * grow), Math.max(0.5, fpx * 0.085 * grow), side * -0.55, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
         ctx.fillStyle = PETAL_COLORS[f.petal];
         const turn = (f.number * 0.7) % (Math.PI * 2);
         for (let k = 0; k < 5; k++) {
@@ -1457,6 +1526,13 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
   // Novi cvjetovi u zadnjih sedam dana; prikazuje se tek iznad praga, da malen broj ne izgleda kao prazna livada.
   const weekNew = useMemo(() => newInLastWeek((realFlowers ?? []).map((flower) => flower.day)), [realFlowers]);
   const selectedIsMine = selected ? mineNumbers.has(selected.number) : false;
+  // Spomen na kartici: poznat tek kad stigne odgovor; null znači da spomen više nije javan, pa se veza ne nudi.
+  const selectedInfo = selected && memorialInfo?.number === selected.number ? memorialInfo.info : undefined;
+  const selectedHasMemorial = Boolean(selected?.slug) && selectedInfo !== null && !demo;
+  const selectedYears = selectedInfo
+    ? [formatPetDate(selectedInfo.birthDate, "year"), formatPetDate(selectedInfo.deathDate, "year")].filter(Boolean).join(" – ")
+    : "";
+  const freshLabel = (flower: Flower) => (demo || flower.fresh === 0 ? null : flower.fresh === 1 ? t.fresh.today : t.fresh.yesterday);
   // Na mobitelu je kartica cvijeta ladica pri dnu; dok je otvorena, gumbi pri dnu joj ustupaju mjesto.
   const sheetOpen = Boolean(selected) && small && interactive;
   // Ime iz pretrage kojeg nema na livadi (a nije broj) može odmah postati novi cvijet.
@@ -1718,7 +1794,31 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
               {t.species[selected.species]} · {fill(t.card.number, { number: selected.number.toLocaleString("hr-HR") })}
             </span>
             <span className="text-sm font-semibold text-teal-deep">{placeLabel(selected)}</span>
-            <span className="text-sm text-plum-soft">{fill(t.card.added, { date: formatPetDate(selected.day, "day") ?? selected.day })}</span>
+            <span className="text-sm text-plum-soft">
+              {fill(t.card.added, { date: formatPetDate(selected.day, "day") ?? selected.day })}
+              {freshLabel(selected) ? ` · ${freshLabel(selected)}` : ""}
+            </span>
+            {selectedHasMemorial ? (
+              <div className="mt-1 flex items-center gap-3 rounded-2xl bg-butter p-2.5">
+                <span className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-mint text-teal">
+                  {selectedInfo?.coverPhotoId ? (
+                    <img src={photoUrl(selectedInfo.coverPhotoId, "thumb")} alt="" className="size-full object-cover" />
+                  ) : (
+                    <PawIcon size={28} />
+                  )}
+                </span>
+                <span className="flex min-w-0 flex-col gap-0.5 text-sm">
+                  <span className="font-bold">{t.card.withMemorial}</span>
+                  {selectedYears ? <span>{selectedYears}</span> : null}
+                  {selectedInfo && selectedInfo.candleCount > 0 ? (
+                    <span className="inline-flex items-center gap-1 text-plum-soft">
+                      <CandleIcon size={16} />
+                      {plural(selectedInfo.candleCount, t.card.candles)}
+                    </span>
+                  ) : null}
+                </span>
+              </div>
+            ) : null}
             {neighbours.length > 0 ? (
               <div className="flex flex-wrap items-center gap-x-1.5 text-sm text-plum-soft">
                 <span>{t.card.neighbours}</span>
@@ -1737,7 +1837,7 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
             ) : null}
             {!demo ? (
               <div className="mt-2 flex flex-wrap gap-2">
-                {selected.slug ? (
+                {selectedHasMemorial ? (
                   <Link
                     href={`/spomen/${selected.slug}` as Route}
                     className="inline-flex min-h-11 items-center rounded-full bg-terracotta px-4 text-sm font-bold text-white no-underline hover:bg-terracotta-deep"
@@ -1790,6 +1890,13 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
         {claim ? <ClaimSheet initialName={claim.name} onClose={() => setClaim(null)} /> : null}
       </div>
 
+      {todayText && !full ? (
+        <p className="text-[15px] leading-snug text-plum-soft">
+          <span className="font-bold text-plum">{t.today.title}: </span>
+          {todayText}
+        </p>
+      ) : null}
+
       {!full ? afterCanvas : null}
 
       {latest.length > 0 && !full ? (
@@ -1812,6 +1919,9 @@ export function BigMeadow({ afterCanvas }: { afterCanvas?: ReactNode }) {
                 <span className="size-3 rounded-full" style={{ background: PETAL_COLORS[flower.petal] }} aria-hidden="true" />
                 {flower.name}
                 <span className="font-medium text-plum-soft">{t.species[flower.species]}</span>
+                {freshLabel(flower) ? (
+                  <span className="rounded-full bg-mint px-2 py-0.5 text-[12px] font-bold text-teal-deep">{freshLabel(flower)}</span>
+                ) : null}
               </button>
             ))}
           </div>
@@ -1876,6 +1986,12 @@ function ClaimSheet({ initialName, onClose }: { initialName: string; onClose: ()
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [placed, setPlaced] = useState<number | null>(null);
+  // „Dan kojeg se sjećaš”: ključ stiže u odgovoru na slanje traga i živi samo u ovom obrascu.
+  const [dayKey, setDayKey] = useState<string | null>(null);
+  const [rememberDay, setRememberDay] = useState(0);
+  const [rememberMonth, setRememberMonth] = useState(0);
+  const [rememberState, setRememberState] = useState<"idle" | "saving" | "saved">("idle");
+  const [rememberError, setRememberError] = useState<string | null>(null);
   const startedAt = useRef(0);
   const nameInput = useRef<HTMLInputElement>(null);
   const emailInput = useRef<HTMLInputElement>(null);
@@ -1934,10 +2050,11 @@ function ClaimSheet({ initialName, onClose }: { initialName: string; onClose: ()
           website: "",
         }),
       });
-      const data = (await response.json().catch(() => ({}))) as { status?: string; number?: number; error?: string };
+      const data = (await response.json().catch(() => ({}))) as { status?: string; number?: number; error?: string; dayKey?: string };
       if (response.ok && data.status === "visible" && typeof data.number === "number") {
         rememberMine(data.number);
         setPlaced(data.number);
+        setDayKey(typeof data.dayKey === "string" ? data.dayKey : null);
         setStep(3);
         trackEvent("meadowTrail", email);
         return;
@@ -1949,6 +2066,31 @@ function ClaimSheet({ initialName, onClose }: { initialName: string; onClose: ()
     } finally {
       setBusy(false);
     }
+  };
+
+  const saveDay = async () => {
+    if (!placed || !dayKey) return;
+    if (rememberMonth < 1 || rememberDay < 1 || rememberDay > daysInRememberMonth(rememberMonth)) {
+      setRememberError(t.claim.rememberDay.invalid);
+      return;
+    }
+    setRememberState("saving");
+    setRememberError(null);
+    try {
+      const response = await fetch("/api/livada/dan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ number: placed, key: dayKey, month: rememberMonth, day: rememberDay }),
+      });
+      if (response.ok) {
+        setRememberState("saved");
+        return;
+      }
+      setRememberError(response.status === 400 ? t.claim.rememberDay.invalid : t.claim.rememberDay.failed);
+    } catch {
+      setRememberError(t.claim.rememberDay.failed);
+    }
+    setRememberState("idle");
   };
 
   const steps = (
@@ -2127,6 +2269,67 @@ function ClaimSheet({ initialName, onClose }: { initialName: string; onClose: ()
               {fill(t.claim.sentBody, { name, number: placed ?? "", email: email.trim() })}
             </p>
             {newsletter || anniversary ? <p className="text-[14px] text-plum-soft">{t.claim.sentSpam}</p> : null}
+            {dayKey && placed ? (
+              <div className="flex flex-col gap-2 rounded-2xl bg-white p-4">
+                <p className="font-bold">{t.claim.rememberDay.title}</p>
+                {rememberState === "saved" ? (
+                  <p role="status" className="text-[15px] font-semibold text-teal-deep">
+                    {fill(t.claim.rememberDay.saved, { day: rememberDay, month: t.claim.rememberDay.months[rememberMonth - 1] })}
+                  </p>
+                ) : (
+                  <>
+                    <p className="text-[14px] leading-snug text-plum-soft">{t.claim.rememberDay.hint}</p>
+                    <div className="flex flex-wrap items-end gap-2">
+                      <label htmlFor="trag-dan" className="flex flex-col gap-1 text-[14px] font-bold">
+                        {t.claim.rememberDay.day}
+                        <select
+                          id="trag-dan"
+                          value={rememberDay}
+                          onChange={(event) => setRememberDay(Number(event.target.value))}
+                          className="min-h-12 rounded-2xl border-2 border-line bg-white px-3 text-[16px] font-medium text-plum"
+                        >
+                          <option value={0}>{t.claim.rememberDay.choose}</option>
+                          {Array.from({ length: daysInRememberMonth(rememberMonth || 1) }, (_, index) => (
+                            <option key={index + 1} value={index + 1}>
+                              {index + 1}.
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label htmlFor="trag-mjesec" className="flex flex-col gap-1 text-[14px] font-bold">
+                        {t.claim.rememberDay.month}
+                        <select
+                          id="trag-mjesec"
+                          value={rememberMonth}
+                          onChange={(event) => setRememberMonth(Number(event.target.value))}
+                          className="min-h-12 rounded-2xl border-2 border-line bg-white px-3 text-[16px] font-medium text-plum"
+                        >
+                          <option value={0}>{t.claim.rememberDay.choose}</option>
+                          {t.claim.rememberDay.months.map((label, index) => (
+                            <option key={label} value={index + 1}>
+                              {label}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <button
+                        type="button"
+                        disabled={rememberState === "saving" || rememberDay === 0 || rememberMonth === 0}
+                        onClick={saveDay}
+                        className="min-h-12 cursor-pointer rounded-full border-2 border-teal bg-mint px-5 font-bold text-teal-deep disabled:opacity-60"
+                      >
+                        {rememberState === "saving" ? t.claim.rememberDay.saving : t.claim.rememberDay.save}
+                      </button>
+                    </div>
+                    {rememberError ? (
+                      <p role="alert" className="text-sm font-medium text-danger">
+                        {rememberError}
+                      </p>
+                    ) : null}
+                  </>
+                )}
+              </div>
+            ) : null}
             <div className="flex flex-col gap-2 rounded-2xl bg-butter p-4">
               <p className="font-display text-lg font-extrabold">{t.claim.memorialTitle}</p>
               <p className="text-[15px] leading-relaxed [overflow-wrap:anywhere]">{fill(t.claim.memorialBody, { name })}</p>

@@ -124,6 +124,22 @@ function HeroOffer({ memorialPrice, memorialBase }: { memorialPrice: string | nu
   );
 }
 
+/** Cijena uz poklon i geste: iznos i bazna cijena dolaze iz baze, nikad iz teksta. */
+function OtherPrice({ label, price, note, base }: { label: string; price: string; note?: string; base: string | null }) {
+  return (
+    <p className="flex w-full flex-col rounded-2xl bg-vanilla px-4 py-3 leading-snug">
+      <span className="flex items-baseline justify-between gap-3 font-bold">
+        <span>{label}</span>
+        <span className="text-right">
+          <span className="font-display text-xl font-extrabold">{price}</span>
+          {note ? <span className="text-[13px] font-normal text-plum-soft"> {note}</span> : null}
+        </span>
+      </span>
+      {base ? <span className="text-[13px] text-plum-soft">{fill(common.price.base, { amount: base })}</span> : null}
+    </p>
+  );
+}
+
 function Tiles({ items, tone }: { items: readonly string[]; tone: "butter" | "mint" }) {
   return (
     <ul className="flex flex-wrap gap-2">
@@ -143,6 +159,7 @@ export default async function HomePage() {
   const memorialPrice = products.memorial ? formatEuro(products.memorial.unitAmountCents) : null;
   const memorialBase = products.memorial ? formatEuro(products.memorial.baseAmountCents) : null;
   const gesturePrice = products.gesture_7d ? formatEuro(products.gesture_7d.unitAmountCents) : null;
+  const gestureBase = products.gesture_7d ? formatEuro(products.gesture_7d.baseAmountCents) : null;
   const donationAmount =
     settings.donationPerMemorialCents > 0 ? formatEuro(settings.donationPerMemorialCents) : null;
 
@@ -173,7 +190,7 @@ export default async function HomePage() {
                 {t.hero.title}
               </h1>
               <p className="max-w-md text-lg leading-relaxed sm:text-xl">{t.hero.promise}</p>
-              <HeroOffer memorialPrice={memorialPrice} memorialBase={memorialBase} />
+              {/* Oba gumba stoje prije tablice paketa, da na mobitelu stanu u prvi zaslon. */}
               <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                 <ButtonLink href="/izradi" carry className="w-full sm:w-auto">
                   {t.hero.primaryCta}
@@ -184,6 +201,7 @@ export default async function HomePage() {
                 </ButtonLink>
               </div>
               <p className="text-[15px] leading-snug text-plum-soft">{t.hero.meadowNote}</p>
+              <HeroOffer memorialPrice={memorialPrice} memorialBase={memorialBase} />
               <p className="text-[15px] leading-snug text-plum-soft">
                 {t.hero.note}{" "}
                 <AttributedLink href="/primjer" className="inline-flex min-h-11 items-center font-bold text-teal-deep underline underline-offset-4">
@@ -239,6 +257,54 @@ export default async function HomePage() {
               {t.plans.cta}
               <ArrowRightIcon size={18} />
             </ButtonLink>
+          </section>
+
+          <section aria-labelledby="drugi-title" className="flex flex-col gap-5">
+            <h2 id="drugi-title" className={sectionTitle}>
+              {t.others.title}
+            </h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              <Card className="flex h-full flex-col items-start gap-3 sm:p-7">
+                <Eyebrow>{t.gift.eyebrow}</Eyebrow>
+                <h3 className="font-display text-2xl font-extrabold leading-tight">{t.gift.title}</h3>
+                <p className="leading-relaxed text-plum-soft">{t.gift.body}</p>
+                {memorialPrice ? (
+                  <OtherPrice label={t.gift.priceLabel} price={memorialPrice} note={t.gift.priceNote} base={memorialBase} />
+                ) : null}
+                <ButtonLink href="/poklon" carry variant="secondary" size="md" className="mt-auto w-full sm:w-auto">
+                  {t.gift.cta}
+                  <ArrowRightIcon size={18} />
+                </ButtonLink>
+              </Card>
+              <Card className="flex h-full flex-col items-start gap-3 sm:p-7">
+                <Eyebrow>{t.gestures.eyebrow}</Eyebrow>
+                <h3 id="geste-title" className="font-display text-2xl font-extrabold leading-tight">
+                  {t.gestures.title}
+                </h3>
+                <ul aria-labelledby="geste-title" className="flex flex-wrap gap-2">
+                  {gestureKinds.map(({ key, label, Icon }) => (
+                    <li key={key} className="flex items-center gap-1.5 rounded-full bg-butter py-1.5 pl-2 pr-3 text-sm font-bold">
+                      <Icon size={18} className="text-terracotta" />
+                      {label}
+                    </li>
+                  ))}
+                </ul>
+                <p className="leading-relaxed text-plum-soft">
+                  {t.gestures.body} {t.gestures.where}
+                </p>
+                {gesturePrice ? (
+                  <OtherPrice
+                    label={t.gestures.priceLabel}
+                    price={fill(t.gestures.priceFrom, { price: gesturePrice })}
+                    base={gestureBase}
+                  />
+                ) : null}
+                <ButtonLink href="/livada" variant="secondary" size="md" className="mt-auto w-full sm:w-auto">
+                  {t.gestures.cta}
+                  <ArrowRightIcon size={18} />
+                </ButtonLink>
+              </Card>
+            </div>
           </section>
 
           <section aria-labelledby="vrste-title" className="flex flex-col gap-5">
@@ -306,39 +372,7 @@ export default async function HomePage() {
 
           <DirectoryTiles withLead />
 
-          <section aria-labelledby="geste-title" className="flex flex-col gap-5">
-            <div className="flex flex-col gap-2">
-              <Eyebrow>{t.gestures.eyebrow}</Eyebrow>
-              <h2 id="geste-title" className={sectionTitle}>
-                {t.gestures.title}
-              </h2>
-            </div>
-            <ul className="grid grid-cols-5 gap-2 sm:max-w-xl sm:gap-3">
-              {gestureKinds.map(({ key, label, Icon }) => (
-                <li key={key} className="flex flex-col items-center gap-2 rounded-3xl bg-white px-1 py-4 text-center">
-                  <span className="flex size-12 items-center justify-center rounded-full bg-butter text-terracotta">
-                    <Icon size={24} />
-                  </span>
-                  <span className="text-[13px] font-bold sm:text-sm">{label}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="max-w-2xl text-lg leading-relaxed">
-              {t.gestures.body}
-              {gesturePrice ? ` ${fill(t.gestures.price, { price: gesturePrice })}` : null}
-            </p>
-          </section>
-
-          <div className="grid gap-4 md:grid-cols-3">
-            <Card className="flex h-full flex-col items-start gap-2 sm:p-6">
-              <Eyebrow>{t.gift.eyebrow}</Eyebrow>
-              <h2 className="font-display text-2xl font-extrabold leading-tight">{t.gift.title}</h2>
-              <p className="text-plum-soft">{t.gift.body}</p>
-              <ButtonLink href="/poklon" carry variant="quiet" className="mt-auto">
-                {t.gift.cta}
-                <ArrowRightIcon size={18} />
-              </ButtonLink>
-            </Card>
+          <div className="grid gap-4 md:grid-cols-2">
             {donationAmount ? (
               <Card className="flex h-full flex-col items-start gap-2 sm:p-6">
                 <Eyebrow>{t.donation.eyebrow}</Eyebrow>

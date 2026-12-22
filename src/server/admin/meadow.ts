@@ -10,6 +10,8 @@ export type AdminFlowerRow = {
   species: string;
   status: "pending" | "visible" | "hidden";
   memorialSlug: string | null;
+  /** Trag koji je ostavio posjetitelj (i kad je vezan uz spomen). Takav se uvijek može sakriti. */
+  fromVisitor: boolean;
   createdAt: string;
 };
 
@@ -27,13 +29,26 @@ export async function loadMeadowFlowers(query: string | null): Promise<AdminFlow
   if (error) {
     throw new Error(`Tragovi na livadi nisu učitani: ${error.message}`);
   }
-  return (data ?? []).map((row) => ({
+  const rows = data ?? [];
+  // Veza na spomen ne govori čiji je cvijet: posjetiteljev trag može biti vezan uz javni spomen.
+  // Adresa ne izlazi iz baze; funkcija vraća samo oznake posjetiteljevih cvjetova, i samo adminu.
+  const visitors = new Set<string>();
+  if (rows.length > 0) {
+    const owned = await supabase.rpc("admin_meadow_visitor_flowers", { p_ids: rows.map((row) => row.id) });
+    if (owned.error) {
+      throw new Error(`Izvor tragova nije učitan: ${owned.error.message}`);
+    }
+    for (const id of owned.data ?? []) visitors.add(id);
+  }
+  return rows.map((row) => ({
     id: row.id,
     number: row.number,
     name: row.name,
     species: row.species,
     status: row.status as AdminFlowerRow["status"],
     memorialSlug: row.memorial_slug,
+    // Cvijet bez veze na spomen nije mogao nastati iz spomena.
+    fromVisitor: visitors.has(row.id) || !row.memorial_slug,
     createdAt: row.created_at,
   }));
 }

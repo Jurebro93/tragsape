@@ -48,7 +48,15 @@ const medo: MemorialView = {
     { id: "t2", date: "2015-07-01", precision: "year", title: "Prvo ljeto na moru", body: null },
     { id: "t3", date: "2026-09-28", precision: "day", title: "Posljednja šetnja livadom", body: null },
   ],
-  letters: [],
+  // Pisma u primjerima piše obitelj svom ljubimcu, nikad obrnuto.
+  letters: [
+    {
+      id: "l1",
+      writtenOn: "2026-11-15",
+      title: "Šest tjedana bez tebe",
+      body: "Tvoja žuta loptica još stoji kraj vrata i nitko je ne miče. Na livadi iza kuće trava je narasla ondje gdje si kopao.\n\nJoš uvijek zastanemo na vratima i čekamo da dotrčiš. Hvala ti za četrnaest godina dočeka.",
+    },
+  ],
   gestures: [
     { id: "g1", kind: "svijeca", displayName: "Ana i Luka", message: "Najbolji susjed u ulici.", expiresAt: "2027-01-01T00:00:00Z" },
     { id: "g2", kind: "cvijet", displayName: "baka Marija", message: "Falit ćeš mi na klupi ispred kuće.", expiresAt: "2027-01-01T00:00:00Z" },
@@ -94,12 +102,13 @@ type Extra = Pick<
 
 function fromMedo(
   extra: Extra,
-  rest: Pick<MemorialView, "timeline" | "gestures" | "guestbook">,
+  rest: Pick<MemorialView, "timeline" | "letters" | "gestures" | "guestbook">,
 ): MemorialView {
   return {
     ...medo,
     memorial: { ...medo.memorial, ...extra },
     timeline: rest.timeline,
+    letters: rest.letters,
     gestures: rest.gestures,
     guestbook: rest.guestbook,
   };
@@ -130,6 +139,14 @@ const mrvica = fromMedo(
       { id: "m1", date: "2009-06-01", precision: "month", title: "Došla iz kutije ispred dućana", body: null },
       { id: "m2", date: "2016-01-01", precision: "year", title: "Preselila se s nama u novi stan", body: "Prvi dan je provela u ormaru, drugi na prozoru." },
       { id: "m3", date: "2026-03-11", precision: "day", title: "Zaspala kod kuće", body: null },
+    ],
+    letters: [
+      {
+        id: "ml1",
+        writtenOn: "2026-04-20",
+        title: "Tvoj rođendan",
+        body: "Danas bi ti bio rođendan. Skuhali smo komadić piletine, iz navike, i ostavili ga na tanjuriću kraj prozora.\n\nSunce je ujutro opet došlo do kuhinje. Fotelja je i dalje tvoja.",
+      },
     ],
     gestures: [
       { id: "mg1", kind: "svijeca", displayName: "Petra", message: "Tvoj prozor je još tvoj.", expiresAt: "2027-01-01T00:00:00Z" },
@@ -166,6 +183,14 @@ const grof = fromMedo(
       { id: "g1", date: "2018-07-01", precision: "month", title: "Došao u obitelj", body: "Kći mu je odabrala ime." },
       { id: "g2", date: "2026-08-19", precision: "day", title: "Oprostili smo se", body: null },
     ],
+    letters: [
+      {
+        id: "gl1",
+        writtenOn: "2026-09-01",
+        title: null,
+        body: "Jutros u sedam nitko nije lupkao nogom o pod, a svi smo se svejedno probudili.\n\nKartonski tunel još stoji uz balkonska vrata. Bio si najmanji u kući i svi smo se ravnali po tebi.",
+      },
+    ],
     gestures: [
       { id: "gg1", kind: "sapica", displayName: "Lucija", message: "Moj prvi ljubimac. Hvala ti.", expiresAt: "2027-01-01T00:00:00Z" },
     ],
@@ -200,6 +225,14 @@ const kiki = fromMedo(
       { id: "k1", date: "2015-05-01", precision: "month", title: "Došla u kuhinju", body: null },
       { id: "k2", date: "2019-01-01", precision: "year", title: "Naučila zviždati zvono na vratima", body: null },
       { id: "k3", date: "2025-12-04", precision: "day", title: "Posljednje jutro", body: null },
+    ],
+    letters: [
+      {
+        id: "kl1",
+        writtenOn: "2026-03-01",
+        title: "Kava bez tebe",
+        body: "Kavu i dalje kuhamo u isto vrijeme, samo nam nitko ne sjedi na ramenu.\n\nJučer je netko stvarno pozvonio na vrata, a mi smo prvo pogledali prema tvom mjestu u kuhinji.",
+      },
     ],
     gestures: [
       { id: "kg1", kind: "svijeca", displayName: "Marko", message: "Fali mi tvoje zvono.", expiresAt: "2027-01-01T00:00:00Z" },
@@ -239,6 +272,14 @@ export function examplePaidParts(view: MemorialView): ExamplePaidPart[] {
     theme: true,
   };
   return EXAMPLE_PAID_PARTS.filter((part) => shown[part]);
+}
+
+/**
+ * Isti izmišljeni ljubimac kao besplatni spomen. Mijenja se samo paket; što se tada prikazuje,
+ * odlučuje ista funkcija kao na pravom spomenu (`presentForTier`), pa primjer ne može obećati više.
+ */
+export function asFreeExample(view: MemorialView): MemorialView {
+  return { ...view, memorial: { ...view.memorial, tier: "free" } };
 }
 
 export function exampleMemorial(key: ExamplePetKey): MemorialView {

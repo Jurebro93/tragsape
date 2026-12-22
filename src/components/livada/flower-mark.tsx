@@ -1,12 +1,16 @@
 import { PETAL_COLORS, SCENE_COLORS, SPECIES_COLORS, type MeadowPetal, type MeadowSpecies } from "@/lib/meadow";
 
-/** Cvijet kakav je na livadi: pet latica u odabranoj boji, sredina u boji vrste, kratka stabljika. */
+/**
+ * Cvijet kakav je na livadi: pet latica u odabranoj boji, sredina u boji vrste, kratka stabljika.
+ * Cvijet koji ima spomen-stranicu ima i dva lista na stabljici; to je jedina razlika u obliku.
+ */
 export function FlowerMark({
   petal,
   species,
   number,
   size = 120,
   label,
+  memorial = false,
 }: {
   petal: MeadowPetal;
   species: MeadowSpecies;
@@ -14,6 +18,8 @@ export function FlowerMark({
   number: number;
   size?: number;
   label?: string;
+  /** Cvijet ima javnu spomen-stranicu: crta se s listovima. */
+  memorial?: boolean;
 }) {
   const r = 24;
   const headX = 50;
@@ -30,6 +36,19 @@ export function FlowerMark({
       className="shrink-0"
     >
       <path d={`M50 114 Q58 80 ${headX} ${headY}`} fill="none" stroke={SCENE_COLORS.stem} strokeWidth="5" strokeLinecap="round" />
+      {memorial
+        ? [-1, 1].map((side) => (
+            <ellipse
+              key={side}
+              cx={54 + side * 13}
+              cy={84}
+              rx={13}
+              ry={5.5}
+              transform={`rotate(${side * -32} ${54 + side * 13} 84)`}
+              fill={SCENE_COLORS.leaf}
+            />
+          ))
+        : null}
       {[0, 1, 2, 3, 4].map((k) => {
         const a = turn + (k / 5) * Math.PI * 2;
         return (

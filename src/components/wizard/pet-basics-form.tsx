@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useActionState, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { takePrivateHash } from "@/components/consent/private-hash";
 import { trackEvent } from "@/components/consent/track-event";
 import { keepValues } from "@/lib/keep-values";
@@ -135,6 +135,16 @@ export function PetBasicsForm({
   }, [prefillFromHash]);
   const [state, formAction, pending] = useActionState(action, { errors: {} });
   const detailsError = Boolean(state.errors.breed || state.errors.birth || state.errors.death);
+  // Sklopljeni dio otvara se sam kad poslužitelj vrati grešku u njemu, a zatvara ga samo posjetitelj:
+  // kad greška nakon sljedećeg slanja nestane, polja ostaju otvorena.
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [seenErrors, setSeenErrors] = useState(state.errors);
+  if (seenErrors !== state.errors) {
+    setSeenErrors(state.errors);
+    if (detailsError) {
+      setMoreOpen(true);
+    }
+  }
   const breedAndSex: ReactNode = (
     <>
       <Field label={wizard.pet.breed} htmlFor="breed" optional error={state.errors.breed}>
@@ -205,7 +215,7 @@ export function PetBasicsForm({
       </Card>
       {compact ? (
         <Card className="flex flex-col">
-          <details open={detailsError ? true : undefined} className="group">
+          <details open={moreOpen} onToggle={(event) => setMoreOpen(event.currentTarget.open)} className="group">
             <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-bold [&::-webkit-details-marker]:hidden">
               <span>{wizard.pet.more}</span>
               <ArrowRightIcon size={18} className="shrink-0 text-teal transition-transform group-open:rotate-90" />

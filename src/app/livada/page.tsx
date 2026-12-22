@@ -11,9 +11,11 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Select } from "@/components/ui/field";
 import { EXAMPLE_PETS } from "@/lib/examples";
+import { breedGroupKey, groupBreeds } from "@/lib/meadow";
 import { SPECIES } from "@/lib/species";
 import { livada } from "@/messages/hr/livada";
 import { listLivada, listLivadaBreeds } from "@/server/memorials/livada";
+import { listLivadaByBreeds } from "@/server/meadow";
 import { PageBeacon } from "@/components/page-beacon";
 import { ShareSheet } from "@/components/share-sheet";
 import { share } from "@/messages/hr/share";
@@ -50,7 +52,10 @@ async function Meadow({ searchParams }: Pick<PageProps<"/livada">, "searchParams
   const species = SPECIES.some((item) => item.key === requestedSpecies) ? requestedSpecies : null;
   const breed = first(params.pasmina)?.toLowerCase() ?? null;
   const page = Math.max(0, Math.min(500, Number(first(params.stranica) ?? "1") - 1 || 0));
-  const [{ items, hasMore }, breeds] = await Promise.all([listLivada(species, breed, page), listLivadaBreeds(species)]);
+  // Ista pasmina pisana na više načina u filtru je jedna stavka; spomeni se traže po svim njezinim zapisima.
+  const breeds = groupBreeds(await listLivadaBreeds(species));
+  const group = breed ? breeds.find((item) => item.key === breedGroupKey(breed)) : undefined;
+  const { items, hasMore } = group ? await listLivadaByBreeds(species, group.variants, page) : await listLivada(species, breed, page);
   const filtered = Boolean(species || breed);
 
   return (
@@ -69,11 +74,11 @@ async function Meadow({ searchParams }: Pick<PageProps<"/livada">, "searchParams
         </label>
         <label className="flex flex-col gap-1 text-sm font-bold">
           {livada.filter.breed}
-          <Select name="pasmina" defaultValue={breed ?? ""}>
+          <Select name="pasmina" defaultValue={group?.key ?? breed ?? ""}>
             <option value="">{livada.filter.allBreeds}</option>
             {breeds.map((item) => (
-              <option key={item} value={item}>
-                {item}
+              <option key={item.key} value={item.key}>
+                {item.label}
               </option>
             ))}
           </Select>

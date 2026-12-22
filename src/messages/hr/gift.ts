@@ -17,6 +17,16 @@ export const gift = {
     title: "Prvo tvoj e-mail",
     body: "Na njega stiže potvrda kupnje. Poslat ćemo ti kod za prijavu.",
   },
+  /** Cijena odmah na stranici, prije prijave; iznosi dolaze s poslužitelja. */
+  price: {
+    label: "Memorijal na poklon",
+    note: "jednokratno, bez pretplate",
+  },
+  /** Poruka koja stiže iz alata za sućut (samo u memoriji preglednika, nikad u adresi). */
+  carried: {
+    filled: "Poruka iz alata za sućut upisana je u polje „Osobna poruka”. Možeš je promijeniti.",
+    waiting: "Poruka iz alata za sućut čeka. Ako se prijaviš kodom na ovoj stranici, bit će upisana u osobnu poruku.",
+  },
   form: {
     package: "Paket",
     memorial: "Memorijal",

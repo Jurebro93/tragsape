@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Route } from "next";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Suspense } from "react";
+import { ArrowRightIcon } from "@/components/icons";
 import { PageShell } from "@/components/site-chrome";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -10,6 +12,7 @@ import { checkout } from "@/messages/hr/checkout";
 import { getViewer } from "@/server/auth";
 import { listMyMemorials } from "@/server/memorials/access";
 import { createSessionClient } from "@/server/supabase/session";
+import { memorialNextSteps, type NextStep } from "./next-steps";
 import { PendingRefresher } from "./pending-refresher";
 import { PurchaseTracker } from "@/components/consent/purchase-tracker";
 
@@ -41,6 +44,45 @@ function NeutralThanks() {
         {t.home}
       </ButtonLink>
     </StatusCard>
+  );
+}
+
+/** Sljedeći koraci za kupca Memorijala: što sada može dodati svom spomenu. Bez roka i bez požurivanja. */
+function NextSteps({ steps }: { steps: NextStep[] }) {
+  const t = checkout.success.nextSteps;
+  return (
+    <div className="flex flex-col gap-2.5 pt-1">
+      <div className="flex flex-col gap-0.5">
+        <h2 className="font-sans text-[17px] font-bold tracking-normal">{t.title}</h2>
+        <p className="text-[15px] text-plum-soft">{t.intro}</p>
+      </div>
+      <ol className="flex flex-col gap-2">
+        {steps.map((step) => {
+          const text = (
+            <span className="flex flex-col gap-0.5">
+              <span className="font-bold">{t[step.key].title}</span>
+              <span className="text-[15px] text-plum-soft">{t[step.key].body}</span>
+              {step.href === null ? <span className="text-[14px] text-plum-soft">{t.afterConfirm}</span> : null}
+            </span>
+          );
+          return (
+            <li key={step.key}>
+              {step.href === null ? (
+                <div className="flex min-h-11 items-center rounded-2xl bg-white px-4 py-3">{text}</div>
+              ) : (
+                <Link
+                  href={step.href as Route}
+                  className="flex min-h-11 items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-plum no-underline hover:bg-vanilla"
+                >
+                  {text}
+                  <ArrowRightIcon size={18} className="shrink-0 text-teal" />
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 
@@ -96,6 +138,10 @@ async function OrderStatus({ searchParams }: { searchParams: SearchParams }) {
   const orderedIds = new Set(orderLines.flatMap((line) => (line.memorial_id ? [line.memorial_id] : [])));
   // Poveznice vode samo na kupčeve memorijale; tuđi (geste) dobivaju samo rečenicu.
   const ownMemorials = orderedIds.size > 0 ? (await listMyMemorials()).filter((item) => orderedIds.has(item.id)) : [];
+  // Sljedeći koraci stoje samo uz spomen za koji je u ovoj narudžbi kupljen paket.
+  const boughtPackage = new Set(
+    orderLines.flatMap((line) => (line.kind === "memorial" && line.memorial_id ? [line.memorial_id] : [])),
+  );
   const hasGift = orderLines.some((line) => line.kind === "gift");
   const hasGesture = orderLines.some((line) => line.kind === "gesture");
 
@@ -120,6 +166,7 @@ async function OrderStatus({ searchParams }: { searchParams: SearchParams }) {
               <ButtonLink href={viewer.isAnonymous ? `/spomen/${item.slug}` : `/moji-ljubimci/${item.id}`}>
                 {t.paid.openMemorial}
               </ButtonLink>
+              {boughtPackage.has(item.id) ? <NextSteps steps={memorialNextSteps(item, viewer.isAnonymous)} /> : null}
             </li>
           ))}
         </ul>

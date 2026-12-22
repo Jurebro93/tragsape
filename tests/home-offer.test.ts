@@ -38,7 +38,7 @@ describe("skočni prozor za newsletter", () => {
 describe("oznake „dio Memorijala” na primjeru", () => {
   it("označeno je samo ono što primjer stvarno prikazuje", () => {
     const medo = exampleMemorial("medo");
-    expect(examplePaidParts(medo)).toEqual(["character", "story", "timeline", "theme"]);
+    expect(examplePaidParts(medo)).toEqual(["character", "story", "timeline", "letters", "theme"]);
     for (const pet of EXAMPLE_PETS) {
       const parts = examplePaidParts(exampleMemorial(pet.key));
       expect(parts.length).toBeGreaterThan(0);

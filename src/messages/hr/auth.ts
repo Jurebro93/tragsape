@@ -32,7 +32,7 @@ export const auth = {
   password: {
     title: "Prijava lozinkom",
     link: "Imaš lozinku? Prijava lozinkom",
-    intro: "Lozinku možeš postaviti u svom računu (Moji ljubimci, Račun). Ako je nemaš ili si je zaboravio, prijavi se kodom iz e-maila.",
+    intro: "Lozinku možeš postaviti u svom računu (Moji ljubimci, Račun). Ako je nemaš ili je se ne sjećaš, prijavi se kodom iz e-maila.",
     emailLabel: "E-mail",
     passwordLabel: "Lozinka",
     submit: "Prijavi se",

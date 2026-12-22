@@ -12,7 +12,7 @@ export const marketing = {
       /** Dva paketa u prvom zaslonu; cijena Memorijala dolazi s poslužitelja. */
       offer: {
         label: "Što je besplatno, a što se plaća",
-        free: { name: "Besplatni spomen", price: "0 €", body: "Fotografija, posveta, knjiga sjećanja i svijeće." },
+        free: { name: "Besplatni spomen", price: "0 €", body: "Do 2 fotografije, posveta, knjiga sjećanja i svijeće." },
         memorial: {
           name: "Memorijal",
           priceNote: "jednokratno",
@@ -49,7 +49,7 @@ export const marketing = {
         name: "Besplatni spomen",
         price: "0 €",
         note: "Uvijek javan i zauvijek besplatan.",
-        tiles: ["2 fotografije", "Posveta", "Knjiga sjećanja", "Svijeće", "Mjesto na Livadi", "Kartica za dijeljenje"],
+        tiles: ["Do 2 fotografije", "Posveta", "Knjiga sjećanja", "Svijeće", "Mjesto na Livadi", "Kartica za dijeljenje"],
       },
       memorial: {
         name: "Memorijal",
@@ -72,11 +72,18 @@ export const marketing = {
       trace: "Ne moraš odmah izraditi spomen. Na Velikoj livadi možeš ostaviti cvijet s imenom ljubimca, besplatno.",
       cta: "Ostavi trag na livadi",
     },
+    /** Poklon i geste: što može netko tko nije vlasnik spomena. Iznosi dolaze s poslužitelja. */
+    others: {
+      title: "Kad želiš biti uz nekoga",
+    },
     gestures: {
       eyebrow: "Geste",
       title: "Znak pažnje s imenom i porukom",
       body: "Svijeću može upaliti svatko, besplatno, jednom dnevno. Gesta ostaje na spomenu 7 dana, 30 dana ili godinu dana.",
-      price: "Geste su od {price}.",
+      where: "Ostavlja se na dnu spomena, uz ime i kratku poruku.",
+      priceLabel: "Gesta",
+      priceFrom: "od {price}",
+      cta: "Pronađi spomen na Livadi",
       kinds: {
         candle: "Svijeća",
         paw: "Šapica",
@@ -88,8 +95,10 @@ export const marketing = {
     gift: {
       eyebrow: "Poklon",
       title: "Za prijatelja koji se oprašta",
-      body: "Pokloni memorijal uz osobnu poruku.",
-      cta: "Pokloni memorijal",
+      body: "Pokloni Memorijal uz osobnu poruku. Primatelj ga ispuni kad bude spreman; poklon ne istječe.",
+      priceLabel: "Memorijal na poklon",
+      priceNote: "jednokratno",
+      cta: "Pokloni Memorijal",
     },
     donation: {
       eyebrow: "Donacija",
@@ -115,7 +124,17 @@ export const marketing = {
 
   /** Stranica primjera: što je na njoj besplatno, a što dio Memorijala. */
   example: {
+    /** Prekidač na vrhu primjera: isti izmišljeni ljubimac kao besplatni spomen ili kao Memorijal. */
+    switch: {
+      label: "Paket na ovom primjeru",
+      free: "Besplatni spomen",
+      paid: "Memorijal",
+      freeNote: "Besplatni spomen: ime, datumi, do 2 fotografije, posveta, svijeće i knjiga sjećanja.",
+      paidNote: "Što dolazi s Memorijalom, nosi oznaku „dio Memorijala”.",
+    },
     title: "Što vidiš na ovom primjeru",
+    /** Naslov iste kartice kad je primjer prebačen na besplatni spomen. */
+    titleFree: "Što je u kojem paketu",
     freeLabel: "U besplatnom spomenu",
     free: {
       photo: "Fotografija",
@@ -134,6 +153,7 @@ export const marketing = {
       theme: "Tema stranice",
     },
     gestures: "Geste ostavljaju posjetitelji i plaćaju se zasebno.",
+    notShown: "U Memorijal stane i do 50 fotografija i poveznica na video. Ovaj primjer ih nema.",
     price: "Memorijal: {price}, jednokratno, bez pretplate.",
     pricingCta: "Usporedi u cjeniku",
   },

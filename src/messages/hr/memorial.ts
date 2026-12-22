@@ -25,6 +25,17 @@ export const memorial = {
     gestures: "Geste",
     guestbook: "Knjiga sjećanja",
   },
+  /** Tiha oznaka uz sekciju na primjeru: taj dio spomena dolazi s Memorijalom. */
+  paidMark: "dio Memorijala",
+  /**
+   * Sekcija Geste: što je gesta i od koje cijene; iznos dolazi s poslužitelja. Rečenica stoji uz
+   * najnižu cijenu, pa mora reći da gesta traje onoliko koliko se odabere (7 dana, 30 dana, godina).
+   */
+  gestureOffer: {
+    about:
+      "Gesta je mali znak pažnje posjetitelja: svijeća, cvijet ili šapica s imenom i porukom. Na spomenu ostaje 7 dana, 30 dana ili godinu dana, koliko odabereš.",
+    from: "Od {price}.",
+  },
   favorites: {
     nicknames: "Nadimci",
     toy: "Omiljena igračka",

@@ -1,12 +1,15 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 /**
  * Dimni test cijelog besplatnog toka u pregledniku, nad lokalnim okruženjem:
- * nacrt bez računa → fotografije → kod iz e-maila → objava → svijeća → poruka → moderacija
- * → kartice za dijeljenje → privatnost „samo s poveznicom".
+ * nacrt bez računa → fotografije → objava uz upisanu adresu (bez koda) → potvrda adrese poveznicom
+ * iz e-maila → svijeća → poruka → moderacija → kartice za dijeljenje → privatnost „samo s poveznicom".
  *
- * Preduvjeti: `npx supabase start`, `npm run dev` (ili `npm run start`) i Playwright s
- * Chromiumom. Pokretanje: `npm run smoke`. Adrese se mogu promijeniti varijablama
- * SMOKE_BASE_URL, MAILPIT_URL, NEXT_PUBLIC_SUPABASE_URL i SUPABASE_SECRET_KEY.
+ * Preduvjeti: `npx supabase start`, `npm run dev` (ili `npm run start`) pokrenut s LOKALNIM
+ * ključevima Supabasea i Playwright s Chromiumom. Pokretanje: `npm run smoke`. Adrese se mogu
+ * promijeniti varijablama SMOKE_BASE_URL, MAILPIT_URL, NEXT_PUBLIC_SUPABASE_URL i SUPABASE_SECRET_KEY.
+ *
+ * `.env.local` smije pokazivati na produkciju, pa skripta iz njega ne čita ništa: bez varijabli u
+ * naredbi koristi samo zadane lokalne adrese, a dio o privatnosti preskače ako nema servisnog ključa.
  */
 const fs = require("node:fs");
 const os = require("node:os");
@@ -14,17 +17,11 @@ const path = require("node:path");
 const { chromium } = require("playwright");
 const sharp = require("sharp");
 
-for (const line of fs.existsSync(".env.local") ? fs.readFileSync(".env.local", "utf8").split("\n") : []) {
-  const match = /^([A-Z0-9_]+)=(.*)$/.exec(line.trim());
-  if (match && !process.env[match[1]]) {
-    process.env[match[1]] = match[2].replace(/^"(.*)"$/, "$1");
-  }
-}
-
 const base = process.env.SMOKE_BASE_URL || "http://localhost:3000";
 const mailpit = process.env.MAILPIT_URL || "http://127.0.0.1:54324";
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "http://127.0.0.1:54321";
 const secretKey = process.env.SUPABASE_SECRET_KEY;
+const isLocal = (address) => ["localhost", "127.0.0.1"].includes(new URL(address).hostname);
 const email = `dimni-${Date.now()}@test.tragsape.local`;
 const steps = [];
 const ok = (name) => {
@@ -44,22 +41,25 @@ async function makePhoto(file, hue) {
   await sharp(Buffer.from(svg)).modulate({ hue }).jpeg({ quality: 90 }).toFile(file);
 }
 
-async function codeFor(address) {
+/** Poveznica za potvrdu adrese iz e-maila u Mailpitu, svedena na putanju da vodi na poslužitelj koji se ispituje. */
+async function confirmPathFor(address) {
   for (let attempt = 0; attempt < 30; attempt += 1) {
     const list = await (await fetch(`${mailpit}/api/v1/search?query=${encodeURIComponent("to:" + address)}`)).json();
     if (list.messages && list.messages.length > 0) {
       const message = await (await fetch(`${mailpit}/api/v1/message/${list.messages[0].ID}`)).json();
-      const code = /\b(\d{6})\b/.exec(message.Text || "");
-      if (code) {
-        return code[1];
+      const link = /\/auth\/potvrda\?[^"'\s<>]+/.exec(`${message.HTML || ""}\n${message.Text || ""}`);
+      if (link) {
+        return link[0].replace(/&amp;/g, "&");
       }
     }
     await new Promise((resolve) => setTimeout(resolve, 500));
   }
-  throw new Error("Kod iz e-maila nije stigao u Mailpit.");
+  throw new Error("E-mail s poveznicom za potvrdu nije stigao u Mailpit.");
 }
 
 async function main() {
+  // Dimni test stvara i briše podatke, pa smije raditi samo nad lokalnim okruženjem.
+  expect(isLocal(base) && isLocal(supabaseUrl) && isLocal(mailpit), "Dimni test radi samo nad lokalnim adresama.");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "trag-sape-dimni-"));
   const photos = [path.join(dir, "a.jpg"), path.join(dir, "b.jpg")];
   await makePhoto(photos[0], 0);
@@ -70,7 +70,8 @@ async function main() {
   const quiet = (context) =>
     context.addInitScript(() => {
       try {
-        localStorage.setItem("trag-sape-kolacici", "1");
+        // Izbor o kolačićima je već zapisan, pa traka ne prekriva gumbe; mjerenje ostaje isključeno.
+        localStorage.setItem("trag-sape-privola", "denied");
       } catch {}
     });
   const errors = [];
@@ -91,6 +92,9 @@ async function main() {
   await owner.goto(`${base}/izradi`, { waitUntil: "networkidle" });
   await owner.fill("#name", "Žućo Đurđević");
   await owner.selectOption("#species", "pas");
+  // Pasmina, spol i datumi stoje sklopljeni ispod imena i vrste.
+  expect(!(await owner.locator("#breed").isVisible()), "neobavezna polja nisu sklopljena");
+  await owner.click("summary:has-text('Pasmina, spol i datumi')");
   await owner.fill("#breed", "mješanac");
   await owner.fill('input[name="birth_year"]', "2011");
   await owner.fill('input[name="death_day"]', "2");
@@ -108,21 +112,26 @@ async function main() {
 
   await owner.click('button:has-text("Na pregled")');
   await owner.waitForURL(/\/pregled/, { timeout: 60000 });
-  await owner.waitForSelector("#email", { timeout: 60000 });
-  await owner.fill("#email", email);
-  await owner.click('button:has-text("Pošalji mi kod")');
-  await owner.waitForSelector("#code", { timeout: 30000 });
-  await owner.fill("#code", await codeFor(email));
-  await owner.click('button:has-text("Potvrdi")');
-  await owner.waitForSelector('button:has-text("Objavi besplatno")', { timeout: 60000 });
-  ok("potvrda e-maila kodom");
-
+  // Objava ide odmah uz upisanu adresu; kod se prije objave ne traži.
+  await owner.waitForSelector("#publish-email", { timeout: 60000 });
+  expect((await owner.locator("#code").count()) === 0, "pregled još traži kod prije objave");
+  await owner.fill("#publish-email", email);
   await owner.click('button:has-text("Objavi besplatno")');
   await owner.waitForURL(/\/spomen\/.+objavljeno=1/, { timeout: 60000 });
   const publicUrl = owner.url().split("?")[0];
   const slug = publicUrl.split("/spomen/")[1];
   expect(/^zuco-durdevic-[a-f0-9]{6}$/.test(slug), `neočekivana adresa: ${slug}`);
-  ok(`objava na /spomen/${slug}`);
+  await owner.waitForSelector("text=Potvrdi adresu iz e-maila", { timeout: 30000 });
+  ok(`objava bez koda na /spomen/${slug}`);
+
+  // Adresa se potvrđuje nakon objave, poveznicom koja traži klik na gumb.
+  await owner.goto(base + (await confirmPathFor(email)), { waitUntil: "domcontentloaded" });
+  await owner.click('button:has-text("Potvrdi i nastavi")');
+  await owner.waitForURL(/\/moji-ljubimci/, { timeout: 60000 });
+  await owner.goto(publicUrl, { waitUntil: "domcontentloaded" });
+  await owner.waitForSelector("text=Ovo je tvoj spomen", { timeout: 30000 });
+  expect((await owner.locator("text=Potvrdi adresu iz e-maila").count()) === 0, "traka i dalje traži potvrdu adrese");
+  ok("potvrda adrese poveznicom nakon objave");
 
   // --- posjetitelj
   const visitorContext = await browser.newContext(options);
@@ -132,6 +141,12 @@ async function main() {
   await visitor.goto(publicUrl, { waitUntil: "domcontentloaded" });
   await visitor.waitForSelector("h1");
   expect((await visitor.locator("text=Ovo je tvoj spomen").count()) === 0, "posjetitelj vidi traku vlasnika");
+  // Besplatni spomen javno prikazuje obje fotografije.
+  const shown = await visitor.locator('img[src*="/slike/"]').evaluateAll((images) =>
+    [...new Set(images.map((image) => /\/slike\/([0-9a-f-]{36})/.exec(image.getAttribute("src") || "")?.[1]).filter(Boolean))].length,
+  );
+  expect(shown === 2, `besplatni spomen javno prikazuje ${shown} fotografija, a ne 2`);
+  ok("obje fotografije besplatnog spomena su javne");
   await visitor.waitForSelector('button:has-text("Zapali svijeću"):not([disabled])', { timeout: 30000 });
   await visitor.click('button:has-text("Zapali svijeću")');
   await visitor.waitForSelector('button:has-text("Svijeća gori")', { timeout: 30000 });
@@ -164,7 +179,7 @@ async function main() {
   ok("kartice za dijeljenje");
 
   // --- privatnost (paket ovdje postavlja servisna uloga, kao što bi nakon plaćanja webhook)
-  if (supabaseUrl && secretKey) {
+  if (secretKey) {
     const headers = { apikey: secretKey, Authorization: `Bearer ${secretKey}`, "Content-Type": "application/json" };
     const rows = await (await fetch(`${supabaseUrl}/rest/v1/memorials?slug=eq.${slug}&select=id`, { headers })).json();
     const id = rows[0].id;
@@ -188,6 +203,8 @@ async function main() {
     await owner.click('button:has-text("Trajno obriši spomen")');
     await owner.waitForURL(/\/moji-ljubimci$/, { timeout: 30000 });
     ok("brisanje spomena");
+  } else {
+    console.log("  - privatnost preskočena: nema SUPABASE_SECRET_KEY (lokalni ključ ide u naredbu)");
   }
 
   await browser.close();

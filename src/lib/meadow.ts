@@ -399,10 +399,115 @@ export function isMeadowPetal(value: unknown): value is MeadowPetal {
 }
 
 /**
- * Cvijet kako ga dobiva preglednik: [broj, ime, vrsta, boja, adresa spomena ili "", dan ostavljanja YYYY-MM-DD,
- * redni broj u svijetu].
+ * Cvijet kako ga dobiva preglednik: [broj, ime, vrsta, boja, adresa spomena ili "", dan ostavljanja YYYY-MM-DD
+ * (po zagrebačkom kalendaru), redni broj u svijetu, svježina: 1 = ostavljen danas, 2 = jučer, 0 = ranije].
  */
-export type MeadowRow = [number, string, number, number, string, string, number];
+export type MeadowRow = [number, string, number, number, string, string, number, Freshness];
+
+/** Je li cvijet ostavljen danas (1), jučer (2) ili ranije (0); računa poslužitelj po zagrebačkom kalendaru. */
+export type Freshness = 0 | 1 | 2;
+
+/** Datum u Zagrebu kao YYYY-MM-DD. */
+export function zagrebDay(date: Date): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zagreb", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
+}
+
+/** Svježina cvijeta: uspoređuje dan ostavljanja s današnjim danom, oba po zagrebačkom kalendaru (YYYY-MM-DD). */
+export function freshness(day: string, today: string): Freshness {
+  if (day === today) return 1;
+  const [year, month, date] = today.split("-").map(Number);
+  const yesterday = new Date(Date.UTC(year, month - 1, date - 1)).toISOString().slice(0, 10);
+  return day === yesterday ? 2 : 0;
+}
+
+/** Najveći dan u mjesecu za „dan kojeg se sjećaš”; veljača prima i 29. */
+export function daysInRememberMonth(month: number): number {
+  return month === 2 ? 29 : [4, 6, 9, 11].includes(month) ? 30 : 31;
+}
+
+export function isRememberDay(month: unknown, day: unknown): boolean {
+  return (
+    typeof month === "number" && typeof day === "number" && Number.isInteger(month) && Number.isInteger(day) &&
+    month >= 1 && month <= 12 && day >= 1 && day <= daysInRememberMonth(month)
+  );
+}
+
+export type AnniversaryDue = { kind: "placed"; years: number } | { kind: "day" } | null;
+
+/**
+ * Treba li danas poslati godišnji podsjetnik za trag. Uz upisan „dan kojeg se sjećaš” šalje se taj dan
+ * (prvi put najranije dan nakon ostavljanja traga), inače na godišnjicu dana kad je cvijet dobio mjesto.
+ * 29. veljače se u običnoj godini šalje 28. veljače; u istoj godini nikad dvaput.
+ */
+export function anniversaryDue(
+  flower: { placedAt: string; rememberMonth: number | null; rememberDay: number | null; lastYear: number | null },
+  now: Date,
+): AnniversaryDue {
+  const [year, month, day] = zagrebDay(now).split("-").map(Number);
+  if ((flower.lastYear ?? 0) >= year) return null;
+  const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  const due = (m: number, d: number) => m === month && (m === 2 && d === 29 && !leap ? 28 : d) === day;
+  const placedDay = zagrebDay(new Date(flower.placedAt));
+  const [placedYear, placedMonth, placedDate] = placedDay.split("-").map(Number);
+  if (flower.rememberMonth !== null && flower.rememberDay !== null) {
+    return due(flower.rememberMonth, flower.rememberDay) && placedDay < zagrebDay(now) ? { kind: "day" } : null;
+  }
+  return placedYear < year && due(placedMonth, placedDate) ? { kind: "placed", years: year - placedYear } : null;
+}
+
+/** Ključ pasmine za spajanje u filtru: bez razlike u velikim slovima, dijakritici, razmacima i interpunkciji. */
+export function breedKey(breed: string): string {
+  return breed
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+/** Zapisi koji znače isto, a ne razlikuju se samo pravopisom. Ključ i vrijednosti su u obliku `breedKey`. */
+const BREED_ALIASES: Record<string, string> = {
+  mjesanka: "mjesanac",
+  mijesanac: "mjesanac",
+  mijesanka: "mjesanac",
+  mjesanac: "mjesanac",
+  mix: "mjesanac",
+  mixed: "mjesanac",
+  krizanac: "mjesanac",
+  krizanka: "mjesanac",
+  "mjesani pas": "mjesanac",
+  "mjesana pasmina": "mjesanac",
+};
+
+export type BreedGroup = { key: string; label: string; variants: string[] };
+
+/**
+ * Pasmine za filtar: ista pasmina pisana na više načina postaje jedna stavka. Spaja se samo pri prikazu;
+ * `variants` su izvorni zapisi (mala slova, bez rubnih razmaka) po kojima se zatim traže spomeni.
+ * Naziv skupine je prvi zapis u popisu, a popis stiže poredan po učestalosti.
+ */
+export function groupBreeds(breeds: readonly string[]): BreedGroup[] {
+  const groups = new Map<string, BreedGroup>();
+  for (const breed of breeds) {
+    const plain = breedKey(breed);
+    if (plain === "") continue;
+    const key = BREED_ALIASES[plain] ?? plain;
+    const group = groups.get(key);
+    if (group) {
+      if (!group.variants.includes(breed)) group.variants.push(breed);
+    } else {
+      groups.set(key, { key, label: breed, variants: [breed] });
+    }
+  }
+  return [...groups.values()];
+}
+
+/** Ključ skupine za zadani zapis pasmine (npr. iz adrese), isti kakav daje `groupBreeds`. */
+export function breedGroupKey(breed: string): string {
+  const plain = breedKey(breed);
+  return BREED_ALIASES[plain] ?? plain;
+}
 
 export type DayPhase = "dawn" | "day" | "dusk" | "night";
 
@@ -465,6 +570,7 @@ export const SCENE_COLORS = {
   sunRing: "rgba(248,185,59,0.45)",
   horizon: "rgba(194,69,31,0.22)",
   stem: "#7FA889",
+  leaf: "#6C9A78",
   label: "#33242B",
   labelHalo: "rgba(255,250,240,0.85)",
   glow: "rgba(255,255,255,0.95)",
@@ -510,7 +616,7 @@ export const WEEK_THRESHOLD = 5;
 
 /** Koliko je cvjetova stiglo u zadnjih sedam dana (uključujući današnji), po zagrebačkom kalendaru. */
 export function newInLastWeek(days: readonly string[], now: Date = new Date()): number {
-  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zagreb", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+  const today = zagrebDay(now);
   const [year, month, day] = today.split("-").map(Number);
   const from = new Date(Date.UTC(year, month - 1, day - 6)).toISOString().slice(0, 10);
   return days.filter((item) => item >= from && item <= today).length;

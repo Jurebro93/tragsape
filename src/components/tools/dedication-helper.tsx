@@ -1,5 +1,7 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import type { Route } from "next";
 import { useState, type FormEvent } from "react";
 import { CheckGroup, ChoiceGroup } from "@/components/tools/choice-group";
 import { EditableSuggestion } from "@/components/tools/editable-suggestion";
@@ -20,6 +22,7 @@ import {
   type DedicationTopic,
   type DedicationVoice,
 } from "@/lib/tools/dedication";
+import { dedicationContinueHref, stashHandoff } from "@/lib/tools/handoff";
 import { useHydrated } from "@/lib/use-hydrated";
 import { tools } from "@/messages/hr/tools";
 
@@ -37,6 +40,7 @@ type Shown = { round: number; suggestions: string[] };
  */
 export function DedicationHelper() {
   const hydrated = useHydrated();
+  const router = useRouter();
   const [name, setName] = useState("");
   const [tone, setTone] = useState<DedicationTone>("warm");
   const [voice, setVoice] = useState<DedicationVoice>("we");
@@ -59,6 +63,16 @@ export function DedicationHelper() {
     const suggestions = buildDedications({ name, tone, voice, parts: chosen });
     setEmpty(suggestions.length === 0);
     setShown(suggestions.length === 0 ? null : { round: (shown?.round ?? 0) + 1, suggestions });
+  }
+
+  /**
+   * Nastavak u izradu spomena: ime ide iza znaka # (stranica izrade ga sama makne iz adrese), a
+   * posveta se pamti samo u memoriji. Kopira je kartica prijedloga prije ovog poziva i sama upozori
+   * kad kopiranje ne uspije. Ništa od toga nije u upitu adrese.
+   */
+  function continueToMemorial(text: string) {
+    stashHandoff("dedication", text);
+    router.push(dedicationContinueHref(name) as Route);
   }
 
   return (
@@ -127,6 +141,7 @@ export function DedicationHelper() {
               {t.result.title}
             </h2>
             <p className="leading-relaxed text-plum-soft">{t.result.intro}</p>
+            <p className="leading-relaxed text-plum-soft">{t.result.continueNote}</p>
             {shown.suggestions.map((suggestion, index) => (
               <EditableSuggestion
                 key={`${shown.round}-${index}`}
@@ -134,6 +149,11 @@ export function DedicationHelper() {
                 label={fill(t.result.itemLabel, { index: index + 1 })}
                 initial={suggestion}
                 maxLength={DEDICATION_MAX}
+                action={{
+                  label: t.result.continueCta,
+                  copyFailed: t.result.continueCopyFailed,
+                  onUse: continueToMemorial,
+                }}
               />
             ))}
           </section>
