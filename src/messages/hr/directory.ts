@@ -106,7 +106,7 @@ export const directory = {
     title: "Imenik za vlasnike ljubimaca",
     lead: "Kad ti treba veterinar u blizini ili krematorij, ovdje su provjereni podaci s adresom, telefonom i kartom.",
     vets: "Veterinari u Hrvatskoj",
-    vetsLead: "{count} ambulanti, praksi, klinika i bolnica, po gradovima",
+    vetsLead: "Ambulante, prakse, klinike i bolnice po gradovima. Ukupno: {count}.",
     cremation: "Krematoriji i groblja",
     cremationLead: "{count} provjerenih, s cijenama iz njihovih cjenika",
   },
@@ -123,11 +123,11 @@ export const directory = {
       groblje: "Groblja za ljubimce",
       posrednik: "Organizacija kremacije",
     },
-    /** Miran redak prema Velikoj livadi, ispod popisa. */
+    /** Miran redak prema Livadi sjećanja, ispod popisa. */
     meadow: {
       title: "Mjesto za ime ljubimca",
-      text: "Na Velikoj livadi možeš ostaviti cvijet s imenom ljubimca. Besplatno je i ostaje.",
-      cta: "Otvori Veliku livadu",
+      text: "Na Livadi sjećanja možeš ostaviti cvijet s imenom ljubimca. Besplatno je.",
+      cta: "Otvori Livadu sjećanja",
     },
     pickup: "Preuzimanje tijela",
     services: "Usluge",

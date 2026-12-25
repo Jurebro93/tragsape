@@ -91,7 +91,7 @@ describe("dnevni posao", () => {
 
     const shown = describeDailyRun(run, new Date(run.finished_at).getTime() + 1000);
     expect(shown.ok).toBe(true);
-    expect(shown.detail).toContain("godišnji podsjetnici 2, pokloni 1, podsjetnici s Livade 3, ponude Memorijala 0, potvrde kupnje 4");
+    expect(shown.detail).toContain("godišnji podsjetnici 2, pokloni 1, podsjetnici s livade 3, ponude Memorijala 0, potvrde kupnje 4");
     expect(shown.detail).toContain("pregledano narudžbi na čekanju 5, plaćeno a neispunjeno 0");
   });
 

@@ -1,7 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
- * Godišnji podsjetnici s Velike livade: svatko kome je danas dan dobiva točno jednu poruku, i kad ih je više
+ * Godišnji podsjetnici s Livade sjećanja: svatko kome je danas dan dobiva točno jednu poruku, i kad ih je više
  * nego što API vrati u jednom odgovoru (1000 redaka), kad posao krene dvaput i kad slanje ne uspije.
  * E-mail se ovdje ne šalje stvarno.
  */

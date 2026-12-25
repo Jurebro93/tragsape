@@ -200,4 +200,4 @@ Uginuće označenog ljubimca prijavljuje se u roku od sedam dana, a podaci se mi
 
 ## Sljedeći korak
 
-Stvari mogu čekati, a sjećanja se s vremenom mute. Ako želiš, fotografije i nekoliko rečenica možeš već sada staviti na jedno mjesto: [izradi spomen](/izradi), osnovni je besplatan. Sve ostalo što slijedi u prvim danima nalazi se u članku [Što učiniti kad ljubimac ugine](/vodic/sto-uciniti-kad-ljubimac-ugine).
+Stvari mogu čekati, a sjećanja se s vremenom mute. Ako želiš, fotografije i nekoliko rečenica možeš već sada staviti na jedno mjesto: [izradi besplatni spomen](/izradi). Sve ostalo što slijedi u prvim danima nalazi se u članku [Što učiniti kad ljubimac ugine](/vodic/sto-uciniti-kad-ljubimac-ugine).

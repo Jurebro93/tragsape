@@ -277,7 +277,7 @@ describe("sažetak", () => {
     expect(
       plain(summarySentences({ ...period, trends, funnel, orders: metric("orders", 2, 1), revenue: metric("revenue", 5800, 2900) })),
     ).toEqual([
-      "Jasno više nego prije: započeti spomeni, 24 (prije 8). Jasno manje nego prije: tragovi na Livadi, 5 (prije 30).",
+      "Jasno više nego prije: započeti spomeni, 24 (prije 8). Jasno manje nego prije: cvjetovi na livadi, 5 (prije 30).",
       "Najviše se odustaje odmah nakon upisa imena: 10 od 24 spomena (broji se od 16. 12.).",
       "2 plaćene narudžbe, prihod 58,00 € (prije 1 narudžba i 29,00 €).",
     ]);

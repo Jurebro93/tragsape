@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, use, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, use, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { FREE_EXAMPLE_HASH } from "@/components/examples/free-example";
 import { cn } from "@/lib/cn";
 
 type Tiers = {
@@ -12,13 +13,26 @@ type Tiers = {
 
 const TierContext = createContext<Tiers | null>(null);
 
+function subscribeHash(callback: () => void): () => void {
+  window.addEventListener("hashchange", callback);
+  return () => window.removeEventListener("hashchange", callback);
+}
+
 /**
  * Primjer istog izmišljenog ljubimca u dva paketa. Stanje živi samo u pregledniku, kao na pregledu
- * u izradi: adresa se ne čita i ne mijenja, pa stranica ostaje statična. Prikazuje se uvijek samo
- * jedna inačica, da se oznake sekcija (#pisma, #knjiga) na stranici ne ponavljaju.
+ * u izradi. Iz adrese se čita jedino oznaka `#besplatni` (`FREE_EXAMPLE_HREF`), i to u pregledniku,
+ * pa stranica ostaje statična. Prikazuje se uvijek samo jedna inačica, da se oznake sekcija
+ * (#pisma, #knjiga) na stranici ne ponavljaju.
  */
 export function ExampleTiers({ free, paid }: { free: ReactNode; paid: ReactNode }) {
-  const [showPaid, setShowPaid] = useState(true);
+  const startFree = useSyncExternalStore(
+    subscribeHash,
+    () => window.location.hash === FREE_EXAMPLE_HASH,
+    () => false,
+  );
+  // Dok posjetitelj sam ne odabere paket, vrijedi oznaka iz adrese.
+  const [chosen, setChosen] = useState<boolean | null>(null);
+  const showPaid = chosen ?? !startFree;
   const [switched, setSwitched] = useState(false);
   return (
     <TierContext
@@ -27,7 +41,7 @@ export function ExampleTiers({ free, paid }: { free: ReactNode; paid: ReactNode 
         choose: (value) => {
           if (value !== showPaid) {
             setSwitched(true);
-            setShowPaid(value);
+            setChosen(value);
           }
         },
         switched,

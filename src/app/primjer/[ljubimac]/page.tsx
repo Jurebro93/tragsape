@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { exampleMemorial, examplePath, isExamplePetKey } from "@/lib/example-memorials";
 import { EXAMPLE_PETS } from "@/lib/examples";
+import { marketing } from "@/messages/hr/marketing";
 import { ExampleView } from "../example-view";
+
+const t = marketing.example;
 
 /** Primjeri osim Meda, koji je na /primjer. Svi su izmišljeni i označeni kao primjer. */
 export function generateStaticParams(): Array<{ ljubimac: string }> {
@@ -12,12 +15,12 @@ export function generateStaticParams(): Array<{ ljubimac: string }> {
 export async function generateMetadata({ params }: PageProps<"/primjer/[ljubimac]">): Promise<Metadata> {
   const { ljubimac } = await params;
   if (!isExamplePetKey(ljubimac) || ljubimac === "medo") {
-    return { title: "Primjer memorijala", robots: { index: false, follow: false } };
+    return { title: t.metaTitle, robots: { index: false, follow: false } };
   }
   const { memorial } = exampleMemorial(ljubimac);
   return {
-    title: `Primjer memorijala: ${memorial.breed ?? memorial.name}`,
-    description: "Pogledaj kako izgleda spomen-stranica na Tragu šape. Ljubimac na ovom primjeru je izmišljen.",
+    title: `${t.metaTitle}: ${memorial.breed ?? memorial.name}`,
+    description: t.metaDescription,
     alternates: { canonical: examplePath(ljubimac) },
   };
 }

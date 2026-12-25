@@ -2,19 +2,28 @@
 
 import Link from "next/link";
 import type { Route } from "next";
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import type { MeadowConfirmState } from "@/app/livada/potvrda/actions";
 import { Button } from "@/components/ui/button";
 import { keepValues } from "@/lib/keep-values";
 import { memorialStartHref } from "@/lib/meadow";
-import { placeText } from "@/lib/meadow-text";
 import { fill } from "@/lib/text";
 import { meadow } from "@/messages/hr/meadow";
 import { rememberMine } from "./mine";
 
 const t = meadow.confirm;
 
-/** Gumb koji potvrđuje trag iz poveznice; nakon potvrde pamti trag u ovom pregledniku kao „Moj trag”. */
+/** Naslov i uputa prije potvrde; stoje i dok se poveznica čita iz adrese. */
+export function MeadowConfirmIntro() {
+  return (
+    <>
+      <h1 className="text-4xl font-extrabold leading-tight">{t.title}</h1>
+      <p className="text-lg leading-relaxed">{t.body}</p>
+    </>
+  );
+}
+
+/** Gumb koji potvrđuje trag iz poveznice; nakon potvrde pamti trag u ovom pregledniku kao „Moj cvijet”. */
 export function MeadowConfirmForm({
   token,
   action,
@@ -24,19 +33,23 @@ export function MeadowConfirmForm({
 }) {
   const [state, dispatch, pending] = useActionState<MeadowConfirmState, FormData>(action, { status: "idle" });
 
+  const done = useRef<HTMLHeadingElement>(null);
+
+  // Uputa „Klikni gumb” nestaje zajedno s gumbom, pa fokus prelazi na novi naslov.
   useEffect(() => {
-    if (state.status === "done") rememberMine(state.number);
+    if (state.status !== "done") return;
+    rememberMine(state.number);
+    done.current?.focus({ preventScroll: true });
   }, [state]);
 
   if (state.status === "done") {
     return (
-      <div role="status" className="flex flex-col items-start gap-3 rounded-3xl bg-mint px-5 py-5">
-        <p className="font-display text-2xl font-extrabold [overflow-wrap:anywhere]">{fill(t.doneTitle, { name: state.name })}</p>
+      <div className="flex flex-col items-start gap-3 rounded-3xl bg-mint px-5 py-5">
+        <h1 ref={done} tabIndex={-1} className="text-3xl font-extrabold leading-tight outline-none [overflow-wrap:anywhere]">
+          {fill(t.doneTitle, { name: state.name })}
+        </h1>
         <p className="text-[17px]">
-          {fill(t.doneBody, {
-            number: state.number.toLocaleString("hr-HR"),
-            place: placeText(state.species, state.zoneIndex),
-          })}
+          {fill(t.doneBody, { number: state.number.toLocaleString("hr-HR") })}
         </p>
         <p className="text-[15px] text-plum-soft">{t.doneHint}</p>
         <div className="flex flex-wrap gap-2">
@@ -65,17 +78,23 @@ export function MeadowConfirmForm({
   }
   if (state.status === "invalid") {
     return (
-      <p role="status" className="rounded-3xl bg-butter px-5 py-4 font-medium">
-        {t.invalid}
-      </p>
+      <>
+        <h1 className="text-4xl font-extrabold leading-tight">{t.title}</h1>
+        <p role="status" className="rounded-3xl bg-butter px-5 py-4 font-medium">
+          {t.invalid}
+        </p>
+      </>
     );
   }
   return (
-    <form action={dispatch} onSubmit={keepValues(dispatch)}>
-      <input type="hidden" name="t" value={token} />
-      <Button type="submit" disabled={pending}>
-        {t.button}
-      </Button>
-    </form>
+    <>
+      <MeadowConfirmIntro />
+      <form action={dispatch} onSubmit={keepValues(dispatch)}>
+        <input type="hidden" name="t" value={token} />
+        <Button type="submit" disabled={pending}>
+          {t.button}
+        </Button>
+      </form>
+    </>
   );
 }

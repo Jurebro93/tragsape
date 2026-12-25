@@ -1,6 +1,6 @@
 # Trag šape
 
-Trag šape je hrvatski servis na kojem vlasnik izradi trajnu spomen-stranicu za ljubimca kojeg više nema. Osnovni spomen je besplatan, a prošireni paketi, geste i poklon plaćaju se jednokratno.
+Trag šape je hrvatski servis na kojem vlasnik izradi trajnu spomen-stranicu za ljubimca kojeg više nema. Besplatni spomen ne košta ništa, a Memorijal, geste i poklon plaćaju se jednokratno.
 
 Pravila rada su u [`AGENTS.md`](AGENTS.md), a arhitektura u [`docs/arhitektura.md`](docs/arhitektura.md).
 

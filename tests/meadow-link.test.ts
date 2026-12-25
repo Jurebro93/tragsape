@@ -7,7 +7,7 @@ process.env.HASH_SECRET ??= "testna-tajna-za-sazetke";
 vi.mock("next/cache", () => ({ cacheLife: vi.fn(), cacheTag: vi.fn(), revalidateTag: vi.fn(), updateTag: vi.fn() }));
 
 /**
- * Velika livada, drugi dio: jedan cvijet umjesto dva (veza traga i javnog spomena), kartica cvijeta sa
+ * Livada sjećanja, drugi dio: jedan cvijet umjesto dva (veza traga i javnog spomena), kartica cvijeta sa
  * spomenom, dan kojeg se sjećaš i filtar pasmina. Težište je privatnost: spomen koji nije javan nikad ne
  * ostavlja vezu ni svoju adresu na cvijetu.
  */
@@ -61,7 +61,7 @@ const memorialFlowers = async (memorialId: string) =>
 
 const slugOf = async (memorialId: string) => (await admin.from("memorials").select("slug").eq("id", memorialId).single()).data?.slug ?? "";
 
-/** Što javnost vidi o cvijetu: redak s livade, stranica traga i kartica spomena. */
+/** Što javnost vidi o cvijetu: redak s livade, stranica cvijeta i kartica spomena. */
 async function publicView(number: number) {
   const row = await anon.from("meadow_flowers").select("number, name, memorial_slug, status").eq("number", number).maybeSingle();
   const trail = await anon.rpc("public_meadow_trail", { p_number: number });
@@ -99,7 +99,7 @@ afterAll(async () => {
   await cleanupUsers();
 });
 
-describe("Velika livada: jedan cvijet umjesto dva", () => {
+describe("Livada sjećanja: jedan cvijet umjesto dva", () => {
   it("javni spomen vlasnika traga veže se na njegov cvijet i ne stvara drugi", async () => {
     const name = petName("Žućo");
     const flower = await leaveFlower(name, owner.email.toUpperCase());
@@ -274,7 +274,7 @@ describe("Velika livada: jedan cvijet umjesto dva", () => {
   });
 });
 
-describe("Velika livada: moderacija vezanog traga", () => {
+describe("Livada sjećanja: moderacija vezanog traga", () => {
   it("admin prepoznaje posjetiteljev cvijet i kad je vezan uz spomen, i može ga sakriti", async () => {
     const moderator = await createUser("livada-admin");
     expect((await admin.from("profiles").update({ role: "admin" }).eq("id", moderator.id)).error).toBeNull();
@@ -317,7 +317,7 @@ describe("Velika livada: moderacija vezanog traga", () => {
   });
 });
 
-describe("Velika livada: kartica cvijeta sa spomenom", () => {
+describe("Livada sjećanja: kartica cvijeta sa spomenom", () => {
   it("vraća podatke samo za objavljen javni spomen, i preko rute", async () => {
     const name = petName("Kartica");
     const memorialId = await publish(owner, name);
@@ -346,7 +346,7 @@ describe("Velika livada: kartica cvijeta sa spomenom", () => {
   });
 });
 
-describe("Velika livada: dan kojeg se sjećaš", () => {
+describe("Livada sjećanja: dan kojeg se sjećaš", () => {
   it("upisuje se samo ispravnim ključem, uz uključen podsjetnik i ispravan datum", async () => {
     const flower = await leaveFlower(petName("Pamtim"), `${crypto.randomUUID().slice(0, 8)}@test.tragsape.local`, { anniversary: true });
     const save = (key: string, month: number, day: number, number = flower.number) =>

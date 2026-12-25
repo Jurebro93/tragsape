@@ -6,25 +6,27 @@
 export const marketing = {
   home: {
     hero: {
-      eyebrow: "Spomen-stranica za ljubimca",
-      title: "Mjesto gdje ostaje njihova priča",
-      promise: "Fotografija, posveta i sjećanja obitelji i prijatelja na jednoj stranici.",
+      eyebrow: "Za ljubimca kojeg više nema",
+      title: "Mjesto gdje ostaje uspomena",
+      promise: "Besplatni spomen je stranica s fotografijom, tvojom posvetom i porukama obitelji i prijatelja.",
       /** Dva paketa u prvom zaslonu; cijena Memorijala dolazi s poslužitelja. */
       offer: {
         label: "Što je besplatno, a što se plaća",
-        free: { name: "Besplatni spomen", price: "0 €", body: "Do 2 fotografije, posveta, knjiga sjećanja i svijeće." },
+        free: { name: "Besplatni spomen", price: "0 €", body: "Do 2 fotografije, posveta, poruke i svijeće. Vide ga svi." },
         memorial: {
           name: "Memorijal",
           priceNote: "jednokratno",
-          body: "Do 50 fotografija, životna priča, vremenska crta, pisma i privatnost.",
+          body: "Kad to nije dovoljno: do 50 fotografija, životna priča i pisma. Ti biraš tko ga vidi.",
         },
       },
       primaryCta: "Izradi besplatni spomen",
       secondaryCta: "Pogledaj primjer",
-      meadowCta: "Ostavi trag na Velikoj livadi",
-      meadowNote: "Najlakši početak: ime ljubimca i cvijet na livadi. Besplatno je.",
-      note: "Bez računa i bez kartice. Gotovo za nekoliko minuta.",
+      meadowCta: "Ostavi cvijet na Livadi sjećanja",
+      meadowNote: "Za cvijet su dovoljni ime, vrsta i tvoj e-mail. Besplatno je.",
+      note: "Ne treba ti ni lozinka ni kartica, samo e-mail. Plaćaš jedino ako želiš više od besplatnog spomena.",
       previewLabel: "Primjer spomena",
+      /** Ime poveznice za čitač zaslona; ista kartica vodi na primjer spomena. */
+      previewAria: "Primjer spomena: {name}",
       previewCandle: "Zapali svijeću",
       previewQuote: "Ulica je tiša bez njega.",
       previewQuoteAuthor: "Ivana, susjeda",
@@ -37,7 +39,7 @@ export const marketing = {
     steps: {
       title: "Tri koraka",
       items: [
-        { title: "Ime i datumi", body: "Dovoljni su i samo mjesec ili godina." },
+        { title: "Ime i vrsta", body: "Datume možeš dodati kasnije, i nakon objave." },
         { title: "Fotografija i posveta", body: "Nekoliko rečenica o onome što pamtiš." },
         { title: "Pregled i objava", body: "Objavljuješ tek kad ti izgleda kako treba." },
       ],
@@ -48,14 +50,23 @@ export const marketing = {
       free: {
         name: "Besplatni spomen",
         price: "0 €",
-        note: "Uvijek javan i zauvijek besplatan.",
-        tiles: ["Do 2 fotografije", "Posveta", "Knjiga sjećanja", "Svijeće", "Mjesto na Livadi", "Kartica za dijeljenje"],
+        note: "Uvijek javan: može ga vidjeti svatko.",
+        tiles: ["Do 2 fotografije", "Posveta", "Knjiga sjećanja", "Svijeće", "Mjesto na livadi", "Slika za dijeljenje"],
       },
       memorial: {
         name: "Memorijal",
         priceNote: "jednokratno, bez pretplate",
-        note: "Za cijelu priču i odluku tko je smije vidjeti.",
-        tiles: ["Do 50 fotografija", "Životna priča", "Video", "Vremenska crta", "Pisma", "Privatnost", "Obitelj kao suradnici", "QR kod"],
+        note: "Kad dvije fotografije i posveta nisu dovoljne.",
+        tiles: [
+          "Do 50 fotografija",
+          "Životna priča",
+          "Poveznica na video",
+          "Vremenska crta",
+          "Pisma ljubimcu",
+          "Ti biraš tko vidi",
+          "Obitelj može sudjelovati",
+          "QR kod za ispis",
+        ],
       },
       cta: "Usporedi u cjeniku",
       /** Više ljubimaca: popust iz postavki u bazi i obiteljska stranica. */
@@ -67,10 +78,10 @@ export const marketing = {
     },
     meadow: {
       eyebrow: "Livada sjećanja",
-      title: "Nisu sami na livadi",
-      body: "Svaki javni spomen dobiva mjesto na zajedničkoj Livadi. Svake večeri u 21:00 je sat svijeća.",
-      trace: "Ne moraš odmah izraditi spomen. Na Velikoj livadi možeš ostaviti cvijet s imenom ljubimca, besplatno.",
-      cta: "Ostavi trag na livadi",
+      title: "Cvijet s imenom ljubimca",
+      body: "Ne moraš odmah izraditi spomen. Na Livadi sjećanja možeš ostaviti samo cvijet. Besplatno je.",
+      trace: "Svaki javni spomen dobiva i svoj cvijet.",
+      cta: "Ostavi cvijet",
     },
     /** Poklon i geste: što može netko tko nije vlasnik spomena. Iznosi dolaze s poslužitelja. */
     others: {
@@ -83,7 +94,7 @@ export const marketing = {
       where: "Ostavlja se na dnu spomena, uz ime i kratku poruku.",
       priceLabel: "Gesta",
       priceFrom: "od {price}",
-      cta: "Pronađi spomen na Livadi",
+      cta: "Pronađi spomen na livadi",
       kinds: {
         candle: "Svijeća",
         paw: "Šapica",
@@ -102,8 +113,8 @@ export const marketing = {
     },
     donation: {
       eyebrow: "Donacija",
-      title: "Dio svakog memorijala ide azilu",
-      body: "Od svakog plaćenog memorijala {amount} ide azilu za životinje.",
+      title: "Dio svakog plaćenog Memorijala ide azilu",
+      body: "Od svakog plaćenog Memorijala {amount} ide azilu za životinje.",
       shelterSet: "Trenutačno je to {shelter}.",
       shelterPending: "Azil još nije odabran; do tada se svaki iznos bilježi, a zbroj je javan.",
       cta: "Pogledaj donacije",
@@ -124,6 +135,8 @@ export const marketing = {
 
   /** Stranica primjera: što je na njoj besplatno, a što dio Memorijala. */
   example: {
+    metaTitle: "Primjer spomena",
+    metaDescription: "Pogledaj kako izgleda spomen-stranica na Tragu šape. Ljubimac na ovom primjeru je izmišljen.",
     /** Prekidač na vrhu primjera: isti izmišljeni ljubimac kao besplatni spomen ili kao Memorijal. */
     switch: {
       label: "Paket na ovom primjeru",
@@ -150,7 +163,7 @@ export const marketing = {
       gallery: "Galerija fotografija",
       timeline: "Vremenska crta",
       letters: "Pisma",
-      theme: "Tema stranice",
+      theme: "Izgled stranice",
     },
     gestures: "Geste ostavljaju posjetitelji i plaćaju se zasebno.",
     notShown: "U Memorijal stane i do 50 fotografija i poveznica na video. Ovaj primjer ih nema.",
@@ -170,7 +183,7 @@ export const marketing = {
     metaDescription:
       "Besplatni spomen i plaćeni paketi za više fotografija, priču i privatnost. Sva plaćanja su jednokratna, bez pretplate.",
     title: "Cjenik",
-    intro: "Osnovni spomen je besplatan. Tko želi više prostora za priču, plaća jednom. Pretplate nema.",
+    intro: "Besplatni spomen ne košta ništa. Tko želi više prostora za priču, plaća jednom. Pretplate nema.",
     tiersTitle: "Paketi",
     oneOff: "jednokratno",
     machine: {
@@ -191,11 +204,11 @@ export const marketing = {
           "Ime, vrsta, pasmina i datumi",
           "Do 2 fotografije",
           "Posveta do 300 znakova",
-          "Knjiga sjećanja koju moderiraš",
+          "Knjiga sjećanja: poruke drugih, a ti odlučuješ koje se vide",
           "Mjesto na Livadi sjećanja",
-          "Kartica za dijeljenje",
+          "Slika za dijeljenje, npr. na Facebooku",
         ],
-        note: "Uvijek javan.",
+        note: "Uvijek javan: može ga vidjeti svatko.",
         cta: "Izradi besplatni spomen",
       },
       memorial: {
@@ -203,16 +216,16 @@ export const marketing = {
         lead: "Sve iz besplatnog spomena, i:",
         features: [
           "Do 50 fotografija",
-          "Poveznica na video",
+          "Poveznica na video s YouTubea ili Vimea",
           "Životna priča, uz AI pomoćnika koji ti pomaže naći riječi i nikad ne piše u ime ljubimca",
           "Osobine i omiljene stvari",
-          "Vremenska crta",
-          "Pisma ljubimcu",
+          "Vremenska crta: dan dolaska, prvo more, selidba",
+          "Pisma ljubimcu, samo za tebe ili na spomenu",
           "Privatnost: javno, samo s poveznicom ili privatno",
-          "Obitelj kao suradnici",
-          "QR kod",
-          "E-mail podsjetnici: rođendan, dan udomljenja, godišnjica",
-          "Teme",
+          "Obitelj može dodavati fotografije i pisati",
+          "QR kod za ispis, npr. uz fotografiju ili na pločici",
+          "E-mail podsjetnici: rođendan, dan dolaska, godišnjica",
+          "Tri izgleda stranice",
         ],
         cta: "Počni izradu",
       },
@@ -239,15 +252,15 @@ export const marketing = {
     gift: {
       title: "Poklon",
       body: "Memorijal možeš platiti za prijatelja koji tuguje. Na e-mail dobiva tvoju osobnu poruku i poveznicu.",
-      cta: "Pokloni memorijal",
+      cta: "Pokloni Memorijal",
     },
     repeat: {
       title: "Više ljubimaca",
-      body: "Svaki sljedeći plaćeni memorijal na istom računu ima {pct}\u00a0% popusta.",
+      body: "Svaki sljedeći plaćeni Memorijal na istom računu ima {pct}\u00a0% popusta.",
     },
     donation: {
       title: "Donacija azilu",
-      body: "Od svakog plaćenog memorijala {amount} ide azilu za životinje.",
+      body: "Od svakog plaćenog Memorijala {amount} ide azilu za životinje.",
       shelterSet: "Trenutačno je to {shelter}.",
       shelterPending:
         "Azil još nije odabran; objavit ćemo ga čim bude. Do tada se svaki iznos bilježi, a zbroj je javan.",
@@ -268,8 +281,8 @@ export const marketing = {
           link: { label: "Uvjeti korištenja", href: "/uvjeti" },
         },
         {
-          question: "Može li spomen ostati besplatan zauvijek?",
-          answer: "Može. Besplatni spomen ostaje besplatan i ne moraš ga nikad nadograditi.",
+          question: "Moram li kasnije nešto platiti za besplatni spomen?",
+          answer: "Ne. Besplatni spomen ostaje besplatan, a plaćeni Memorijal je tvoj izbor.",
           link: null,
         },
       ],
@@ -281,7 +294,7 @@ export const marketing = {
     metaDescription: "Javna evidencija donacija azilu za životinje: koliko je prikupljeno i koliko isplaćeno.",
     title: "Donacije",
     intro:
-      "Od svakog plaćenog memorijala {amount} ide azilu za životinje. Ovdje je javna evidencija: koliko se skupilo i što je isplaćeno.",
+      "Od svakog plaćenog Memorijala {amount} ide azilu za životinje. Ovdje je javna evidencija: koliko se skupilo i što je isplaćeno.",
     introNoAmount: "Ovdje je javna evidencija donacija azilu za životinje: koliko se skupilo i što je isplaćeno.",
     totalsTitle: "Stanje",
     accrued: "Prikupljeno do sada",
@@ -295,7 +308,7 @@ export const marketing = {
     proof: "Potvrda o uplati",
     howTitle: "Kako se računa",
     how: [
-      "Donacija se bilježi kad je memorijal plaćen.",
+      "Donacija se bilježi kad je Memorijal plaćen.",
       "Ako se kupnja vrati, stornira se i ta donacija.",
       "Isplate objavljujemo ovdje nakon što su izvršene.",
     ],

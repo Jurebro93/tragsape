@@ -131,6 +131,15 @@ export function ArrowRightIcon(props: IconProps) {
   );
 }
 
+/** Strelica padajućeg izbornika (`Select`): izvorna je isključena, jer je na svakom uređaju drukčija. */
+export function ChevronDownIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M6 9l6 6 6-6" />
+    </Stroke>
+  );
+}
+
 export function LockIcon(props: IconProps) {
   return (
     <Stroke {...props}>

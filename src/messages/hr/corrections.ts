@@ -11,7 +11,7 @@ export const corrections = {
   thanksTitle: "Hvala, prijava je stigla",
   thanksBody: "Pregledat ćemo je i ispraviti podatak ako treba.",
   couponLead:
-    "Kao zahvalu šaljemo ti kod za {percent} % popusta na spomen za ljubimca. Ostavi e-mail i kod će ti stići za minutu.",
+    "Kao zahvalu šaljemo ti kod za {percent} % popusta na plaćeni Memorijal. Ostavi e-mail i kod će ti stići za minutu.",
   emailLabel: "Tvoj e-mail",
   emailPlaceholder: "ime@primjer.hr",
   emailNotice: "Adresu koristimo za slanje koda i, ako zatreba, za pitanje o tvojoj prijavi.",
@@ -32,7 +32,7 @@ export const corrections = {
     subject: "Hvala na prijavi: tvoj kod za {percent} % popusta",
     heading: "Hvala što pomažeš da podaci budu točni",
     received: "Tvoja prijava je stigla. Pregledat ćemo je i ispraviti podatak ako treba.",
-    code: "Kao zahvalu, ovo je tvoj kod za {percent} % popusta na spomen za ljubimca: {code}",
+    code: "Kao zahvalu, ovo je tvoj kod za {percent} % popusta na plaćeni Memorijal: {code}",
     howTo: "Kod upišeš pri plaćanju. Vrijedi za jednu kupnju, do {date}.",
     button: "Kako izgleda spomen",
     footnote: "Ovaj e-mail poslan je jednom, na tvoj zahtjev uz prijavu. Drugih poruka nećemo slati bez tvoje privole.",

@@ -3,6 +3,8 @@
 **Status:** v0.3 od 25. 11. 2026. Vlasnik je odabrao smjer B („Sunčano jutro”). Izgrađene su cjeline 1–5 i 7 te veći dio cjeline 8; cjelina 6 (Portret) nije. Stanje po cjelinama, što nije provjereno i gdje se izgrađeno razlikuje od ovog plana je u [`docs/stanje.md`](stanje.md).
 Vizualni smjerovi su na platnu: https://claude.ai/artifact/ST62Bbt8Uk5U9Ea7y13Zsk
 
+**Nazivi (odluka vlasnika 25. 12. 2026.).** U sučelju se piše „cvijet”, „Livada sjećanja”, „besplatni spomen” i plaćeni „Memorijal”; livada je samo za ljubimce kojih više nema. Riječ „trag” ostaje u imenu Trag šape, sloganu, adresama (`/livada/trag/…`, `#trag`), događajima mjerenja, tablicama i kodu. „Spomen-stranica” nije ime proizvoda, nego opis za nekoga tko spomen još ne poznaje (naslov i opis za tražilice, slika za dijeljenje, poklon, pozivnica); drugdje piše „spomen”. U ovom dokumentu „memorijal” malim slovom znači spomen općenito, kao tablica `memorials`.
+
 ## 1. Stog
 
 Preporučeni stog (Next.js + Supabase + Stripe Checkout) je dobar izbor i ne vidim razlog za drugo.
@@ -33,7 +35,7 @@ Načela:
 /izradi                   izrada u tri koraka (ljubimac → priča i fotografije → pregled)
 /spomen/[slug]            javna stranica memorijala
 /s/[kljuc]                memorijal „samo s linkom" (neizvediv ključ)
-/livada                   Livada sjećanja, filtri ?vrsta=&pasmina=; u 21:00 sat svijeća
+/livada                   Livada sjećanja: cvjetovi i javni spomeni, filtri ?vrsta=&pasmina=; u 21:00 sat svijeća; #trag otvara obrazac za cvijet
 /obitelj/[slug]           obiteljska stranica (samo javni ljubimci računa)
 /poklon, /poklon/[kod]    kupnja poklona i preuzimanje
 /moji-ljubimci/...        vlasnikov prostor: uređivanje, poruke, privatnost, suradnici, pisma, QR, portret
@@ -157,7 +159,7 @@ Prije plaćanja kupac izričito pristaje da isporuka digitalnog sadržaja počne
 - **Ime ljubimca nikad u upitu adrese.** `/livada` i `/izradi` su praćene stranice, a mjerenje čita cijelu adresu. Ime i vrsta se zato prenose iza znaka `#` (npr. `/izradi#ime=…&vrsta=…`) ili skrivenim poljem obrasca. `src/components/consent/private-hash.ts` dio iza `#` miče iz adrese prije svakog slanja mjerenju i pamti ga samo u memoriji, za obrazac.
 - **Brojač stranica i lijevak.** `/api/brojac` broji otvaranja stranica s popisa `COUNTED_PAGES` (`src/lib/counted-pages.ts`; isti popis čuva i baza), a Vodič, imenik i javne spomene (`COUNTED_SECTIONS`) kao tri skupna zbroja. Za spomen se nikad ne šalje koji je, a privatni i „samo s poveznicom" se ne broje; članci imaju i vlastiti zbroj po danu (`article_views_daily`). Lijevak u adminu ne broji interne račune (admin i adrese s `admin_emails`); događaj oznaku `internal` dobiva pri upisu, pa ostaje isključen i kad se spomen ili narudžba kasnije obrišu.
 - **Statistika.** `/admin/statistika` čita dvije funkcije u bazi: `admin_statistics_days` (zbroj po zagrebačkom danu i mjeri) i `admin_statistics_period` (izvori, lijevak, stanje). Razdoblje su cijeli dani do jučer, a danas se prikazuje zasebno. Korak s fotografijom u lijevku broji i spomene koji su je preskočili i nastavili, da preskakanje ne izgleda kao odustajanje. Usporedba, početak mjerenja, izvori i sažetak su čista logika u `src/lib/statistics.ts`; nova skupina stranica koje se broje traži i novi red u `PAGE_WAVES`, inače bi zbroj otvorenja „porastao” samo zato što se broji više toga.
-- **Predmemorija Livade.** Popisi javnih spomena nose oznaku `livada`, a cvjetovi Velike livade zasebnu oznaku `livada-tragovi` (`MEADOW_TAG` u `src/server/meadow.ts`); novi trag osvježava samo drugu.
+- **Predmemorija livade.** Popisi javnih spomena nose oznaku `livada`, a cvjetovi zasebnu oznaku `livada-tragovi` (`MEADOW_TAG` u `src/server/meadow.ts`); novi cvijet osvježava samo drugu.
 
 ## 8. GDPR i kolačići
 

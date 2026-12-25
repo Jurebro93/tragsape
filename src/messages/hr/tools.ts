@@ -198,7 +198,7 @@ export const tools = {
       },
     ],
     nextStep: {
-      body: "Ako računaš za psa kojeg više nema, njegovu priču možeš sačuvati na spomen-stranici.",
+      body: "Ako računaš za psa kojeg više nema, možeš mu izraditi besplatni spomen.",
       link: "Izradi spomen",
     },
     sources: [
@@ -324,7 +324,7 @@ export const tools = {
       },
     ],
     nextStep: {
-      body: "Ako računaš za mačku koje više nema, njezinu priču možeš sačuvati na spomen-stranici.",
+      body: "Ako računaš za mačku koje više nema, možeš joj izraditi besplatni spomen.",
       link: "Izradi spomen",
     },
     sources: [
@@ -666,7 +666,7 @@ export const tools = {
       "Upiši nekoliko svojih riječi i dobij tri do četiri polazne rečenice za posvetu ljubimcu, do 300 znakova. Bez umjetne inteligencije; sve ostaje u tvom pregledniku.",
     title: "Pomoćnik za posvetu",
     intro:
-      "Prva rečenica je najteža. Odaberi ton, upiši nekoliko svojih riječi i dobit ćeš tri do četiri polazne rečenice koje možeš mijenjati dok ne zvuče kao ti. Posveta na spomen-stranici ima najviše 300 znakova.",
+      "Prva rečenica je najteža. Odaberi ton, upiši nekoliko svojih riječi i dobit ćeš tri do četiri polazne rečenice koje možeš mijenjati dok ne zvuče kao ti. Posveta na spomenu ima najviše 300 znakova.",
     privacy:
       "Ovo nije umjetna inteligencija: rečenice se slažu samo od onoga što upišeš, u tvom pregledniku. Ništa se ne sprema i ne šalje.",
     form: {
@@ -751,7 +751,7 @@ export const tools = {
         "Kopiranje nije uspjelo. Posvetu prenosimo u izradu, ali ne stigne ako se stranica putem ponovno učita. Tekst je označen: kopiraj ga ručno, pa ponovno dodirni „Nastavi sa spomenom”.",
     },
     nextStep: {
-      body: "Posvetu možeš zalijepiti u spomen-stranicu. Osnovni spomen je besplatan.",
+      body: "Posvetu možeš zalijepiti u besplatni spomen.",
       link: "Izradi spomen",
     },
   },
@@ -922,7 +922,7 @@ export const tools = {
       ],
     },
     nextStep: {
-      body: "Memorijal možeš i pokloniti.",
+      body: "Plaćeni Memorijal možeš i pokloniti.",
       link: "Pogledaj kako",
     },
     sources: [
@@ -1042,7 +1042,7 @@ export const tools = {
       },
     },
     nextStep: {
-      body: "Ako vam je bliska spomen-stranica: osnovni spomen je besplatan i možeš ga započeti kad god želiš.",
+      body: "Ako vam je bliska spomen-stranica, besplatni spomen možeš započeti kad god želiš.",
       link: "Izradi spomen",
     },
   },

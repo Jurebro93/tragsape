@@ -88,7 +88,7 @@ export function revalidateOrderTags(effects: OrderEffects): void {
     // Objava ili povrat mijenjaju i popise javnih spomena.
     revalidateTag("livada", NOW);
     revalidateTag("sitemap", NOW);
-    // Spomen koji plaćanjem prestane biti javan gubi i cvijet na Velikoj livadi; popis cvjetova i
+    // Spomen koji plaćanjem prestane biti javan gubi i cvijet na Livadi sjećanja; popis cvjetova i
     // stranica traga imaju vlastitu oznaku.
     revalidateTag(MEADOW_TAG, NOW);
   } catch (error) {

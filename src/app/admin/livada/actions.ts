@@ -5,7 +5,7 @@ import { isUuid } from "@/server/admin/forms";
 import { requireAdmin } from "@/server/auth";
 import { createSessionClient } from "@/server/supabase/session";
 
-/** Sakriva ili vraća trag na Velikoj livadi (moderacija). Mijenja se samo stanje, kroz RLS za admina. */
+/** Sakriva ili vraća cvijet na Livadi sjećanja (moderacija). Mijenja se samo stanje, kroz RLS za admina. */
 export async function setFlowerStatusAction(formData: FormData): Promise<void> {
   await requireAdmin("/admin/livada");
   const id = String(formData.get("id") ?? "");

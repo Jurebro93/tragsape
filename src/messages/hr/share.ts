@@ -1,4 +1,4 @@
-/** Dijeljenje spomena, Livade, traga i članka: gumb, prozor i poruke koje se šalju. */
+/** Dijeljenje spomena, livade, cvijeta i članka: gumb, prozor i poruke koje se šalju. */
 export const share = {
   button: "Podijeli",
   title: "Podijeli",
@@ -20,8 +20,8 @@ export const share = {
   /** Poruke koje odlaze uz poveznicu. Ime ljubimca uvijek u nominativu. */
   texts: {
     memorial: "{name} ima svoju spomen-stranicu na Tragu šape. Na njoj možeš zapaliti svijeću ili ostaviti poruku u knjizi sjećanja.",
-    trail: "{name} ima svoj cvijet na Velikoj livadi. Ako i ti pamtiš ljubimca, možeš mu ostaviti trag.",
-    meadow: "Velika livada na Tragu šape: svaki cvijet je jedan ljubimac kojeg netko pamti. Možeš ostaviti trag i svom.",
+    trail: "{name} ima svoj cvijet na Livadi sjećanja. Ako i ti pamtiš ljubimca kojeg više nema, možeš ostaviti cvijet. Besplatno je.",
+    meadow: "Livada sjećanja na Tragu šape: svaki cvijet nosi ime ljubimca kojeg više nema. Možeš ostaviti cvijet i za svog, besplatno.",
     article: "{title}",
   },
   emailSubject: "Trag šape",

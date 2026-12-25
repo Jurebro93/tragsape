@@ -3,6 +3,8 @@ import type { Route } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { deleteDraftAction, startDraftAction } from "@/app/izradi/actions";
+import { AttributedLink } from "@/components/attributed-link";
+import { FREE_EXAMPLE_HREF } from "@/components/examples/free-example";
 import { ArrowRightIcon } from "@/components/icons";
 import { ConfirmDelete } from "@/components/owner/confirm-delete";
 import { Card } from "@/components/ui/card";
@@ -15,8 +17,8 @@ import { listMyMemorials } from "@/server/memorials/access";
 import { PageBeacon } from "@/components/page-beacon";
 
 export const metadata: Metadata = {
-  title: wizard.title,
-  description: wizard.intro,
+  title: wizard.meta.title,
+  description: wizard.meta.description,
 };
 
 const stepPaths = ["ljubimac", "prica", "pregled"];
@@ -61,7 +63,19 @@ export default function CreatePage() {
   return (
     <WizardFrame step={1} heading={wizard.pet.heading}>
       <PageBeacon page="/izradi" />
-      <p className="-mt-2 text-plum-soft">{wizard.pet.intro}</p>
+      <div className="-mt-2 flex flex-col gap-1.5 text-plum-soft">
+        <p className="leading-snug sm:leading-normal">{wizard.pet.intro}</p>
+        <p className="text-sm sm:text-[15px]">
+          {wizard.pet.emailNote}{" "}
+          {/* Površina za dodir je viša od retka (44 px), a redak zbog nje ne raste. */}
+          <AttributedLink
+            href={FREE_EXAMPLE_HREF}
+            className="relative whitespace-nowrap font-semibold underline underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-3"
+          >
+            {wizard.pet.example}
+          </AttributedLink>
+        </p>
+      </div>
       <Suspense fallback={null}>
         <ExistingDrafts />
       </Suspense>

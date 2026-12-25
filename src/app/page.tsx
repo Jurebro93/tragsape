@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AttributedLink } from "@/components/attributed-link";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { ExampleGrid } from "@/components/examples/example-card";
+import { FREE_EXAMPLE_HREF } from "@/components/examples/free-example";
 import { PetArt } from "@/components/examples/pet-art";
 import {
   ArrowRightIcon,
@@ -50,21 +51,24 @@ const stepIcons = [PenIcon, CameraIcon, ShareIcon] as const;
 
 const sectionTitle = "font-display text-3xl font-extrabold leading-tight sm:text-4xl";
 
-/** Umanjeni spomen izmišljenog ljubimca: pokazuje što posjetitelj dobiva, bez ijedne rečenice opisa. */
+/**
+ * Umanjeni spomen izmišljenog ljubimca: pokazuje što posjetitelj dobiva, bez ijedne rečenice opisa.
+ * Stoji uz poziv na besplatni spomen, pa i primjer otvara kao besplatni.
+ */
 function MemorialPreview() {
   const pet = examplePet("medo");
   return (
     <AttributedLink
-      href="/primjer"
-      aria-label={t.hero.secondaryCta}
+      href={FREE_EXAMPLE_HREF}
+      aria-label={fill(t.hero.previewAria, { name: pet.name })}
       className="relative mx-auto block w-full max-w-[21rem] pb-6 pt-2 text-plum no-underline"
     >
       <div className="absolute -right-2 top-0 size-28 rounded-full bg-sun sm:-right-6 sm:size-36" />
       <div className="relative flex flex-col items-center gap-2.5 rounded-[2rem] bg-white px-5 pb-6 pt-6 text-center shadow-[0_18px_40px_-18px_rgba(51,36,43,0.45)]">
-        <span className="absolute left-4 top-4 rounded-full bg-plum px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
+        <span className="absolute left-4 top-4 rounded-full bg-plum px-3 py-0.5 text-[13px] font-bold uppercase tracking-wide text-white">
           {t.hero.previewLabel}
         </span>
-        <span className="mt-4 size-36 overflow-hidden rounded-full shadow-[0_0_0_6px_var(--color-sun)]">
+        <span className="mt-6 size-36 overflow-hidden rounded-full shadow-[0_0_0_6px_var(--color-sun)]">
           <PetArt pet="medo" decorative priority />
         </span>
         <span className="mt-1 font-display text-4xl font-extrabold leading-none">{pet.name}</span>
@@ -183,30 +187,31 @@ export default async function HomePage() {
         <section aria-labelledby="hero-title" className="relative overflow-hidden rounded-b-[40px] bg-butter">
           <TrailBackdrop />
           <div className="relative mx-auto grid w-full max-w-5xl items-center gap-8 px-5 pb-10 pt-6 md:grid-cols-[1.1fr_0.9fr] md:gap-10 md:pb-16 md:pt-10">
-            <div className="flex min-w-0 flex-col items-start gap-5">
+            {/* Na niskom zaslonu (mali mobiteli) razmaci su manji, da gumbi ne ostanu ispod obavijesti o kolačićima. */}
+            <div className="flex min-w-0 flex-col items-start gap-5 max-md:[@media(max-height:600px)]:-mt-4 max-md:[@media(max-height:600px)]:gap-3">
               <Eyebrow>{t.hero.eyebrow}</Eyebrow>
-              <h1 id="hero-title" className="font-display text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl">
+              <h1 id="hero-title" className="font-display text-[2.4rem] font-extrabold leading-[1.02] min-[390px]:text-[2.6rem] sm:text-6xl">
                 {t.hero.title}
               </h1>
-              <p className="max-w-md text-lg leading-relaxed sm:text-xl">{t.hero.promise}</p>
+              <p className="max-w-md text-lg leading-relaxed sm:text-xl max-md:[@media(max-height:600px)]:text-base max-md:[@media(max-height:600px)]:leading-snug">{t.hero.promise}</p>
               {/* Oba gumba stoje prije tablice paketa, da na mobitelu stanu u prvi zaslon. */}
-              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-                <ButtonLink href="/izradi" carry className="w-full sm:w-auto">
+              <div className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap max-md:[@media(max-height:600px)]:gap-2">
+                <ButtonLink href="/izradi" carry className="w-full sm:w-auto sm:px-4 sm:whitespace-nowrap">
                   {t.hero.primaryCta}
                 </ButtonLink>
-                <ButtonLink href="/livada" variant="light" className="w-full sm:w-auto">
+                <ButtonLink href="/livada#trag" carry variant="light" className="w-full sm:w-auto sm:px-4 sm:whitespace-nowrap">
                   <FlowerIcon size={20} />
                   {t.hero.meadowCta}
                 </ButtonLink>
               </div>
               <p className="text-[15px] leading-snug text-plum-soft">{t.hero.meadowNote}</p>
               <HeroOffer memorialPrice={memorialPrice} memorialBase={memorialBase} />
-              <p className="text-[15px] leading-snug text-plum-soft">
-                {t.hero.note}{" "}
-                <AttributedLink href="/primjer" className="inline-flex min-h-11 items-center font-bold text-teal-deep underline underline-offset-4">
+              <div className="flex max-w-md flex-col items-start">
+                <p className="text-wrap text-[15px] leading-snug text-plum-soft">{t.hero.note}</p>
+                <AttributedLink href={FREE_EXAMPLE_HREF} className="inline-flex min-h-11 items-center font-bold text-teal-deep underline underline-offset-4">
                   {t.hero.secondaryCta}
                 </AttributedLink>
-              </p>
+              </div>
             </div>
             <MemorialPreview />
           </div>
@@ -298,7 +303,7 @@ export default async function HomePage() {
                     base={gestureBase}
                   />
                 ) : null}
-                <ButtonLink href="/livada" variant="secondary" size="md" className="mt-auto w-full sm:w-auto">
+                <ButtonLink href="/livada#spomeni-title" carry variant="secondary" size="md" className="mt-auto w-full sm:w-auto">
                   {t.gestures.cta}
                   <ArrowRightIcon size={18} />
                 </ButtonLink>
@@ -353,19 +358,23 @@ export default async function HomePage() {
               </h2>
               <p className="text-lg leading-relaxed">{t.meadow.body}</p>
               <p className="leading-relaxed">{t.meadow.trace}</p>
-              <ButtonLink href="/livada" variant="secondary" size="md">
+              <ButtonLink href="/livada#trag" carry variant="secondary" size="md">
+                <FlowerIcon size={20} />
                 {t.meadow.cta}
               </ButtonLink>
             </div>
-            <div aria-hidden="true" className="grid min-w-0 grid-cols-4 items-end gap-2 sm:gap-3">
-              {EXAMPLE_PETS.map((pet, index) => (
-                <span key={pet.key} className={`flex flex-col items-center gap-2 ${index % 2 === 0 ? "" : "px-1.5 sm:px-2"}`}>
-                  <CandleIcon size={22} className="text-terracotta" />
-                  <span className="aspect-square w-full overflow-hidden rounded-full shadow-[0_0_0_4px_var(--color-sun)]">
-                    <PetArt pet={pet.key} decorative />
+            <div className="flex min-w-0 flex-col gap-4">
+              <div aria-hidden="true" className="grid min-w-0 grid-cols-4 items-end gap-2 sm:gap-3">
+                {EXAMPLE_PETS.map((pet, index) => (
+                  <span key={pet.key} className={`flex flex-col items-center gap-2 ${index % 2 === 0 ? "" : "px-1.5 sm:px-2"}`}>
+                    <CandleIcon size={22} className="text-terracotta" />
+                    <span className="aspect-square w-full overflow-hidden rounded-full shadow-[0_0_0_4px_var(--color-sun)]">
+                      <PetArt pet={pet.key} decorative />
+                    </span>
                   </span>
-                </span>
-              ))}
+                ))}
+              </div>
+              <p className="text-center text-sm">{t.species.note}</p>
             </div>
           </section>
 

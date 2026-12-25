@@ -199,4 +199,4 @@ Ne mora. U istraživanjima se piše na privatnom mjestu i tekst ostaje povjerlji
 
 ## Sljedeći korak
 
-Uzmi papir, napiši „Jutros sam…” i piši petnaest minuta. Ako pismo poželiš čuvati uz fotografije i datume, [izradi spomen-stranicu](/izradi); osnovna je besplatna, a što nosi koji paket piše u [cjeniku](/cjenik).
+Uzmi papir, napiši „Jutros sam…” i piši petnaest minuta. Ako pismo poželiš čuvati uz fotografije i datume, [izradi besplatni spomen](/izradi), a što nosi koji paket piše u [cjeniku](/cjenik).

@@ -22,7 +22,7 @@ async function refresh(id: string) {
   }
   updateTag("sitemap");
   updateTag("livada");
-  // Cvijet spomena na Velikoj livadi (popis cvjetova i stranica traga) ima vlastitu oznaku.
+  // Cvijet spomena na Livadi sjećanja (popis cvjetova i stranica cvijeta) ima vlastitu oznaku.
   updateTag(MEADOW_TAG);
 }
 

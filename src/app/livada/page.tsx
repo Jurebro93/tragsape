@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { ExampleGrid } from "@/components/examples/example-card";
 import { BigMeadow } from "@/components/livada/big-meadow";
 import { CandleHour } from "@/components/livada/candle-hour";
+import { ClaimButton } from "@/components/livada/claim-button";
 import { MemorialGrid } from "@/components/livada/memorial-card";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { TrailBackdrop } from "@/components/trail-backdrop";
@@ -25,6 +26,9 @@ export const metadata: Metadata = {
   description: livada.metaDescription,
   alternates: { canonical: "/livada" },
 };
+
+/** Poziv na izradu nosi oznaku mjesta, da se zna da je spomen započet s livade; vanjski izvor (UTM) ostaje. */
+const CREATE_HREF = "/izradi?iz=livada&cta=livada-spomeni";
 
 function first(value: string | string[] | undefined): string | null {
   const single = Array.isArray(value) ? value[0] : value;
@@ -98,7 +102,9 @@ async function Meadow({ searchParams }: Pick<PageProps<"/livada">, "searchParams
           ) : (
             <>
               <p className="text-plum-soft">{livada.empty.body}</p>
-              <ButtonLink href="/izradi">{livada.empty.action}</ButtonLink>
+              <ButtonLink href={CREATE_HREF} carry>
+                {livada.empty.action}
+              </ButtonLink>
             </>
           )}
         </Card>
@@ -133,25 +139,28 @@ export default function LivadaPage(props: PageProps<"/livada">) {
       <PageBeacon page="/livada" />
       <div className="relative overflow-hidden rounded-b-[40px] bg-butter">
         <TrailBackdrop />
-        {/* Na mobitelu je zaglavlje kratko, da platno i gumb „Ostavi trag” stanu na prvi zaslon; uvod je ispod livade. */}
-        <div className="relative mx-auto flex w-full max-w-5xl flex-col gap-3 px-5 pb-5 pt-3 sm:pb-32 sm:pt-6">
+        {/* Zaglavlje je kratko, da gumb „Ostavi cvijet” i platno stanu na prvi zaslon; na mobitelu je uvod ispod livade. */}
+        <div className="relative mx-auto flex w-full max-w-5xl flex-col gap-3 px-5 pb-5 pt-3 sm:pb-28 sm:pt-4">
           <h1 className="text-3xl font-extrabold sm:text-5xl">{livada.title}</h1>
-          <p className="hidden max-w-xl text-lg sm:block">{livada.intro}</p>
-          <div className="hidden self-start sm:block">
-            <ShareSheet path="/livada" title={livada.title} text={share.texts.meadow} variant="secondary" />
-          </div>
+          <p className="hidden max-w-2xl text-lg leading-snug sm:block">{livada.intro}</p>
         </div>
       </div>
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-5 pb-16 pt-4 sm:pt-7">
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-5 pb-16 pt-4 sm:pt-6">
         <BigMeadow afterCanvas={<CandleHour />} />
-        <div className="flex flex-col items-start gap-3 sm:hidden">
-          <p className="text-lg">{livada.intro}</p>
+        <div className="flex flex-col items-start gap-3">
+          <p className="text-lg sm:hidden">{livada.intro}</p>
           <ShareSheet path="/livada" title={livada.title} text={share.texts.meadow} variant="secondary" />
         </div>
         <section aria-labelledby="spomeni-title" className="flex flex-col gap-4 pt-2">
           <h2 id="spomeni-title" className="font-display text-3xl font-extrabold">
             {livada.memorialsTitle}
           </h2>
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-lg leading-snug">{livada.memorialsInvite}</p>
+            <ButtonLink href={CREATE_HREF} carry className="w-full sm:w-auto">
+              {livada.memorialsAction}
+            </ButtonLink>
+          </div>
           <Suspense fallback={<div className="min-h-96 rounded-3xl bg-white" />}>
             <Meadow searchParams={props.searchParams} />
           </Suspense>
@@ -175,6 +184,15 @@ export default function LivadaPage(props: PageProps<"/livada">) {
               </li>
             ))}
           </ul>
+        </section>
+        <section aria-label={livada.title} className="mt-2 flex flex-col gap-4 rounded-[32px] bg-butter px-5 py-6 sm:px-8 sm:py-8">
+          <p className="max-w-2xl text-lg font-medium leading-snug">{livada.closing}</p>
+          <div className="flex flex-col gap-2.5 sm:flex-row">
+            <ClaimButton />
+            <ButtonLink href={CREATE_HREF} variant="secondary" carry>
+              {livada.memorialsAction}
+            </ButtonLink>
+          </div>
         </section>
       </main>
       <SiteFooter />

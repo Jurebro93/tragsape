@@ -14,7 +14,7 @@ export function parseConsent(value: string | null): Consent | null {
 
 /**
  * Stranice na kojima se Pixel i GA4 smiju učitati: samo javne informativne stranice. Nikad spomeni,
- * poveznice „samo s linkom”, nacrti, račun, prijava, plaćanje, tragovi na Livadi ni admin:
+ * poveznice „samo s linkom”, nacrti, račun, prijava, plaćanje, stranice cvjetova na livadi ni admin:
  * ondje su tuđa tuga, ključevi za dijeljenje i osobni podaci.
  */
 // Stranica zahvale nakon plaćanja (odluka vlasnika 15. 12. 2026.) prima samo događaj kupnje, bez podataka o kupcu.

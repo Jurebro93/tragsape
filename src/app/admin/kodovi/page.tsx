@@ -363,7 +363,7 @@ async function CodesData({ searchParams }: { searchParams: SearchParams }) {
                               aria-label={t.commissions.noteLabel}
                               placeholder={t.commissions.noteLabel}
                               autoComplete="off"
-                              className="min-h-11 w-52 rounded-2xl border-2 border-line bg-white px-3 text-[15px] text-plum placeholder:text-plum-soft/70 focus:border-teal focus:outline-none"
+                              className="min-h-11 w-52 rounded-2xl border-2 border-line bg-white px-3 text-[15px] text-plum placeholder:text-plum-soft focus:border-teal focus:outline-none"
                             />
                           </ActionButton>
                         ) : (

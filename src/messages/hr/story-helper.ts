@@ -6,7 +6,7 @@ export const storyHelper = {
   privacy:
     "Kad zatražiš nacrt, tvoji odgovori i osnovni podaci o ljubimcu šalju se pružatelju AI usluge samo radi pisanja tog nacrta.",
   link: "Trebaš pomoć pri pisanju? Odgovori na nekoliko pitanja",
-  paidNote: "Pomoćnik za priču dolazi uz Memorijal.",
+  paidNote: "Pomoćnik za priču dolazi uz plaćeni Memorijal.",
   questions: [
     { key: "pocetak", label: "Kako je počela vaša zajednička priča?", hint: "Gdje ste se našli, tko je koga odabrao." },
     { key: "prvi-dani", label: "Koji ti je prvi dan ili prvi tjedan ostao u sjećanju?", hint: "" },
@@ -36,7 +36,7 @@ export const storyHelper = {
     limit: "Danas je za ovaj spomen već napisano nekoliko nacrta. Pokušaj ponovno sutra.",
     refused: "Za ove odgovore nacrt nije mogao nastati. Pokušaj ih drugačije sročiti.",
     failed: "Nacrt nije nastao. Pokušaj ponovno za trenutak.",
-    paid: "Pomoćnik za priču dolazi uz Memorijal.",
+    paid: "Pomoćnik za priču dolazi uz plaćeni Memorijal.",
   },
 } as const;
 

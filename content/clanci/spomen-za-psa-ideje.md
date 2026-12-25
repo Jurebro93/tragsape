@@ -76,7 +76,7 @@ Spomen za psa ili mačku možeš napraviti od onoga što već imaš: ogrlice, de
 ## Ukratko
 
 - Devet je provjerenih ideja: kutija uspomena, pramen dlake, otisak šape ili njuške, foto-knjiga ili video, stablo ili biljka, donacija, pismo, obred na godišnjicu i spomen-stranica.
-- Besplatno i još danas možeš napraviti tri: složiti kutiju uspomena, napisati pismo i izraditi osnovnu spomen-stranicu.
+- Besplatno i još danas možeš napraviti tri: složiti kutiju uspomena, napisati pismo i izraditi besplatni spomen.
 - Dvije ideje imaju rok: pramen dlake i otisak šape uzimaju se prije ukopa ili kremiranja.
 - Za stablo na javnoj površini u Zagrebu treba rješenje Grada [9]. U vlastitom dvorištu toga nema.
 - Ako u kući živi mačka, ne sadi i ne unosi ljiljane: za mačke je otrovna cijela biljka [10].
@@ -153,7 +153,7 @@ Obred može biti i šetnja njegovom rutom ili [virtualna svijeća](/vodic/virtua
 
 Fotografije i priče mogu se podijeliti na internetu s ljudima koji su ljubimca voljeli, uz poziv da dodaju svoje [7]. Spomen-stranica to drži na jednom mjestu, s jednom adresom.
 
-Na Tragu šape osnovni spomen je besplatan: ime, vrsta, pasmina i datumi, do dvije fotografije, posveta do 300 znakova i knjiga sjećanja koju sam moderiraš, a uvijek je javan. Plaćeni Memorijal dodaje do 50 fotografija, životnu priču, vremensku crtu, pisma, izbor privatnosti i obitelj kao suradnike; plaća se jednom, a iznos je na [cjeniku](/cjenik).
+Besplatni spomen na Tragu šape sadrži ime, vrstu, pasminu i datume, do dvije fotografije, posvetu do 300 znakova i knjigu sjećanja u kojoj odlučuješ koje se poruke vide, a uvijek je javan. Plaćeni Memorijal dodaje do 50 fotografija, životnu priču, vremensku crtu, pisma, izbor privatnosti i sudjelovanje obitelji; plaća se jednom, a iznos je na [cjeniku](/cjenik).
 
 Odgovara obitelji koja živi na više adresa i svima koji žele da ljubimca mogu spomenuti i prijatelji. Ne odgovara onome tko želi nešto što se može uzeti u ruku. Više u članku [Online spomen-stranica za ljubimca](/vodic/online-spomen-stranica-za-ljubimca).
 
@@ -171,7 +171,7 @@ Procjene truda i trajanja naše su, prema opisima ideja u izvorima.
 | Donacija | Iznos biraš sam | Mali | Jednokratno | Da |
 | Pismo ili zapis | Bez troška | Mali do srednji | Dok ga čuvaš | Svatko piše svoje |
 | Obred na godišnjicu | Bez troška | Mali | Jedan dan, svake godine | Da |
-| Spomen-stranica | Osnovna je besplatna | Mali | Dok postoji servis na kojem je | Da, i oni koji su daleko |
+| Spomen-stranica | Besplatni spomen: 0 € | Mali | Dok postoji servis na kojem je | Da, i oni koji su daleko |
 
 > [!VAZNO] Dvije ideje ne mogu čekati
 > Pramen dlake i otisak šape uzimaju se prije ukopa ili kremiranja. Ako ih želiš, reci to veterinaru ili krematoriju prije predaje tijela; za sve ostale ideje imaš vremena koliko ti treba.

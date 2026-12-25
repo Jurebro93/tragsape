@@ -1,8 +1,19 @@
 import type { ComponentProps, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import { ChevronDownIcon } from "@/components/icons";
 import { cn } from "@/lib/cn";
 
 const control =
-  "w-full rounded-2xl border-2 border-line bg-white px-4 text-[16px] text-plum placeholder:text-plum-soft/70 focus:border-teal focus:outline-none";
+  "w-full rounded-2xl border-2 border-line bg-white px-4 scroll-mt-10 text-[16px] text-plum placeholder:text-plum-soft focus:border-teal focus:outline-none aria-invalid:border-danger";
+
+/** Oznaka poruke o grešci uz polje, za `aria-describedby` samog polja. */
+export function fieldErrorId(htmlFor: string): string {
+  return `${htmlFor}-greska`;
+}
+
+/** Atributi polja s greškom: čitač zaslona uz polje pročita i poruku. */
+export function invalidProps(htmlFor: string, error: string | null | undefined) {
+  return error ? { "aria-invalid": true as const, "aria-describedby": fieldErrorId(htmlFor) } : {};
+}
 
 export function Field({
   label,
@@ -28,7 +39,7 @@ export function Field({
       {children}
       {hint ? <p className="text-sm text-plum-soft">{hint}</p> : null}
       {error ? (
-        <p className="text-sm font-medium text-danger" role="alert">
+        <p id={fieldErrorId(htmlFor)} className="text-sm font-medium text-danger" role="alert">
           {error}
         </p>
       ) : null}
@@ -46,8 +57,11 @@ export function Textarea({ className, ...props }: TextareaHTMLAttributes<HTMLTex
 
 export function Select({ className, children, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select className={cn(control, "min-h-13 appearance-none pr-10", className)} {...props}>
-      {children}
-    </select>
+    <span className="relative block min-w-0">
+      <select className={cn(control, "min-h-13 cursor-pointer appearance-none pr-11", className)} {...props}>
+        {children}
+      </select>
+      <ChevronDownIcon size={20} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-plum-soft" />
+    </span>
   );
 }

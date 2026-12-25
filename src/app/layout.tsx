@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     template: `%s - ${common.brand}`,
   },
   description:
-    "Izradi trajnu spomen-stranicu za ljubimca: fotografija, posveta i knjiga sjećanja za obitelj i prijatelje. Osnovni spomen je besplatan.",
+    "Izradi spomen-stranicu za ljubimca kojeg više nema: fotografija, posveta i knjiga sjećanja za obitelj i prijatelje. Besplatno je, a plaćaš samo ako želiš više.",
   applicationName: common.brand,
   openGraph: { siteName: common.brand, locale: "hr_HR", type: "website" },
   twitter: { card: "summary_large_image" },
@@ -65,8 +65,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="hr" translate="no" className={`${display.variable} ${sans.variable} ${fraunces.variable} ${newsreader.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        {children}
+        {/* Prije sadržaja: tko se kreće tipkovnicom ili čitačem zaslona, na izbor kolačića dolazi odmah. */}
         <CookieNotice />
+        {children}
         <Suspense fallback={null}>
           <MetaPixel />
         </Suspense>

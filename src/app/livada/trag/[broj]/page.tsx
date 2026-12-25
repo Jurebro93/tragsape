@@ -20,7 +20,7 @@ function parseNumber(value: string): number {
   return /^\d{1,12}$/.test(value) ? Number(value) : 0;
 }
 
-/** Stranica traga se dijeli poveznicom, ali ne indeksira: ljudi je šalju obitelji, a tražilicama nije namijenjena. */
+/** Stranica cvijeta se dijeli poveznicom, ali ne indeksira: ljudi je šalju obitelji, a tražilicama nije namijenjena. */
 export async function generateMetadata({ params }: PageProps<"/livada/trag/[broj]">): Promise<Metadata> {
   const { broj } = await params;
   const trail = await getPublicTrail(parseNumber(broj));

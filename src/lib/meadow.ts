@@ -1,5 +1,5 @@
 /**
- * Velika livada: raspored cvjetova, vrste, boje i provjera imena. Čista logika, dijeli se s klijentom.
+ * Livada sjećanja: raspored cvjetova, vrste, boje i provjera imena. Čista logika, dijeli se s klijentom.
  *
  * Mjesto cvijeta izvodi se iz rednog broja, pa se položaj ne sprema. Cvjetovi popunjavaju otiske šapa;
  * kad se jedan otisak popuni, trag se nastavlja sljedećim, pa mjesta ima neograničeno.
@@ -43,7 +43,7 @@ function noise(number: number, salt: number): number {
 }
 
 /**
- * Svjetovi Velike livade. Jedan krajolik s jezerom u sredini: psi na livadi lijevo, mačke u vrtu desno,
+ * Svjetovi Livade sjećanja. Jedan krajolik s jezerom u sredini: psi na livadi lijevo, mačke u vrtu desno,
  * kunići u djetelini iznad jezera, ptice na obali ispod njega, a ostali ljubimci uz stazu. Svaki svijet
  * ima svoj niz mjesta, pa se raspored jednog nikad ne miješa s drugim.
  */
@@ -632,7 +632,7 @@ export function newInLastWeek(days: readonly string[], now: Date = new Date()): 
 }
 
 /** Mjerilo pri kojem se uz cvijet čita ime; početni pogled nikad nije dalji od toga. */
-export const HOME_SCALE = 1.3;
+export const HOME_SCALE = 1.45;
 
 /**
  * Početni pogled: livada se otvara ondje gdje je najviše cvjetova na okupu, dovoljno blizu da se čitaju imena.

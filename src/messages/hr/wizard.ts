@@ -1,7 +1,12 @@
 /** Izrada spomena u tri koraka. */
 export const wizard = {
   title: "Izradi spomen",
-  intro: "Tri kratka koraka. Nacrt se sprema putem, a ništa se ne objavljuje bez tvoje odluke.",
+  /** Kartica preglednika i opis stranice /izradi: isto što kaže i prvi zaslon. */
+  meta: {
+    title: "Besplatni spomen za ljubimca kojeg više nema",
+    description:
+      "Spomen je stranica za ljubimca kojeg više nema: fotografija, posveta i poruke obitelji i prijatelja. Objaviš ga besplatno, a e-mail upisuješ tek pri objavi.",
+  },
   steps: ["Ljubimac", "Priča i fotografije", "Pregled"],
   stepOf: "Korak {n} od 3",
   saveLater: "Spremi i nastavi kasnije",
@@ -19,8 +24,11 @@ export const wizard = {
     removeQuestion: "Obrisati nacrt „{name}”? Tekst i fotografije u njemu trajno se brišu.",
   },
   pet: {
-    heading: "Tko je tvoj ljubimac?",
-    intro: "Za početak su dovoljni ime i vrsta. Nacrt se sprema putem, a ništa se ne objavljuje bez tvoje odluke.",
+    heading: "Kako se zvao tvoj ljubimac?",
+    intro:
+      "Spomen je stranica za ljubimca kojeg više nema. Objaviti ga možeš besplatno, i to tek kad ti želiš. Za početak upiši ime i vrstu.",
+    emailNote: "E-mail upisuješ tek pri objavi.",
+    example: "Pogledaj primjer",
     optional: "(neobavezno)",
     more: "Pasmina, spol i datumi (neobavezno)",
     moreHint: "Možeš ih upisati sada ili kasnije, i nakon objave.",
@@ -72,12 +80,12 @@ export const wizard = {
     photos: {
       title: "Fotografije",
       hintFree:
-        "Besplatni spomen ima do {n} fotografije, a Memorijal do 50. Fotografije možeš dodati i kasnije.",
+        "Besplatni spomen ima do {n} fotografije, a plaćeni Memorijal do 50. Fotografije možeš dodati i kasnije.",
       hintPaid: "Možeš dodati do {n} fotografija.",
       add: "Dodaj fotografiju",
       later: "Dodat ću fotografiju kasnije",
       laterNote: "Spomen se može objaviti i bez fotografije. Dodaš je kad želiš, i nakon objave.",
-      fullFree: "To su sve fotografije besplatnog spomena i obje se vide na njemu. U Memorijalu ih stane do {max}.",
+      fullFree: "To su sve fotografije besplatnog spomena i obje se vide na njemu. U plaćenom Memorijalu ih stane do {max}.",
       fullFreeLink: "Pogledaj primjer Memorijala",
       fullPaid: "Dodane su sve fotografije koje stanu u ovaj spomen.",
       uploading: "Učitavam…",
@@ -109,7 +117,7 @@ export const wizard = {
     counter: "{n} od {max}",
     more: {
       title: "Više o ljubimcu",
-      note: "Ovaj dio prikazuje se uz Memorijal. Možeš ga ispuniti sada ili kasnije; o paketu odlučuješ tek na pregledu.",
+      note: "Ovaj dio vidi se samo uz plaćeni Memorijal. Ispuni ga sada ili kasnije, a na pregledu odlučuješ želiš li Memorijal.",
       nicknames: "Nadimci",
       traits: "Karakter",
       listHint: "Odvoji zarezom.",
@@ -164,14 +172,15 @@ export const wizard = {
     },
     free: {
       name: "Besplatni spomen",
-      body: "Ime, datumi, do 2 fotografije, posveta i knjiga sjećanja. Uvijek javan.",
+      body: "Ime, datumi, do 2 fotografije, posveta i knjiga sjećanja. Uvijek javan: može ga vidjeti svatko.",
       action: "Objavi besplatno",
       publishing: "Objavljujem…",
       price: "0 €",
     },
     paid: {
       memorial: "Memorijal",
-      memorialBody: "Do 50 fotografija, priča, karakter i omiljene stvari, pisma ljubimcu, vremenska crta, privatnost po izboru, QR kod i podsjetnici e-mailom za rođendan, dan dolaska i godišnjicu.",
+      memorialBody:
+        "Kad dvije fotografije i posveta nisu dovoljne. Do 50 fotografija, životna priča, karakter i omiljene stvari, vremenska crta i pisma ljubimcu. Obitelj može dodavati svoje fotografije, a ti biraš tko vidi spomen. Uz to QR kod i podsjetnici e-mailom za rođendan, dan dolaska i godišnjicu.",
       portrait: "Memorijal + Portret",
       portraitBody: "Sve iz Memorijala, tri AI portreta iz fotografije i spomen-list za ispis.",
       action: "Nastavi na plaćanje",
@@ -207,9 +216,9 @@ export const wizard = {
         private: "Samo ja i obitelj koju pozovem",
       },
       visibilityHints: {
-        public: "Spomen je na Livadi i mogu ga naći tražilice.",
-        unlisted: "Nije na Livadi ni u tražilicama. Otvara ga samo poveznica koju pošalješ.",
-        private: "Nije na Livadi ni u tražilicama. Otvara se samo uz prijavu.",
+        public: "Spomen je na Livadi sjećanja i mogu ga naći tražilice.",
+        unlisted: "Nije na livadi ni u tražilicama. Otvara ga samo poveznica koju pošalješ.",
+        private: "Nije na livadi ni u tražilicama. Otvara se samo uz prijavu.",
       },
       visibilityLater: "Ovo možeš promijeniti kad god želiš.",
     },
@@ -222,14 +231,14 @@ export const wizard = {
     },
     emailField: {
       label: "Tvoj e-mail",
-      hint: "Na njega stižu poruke iz knjige sjećanja, podsjetnici i poveznica za povratak spomenu. Nakon objave potvrdi ga jednim klikom. Adresa se nigdje ne prikazuje.",
+      hint: "Njime se vraćaš svom spomenu, a javljamo ti i kad netko ostavi poruku u knjizi sjećanja. Nakon objave potvrdi adresu jednim klikom. Nigdje se ne prikazuje.",
       placeholder: "ime@primjer.hr",
       existingTitle: "Ta adresa već ima račun",
       existingBody: "Poslali smo kod za prijavu na {email}. Upiši ga i spomen ostaje na tvom računu, a zatim ga objaviš jednim klikom.",
     },
     email: {
       title: "Još samo e-mail",
-      body: "Na njega stižu poruke iz knjige sjećanja i s njim se vraćaš svom spomenu. Poslat ćemo ti kod za potvrdu.",
+      body: "Njime se vraćaš svom spomenu, a javljamo ti i kad netko ostavi poruku u knjizi sjećanja. Poslat ćemo ti kod za potvrdu.",
       send: "Pošalji mi kod",
     },
     missingName: "Spomen još nema ime. Vrati se na prvi korak i upiši ga.",

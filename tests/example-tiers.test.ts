@@ -18,12 +18,17 @@ vi.mock("@/server/auth", async (importOriginal) => ({
 vi.mock("@/server/supabase/session", () => ({ createSessionClient: async () => session.client }));
 
 import { updateTag } from "next/cache";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import * as wizardActions from "@/app/izradi/actions";
 import { memorialNextSteps } from "@/app/naplata/uspjeh/next-steps";
+import { FREE_EXAMPLE_HASH, FREE_EXAMPLE_HREF } from "@/components/examples/free-example";
+import { ExampleTiers } from "@/components/examples/tier-switch";
 import { asFreeExample, exampleMemorial, examplePaidParts } from "@/lib/example-memorials";
 import { EXAMPLE_PETS } from "@/lib/examples";
 import { FREE_PHOTO_LIMIT, presentForTier } from "@/lib/memorial";
 import { checkout } from "@/messages/hr/checkout";
+import { common } from "@/messages/hr/common";
 import { marketing } from "@/messages/hr/marketing";
 import { memorial as memorialText } from "@/messages/hr/memorial";
 import { wizard } from "@/messages/hr/wizard";
@@ -89,6 +94,20 @@ describe("primjer: isti ljubimac kao besplatni spomen i kao Memorijal", () => {
     ]) {
       expect(text.toLowerCase()).toContain(`do ${FREE_PHOTO_LIMIT} fotografije`);
     }
+  });
+});
+
+describe("primjer: oznaka i poveznica na besplatnu inačicu", () => {
+  it("oznaka vrijedi za obje inačice, pa ne spominje plaćeni Memorijal", () => {
+    expect(common.exampleBadge).toBe("Primjer spomena · izmišljeni ljubimac");
+  });
+
+  it("paket se bira iza znaka #, a poslužitelj uvijek šalje istu stranicu s Memorijalom", () => {
+    expect(FREE_EXAMPLE_HREF).toBe("/primjer#besplatni");
+    // Dijelovi primjera na koje vode druge stranice ne smiju otvoriti besplatnu inačicu.
+    expect(["#pisma", "#vremenska-crta", "#knjiga"]).not.toContain(FREE_EXAMPLE_HASH);
+    const html = renderToStaticMarkup(createElement(ExampleTiers, { free: "BESPLATNI", paid: "PLACENI" }));
+    expect(html).toBe("PLACENI");
   });
 });
 

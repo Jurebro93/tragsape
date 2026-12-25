@@ -62,11 +62,16 @@ export const common = {
     retry: "Pokušaj ponovno",
   },
   loading: "Učitavanje",
+  /**
+   * Izbor kolačića, kratko: svrha, tko dobiva podatke, da bez „Prihvaćam” ne dobiva ništa, da Meta
+   * dobiva i e-mail i da su spomeni izuzeti. Stranice i obrasci nabrojeni su na /kolacici.
+   */
   cookieNotice: {
-    body: "Nužni kolačići čuvaju prijavu i nacrt. Uz tvoj pristanak koristimo i Google Analytics za broj posjeta te Meta Pixel za mjerenje oglasa, kojem šaljemo i šifriranu e-mail adresu ako je upišeš u obrazac. Samo na javnim stranicama, nikad na spomenima.",
+    title: "Smijemo li kolačićima mjeriti posjete i oglase?",
+    body: "Google i Meta dobivaju podatke samo ako prihvatiš, a Meta tada i šifriranu e-mail adresu koju upišeš. Nikad sa spomena.",
     more: "Više o kolačićima",
     accept: "Prihvaćam",
     deny: "Samo nužni",
   },
-  exampleBadge: "Primjer memorijala · izmišljeni ljubimac",
+  exampleBadge: "Primjer spomena · izmišljeni ljubimac",
 } as const;

@@ -31,7 +31,7 @@ import {
 import { todayLine } from "@/lib/meadow-text";
 import { meadow } from "@/messages/hr/meadow";
 
-describe("Velika livada", () => {
+describe("Livada sjećanja", () => {
   it("cvjetovi se ne preklapaju, ni unutar svijeta ni između svjetova, i ostaju unutar granica", () => {
     const counts: Record<MeadowZone, number> = { psi: 9000, macke: 9000, mali: 1500, ptice: 1500, ostali: 1500 };
     const points: Array<{ x: number; y: number; zone: MeadowZone }> = [];
@@ -127,7 +127,7 @@ describe("Velika livada", () => {
   });
 });
 
-describe("Velika livada: poveznice, početni pogled i tjedni broj", () => {
+describe("Livada sjećanja: poveznice, početni pogled i tjedni broj", () => {
   it("ime ljubimca putuje samo iza znaka #, nikad u upitu adrese", () => {
     const href = memorialStartHref("Žućko Đuro", "macka");
     const [before, hash] = href.split("#");
@@ -179,7 +179,7 @@ describe("Velika livada: poveznice, početni pogled i tjedni broj", () => {
   });
 });
 
-describe("Velika livada: danas i jučer, dan sjećanja, redak dana i pasmine", () => {
+describe("Livada sjećanja: danas i jučer, dan sjećanja, redak dana i pasmine", () => {
   it("oznaka „danas” i „jučer” računa se po zagrebačkom kalendaru", () => {
     // 21. 12. u 23:30 UTC u Zagrebu je već 22. 12.; ljeti je pomak dva sata.
     expect(zagrebDay(new Date("2026-12-21T23:30:00Z"))).toBe("2026-12-22");
@@ -257,7 +257,7 @@ describe("Velika livada: danas i jučer, dan sjećanja, redak dana i pasmine", (
   });
 });
 
-describe("Velika livada: imena cvjetova i kartica", () => {
+describe("Livada sjećanja: imena cvjetova i kartica", () => {
   it("imena se ne prekrivaju, a odabrani i vlastiti cvijet ime imaju uvijek", () => {
     const height = 14;
     // Stvarni raspored prvih 300 pasa pri početnom mjerilu 1,3; ime je široko 60 px, više od razmaka cvjetova.

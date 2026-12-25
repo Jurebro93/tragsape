@@ -10,7 +10,7 @@ const t = meadow.mine;
 /**
  * Poveznica „Pogledaj svoj cvijet” iz e-maila. Ključ prepoznavanja stoji iza znaka #: odmah se miče iz adrese,
  * poslužitelj ga zamijeni za broj cvijeta, preglednik zapamti cvijet kao svoj i prijeđe na čistu adresu livade.
- * Tako „Moj trag” radi i kad je trag ostavljen u Facebookovom pregledniku, a e-mail otvoren u drugom.
+ * Tako „Moj cvijet” radi i kad je trag ostavljen u Facebookovom pregledniku, a e-mail otvoren u drugom.
  */
 export function FindMine() {
   const [failed, setFailed] = useState(false);

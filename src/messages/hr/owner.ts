@@ -8,16 +8,16 @@ export const owner = {
   saving: "Spremam…",
   optional: "(neobavezno)",
   paidNote: {
-    letters: "Pisma ljubimcu dolaze s Memorijalom.",
-    timeline: "Vremenska crta dolazi s Memorijalom.",
-    members: "Suradnici iz obitelji dolaze s Memorijalom.",
-    qr: "QR kod za ispis dolazi s Memorijalom.",
-    reminders: "Podsjetnici na važne datume dolaze s Memorijalom.",
+    letters: "Pisma ljubimcu dolaze s plaćenim Memorijalom.",
+    timeline: "Vremenska crta dolazi s plaćenim Memorijalom.",
+    members: "Suradnici iz obitelji dolaze s plaćenim Memorijalom.",
+    qr: "QR kod za ispis dolazi s plaćenim Memorijalom.",
+    reminders: "Podsjetnici na važne datume dolaze s plaćenim Memorijalom.",
     action: "Pogledaj što donosi Memorijal",
   },
   /** Zaključana značajka na besplatnom spomenu: što bi vlasnik dobio, mirno i bez požurivanja. */
   paidPreview: {
-    chip: "Uz Memorijal",
+    chip: "Uz plaćeni Memorijal",
     example: "Pogledaj na primjeru",
     letters: {
       title: "Kako izgledaju pisma",
@@ -40,7 +40,7 @@ export const owner = {
       body: "Na svaki od ovih datuma stigao bi kratak e-mail s poveznicom na spomen, jednom godišnje. Svaki se može isključiti.",
       when: "Svake godine {date}.",
       missing: "Treba točan datum: dan, mjesec i godina.",
-      adoptionMissing: "Datum se upisuje ovdje, uz Memorijal.",
+      adoptionMissing: "Datum se upisuje ovdje, uz plaćeni Memorijal.",
     },
   },
   /** Popis „Moji ljubimci”: što čeka vlasnika. */
@@ -62,7 +62,7 @@ export const owner = {
   },
   links: {
     title: "Više uz spomen",
-    paidChip: "Uz Memorijal",
+    paidChip: "Uz plaćeni Memorijal",
     letters: { label: "Pisma ljubimcu", body: "Zapisi s datumom, samo za tebe ili za stranicu spomena." },
     timeline: { label: "Vremenska crta", body: "Važni trenuci, redom kako su se događali." },
     members: { label: "Suradnici", body: "Pozovi obitelj da dodaje fotografije i piše." },
@@ -88,7 +88,7 @@ export const owner = {
     editTitle: "Uredi pismo",
     backToList: "Natrag na pisma",
     empty: "Još nema pisama. Prvo može biti i jedna rečenica.",
-    freeExisting: "Pisma koja već imaš ostaju spremljena. Možeš ih čitati i obrisati; pisanje i uređivanje vraćaju se s Memorijalom.",
+    freeExisting: "Pisma koja već imaš ostaju spremljena. Možeš ih čitati i obrisati; pisanje i uređivanje vraćaju se s plaćenim Memorijalom.",
     untitled: "Pismo bez naslova",
     edit: "Otvori i uredi",
     chip: { private: "Privatno", public: "Javno" },
@@ -120,7 +120,7 @@ export const owner = {
       title: "Naslov može imati najviše 120 znakova.",
       body: "Napiši barem nekoliko riječi.",
       bodyTooLong: "Pismo može imati najviše 10 000 znakova.",
-      paid: "Pisanje pisama dolazi s Memorijalom.",
+      paid: "Pisanje pisama dolazi s plaćenim Memorijalom.",
     },
   },
   timeline: {
@@ -130,7 +130,7 @@ export const owner = {
     editTitle: "Uredi događaj",
     backToList: "Natrag na vremensku crtu",
     empty: "Još nema događaja. Možeš početi s danom dolaska u obitelj.",
-    freeExisting: "Događaji koje već imaš ostaju spremljeni. Na stranici se prikazuju s Memorijalom.",
+    freeExisting: "Događaji koje već imaš ostaju spremljeni. Na stranici se prikazuju s plaćenim Memorijalom.",
     edit: "Uredi",
     fields: {
       date: "Kada?",
@@ -149,7 +149,7 @@ export const owner = {
       titleTooLong: "Naslov može imati najviše 120 znakova.",
       bodyTooLong: "Opis može imati najviše 1000 znakova.",
       limit: "Vremenska crta može imati najviše 100 događaja.",
-      paid: "Vremenska crta dolazi s Memorijalom.",
+      paid: "Vremenska crta dolazi s plaćenim Memorijalom.",
     },
   },
   members: {
@@ -175,7 +175,7 @@ export const owner = {
     removeConfirm: "Ukloniti pristup za {email}?",
     removeYes: "Da, ukloni",
     errors: {
-      paid_feature: "Suradnici dolaze s Memorijalom.",
+      paid_feature: "Suradnici dolaze s plaćenim Memorijalom.",
       invalid_email: "Provjeri e-mail adresu.",
       member_limit: "Spomen može imati najviše 10 suradnika. Ukloni nekoga pa pokušaj ponovno.",
       ownEmail: "To je tvoja adresa. Upiši e-mail osobe koju želiš pozvati.",
@@ -294,7 +294,7 @@ export const owner = {
       },
     },
     errors: {
-      paid: "Podsjetnici dolaze s Memorijalom.",
+      paid: "Podsjetnici dolaze s plaćenim Memorijalom.",
     },
   },
   reminderEmail: {
@@ -345,7 +345,7 @@ export const owner = {
   upgradeOffer: {
     subject: "Spomen {name}: što još možeš dodati",
     heading: "Ovo spomenu možeš dodati kad poželiš",
-    intro: "Spomen {name} je objavljen i takav ostaje zauvijek, besplatno. Ako mu jednom poželiš dodati više, to donosi Memorijal:",
+    intro: "Spomen {name} je objavljen i ostaje besplatan. Ako mu jednom poželiš dodati više, to donosi plaćeni Memorijal:",
     features: [
       "priča i karakter: nadimci, osobine, omiljene stvari i navike",
       "do 50 fotografija umjesto 2 i poveznica na video",

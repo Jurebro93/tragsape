@@ -9,7 +9,7 @@ import { CARD_SIZES, loadCardFonts, renderFlowerCard } from "@/server/og/card";
 
 export const size = CARD_SIZES.og;
 export const contentType = "image/png";
-export const alt = common.social.alt;
+export const alt = meadow.trail.imageAlt;
 
 /** Slika za dijeljenje traga: cvijet u odabranoj boji, ime, broj i mjesto na livadi. Bez e-maila i posvete. */
 export default async function Image({ params }: { params: Promise<{ broj: string }> }) {

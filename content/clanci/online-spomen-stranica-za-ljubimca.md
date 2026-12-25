@@ -55,7 +55,7 @@ Online spomen-stranica za ljubimca je jedna trajna adresa na internetu na kojoj 
 ## Ukratko
 
 - Posjetitelj vidi fotografiju, ime i datume, posvetu, knjigu sjećanja i svijeće.
-- Na Tragu šape osnovni spomen je besplatan i uvijek javan. Plaćeni Memorijal dodaje prostor za cijelu priču i izbor tko stranicu smije vidjeti.
+- Besplatni spomen na Tragu šape uvijek je javan. Plaćeni Memorijal dodaje prostor za cijelu priču i izbor tko stranicu smije vidjeti.
 - Izrada ima tri koraka i traje nekoliko minuta. Nacrt se sprema, pa možeš stati i vratiti se.
 - S fotografija se pri učitavanju uklanja zapis o lokaciji. Privatni spomeni i oni „samo s poveznicom” nisu u tražilicama.
 - Cijene su na stranici [Cjenik](/cjenik). Sva plaćanja su jednokratna, bez pretplate.
@@ -162,7 +162,7 @@ Nekima je javno dijeljenje strano i draže im je sjećanje zadržati za sebe. To
 
 ### Je li online spomen-stranica za ljubimca besplatna?
 
-Osnovni spomen na Tragu šape je besplatan i takav može ostati zauvijek. Plaća se samo ako želiš više fotografija, cijelu priču ili izbor privatnosti, i to jednokratno; cijene su na stranici Cjenik.
+Besplatni spomen na Tragu šape ne košta ništa, ni kasnije. Plaća se samo ako želiš više fotografija, cijelu priču ili izbor privatnosti, i to jednokratno; cijene su na stranici Cjenik.
 
 ### Mogu li spomen sakriti od tražilica?
 

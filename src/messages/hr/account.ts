@@ -3,7 +3,7 @@ export const account = {
   title: "Moji ljubimci",
   empty: {
     title: "Još nemaš nijedan spomen",
-    body: "Izrada traje nekoliko minuta, a osnovni spomen je besplatan.",
+    body: "Izrada traje nekoliko minuta, a spomen možeš objaviti besplatno.",
     action: "Izradi spomen",
   },
   status: {
@@ -44,18 +44,18 @@ export const account = {
     danger: "Brisanje",
   },
   theme: {
-    title: "Tema stranice",
+    title: "Izgled stranice",
     body: "Boje i pismo stranice spomena.",
-    save: "Spremi temu",
-    saved: "Tema je spremljena.",
-    freeNote: "Izbor teme dolazi uz Memorijal.",
+    save: "Spremi izgled",
+    saved: "Izgled je spremljen.",
+    freeNote: "Izbor izgleda dolazi uz plaćeni Memorijal.",
   },
   shareCards: {
-    title: "Kartice za dijeljenje",
+    title: "Slike za dijeljenje",
     body: "Slike s imenom i fotografijom, spremne za objavu na društvenim mrežama.",
     story: "Preuzmi za story (9:16)",
     post: "Preuzmi za objavu (4:5)",
-    onlyPublic: "Kartice postoje samo za javne spomene.",
+    onlyPublic: "Slike postoje samo za javne spomene.",
   },
   content: {
     editPet: "Uredi podatke o ljubimcu",
@@ -79,10 +79,10 @@ export const account = {
     modeSaved: "Spremljeno.",
   },
   privacy: {
-    freeNote: "Besplatni spomen je uvijek javan. Izbor privatnosti dolazi s Memorijalom.",
+    freeNote: "Besplatni spomen je uvijek javan. Izbor privatnosti dolazi uz plaćeni Memorijal.",
     label: "Tko smije vidjeti spomen?",
     public: "Svi. Spomen je na Livadi sjećanja i može ga naći tražilica.",
-    unlisted: "Samo oni kojima pošalješ poveznicu. Nije na Livadi ni u tražilicama.",
+    unlisted: "Samo oni kojima pošalješ poveznicu. Nije na livadi ni u tražilicama.",
     private: "Samo ti i obitelj koju pozoveš.",
     save: "Spremi privatnost",
     saved: "Privatnost je spremljena.",
@@ -93,7 +93,7 @@ export const account = {
   },
   package: {
     current: "Trenutni paket: {tier}",
-    upgradeFree: "Nadogradi na Memorijal",
+    upgradeFree: "Nadogradi na plaćeni Memorijal",
     upgradePortrait: "Dodaj Portret",
     upgradePortraitBody: "Tri AI portreta iz fotografije i spomen-list za ispis.",
     photos: "{used} od {limit} fotografija",

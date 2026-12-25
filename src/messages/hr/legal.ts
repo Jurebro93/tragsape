@@ -81,10 +81,10 @@ const terms = {
         "Memorijal + Portret uz sve to sadrži tri AI portreta izrađena iz fotografije i spomen-list za ispis (PDF).",
         "Geste su virtualni znakovi pažnje (svijeća, šapica, cvijet, poslastica ili loptica) s imenom i porukom. Gesta je vidljiva na spomenu tijekom razdoblja odabranog pri kupnji: 7 dana, 30 dana ili godinu dana.",
         "Vlasnik spomena odlučuje što se na spomenu prikazuje, pa može sakriti gestu ili njezinu poruku. [PRAVILO O POVRATU NOVCA ZA SKRIVENU GESTU]",
-        "Poklon: memorijal možeš platiti za drugu osobu. Primatelj dobiva e-mail s tvojom osobnom porukom i poveznicom kojom preuzima poklon. Upisom e-mail adrese primatelja potvrđuješ da mu smijemo poslati tu poruku.",
+        "Poklon: Memorijal možeš platiti za drugu osobu. Primatelj dobiva e-mail s tvojom osobnom porukom i poveznicom kojom preuzima poklon. Upisom e-mail adrese primatelja potvrđuješ da mu smijemo poslati tu poruku.",
         "Važeće cijene su na stranici Cjenik i izražene su u eurima. [NAPOMENA O PDV-U]",
-        "Svaki sljedeći plaćeni memorijal na istom računu ima popust naveden u cjeniku.",
-        "Od svakog plaćenog memorijala dio iznosa ide azilu za životinje. Evidencija je javna na stranici Donacije.",
+        "Svaki sljedeći plaćeni Memorijal na istom računu ima popust naveden u cjeniku.",
+        "Od svakog plaćenog Memorijala dio iznosa ide azilu za životinje. Evidencija je javna na stranici Donacije.",
         "[PRIJE LANSIRANJA USKLADITI: popis mogućnosti mora odgovarati onome što je u tom trenutku stvarno dostupno]",
       ],
     },
@@ -240,7 +240,7 @@ const privacy = {
           list: [
             "Prikupljamo samo ono što je potrebno da spomen radi.",
             "Ne prodajemo podatke i na stranici ne prikazujemo oglase.",
-            "Google Analytics za broj posjeta i Meta Pixel za mjerenje naših oglasa koristimo samo uz tvoj pristanak i samo na javnim informativnim stranicama, nikad na spomenima. Ako na takvoj stranici upišeš e-mail adresu u obrazac (trag na Livadi, newsletter, pitanje, kod za popust), Meta Pixel uz događaj šalje Meti i tu adresu, šifriranu (SHA-256), kako bi Meta mogla povezati posjet s oglasima.",
+            "Google Analytics za broj posjeta i Meta Pixel za mjerenje naših oglasa koristimo samo uz tvoj pristanak i samo na javnim informativnim stranicama, nikad na spomenima. Ako na takvoj stranici upišeš e-mail adresu u obrazac (cvijet na Livadi sjećanja, newsletter, pitanje, kod za popust), Meta Pixel uz događaj šalje Meti i tu adresu, šifriranu (SHA-256), kako bi Meta mogla povezati posjet s oglasima.",
             "IP adrese ne spremamo u svoju bazu; koristimo sažetak koji se svaki dan mijenja.",
             "Podatke o kartici ne vidimo; plaćanje obrađuje Stripe.",
           ],
@@ -264,7 +264,7 @@ const privacy = {
             "Podsjetnici: datumi iz spomena (rođendan, dan udomljenja, godišnjica) i tvoj izbor podsjetnika.",
             "Ponuda Memorijala: vlasniku besplatnog spomena najranije dva dana nakon objave i potvrde adrese šaljemo jedan e-mail o tome što donosi Memorijal, s jednokratnim kodom za popust. Takva poruka stiže samo jednom; bilježimo da je poslana.",
             "Newsletter: e-mail adresa, stranica s koje je prijava poslana, tekst potvrđene privole i vremena prijave, potvrde i odjave. Prijava vrijedi tek kad je potvrdiš gumbom iz e-maila. Nakon potvrde šaljemo ti jedan e-mail s jednokratnim kodom za popust; kod čuvamo uz adresu, kako bi ista adresa imala najviše jedan neiskorišten kod.",
-            "Velika livada: ime ljubimca, vrsta i boja cvijeta te e-mail adresa na koju šaljemo poveznicu na cvijet, tekst privole i vrijeme potvrde adrese. Trag je vidljiv odmah nakon slanja. Newsletter i godišnji podsjetnik, ako ih uz trag uključiš, vrijede tek kad adresu potvrdiš gumbom iz e-maila. Ako napišeš posvetu, prikazujemo je tek kad je pregledamo. Ako uključiš godišnji podsjetnik, jednom godišnje šaljemo poveznicu na cvijet; odjava je u svakom takvom e-mailu.",
+            "Livada sjećanja: ime ljubimca, vrsta i boja cvijeta te e-mail adresa na koju šaljemo poveznicu na cvijet, tekst privole i vrijeme potvrde adrese. Cvijet je vidljiv odmah nakon slanja. Newsletter i godišnji podsjetnik, ako ih uz cvijet uključiš, vrijede tek kad adresu potvrdiš gumbom iz e-maila. Ako napišeš posvetu, prikazujemo je tek kad je pregledamo. Ako uključiš godišnji podsjetnik, jednom godišnje šaljemo poveznicu na cvijet; odjava je u svakom takvom e-mailu.",
             "Pitanja čitatelja: tekst pitanja, e-mail adresa, stranica s koje je poslano, tekst privole i vrijeme. Pitanje ne objavljujemo. Kad o temi objavimo članak, na adresu šaljemo jedan e-mail s poveznicom; pitanje i adresu potom čuvamo samo kao zapis da je odgovoreno.",
             "Prijave netočnog podatka: opis netočnosti, stranica s koje je prijava poslana i vrijeme. Prijavu ne objavljujemo. Ako nakon prijave ostaviš e-mail adresu, na nju šaljemo jedan e-mail s kodom za popust kao zahvalu; adresu i kod čuvamo uz prijavu, kako bi ista adresa dobila isti kod i kako bismo te mogli pitati o prijavi.",
             "Zaštita od zlouporabe: umjesto IP adrese spremamo njezin sažetak izračunat uz tajni dodatak koji se mijenja svaki dan. Iz sažetka se IP adresa ne može vratiti, a isti posjetitelj sljedeći dan ima drugi sažetak.",
@@ -293,7 +293,7 @@ const privacy = {
       blocks: [
         "Javni spomen može vidjeti svatko, a mogu ga pronaći i tražilice. Javni spomeni prikazuju se i na Livadi sjećanja.",
         "Poruke u knjizi sjećanja vide se uz ime koje je autor upisao, nakon odobrenja vlasnika spomena. Uz gestu se vide ime i poruka.",
-        "Na Velikoj livadi vide se ime ljubimca, vrsta, boja cvijeta, broj i datum traga. E-mail adresa se nikad ne prikazuje. Ako želiš da trag uklonimo, javi nam se s adrese na koju je stigla poveznica na cvijet.",
+        "Na Livadi sjećanja vide se ime ljubimca, vrsta, boja cvijeta, broj i datum cvijeta. E-mail adresa se nikad ne prikazuje. Ako želiš da cvijet uklonimo, javi nam se s adrese na koju je stigla poveznica na cvijet.",
         "U spomen i poruke ne upisuj osobne podatke drugih ljudi.",
         "Spomene „samo s poveznicom” i privatne spomene ne prikazujemo na Livadi sjećanja i ne prijavljujemo ih tražilicama.",
       ],
@@ -416,7 +416,7 @@ const cookies = {
         {
           list: [
             "„trag-sape-privola”: tvoj izbor o kolačićima.",
-            "„ts-livada-moji-tragovi”: brojevi tragova koje iz ovog preglednika ostaviš na Velikoj livadi, da ih na njoj možeš ponovno naći.",
+            "„ts-livada-moji-tragovi”: brojevi cvjetova koje iz ovog preglednika ostaviš na Livadi sjećanja, da ih na njoj možeš ponovno naći.",
             "„trag-sape-prva-24-sata”: stavke koje označiš na popisu „Prva 24 sata”.",
             "„ts-newsletter-ponuda”: da se prozor s prijavom na newsletter u istom posjetu ne pokaže ponovno. Nestaje kad zatvoriš karticu.",
             "„trag-sape-kupnja-” i oznaka narudžbe: da se ista kupnja ne izbroji dvaput. Nastaje na stranici zahvale nakon plaćanja i nestaje kad zatvoriš karticu.",
@@ -446,8 +446,8 @@ const cookies = {
     {
       heading: "7. Oglašavanje: Meta Pixel (samo uz pristanak)",
       blocks: [
-        "Ako pristaneš, na javnim informativnim stranicama (naslovnica, cjenik, primjer, Livada, Vodič, alati, imenik i početna stranica izrade) učitavamo Meta Pixel tvrtke Meta Platforms Ireland Ltd. On Meti šalje da je stranica posjećena, na Livadi da je poslan trag, na početnoj stranici izrade da je izrada spomena započeta, a kad u obrazac upišeš e-mail adresu (trag na Livadi, newsletter, pitanje, kod za popust), i tu adresu, šifriranu (SHA-256) u tvom pregledniku. Meta je koristi da posjet poveže s oglasima i prikaže ih ljudima kojima su korisni; ime ljubimca nikad ne šaljemo.",
-        "Pixel se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi nakon prvog koraka i uređivanju spomena, na računu, prijavi, plaćanju ni na tragovima na Livadi. Jedina iznimka je stranica zahvale nakon plaćanja: na njoj Pixel i Google Analytics primaju samo da je kupnja obavljena, s iznosom i oznakom narudžbe, bez podataka o tebi. Meti ne šaljemo imena ljubimaca ni sadržaj spomena. E-mail adresu šaljemo samo šifriranu i samo ako je upišeš u obrazac na jednoj od navedenih javnih stranica, uz pristanak na kolačiće.",
+        "Ako pristaneš, na javnim informativnim stranicama (naslovnica, cjenik, primjer, Livada sjećanja, Vodič, alati, imenik i početna stranica izrade) učitavamo Meta Pixel tvrtke Meta Platforms Ireland Ltd. On Meti šalje da je stranica posjećena, na Livadi sjećanja da je poslan cvijet, na početnoj stranici izrade da je izrada spomena započeta, a kad u obrazac upišeš e-mail adresu (cvijet na Livadi sjećanja, newsletter, pitanje, kod za popust), i tu adresu, šifriranu (SHA-256) u tvom pregledniku. Meta je koristi da posjet poveže s oglasima i prikaže ih ljudima kojima su korisni; ime ljubimca nikad ne šaljemo.",
+        "Pixel se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi nakon prvog koraka i uređivanju spomena, na računu, prijavi, plaćanju ni na stranicama cvjetova na Livadi sjećanja. Jedina iznimka je stranica zahvale nakon plaćanja: na njoj Pixel i Google Analytics primaju samo da je kupnja obavljena, s iznosom i oznakom narudžbe, bez podataka o tebi. Meti ne šaljemo imena ljubimaca ni sadržaj spomena. E-mail adresu šaljemo samo šifriranu i samo ako je upišeš u obrazac na jednoj od navedenih javnih stranica, uz pristanak na kolačiće.",
         { list: ["_fbp: Metin kolačić koji prepoznaje preglednik između posjeta. Trajanje: 90 dana.", "_fbc: postavlja se samo kad na stranicu dolaziš klikom na Metin oglas. Trajanje: 90 dana."] },
         "Meta podatke obrađuje i prema vlastitim pravilima, a dio ih može prenositi izvan Europske unije. [POTVRDITI S PRAVNIKOM: zajednička odgovornost s Metom i prijenos podataka]",
       ],
@@ -455,8 +455,8 @@ const cookies = {
     {
       heading: "8. Analitika: Google Analytics 4 (samo uz pristanak)",
       blocks: [
-        "Ako pristaneš, na istim javnim informativnim stranicama kao i Meta Pixel učitavamo Google Analytics 4 tvrtke Google Ireland Limited. Njime vidimo koliko ljudi dolazi, na koje stranice i odakle te koliko je tragova poslano na Livadu i koliko je izrada spomena započeto (bez imena ljubimca i e-mail adrese), kako bismo znali koji su tekstovi i alati korisni.",
-        "Google Analytics se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi i uređivanju spomena, na računu, prijavi, plaćanju ni na tragovima na Livadi; ako s javne stranice prijeđeš na takvu, slanje se zaustavlja. Googleu ne šaljemo e-mail adrese, imena ljubimaca ni sadržaj spomena, a Googleovi signali i personalizacija oglasa su isključeni.",
+        "Ako pristaneš, na istim javnim informativnim stranicama kao i Meta Pixel učitavamo Google Analytics 4 tvrtke Google Ireland Limited. Njime vidimo koliko ljudi dolazi, na koje stranice i odakle te koliko je cvjetova poslano na Livadu sjećanja i koliko je izrada spomena započeto (bez imena ljubimca i e-mail adrese), kako bismo znali koji su tekstovi i alati korisni.",
+        "Google Analytics se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi i uređivanju spomena, na računu, prijavi, plaćanju ni na stranicama cvjetova na Livadi sjećanja; ako s javne stranice prijeđeš na takvu, slanje se zaustavlja. Googleu ne šaljemo e-mail adrese, imena ljubimaca ni sadržaj spomena, a Googleovi signali i personalizacija oglasa su isključeni.",
         { list: ["_ga: Googleov kolačić koji razlikuje preglednike između posjeta. Trajanje: 2 godine.", "_ga_<ID>: čuva stanje posjeta za naše mjerenje. Trajanje: 2 godine."] },
         "Google podatke obrađuje i prema vlastitim pravilima, a dio ih može prenositi izvan Europske unije. [POTVRDITI S PRAVNIKOM: uvjeti obrade s Googleom i prijenos podataka]",
         "Posjete ne mjerimo drugim alatima koji koriste kolačiće.",

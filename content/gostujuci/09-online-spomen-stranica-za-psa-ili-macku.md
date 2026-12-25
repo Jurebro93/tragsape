@@ -23,7 +23,7 @@ Praktična je prednost i to što se u spomenu može sudjelovati s udaljenosti i 
 
 Kao primjer može poslužiti [Trag šape](https://tragsape.com), hrvatski servis za spomen-stranice kućnih ljubimaca. Na vrhu stranice stoje fotografija, ime ljubimca i godine njegova života, a ispod njih posveta od nekoliko rečenica. Slijede knjiga sjećanja i svijeće.
 
-Osnovni spomen na tom je servisu besplatan i uvijek javan. Sadrži ime, vrstu, pasminu i datume, jednu fotografiju, kratku posvetu, knjigu sjećanja i svijeće.
+Na tom servisu postoji besplatni spomen, koji je uvijek javan. Sadrži ime, vrstu, pasminu i datume, do dvije fotografije, kratku posvetu, knjigu sjećanja i svijeće.
 
 Plaćeni paket dodaje do 50 fotografija, životnu priču, vremensku crtu, video, pisma ljubimcu, izbor privatnosti i mogućnost da članovi obitelji budu suradnici. Plaća se jednokratno, bez pretplate, a iznosi su navedeni u cjeniku na stranici servisa.
 
@@ -70,7 +70,7 @@ Nekima je javno dijeljenje strano i sjećanje radije zadržavaju za sebe. To je 
 ## Česta pitanja
 
 **Je li spomen-stranica za psa besplatna?**
-Osnovni spomen jest i takav može ostati. Plaća se samo paket s više fotografija, cijelom pričom i izborom privatnosti, i to jednokratno; iznosi su u cjeniku servisa.
+Besplatni spomen jest. Plaća se samo paket s više fotografija, cijelom pričom i izborom privatnosti, i to jednokratno; iznosi su u cjeniku servisa.
 
 **Vidi li vlasnik tko je upalio svijeću?**
 Ne vidi. Besplatna svijeća samo se broji, bez imena i poruke. Tko želi da vlasnik zna da ga se sjetio, upisuje poruku u knjigu sjećanja.

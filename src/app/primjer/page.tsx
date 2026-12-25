@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { PageBeacon } from "@/components/page-beacon";
+import { marketing } from "@/messages/hr/marketing";
 import { ExampleView } from "./example-view";
 
 export const metadata: Metadata = {
-  title: "Primjer memorijala",
-  description: "Pogledaj kako izgleda spomen-stranica na Tragu šape. Ljubimac na ovom primjeru je izmišljen.",
+  title: marketing.example.metaTitle,
+  description: marketing.example.metaDescription,
 };
 
 /**

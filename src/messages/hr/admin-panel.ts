@@ -62,7 +62,7 @@ export const adminPanel = {
       },
       recentTitle: "Novo u zadnja 3 dana",
       recent: {
-        trails: { one: "novi trag na Livadi", few: "nova traga na Livadi", other: "novih tragova na Livadi" },
+        trails: { one: "novi cvijet na livadi", few: "nova cvijeta na livadi", other: "novih cvjetova na livadi" },
         memorials: { one: "novi objavljeni spomen", few: "nova objavljena spomena", other: "novih objavljenih spomena" },
       },
       bell: "Obavijesti",
@@ -75,9 +75,9 @@ export const adminPanel = {
       openDrafts: { one: "nacrt čeka objavu", few: "nacrta čekaju objavu", other: "nacrta čeka objavu" },
       published: "Objavljeni spomeni",
       publishedDetail: "ukupno {total}, od toga {paid} plaćenih",
-      onMeadow: "Javni na Livadi",
+      onMeadow: "Javni na livadi",
       onMeadowDetail: "od {total} objavljenih",
-      trails: "Tragovi na velikoj livadi",
+      trails: "Cvjetovi na Livadi sjećanja",
       trailsDetail: "ukupno {total}",
       revenue: "Prihod",
       orders: { one: "plaćena narudžba", few: "plaćene narudžbe", other: "plaćenih narudžbi" },
@@ -196,7 +196,7 @@ export const adminPanel = {
         memorialGone: "spomen više ne postoji",
       },
       discountReasons: {
-        repeat: "Drugi memorijal",
+        repeat: "Drugi Memorijal",
         promo: "Promo kod",
         partner: "Partnerski kod",
       },
@@ -253,7 +253,7 @@ export const adminPanel = {
     title: "Lijevak i atribucija",
     intro: "Koliko nacrta dođe do objave i plaćanja te odakle posjetitelji dolaze.",
     internalNote:
-      "Interni računi se ne broje: računi s ulogom admina, adrese s popisa admina i računi za probe isključeni su iz koraka, izvora i tragova. Otvaranja stranica ne broje se dok je u pregledniku prijavljen admin; ranija otvaranja i otvaranja bez prijave ostaju u zbroju.",
+      "Interni računi se ne broje: računi s ulogom admina, adrese s popisa admina i računi za probe isključeni su iz koraka, izvora i cvjetova. Otvaranja stranica ne broje se dok je u pregledniku prijavljen admin; ranija otvaranja i otvaranja bez prijave ostaju u zbroju.",
     offer: {
       title: "Ponuda",
       description: "Koliko se puta otvore stranice na kojima se vidi ponuda. Broji se bez kolačića i bez podataka o posjetitelju.",
@@ -288,12 +288,12 @@ export const adminPanel = {
       email_confirmed: "Potvrdili e-mail",
     },
     meadow: {
-      title: "Velika livada",
-      description: "Otvaranja Livade broje se bez kolačića; tragovi i potvrde iz baze; izrade s Livade su nacrti započeti s poveznice na Livadi.",
-      opened: "Otvorili Livadu",
-      trails: "Ostavili trag",
-      confirmed: "Potvrdili e-mail uz trag",
-      drafts: "Krenuli u izradu spomena s Livade",
+      title: "Livada sjećanja",
+      description: "Otvaranja livade broje se bez kolačića; cvjetovi i potvrde iz baze; izrade s livade su nacrti započeti gumbom na livadi ili na stranici cvijeta, i kad cvijet nije ostavljen.",
+      opened: "Otvorili livadu",
+      trails: "Ostavili cvijet",
+      confirmed: "Potvrdili e-mail uz cvijet",
+      drafts: "Krenuli u izradu spomena s livade",
     },
     branchNote: "Besplatna objava i plaćanje uspoređuju se s klikom na Objavi ili Plati, potvrda e-maila sa svima koji su objavili. Otvaranja stranica broje se od 15. 12. 2026.",
     columns: {
@@ -501,7 +501,7 @@ export const adminPanel = {
     },
     settings: {
       title: "Postavke donacije",
-      perMemorial: "Donacija po plaćenom memorijalu (€)",
+      perMemorial: "Donacija po plaćenom Memorijalu (€)",
       perMemorialHint: "Vrijedi za nove narudžbe. 0 isključuje donaciju.",
       shelter: "Azil kojem idu nove donacije",
       shelterNone: "Bez azila",
@@ -670,7 +670,7 @@ export const adminPanel = {
 
   settings: {
     title: "Cijene i postavke",
-    intro: "Cjenik i popust za drugi memorijal. Promjene vrijede za nove narudžbe.",
+    intro: "Cjenik i popust za drugi Memorijal. Promjene vrijede za nove narudžbe.",
     products: {
       title: "Cijene",
       empty: "U bazi nema proizvoda.",
@@ -695,7 +695,7 @@ export const adminPanel = {
       },
     },
     repeat: {
-      title: "Popust za drugi memorijal",
+      title: "Popust za drugi Memorijal",
       label: "Popust (%)",
       hint: "Cijeli broj od 0 do 100. 0 isključuje popust.",
       error: "Popust mora biti cijeli broj od 0 do 100.",
@@ -713,13 +713,13 @@ export const adminPanel = {
       failed: "Nije prošlo do kraja: {parts}. Razlog je u dnevniku poslužitelja.",
       lastOk: "Zadnji put bez greške: {time}.",
       neverOk: "Još nijednom nije prošlo bez greške.",
-      sent: "U tom pokretanju poslano: godišnji podsjetnici {reminders}, pokloni {gifts}, podsjetnici s Livade {meadow}, ponude Memorijala {offers}, potvrde kupnje {receipts}.",
+      sent: "U tom pokretanju poslano: godišnji podsjetnici {reminders}, pokloni {gifts}, podsjetnici s livade {meadow}, ponude Memorijala {offers}, potvrde kupnje {receipts}.",
       stripe: "Provjera sa Stripeom: pregledano narudžbi na čekanju {checked}, plaćeno a neispunjeno {paid}.",
       parts: {
         reminders: "godišnji podsjetnici",
         gifts: "pokloni",
-        "meadow-anniversaries": "podsjetnici s Livade",
-        meadow: "brisanje nepotvrđenih tragova",
+        "meadow-anniversaries": "podsjetnici s livade",
+        meadow: "brisanje nepotvrđenih cvjetova",
         offers: "ponude Memorijala",
         receipts: "potvrde kupnje",
         "order-issues": "dojave o plaćanjima",

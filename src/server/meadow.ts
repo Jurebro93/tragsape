@@ -257,7 +257,7 @@ export function trailUrl(number: number): string {
 
 /**
  * Poveznica „Pogledaj svoj cvijet” iz e-maila. Ključ je iza znaka #, pa ne stiže ni poslužitelju ni analitici;
- * stranica ga zamijeni za broj cvijeta i zapamti cvijet u tom pregledniku kao „Moj trag”.
+ * stranica ga zamijeni za broj cvijeta i zapamti cvijet u tom pregledniku kao „Moj cvijet”.
  */
 export function mineUrl(viewKey: string): string {
   return `${env.siteUrl}/livada/moj#k=${viewKey}`;
@@ -310,7 +310,7 @@ export type PublicTrail = {
 export async function getPublicTrail(number: number): Promise<PublicTrail | null> {
   "use cache";
   cacheLife("minutes");
-  // I oznaka `livada`: skrivanje spomena odveže cvijet, pa stranica traga ne smije dalje nuditi spomen.
+  // I oznaka `livada`: skrivanje spomena odveže cvijet, pa stranica cvijeta ne smije dalje nuditi spomen.
   cacheTag(MEADOW_TAG, "livada", `livada-trag:${number}`);
   if (!Number.isInteger(number) || number < 1 || number > 1e12) {
     return null;

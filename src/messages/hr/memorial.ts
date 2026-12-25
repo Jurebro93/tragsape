@@ -1,4 +1,4 @@
-/** Javna stranica memorijala. */
+/** Javna stranica spomena. */
 export const memorial = {
   yearsOfLife: "{years} života",
   photoAlt: "{name}, fotografija",
@@ -51,7 +51,7 @@ export const memorial = {
     loptica: "loptica",
   },
   guestbook: {
-    empty: "Još nema poruka. Budi prvi koji će zapisati sjećanje.",
+    empty: "Još nema poruka. Prva može biti tvoja.",
     closed: "Vlasnik je zatvorio knjigu sjećanja.",
     title: "Napiši svoje sjećanje",
     name: "Tvoje ime",
@@ -92,7 +92,7 @@ export const memorial = {
     error: "Prijava nije poslana. Pokušaj ponovno.",
   },
   footer: {
-    line: "Svaki ljubimac ostavi trag.",
+    line: "Trag koji ostaje.",
     cta: "Izradi spomen za svog ljubimca",
     note: "Trag šape · besplatan spomen za svakog ljubimca",
   },
@@ -101,10 +101,10 @@ export const memorial = {
     manage: "Uredi i upravljaj",
     draft: "Nacrt. Vidiš ga samo ti dok ga ne objaviš.",
     private: "Privatno. Vide ga samo ti i obitelj koju pozoveš.",
-    unlisted: "Samo s poveznicom. Nije na Livadi ni u tražilicama.",
+    unlisted: "Samo s poveznicom. Nije na Livadi sjećanja ni u tražilicama.",
     hidden: "Ovaj spomen je privremeno skriven.",
     confirmEmail: "Potvrdi adresu iz e-maila koji smo ti poslali: tada spomenom upravljaš s bilo kojeg uređaja.",
-    upgrade: "Dodaj priču, do 50 fotografija i podsjetnike za rođendan i godišnjicu",
+    upgrade: "Uz plaćeni Memorijal: priča, do 50 fotografija i podsjetnici za rođendan i godišnjicu",
     resend: {
       action: "Pošalji potvrdu ponovno",
       sending: "Šaljem…",

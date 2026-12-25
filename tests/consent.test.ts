@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { pageViewAllowedPath, parseConsent, trackingAllowedPath, validGaId, validPixelId } from "@/lib/consent";
+import { common } from "@/messages/hr/common";
 
 describe("Meta Pixel: privola i stranice", () => {
   it("učitava se samo na javnim informativnim stranicama", () => {
@@ -66,5 +67,29 @@ describe("Meta Pixel: privola i stranice", () => {
     expect(validGaId("")).toBeNull();
     expect(validGaId(undefined)).toBeNull();
     expect(validGaId("G-<script>")).toBeNull();
+  });
+});
+
+describe("obavijest o kolačićima", () => {
+  const { title, body, more, accept, deny } = common.cookieNotice;
+  const all = `${title} ${body}`;
+
+  it("i ukratko kaže svrhu, tko dobiva podatke, da je potreban pristanak, e-mail i iznimku za spomene", () => {
+    expect(all).toMatch(/kolačić/);
+    expect(all).toMatch(/posjete/);
+    expect(all).toMatch(/oglase/);
+    expect(all).toMatch(/Google/);
+    expect(all).toMatch(/Meta/);
+    expect(all).toMatch(/samo ako prihvatiš/);
+    expect(all).toMatch(/šifriranu e-mail adresu/);
+    expect(all).toMatch(/[Nn]ikad sa spomena/);
+  });
+
+  it("ostaje kratka: na mobitelu ne smije prekriti gumbe i polja", () => {
+    expect(all.length).toBeLessThanOrEqual(175);
+    for (const label of [more, accept, deny]) {
+      expect(label.length).toBeGreaterThan(0);
+      expect(label.length).toBeLessThanOrEqual(18);
+    }
   });
 });

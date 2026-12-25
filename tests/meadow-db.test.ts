@@ -38,7 +38,7 @@ afterAll(async () => {
   await cleanupUsers();
 });
 
-describe("Velika livada: ključ za prepoznavanje „Moj cvijet”", () => {
+describe("Livada sjećanja: ključ za prepoznavanje „Moj cvijet”", () => {
   it("ključ prepoznavanja vraća samo broj vidljivog cvijeta i nije isto što i ključ za potvrdu", async () => {
     const flower = await leaveFlower("Prepoznat");
     expect(flower.view_key).toMatch(/^[0-9a-f]{32}$/);
@@ -74,7 +74,7 @@ describe("Velika livada: ključ za prepoznavanje „Moj cvijet”", () => {
   });
 });
 
-describe("Velika livada: ruta /api/livada/moj", () => {
+describe("Livada sjećanja: ruta /api/livada/moj", () => {
   const ask = async (body: unknown) => {
     const { POST } = await import("@/app/api/livada/moj/route");
     return POST(

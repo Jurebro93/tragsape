@@ -15,7 +15,7 @@ export const adminStatistics = {
     views: "Otvorenja stranica",
     started: "Započeti spomeni",
     published: "Objavljeni spomeni",
-    trails: "Tragovi na Livadi",
+    trails: "Cvjetovi na livadi",
     orders: "Plaćene narudžbe",
     revenue: "Prihod",
     emails: "Potvrđeni e-mailovi",
@@ -71,7 +71,7 @@ export const adminStatistics = {
     title: "Glavne brojke",
     note: "Zeleno je više, a žuto manje nego prije. Postotak piše tek kad je prije bilo barem 20.",
     details: {
-      emails: "e-mail uz račun ili trag, svaka adresa jednom",
+      emails: "e-mail uz račun ili cvijet, svaka adresa jednom",
       trails: "bez cvijeta koji spomen dobije pri objavi",
       unsubscribed: "odjavilo se {count}",
       free: "od toga {count} bez uplate, uz kod od 100 %",
@@ -124,7 +124,7 @@ export const adminStatistics = {
     entrancesTitle: "Prema ulazu u izradu",
     entrancesNote:
       "Za otvorenja stranice „Izradi” ne zna se odakle su, pa se ovdje kreće od upisa imena. Oglas se prepoznaje samo ako poveznica u njemu nosi oznaku oglasa; inače je u „Ostalo”.",
-    entrances: { meadow: "S Livade", ads: "Iz oglasa", other: "Ostalo" },
+    entrances: { meadow: "S livade", ads: "Iz oglasa", other: "Ostalo" },
     entranceSteps: "ime {started} · fotografija {photo} · pregled {review}",
     entranceDone: "Do kraja ih je stiglo {done} od {started}",
     entranceDonePercent: "Do kraja ih je stiglo {done} od {started} ({percent} %)",
@@ -134,7 +134,7 @@ export const adminStatistics = {
   sources: {
     title: "Odakle dolaze",
     description:
-      "Izvor se čita iz oznake na poveznici, bez podataka o osobi. Bez oznake ide u „Izravno ili nepoznato”. Tko je u izradu krenuo s Livade, piše pod „Livada”, i kad je na nju došao s oglasa.",
+      "Izvor se čita iz oznake na poveznici, bez podataka o osobi. Bez oznake ide u „Izravno ili nepoznato”. Tko je u izradu krenuo s livade, piše pod „Livada sjećanja”, i kad je na nju došao s oglasa.",
     empty: "U ovom razdoblju nema započetih, objavljenih ni plaćenih spomena.",
     channels: {
       facebook: "Facebook",
@@ -143,7 +143,7 @@ export const adminStatistics = {
       email: "E-mail i newsletter",
       guide: "Vodič",
       tools: "Alati",
-      meadow: "Livada",
+      meadow: "Livada sjećanja",
       other: "Drugi izvor",
       unknown: "Izravno ili nepoznato",
     },
@@ -179,7 +179,7 @@ export const adminStatistics = {
     names: {
       "/": "Naslovnica",
       "/izradi": "Izradi",
-      "/livada": "Livada",
+      "/livada": "Livada sjećanja",
       "/cjenik": "Cjenik",
       "/primjer": "Primjer spomena",
       "/poklon": "Poklon",

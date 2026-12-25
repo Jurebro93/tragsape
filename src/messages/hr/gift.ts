@@ -1,6 +1,6 @@
-/** Poklon: kupnja memorijala za nekog drugog i preuzimanje. */
+/** Poklon: kupnja Memorijala za nekog drugog i preuzimanje. */
 export const gift = {
-  title: "Pokloni memorijal",
+  title: "Pokloni Memorijal",
   metaDescription:
     "Kad netko tko ti je drag ostane bez ljubimca, možeš mu pokloniti mjesto za sjećanje. Primatelj ga ispuni kad bude spreman.",
   intro:

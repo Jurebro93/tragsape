@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useActionState, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { takePrivateHash } from "@/components/consent/private-hash";
 import { trackEvent } from "@/components/consent/track-event";
 import { catchFailure } from "@/lib/action-failure";
@@ -10,7 +10,7 @@ import { AttributionFields } from "@/components/wizard/attribution-fields";
 import { ArrowRightIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Field, Input, Select } from "@/components/ui/field";
+import { Field, fieldErrorId, Input, invalidProps, Select } from "@/components/ui/field";
 import { readDraftPrefill } from "@/lib/draft-prefill";
 import { SPECIES } from "@/lib/species";
 import type { DateParts } from "@/lib/validation";
@@ -46,7 +46,7 @@ function DateFields({
   error?: string;
 }) {
   return (
-    <fieldset className="flex flex-col gap-1.5">
+    <fieldset className="flex flex-col gap-1.5" aria-describedby={error ? fieldErrorId(prefix) : undefined}>
       <legend className="mb-1.5 text-[15px] font-bold">
         {legend}
         <span className="font-normal text-plum-soft"> {wizard.pet.optional}</span>
@@ -78,7 +78,7 @@ function DateFields({
         />
       </div>
       {error ? (
-        <p className="text-sm font-medium text-danger" role="alert">
+        <p id={fieldErrorId(prefix)} className="text-sm font-medium text-danger" role="alert">
           {error}
         </p>
       ) : null}
@@ -151,6 +151,13 @@ export function PetBasicsForm({
       setMoreOpen(true);
     }
   }
+  // Gumb za slanje je na mobitelu ispod prvog zaslona, pa greška vodi ravno na svoje polje.
+  useEffect(() => {
+    const invalid = (["name", "species", "breed", "birth", "death"] as const).find((key) => state.errors[key]);
+    if (!invalid) return;
+    const field = form.current?.elements.namedItem(invalid === "birth" || invalid === "death" ? `${invalid}_day` : invalid);
+    if (field instanceof HTMLElement) field.focus();
+  }, [state.errors]);
   const breedAndSex: ReactNode = (
     <>
       <Field label={wizard.pet.breed} htmlFor="breed" optional error={state.errors.breed}>
@@ -161,6 +168,7 @@ export function PetBasicsForm({
           defaultValue={initial.breed}
           placeholder={wizard.pet.breedPlaceholder}
           autoComplete="off"
+          {...invalidProps("breed", state.errors.breed)}
         />
       </Field>
       <Field label={wizard.pet.sex} htmlFor="sex" optional>
@@ -203,10 +211,11 @@ export function PetBasicsForm({
             defaultValue={initial.name}
             placeholder={wizard.pet.namePlaceholder}
             autoComplete="off"
+            {...invalidProps("name", state.errors.name)}
           />
         </Field>
         <Field label={wizard.pet.species} htmlFor="species" error={state.errors.species}>
-          <Select id="species" name="species" required defaultValue={initial.species}>
+          <Select id="species" name="species" required defaultValue={initial.species} {...invalidProps("species", state.errors.species)}>
             <option value="" disabled>
               {wizard.pet.speciesPlaceholder}
             </option>

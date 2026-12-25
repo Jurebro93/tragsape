@@ -9,7 +9,7 @@ const t = meadow.trail;
 const subscribe = () => () => {};
 
 /**
- * Dno stranice traga. Vlasnik cvijeta (prepoznat u ovom pregledniku) dobiva gumb prema besplatnom spomenu
+ * Dno stranice cvijeta. Vlasnik cvijeta (prepoznat u ovom pregledniku) dobiva gumb prema besplatnom spomenu
  * s već upisanim imenom; svatko drugi miran, sporedan gumb „Ostavi cvijet”, koji odmah otvara obrazac.
  * Obične poveznice s punim učitavanjem: dio adrese iza znaka # čita se pri učitavanju stranice.
  */

@@ -3,6 +3,7 @@ import { newsletterPopupExcluded, popupDelay, popupWouldInterrupt } from "@/comp
 import { EXAMPLE_FREE_PARTS, EXAMPLE_PAID_PARTS, exampleMemorial, examplePaidParts } from "@/lib/example-memorials";
 import { EXAMPLE_PETS } from "@/lib/examples";
 import { presentForTier } from "@/lib/memorial";
+import { THEMES } from "@/lib/themes";
 import { marketing } from "@/messages/hr/marketing";
 
 /**
@@ -101,5 +102,35 @@ describe("tekstovi naslovnice", () => {
     expect(hero).not.toMatch(/\d+\s*€/);
     expect(JSON.stringify(marketing.example)).not.toMatch(/\d+\s*€/);
     expect(marketing.home.plans.more.repeat).toContain("{pct}");
+  });
+
+  it("odmah kažu za koga je, da treba e-mail i da besplatni spomen vide svi", () => {
+    const { hero, plans } = marketing.home;
+    expect(hero.eyebrow).toBe("Za ljubimca kojeg više nema");
+    expect(hero.meadowNote).toContain("e-mail");
+    expect(hero.note).toContain("e-mail");
+    expect(hero.offer.free.body).toContain("Vide ga svi.");
+    expect(plans.free.note).toContain("Uvijek javan");
+    expect(marketing.pricing.tiers.free.note).toBe(plans.free.note);
+  });
+
+  it("besplatni spomen svugdje ima do 2 fotografije, a Memorijal do 50", () => {
+    for (const items of [marketing.home.plans.free.tiles, marketing.pricing.tiers.free.features]) {
+      expect(items).toContain("Do 2 fotografije");
+    }
+    for (const items of [marketing.home.plans.memorial.tiles, marketing.pricing.tiers.memorial.features]) {
+      expect(items).toContain("Do 50 fotografija");
+    }
+    expect(marketing.home.hero.offer.free.body).toContain("Do 2 fotografije");
+    expect(marketing.home.hero.offer.memorial.body).toContain("do 50 fotografija");
+  });
+
+  it("broj izgleda stranice na cjeniku prati stvarne teme", () => {
+    expect(THEMES).toHaveLength(3);
+    expect(marketing.pricing.tiers.memorial.features).toContain("Tri izgleda stranice");
+  });
+
+  it("ništa se ne obećava zauvijek", () => {
+    expect(JSON.stringify(marketing)).not.toMatch(/zauvijek/i);
   });
 });

@@ -8,7 +8,7 @@
 /** Praćene stranice na koje druga stranica šalje ime ljubimca iza znaka #. */
 const PRIVATE_HASH_PATHS = new Map<string, (hash: string) => boolean>([
   ["/izradi", () => true],
-  // Na Livadi se miče samo poveznica za trag (#trag, #trag&ime=Medo, #ime=Medo); obična sidra ostaju.
+  // Na livadi se miče samo poveznica za ostavljanje cvijeta (#trag, #trag&ime=Medo, #ime=Medo); obična sidra ostaju.
   ["/livada", (hash) => /(?:^#|&)(?:trag|ime)(?:=|&|$)/.test(hash)],
 ]);
 

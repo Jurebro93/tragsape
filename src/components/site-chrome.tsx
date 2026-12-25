@@ -13,7 +13,7 @@ import { SOCIAL_PROFILES } from "@/lib/social";
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" className={cn("inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-plum no-underline", className)}>
+    <Link href="/" className={cn("inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap text-plum no-underline", className)}>
       <LogoMark size={28} className="text-terracotta" />
       <span className="font-display text-xl font-extrabold tracking-tight">{common.brand}</span>
     </Link>
@@ -71,7 +71,7 @@ export function SiteMiniLinks({ tone = "light" }: { tone?: "light" | "dark" }) {
   return (
     <nav aria-label="Podnožje" className={cn("flex flex-wrap justify-center gap-x-4 text-[14px]", color)}>
       {links.map((link) => (
-        <Link key={link.href} href={link.href as Route} className={cn("py-2 underline-offset-4 hover:underline", color)}>
+        <Link key={link.href} href={link.href as Route} className={cn("inline-flex min-h-11 items-center underline-offset-4 hover:underline", color)}>
           {link.label}
         </Link>
       ))}
@@ -90,20 +90,23 @@ export function SiteHeader({ tone = "vanilla" }: { tone?: "vanilla" | "butter" }
             <Link
               key={link.href}
               href={link.href}
-              className="hidden rounded-full px-2.5 py-3 text-plum no-underline hover:bg-white/70 md:inline-block"
+              className="hidden rounded-full px-1.5 py-3 text-plum no-underline hover:bg-white/70 md:inline-block lg:px-2.5"
             >
               {link.label}
             </Link>
           ))}
           <Link
             href="/moji-ljubimci"
-            className="hidden rounded-full px-2.5 py-3 text-plum no-underline hover:bg-white/70 sm:inline-block"
+            className="hidden rounded-full px-1.5 py-3 text-plum no-underline hover:bg-white/70 sm:inline-block lg:px-2.5"
           >
             {common.nav.myPets}
           </Link>
+          {/* Puni natpis stane od 360 px; na užem zaslonu vidi se kraći, a čitač zaslona uvijek čita puni. */}
           <AttributedLink href="/izradi" className="rounded-full bg-plum px-4 py-3 text-white no-underline hover:bg-black">
-            <span className="sm:hidden">{common.nav.createShort}</span>
-            <span className="hidden sm:inline">{common.nav.create}</span>
+            <span aria-hidden="true" className="min-[360px]:hidden">
+              {common.nav.createShort}
+            </span>
+            <span className="sr-only min-[360px]:not-sr-only">{common.nav.create}</span>
           </AttributedLink>
           <SiteMenu className="md:hidden" />
         </nav>
@@ -146,11 +149,11 @@ export function SiteFooter() {
         </section>
         <nav aria-label="Podnožje" className="flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className="py-2 text-white underline-offset-4 hover:underline">
+            <Link key={link.href} href={link.href} className="inline-flex min-h-11 min-w-11 items-center text-white underline-offset-4 hover:underline">
               {link.label}
             </Link>
           ))}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="py-2 text-white underline-offset-4 hover:underline">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 items-center text-white underline-offset-4 hover:underline">
             {common.footer.contact}: {CONTACT_EMAIL}
           </a>
           <CookieSettingsButton />
@@ -159,7 +162,7 @@ export function SiteFooter() {
             target="_blank"
             rel="me noopener noreferrer"
             aria-label={common.footer.facebookLabel}
-            className="py-2 font-semibold text-butter underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 items-center font-semibold text-butter underline-offset-4 hover:underline"
           >
             {common.footer.facebook}
           </a>

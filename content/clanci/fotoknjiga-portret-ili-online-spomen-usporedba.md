@@ -69,7 +69,7 @@ Pod portretom se misli na dvije različite stvari. Jedno je tvoja fotografija is
 | Trajnost | Desetljećima, uz dobro čuvanje [5] | Ovisi o svjetlu i mjestu na kojem visi [6] | Dok postoji servis na kojem je |
 | Može li se dijeliti | Samo uživo ili drugim primjerkom | Samo onima koji dođu u kuću | Da, poveznicom, i onima koji su daleko |
 | Mogu li drugi sudjelovati | Mogu dati svoje fotografije | Ne | Da, porukom i svijećom |
-| Okvirna cijena | CEWE: već od 9,99 € do 69,99 € po formatu [1] | Platno kod CEWE-a već od 17,99 € [2]; ručni rad ovisi o izrađivaču | Osnovni spomen je besplatan; plaćeni paket je u [Cjeniku](/cjenik) |
+| Okvirna cijena | CEWE: već od 9,99 € do 69,99 € po formatu [1] | Platno kod CEWE-a već od 17,99 € [2]; ručni rad ovisi o izrađivaču | Besplatni spomen: 0 €; plaćeni Memorijal je u [Cjeniku](/cjenik) |
 
 Cijene CEWE-a očitane su s njihovih stranica 26. 11. 2026. Uključuju PDV, ali ne i dostavu, koja stoji 4,99 € [4]. Navodimo ih kao primjer jednog javno objavljenog cjenika, a ne kao preporuku; druge tiskare imaju svoje cijene.
 
@@ -100,7 +100,7 @@ Slabost portreta je svjetlo. Dnevno svjetlo sadrži više štetnog ultraljubiča
 
 Online spomen je najbolji izbor kad želiš da u sjećanju sudjeluju i drugi. Prijatelj u drugom gradu može upisati poruku ili zapaliti svijeću, što knjiga i slika ne omogućuju.
 
-Izrada traje nekoliko minuta, a osnovni spomen na Tragu šape je besplatan. Što sadrži besplatni, a što plaćeni spomen, piše u članku [Online spomen-stranica za ljubimca](/vodic/online-spomen-stranica-za-ljubimca). Cijene su u [Cjeniku](/cjenik).
+Izrada traje nekoliko minuta, a spomen na Tragu šape može biti besplatan. Što sadrži besplatni spomen, a što plaćeni Memorijal, piše u članku [Online spomen-stranica za ljubimca](/vodic/online-spomen-stranica-za-ljubimca). Cijene su u [Cjeniku](/cjenik).
 
 Ima i jasna ograničenja. Ne možeš ga uzeti u ruku, a postoji samo dok postoji servis na kojem je. Nije ni sigurnosna kopija: s fotografija se pri učitavanju uklanjaju metapodaci, a video se dodaje kao poveznica.
 
@@ -139,7 +139,7 @@ Druge ideje, od otiska šape do stabla, nalaze se u člancima [Kako napraviti sp
 
 ### Što je jeftinije: fotoknjiga, portret ili online spomen?
 
-Osnovni online spomen na Tragu šape je besplatan. Od tiskanih oblika, u CEWE-ovu cjeniku očitanom 26. 11. 2026. fotoknjiga počinje od 9,99 €, a fotografija na platnu od 17,99 €, bez dostave. Cijena ručno rađenog portreta ovisi o izrađivaču.
+Besplatni spomen na Tragu šape ne košta ništa. Od tiskanih oblika, u CEWE-ovu cjeniku očitanom 26. 11. 2026. fotoknjiga počinje od 9,99 €, a fotografija na platnu od 17,99 €, bez dostave. Cijena ručno rađenog portreta ovisi o izrađivaču.
 
 ### Koliko se čeka fotoknjiga?
 

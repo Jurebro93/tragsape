@@ -1,7 +1,7 @@
 import "server-only";
 import { createSessionClient } from "@/server/supabase/session";
 
-/** Tragovi na Velikoj livadi za admin. Čita se kroz RLS (admin vidi i skrivene), bez servisnog ključa. */
+/** Cvjetovi na Livadi sjećanja za admin. Čita se kroz RLS (admin vidi i skrivene), bez servisnog ključa. */
 
 export type AdminFlowerRow = {
   id: string;

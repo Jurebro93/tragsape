@@ -1,9 +1,18 @@
 /** Livada sjećanja, sat svijeća i obiteljska stranica. */
 export const livada = {
   title: "Livada sjećanja",
-  intro: "Zajedničko mjesto svih ljubimaca čiji su vlasnici odlučili podijeliti spomen. Zastani kod nekoga i zapali svijeću.",
-  memorialsTitle: "Spomen-stranice na Livadi",
-  metaDescription: "Livada sjećanja: javni spomeni ljubimaca na Tragu šape. Svake večeri u 21:00 je sat svijeća.",
+  intro: "Zajedničko mjesto za uspomenu na ljubimce. Uz neke cvjetove stoji i spomen, stranica o tom ljubimcu. Otvori ga i zapali svijeću. Besplatno je.",
+  memorialsTitle: "Spomeni na livadi",
+  memorialsInvite: "I tvoj ljubimac može imati svoj spomen. Besplatno je.",
+  memorialsAction: "Izradi besplatni spomen",
+  metaDescription: "Svaki cvijet nosi ime ljubimca kojeg više nema. Ostavi cvijet i za svog, besplatno. Dovoljni su ime, vrsta i tvoj e-mail.",
+  /** Slika koja ide uz podijeljenu poveznicu na Livadu. */
+  shareImage: {
+    title: "Livada sjećanja",
+    subtitle: "Svaki cvijet nosi ime ljubimca kojeg više nema. Dodaj i svog, besplatno.",
+    alt: "Livada sjećanja na Tragu šape: cvjetovi u različitim bojama. Svaki nosi ime ljubimca kojeg više nema.",
+  },
+  closing: "Pamtiš ljubimca kojeg više nema? Za njega možeš ostaviti cvijet ili izraditi spomen.",
   filter: {
     species: "Vrsta",
     allSpecies: "Sve vrste",
@@ -13,23 +22,23 @@ export const livada = {
     clear: "Poništi filtre",
   },
   about: {
-    title: "Kako Livada radi",
+    title: "Spomeni i svijeće na livadi",
     items: [
       { title: "Tko je ovdje", body: "Svaki javni spomen, besplatni i plaćeni. Privatni i oni samo s poveznicom nikad." },
       { title: "Svijeća", body: "Besplatna, jedna dnevno po posjetitelju za svakog ljubimca. Broj se vidi na kartici." },
-      { title: "Sat svijeća", body: "Od 21:00 do 22:00 Livada pokazuje sve svijeće upaljene te večeri od 18:00." },
+      { title: "Sat svijeća", body: "Svake večeri od 21 do 22 sata na livadi se vide sve svijeće upaljene od 18 sati." },
       { title: "Pretraga", body: "Po vrsti i pasmini, pa lako nađeš ljubimce slične svome." },
     ],
   },
   examples: {
-    title: "Kako izgleda mjesto na Livadi",
+    title: "Primjeri spomena",
     note: "Ovi ljubimci su izmišljeni primjeri. Klik otvara primjer cijelog spomena.",
   },
   empty: {
     title: "Prvi spomeni upravo nastaju",
     body: "Livada se puni kako vlasnici objavljuju spomene. Tvoj može biti među prvima.",
     filtered: "Za ovaj izbor još nema spomena.",
-    action: "Izradi spomen",
+    action: "Izradi besplatni spomen",
   },
   card: {
     candles: { one: "svijeća", few: "svijeće", other: "svijeća" },
@@ -37,14 +46,14 @@ export const livada = {
   next: "Sljedeća stranica",
   previous: "Prethodna stranica",
   candleHour: {
-    note: "Svake večeri u 21:00 je sat svijeća: Livada tada pokazuje sve svijeće upaljene te večeri.",
+    note: "Svijeću možeš zapaliti u bilo koje doba: otvori spomen nekog ljubimca. Svake večeri od 21 do 22 sata ovdje se vide sve svijeće upaljene od 18 sati.",
     title: "Sat svijeća",
     summary: "Upaljeno večeras: {candles} za {pets}.",
     pets: { one: "ljubimca", few: "ljubimca", other: "ljubimaca" },
     none: "Večeras još nije upaljena nijedna svijeća. Prva može biti tvoja.",
-    lastNight: "Sinoć na Livadi: {candles} za {pets}.",
-    tonight: "Večeras na Livadi: {candles} za {pets}.",
-    hourNote: "Sat svijeća je svake večeri u 21:00.",
+    lastNight: "Sinoć na livadi: {candles} za {pets}.",
+    tonight: "Večeras na livadi: {candles} za {pets}.",
+    hourNote: "Svake večeri od 21 do 22 sata ovdje se vide sve svijeće upaljene od 18 sati.",
   },
   family: {
     eyebrow: "Obiteljska stranica",

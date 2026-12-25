@@ -1,4 +1,4 @@
-/** „Moj trag”: brojevi vlastitih tragova u ovom pregledniku. Bez pohrane radi samo poveznica iz e-maila. */
+/** „Moj cvijet”: brojevi vlastitih tragova u ovom pregledniku. Bez pohrane radi samo poveznica iz e-maila. */
 
 const MINE_KEY = "ts-livada-moji-tragovi";
 

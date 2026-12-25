@@ -4,6 +4,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { LOGO_PATH, PAW_PATH } from "@/components/icons";
 import { formatLifespan } from "@/lib/format";
+import { PETAL_COLORS, SCENE_COLORS, SPECIES_COLORS, type MeadowPetal, type MeadowSpecies } from "@/lib/meadow";
 import type { MemorialView } from "@/lib/memorial";
 import { speciesLabel } from "@/lib/species";
 import { env } from "@/server/env";
@@ -464,8 +465,8 @@ export function renderArticleCard({ title, topic }: { title: string; topic: stri
 }
 
 /**
- * Slika za dijeljenje traga s Velike livade: cvijet u boji koju je vlasnik odabrao, ime i broj traga.
- * Boje cvijeta dolaze od pozivatelja (iste su kao na platnu). Bez e-maila, posvete i ičega osim javnih podataka traga.
+ * Slika za dijeljenje cvijeta s Livade sjećanja: cvijet u boji koju je vlasnik odabrao, ime i broj cvijeta.
+ * Boje cvijeta dolaze od pozivatelja (iste su kao na platnu). Bez e-maila, posvete i ičega osim javnih podataka cvijeta.
  */
 export function renderFlowerCard({
   title,
@@ -553,6 +554,76 @@ export function renderFlowerCard({
             {title}
           </div>
           <div style={{ display: "flex", fontSize: 28, fontWeight: 500, color: colors.plum }}>{place}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Cvjetovi na slici Livade: stalan raspored, veći su bliže. Izmišljeni su i nemaju imena. */
+const MEADOW_FLOWERS: ReadonlyArray<{ x: number; y: number; size: number; petal: MeadowPetal; species: MeadowSpecies; turn: number }> = [
+  { x: 668, y: 330, size: 96, petal: "sunce", species: "pas", turn: 0.4 },
+  { x: 838, y: 288, size: 104, petal: "terakota", species: "macka", turn: 1.1 },
+  { x: 1018, y: 322, size: 100, petal: "bijela", species: "pas", turn: 0.2 },
+  { x: 742, y: 440, size: 132, petal: "sljiva", species: "kunic", turn: 0.9 },
+  { x: 930, y: 420, size: 140, petal: "teal", species: "pas", turn: 0.5 },
+  { x: 1104, y: 446, size: 134, petal: "koralj", species: "macka", turn: 1.4 },
+];
+
+/**
+ * Slika za dijeljenje same Livade: naziv mjesta, jedna rečenica što je cvijet i da je besplatan, i livada s cvjetovima
+ * u bojama koje se mogu odabrati.
+ */
+export function renderMeadowCard({ title, subtitle }: { title: string; subtitle: string }) {
+  const { width, height } = CARD_SIZES.og;
+  return (
+    <div style={{ display: "flex", position: "relative", width, height, background: colors.butter, fontFamily: SANS, overflow: "hidden" }}>
+      <div style={{ display: "flex", position: "absolute", right: 60, top: 54, width: 150, height: 150, borderRadius: 150, background: colors.sun }} />
+      <div style={{ display: "flex", position: "absolute", left: 590, top: 330, width: 1100, height: 760, borderRadius: 760, background: "#DDE8D0" }} />
+      <div style={{ display: "flex", position: "absolute", left: 0, top: 0 }}>
+        <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+          {MEADOW_FLOWERS.map((flower) => {
+            const r = flower.size * 0.32;
+            const foot = flower.y + flower.size;
+            return (
+              <g key={`${flower.x}-${flower.y}`}>
+                <path
+                  d={`M${flower.x} ${foot} Q${flower.x + r * 0.35} ${foot - flower.size * 0.5} ${flower.x} ${flower.y}`}
+                  fill="none"
+                  stroke={SCENE_COLORS.stem}
+                  strokeWidth={flower.size * 0.07}
+                  strokeLinecap="round"
+                />
+                {[0, 1, 2, 3, 4].map((k) => {
+                  const a = flower.turn + (k / 5) * Math.PI * 2;
+                  return (
+                    <circle
+                      key={k}
+                      cx={flower.x + Math.cos(a) * r * 0.78}
+                      cy={flower.y + Math.sin(a) * r * 0.78}
+                      r={r * 0.62}
+                      fill={PETAL_COLORS[flower.petal]}
+                      stroke={flower.petal === "bijela" ? SCENE_COLORS.outline : PETAL_COLORS[flower.petal]}
+                      strokeWidth="2"
+                    />
+                  );
+                })}
+                <circle cx={flower.x} cy={flower.y} r={r * 0.48} fill={SPECIES_COLORS[flower.species]} />
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+      <div
+        style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 640, height: "100%", padding: "64px 0 72px 72px" }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <Mark size={48} color={colors.terracotta} />
+          <span style={{ fontFamily: DISPLAY, fontSize: 40, fontWeight: 800, color: colors.plum }}>Trag šape</span>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+          <div style={{ display: "flex", fontFamily: DISPLAY, fontSize: 92, fontWeight: 800, lineHeight: 0.98, letterSpacing: -3, color: colors.plum }}>{title}</div>
+          <div style={{ display: "flex", fontSize: 36, fontWeight: 500, lineHeight: 1.3, color: colors.plum }}>{subtitle}</div>
         </div>
       </div>
     </div>

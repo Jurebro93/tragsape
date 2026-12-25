@@ -360,7 +360,7 @@ export async function publishFreeAction(id: string, _previous: PublishState, for
   updateTag(`memorial-slug:${slug}`);
   updateTag("sitemap");
   updateTag("livada");
-  // Javni spomen dobiva i cvijet na Velikoj livadi, koja ima vlastitu oznaku predmemorije.
+  // Javni spomen dobiva i cvijet na Livadi sjećanja, koja ima vlastitu oznaku predmemorije.
   updateTag(MEADOW_TAG);
   redirect(`/spomen/${slug}?objavljeno=1${attached.pending ? "&potvrda=1" : ""}`);
 }

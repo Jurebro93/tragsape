@@ -12,7 +12,7 @@ const PIXEL_ID = validPixelId(process.env.NEXT_PUBLIC_META_PIXEL_ID);
  * 14. 12. 2026.); Pixel ga prije slanja sažme (SHA-256). Ime ljubimca i sadržaj se nikad ne šalju.
  */
 export const TRACKED_EVENTS = {
-  /** Posjetitelj je poslao trag na Veliku livadu (prije potvrde e-mailom). */
+  /** Posjetitelj je ostavio cvijet na Livadi sjećanja (prije potvrde e-mailom). Nazivi događaja ostaju stari. */
   meadowTrail: { pixel: "TragNaLivadi", ga: "trag_na_livadi" },
   /** Posjetitelj je na /izradi poslao prvi korak i time započeo spomen (i anonimni račun). */
   startMemorial: { pixel: "PocetakIzrade", ga: "pocetak_izrade" },

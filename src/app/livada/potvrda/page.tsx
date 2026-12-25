@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { MeadowConfirmForm } from "@/components/livada/confirm-form";
+import { MeadowConfirmForm, MeadowConfirmIntro } from "@/components/livada/confirm-form";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ButtonLink } from "@/components/ui/button";
 import { meadow } from "@/messages/hr/meadow";
@@ -21,9 +21,7 @@ export default function MeadowConfirmPage(props: PageProps<"/livada/potvrda">) {
     <>
       <SiteHeader tone="butter" />
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-start gap-5 px-5 pb-16 pt-10">
-        <h1 className="text-4xl font-extrabold leading-tight">{t.title}</h1>
-        <p className="text-lg leading-relaxed">{t.body}</p>
-        <Suspense>
+        <Suspense fallback={<MeadowConfirmIntro />}>
           <Form searchParams={props.searchParams} />
         </Suspense>
         <ButtonLink href="/livada" variant="quiet">
