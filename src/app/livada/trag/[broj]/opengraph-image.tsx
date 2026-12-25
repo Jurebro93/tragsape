@@ -2,7 +2,6 @@ import { ImageResponse } from "next/og";
 import { PETAL_COLORS, SCENE_COLORS, SPECIES_COLORS } from "@/lib/meadow";
 import { placeText } from "@/lib/meadow-text";
 import { fill } from "@/lib/text";
-import { common } from "@/messages/hr/common";
 import { meadow } from "@/messages/hr/meadow";
 import { getPublicTrail } from "@/server/meadow";
 import { CARD_SIZES, loadCardFonts, renderFlowerCard } from "@/server/og/card";
