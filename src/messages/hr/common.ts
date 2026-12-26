@@ -33,6 +33,7 @@ export const common = {
     contact: "Kontakt",
     signIn: "Prijava",
     directory: "Imenik veterinara",
+    petPhoto: "Pokaži svog ljubimca",
     facebook: "Facebook",
     cookieSettings: "Postavke kolačića",
     facebookLabel: "Trag šape na Facebooku (otvara se u novoj kartici)",

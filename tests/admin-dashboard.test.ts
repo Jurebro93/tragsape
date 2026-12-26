@@ -40,6 +40,7 @@ describe("brojke na ploči", () => {
       reports: 2,
       corrections: 4,
       questions: 0,
+      petPhotos: 2,
       articlesInReview: 3,
       stripeErrors: 1,
       dedicationsPending: 1,
@@ -50,10 +51,12 @@ describe("brojke na ploči", () => {
       ["stripe", 1],
       ["reports", 2],
       ["corrections", 4],
+      ["photos", 2],
       ["dedications", 1],
       ["articles", 3],
     ]);
     expect(attentionItems(attention).find((item) => item.key === "corrections")?.href).toBe("/admin/ispravci");
+    expect(attentionItems(attention).find((item) => item.key === "photos")?.href).toBe("/admin/fotografije");
     // Ondje je popis s gumbom „Riješeno”.
     expect(attentionItems(attention)[0].href).toBe("/admin/sustav#stripe");
     // Novi tragovi i spomeni su za pregled, ne čekaju odluku, pa ne ulaze u broj obavijesti.

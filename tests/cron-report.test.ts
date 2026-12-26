@@ -13,6 +13,8 @@ const parts = vi.hoisted(() => ({
   offers: vi.fn(),
   receipts: vi.fn(),
   issues: vi.fn(),
+  photoNotices: vi.fn(),
+  photoPurge: vi.fn(),
   stripe: vi.fn(),
   sendEmail: vi.fn(),
 }));
@@ -22,6 +24,7 @@ vi.mock("@/server/meadow", () => ({ sendDueAnniversaries: parts.anniversaries, p
 vi.mock("@/server/owner/upgrade-offer", () => ({ sendUpgradeOffers: parts.offers }));
 vi.mock("@/server/checkout/receipt", () => ({ sendDueReceipts: parts.receipts }));
 vi.mock("@/server/checkout/order-alerts", () => ({ sendDueOrderIssues: parts.issues, checkPendingOrders: parts.stripe }));
+vi.mock("@/server/pet-photos", () => ({ sendDuePetPhotoNotices: parts.photoNotices, purgePetPhotos: parts.photoPurge }));
 vi.mock("@/server/email/send", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/server/email/send")>()),
   sendEmail: parts.sendEmail,
@@ -70,6 +73,8 @@ beforeEach(async () => {
   parts.offers.mockResolvedValue({ candidates: 0, sent: 0, skipped: 0, failed: 0 });
   parts.receipts.mockResolvedValue({ sent: 4, failed: 0 });
   parts.issues.mockResolvedValue({ sent: 0, failed: 0 });
+  parts.photoNotices.mockResolvedValue({ sent: 1, failed: 0 });
+  parts.photoPurge.mockResolvedValue({ deleted: 2, failed: 0 });
   parts.stripe.mockResolvedValue({ checked: 5, paid: 0, failed: 0 });
   parts.sendEmail.mockResolvedValue(true);
   await cleanUp();
@@ -85,13 +90,13 @@ describe("dnevni posao", () => {
     const response = await dailyJob(request("podsjetnici"));
     expect(response.status).toBe(200);
     const run = await storedRun();
-    expect(run).toMatchObject({ ok: true, failed_parts: [], summary: { gifts: { sent: 1 }, stripe: { checked: 5 } } });
+    expect(run).toMatchObject({ ok: true, failed_parts: [], summary: { gifts: { sent: 1 }, petPhotos: { sent: 1, deleted: 2, failed: 0 }, stripe: { checked: 5 } } });
     expect(run.last_ok_at).toBe(run.finished_at);
     expect(parts.sendEmail).not.toHaveBeenCalled();
 
     const shown = describeDailyRun(run, new Date(run.finished_at).getTime() + 1000);
     expect(shown.ok).toBe(true);
-    expect(shown.detail).toContain("godišnji podsjetnici 2, pokloni 1, podsjetnici s livade 3, ponude Memorijala 0, potvrde kupnje 4");
+    expect(shown.detail).toContain("godišnji podsjetnici 2, pokloni 1, podsjetnici s livade 3, ponude Memorijala 0, potvrde kupnje 4, obavijesti o fotografijama 1.");
     expect(shown.detail).toContain("pregledano narudžbi na čekanju 5, plaćeno a neispunjeno 0");
   });
 
@@ -131,6 +136,23 @@ describe("dnevni posao", () => {
     expect(response.status).toBe(200);
     expect((await storedRun()).failed_parts).toEqual(["receipts"]);
     expect(parts.sendEmail).toHaveBeenCalledTimes(1);
+  });
+
+  it("fotografija ljubimca koja se nije dala obrisati javlja se vlasniku, a pad cijelog dijela traži ponovni poziv", async () => {
+    parts.photoPurge.mockResolvedValue({ deleted: 0, failed: 1 });
+    expect((await dailyJob(request("podsjetnici"))).status).toBe(200);
+    const run = await storedRun();
+    expect(run.failed_parts).toEqual(["pet-photos"]);
+    expect(describeDailyRun(run, new Date(run.finished_at).getTime() + 1000).detail).toContain("Nije prošlo do kraja: fotografije ljubimaca.");
+    const silenced = vi.spyOn(console, "error").mockImplementation(() => {});
+    parts.photoNotices.mockRejectedValue(new Error("baza"));
+    try {
+      expect((await dailyJob(request("podsjetnici"))).status).toBe(500);
+    } finally {
+      silenced.mockRestore();
+    }
+    // Sve ostalo, i ono poslije fotografija, ipak je obavljeno i zapisano.
+    expect((await storedRun()).summary).toMatchObject({ gifts: { sent: 1 }, receipts: { sent: 4 }, petPhotos: null, stripe: { checked: 5 } });
   });
 
   it("dojava koja nije otišla pokušava se ponovno pri idućem pozivu", async () => {

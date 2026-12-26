@@ -121,6 +121,13 @@ export default async function GuidePage() {
             ))}
           </ul>
         </section>
+
+        <p className="text-plum-soft">
+          {t.petPhoto.text}{" "}
+          <Link href="/pokazi-ljubimca" className="inline-flex min-h-11 items-center font-bold">
+            {t.petPhoto.link}
+          </Link>
+        </p>
       </main>
       <SiteFooter />
     </>

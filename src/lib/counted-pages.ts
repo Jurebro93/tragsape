@@ -2,7 +2,7 @@
  * Stranice čija otvaranja broji `/api/brojac` (lijevak i statistika u adminu). Isti popis čuva i baza
  * (`page_views_daily_page_check`), pa nova stranica traži i migraciju.
  */
-export const COUNTED_PAGES = ["/", "/izradi", "/livada", "/cjenik", "/primjer", "/poklon", "/popust"] as const;
+export const COUNTED_PAGES = ["/", "/izradi", "/livada", "/cjenik", "/primjer", "/poklon", "/popust", "/pokazi-ljubimca"] as const;
 
 /**
  * Skupine stranica koje se broje jednim zbrojem: cijeli Vodič, cijeli imenik i svi javni spomeni.

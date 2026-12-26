@@ -34,8 +34,8 @@ beforeEach(() => {
 });
 
 describe("brojač otvaranja stranica", () => {
-  it("broji naslovnicu, izradu, Livadu i stranice ponude", async () => {
-    expect([...COUNTED_PAGES].sort()).toEqual(["/", "/cjenik", "/izradi", "/livada", "/poklon", "/popust", "/primjer"]);
+  it("broji naslovnicu, izradu, Livadu, stranice ponude i „Pokaži nam svog ljubimca”", async () => {
+    expect([...COUNTED_PAGES].sort()).toEqual(["/", "/cjenik", "/izradi", "/livada", "/pokazi-ljubimca", "/poklon", "/popust", "/primjer"]);
     for (const page of COUNTED_PAGES) {
       expect((await POST(beacon({ page }))).status).toBe(204);
     }

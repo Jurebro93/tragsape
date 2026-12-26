@@ -134,6 +134,7 @@ export const PAGE_WAVES: readonly (readonly CountedPage[])[] = [
   ["/izradi", "/livada"],
   ["/", "/cjenik", "/primjer", "/poklon", "/popust"],
   ["/vodic", "/imenik", "/spomen"],
+  ["/pokazi-ljubimca"],
 ];
 
 /** Prvi dan (obično nepotpun) od kojeg se skupina stranica broji, ili null ako se još ne broji. */
@@ -656,6 +657,7 @@ export const CSV_METRICS = [
   "views:/primjer",
   "views:/poklon",
   "views:/popust",
+  "views:/pokazi-ljubimca",
   "views:/vodic",
   "views:/imenik",
   "views:/spomen",

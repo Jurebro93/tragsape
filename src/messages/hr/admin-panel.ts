@@ -57,6 +57,7 @@ export const adminPanel = {
         reports: { one: "otvorena prijava spomena", few: "otvorene prijave spomena", other: "otvorenih prijava spomena" },
         corrections: { one: "nova prijava netočnog podatka", few: "nove prijave netočnog podatka", other: "novih prijava netočnog podatka" },
         questions: { one: "novo pitanje čitatelja", few: "nova pitanja čitatelja", other: "novih pitanja čitatelja" },
+        photos: { one: "nova fotografija za objavu", few: "nove fotografije za objavu", other: "novih fotografija za objavu" },
         dedications: { one: "posveta čeka odobrenje", few: "posvete čekaju odobrenje", other: "posveta čeka odobrenje" },
         articles: { one: "članak na pregledu", few: "članka na pregledu", other: "članaka na pregledu" },
       },
@@ -713,7 +714,7 @@ export const adminPanel = {
       failed: "Nije prošlo do kraja: {parts}. Razlog je u dnevniku poslužitelja.",
       lastOk: "Zadnji put bez greške: {time}.",
       neverOk: "Još nijednom nije prošlo bez greške.",
-      sent: "U tom pokretanju poslano: godišnji podsjetnici {reminders}, pokloni {gifts}, podsjetnici s livade {meadow}, ponude Memorijala {offers}, potvrde kupnje {receipts}.",
+      sent: "U tom pokretanju poslano: godišnji podsjetnici {reminders}, pokloni {gifts}, podsjetnici s livade {meadow}, ponude Memorijala {offers}, potvrde kupnje {receipts}, obavijesti o fotografijama {photos}.",
       stripe: "Provjera sa Stripeom: pregledano narudžbi na čekanju {checked}, plaćeno a neispunjeno {paid}.",
       parts: {
         reminders: "godišnji podsjetnici",
@@ -723,6 +724,7 @@ export const adminPanel = {
         offers: "ponude Memorijala",
         receipts: "potvrde kupnje",
         "order-issues": "dojave o plaćanjima",
+        "pet-photos": "fotografije ljubimaca",
         stripe: "provjera sa Stripeom",
       },
       email: {

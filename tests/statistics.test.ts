@@ -135,8 +135,8 @@ describe("početak mjerenja", () => {
 
   it("zbroj otvorenja nije usporediv dok se ne broje sve stranice u oba razdoblja", () => {
     expect(comparableSince(data, "views")).toBeNull();
-    const all = counts({}, { views: { ...views, "/spomen": "2026-12-23" } });
-    expect(comparableSince(all, "views")).toBe("2026-12-23");
+    const all = counts({}, { views: { ...views, "/spomen": "2026-12-23", "/pokazi-ljubimca": "2026-12-26" } });
+    expect(comparableSince(all, "views")).toBe("2026-12-26");
     // Zbroj se ipak prikazuje, od prve izmjerene stranice.
     expect(summarizeMetric(data, week, "views")).toMatchObject({ value: 12, today: 11, comparison: { kind: "since" } });
   });
@@ -154,7 +154,7 @@ describe("početak mjerenja", () => {
     expect(series.waves).toEqual(["2026-12-22"]);
     // Skupine koje su se počele brojiti istog dana su jedna, da se ista napomena ne ponavlja.
     const sameDay = counts({}, { views: { ...views, "/spomen": "2026-12-22" } });
-    expect(viewWaves(sameDay).map((wave) => [wave.start, wave.pages.length])).toEqual([["2026-12-15", 2], ["2026-12-22", 8]]);
+    expect(viewWaves(sameDay).map((wave) => [wave.start, wave.pages.length])).toEqual([["2026-12-15", 2], ["2026-12-22", 8], [null, 1]]);
     expect(daySeries(data, week, "started").waves).toEqual([]);
   });
 

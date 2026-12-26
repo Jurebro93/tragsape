@@ -1437,6 +1437,76 @@ export type Database = {
         }
         Relationships: []
       }
+      pet_photos: {
+        Row: {
+          consent_text: string
+          consented_at: string
+          created_at: string
+          decided_at: string | null
+          deleted_files_at: string | null
+          email: string | null
+          height: number
+          id: string
+          ip_hash: string | null
+          living: boolean
+          notified_at: string | null
+          pet_name: string
+          post_url: string | null
+          posted_at: string | null
+          sentence: string | null
+          species: string
+          status: string
+          storage_path: string
+          width: number
+          withdraw_token: string
+        }
+        ComputedFields: never
+        Insert: {
+          consent_text: string
+          consented_at?: string
+          created_at?: string
+          decided_at?: string | null
+          deleted_files_at?: string | null
+          email?: string | null
+          height: number
+          id?: string
+          ip_hash?: string | null
+          living: boolean
+          notified_at?: string | null
+          pet_name: string
+          post_url?: string | null
+          posted_at?: string | null
+          sentence?: string | null
+          species: string
+          status?: string
+          storage_path: string
+          width: number
+          withdraw_token?: string
+        }
+        Update: {
+          consent_text?: string
+          consented_at?: string
+          created_at?: string
+          decided_at?: string | null
+          deleted_files_at?: string | null
+          email?: string | null
+          height?: number
+          id?: string
+          ip_hash?: string | null
+          living?: boolean
+          notified_at?: string | null
+          pet_name?: string
+          post_url?: string | null
+          posted_at?: string | null
+          sentence?: string | null
+          species?: string
+          status?: string
+          storage_path?: string
+          width?: number
+          withdraw_token?: string
+        }
+        Relationships: []
+      }
       price_list_versions: {
         Row: {
           csv: string
@@ -2293,6 +2363,17 @@ export type Database = {
       }
       try_uuid: { Args: { p: string }; Returns: string }
       unpublish_memorial: { Args: { p_id: string }; Returns: undefined }
+      withdraw_pet_photo: {
+        Args: { p_token: string }
+        Returns: {
+          decided_at: string
+          deleted_files_at: string
+          id: string
+          pet_name: string
+          post_url: string
+          storage_path: string
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never

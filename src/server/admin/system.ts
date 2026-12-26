@@ -58,6 +58,7 @@ export function describeDailyRun(run: DailyRun | null, now: number = Date.now())
       meadow: count(field(field(run.summary, "meadow"), "anniversaries")),
       offers: count(field(field(run.summary, "offers"), "sent")),
       receipts: count(field(field(run.summary, "receipts"), "sent")),
+      photos: count(field(field(run.summary, "petPhotos"), "sent")),
     }),
     stripe ? fill(daily.stripe, { checked: count(field(stripe, "checked")), paid: unfulfilled }) : "",
   ];

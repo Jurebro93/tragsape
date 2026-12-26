@@ -4,7 +4,7 @@ import { common } from "@/messages/hr/common";
 
 describe("Meta Pixel: privola i stranice", () => {
   it("učitava se samo na javnim informativnim stranicama", () => {
-    for (const path of ["/", "/cjenik", "/primjer", "/livada", "/vodic", "/vodic/uginuo-mi-je-pas-sto-sada", "/alati/psece-godine", "/imenik/veterinari", "/izradi", "/cjenik?utm_source=fb"]) {
+    for (const path of ["/", "/cjenik", "/primjer", "/livada", "/vodic", "/vodic/uginuo-mi-je-pas-sto-sada", "/alati/psece-godine", "/imenik/veterinari", "/izradi", "/pokazi-ljubimca", "/cjenik?utm_source=fb"]) {
       expect(trackingAllowedPath(path), path).toBe(true);
     }
   });
@@ -26,6 +26,7 @@ describe("Meta Pixel: privola i stranice", () => {
       "/pozivnica/abc",
       "/poklon/abc",
       "/gesta/abc",
+      "/pokazi-ljubimca/povuci?kljuc=tajna",
     ]) {
       expect(trackingAllowedPath(path), path).toBe(false);
     }

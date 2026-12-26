@@ -18,7 +18,7 @@ export function parseConsent(value: string | null): Consent | null {
  * ondje su tuđa tuga, ključevi za dijeljenje i osobni podaci.
  */
 // Stranica zahvale nakon plaćanja (odluka vlasnika 15. 12. 2026.) prima samo događaj kupnje, bez podataka o kupcu.
-const ALLOWED_EXACT = new Set(["/", "/cjenik", "/primjer", "/livada", "/donacije", "/izradi", "/alati", "/vodic", "/imenik", "/naplata/uspjeh", "/popust"]);
+const ALLOWED_EXACT = new Set(["/", "/cjenik", "/primjer", "/livada", "/donacije", "/izradi", "/alati", "/vodic", "/imenik", "/naplata/uspjeh", "/popust", "/pokazi-ljubimca"]);
 const ALLOWED_PREFIXES = ["/vodic/", "/alati/", "/imenik/"];
 
 export function trackingAllowedPath(path: string): boolean {

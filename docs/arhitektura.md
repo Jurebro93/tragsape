@@ -40,10 +40,11 @@ Načela:
 /poklon, /poklon/[kod]    kupnja poklona i preuzimanje
 /moji-ljubimci/...        vlasnikov prostor: uređivanje, poruke, privatnost, suradnici, pisma, QR, portret
 /vodic/[slug]             članci
+/pokazi-ljubimca          slanje fotografije ljubimca za objavu na Facebooku i Instagramu; /povuci?kljuc= povlačenje iz e-maila
 /alati/...                psece-godine, macje-godine, kvaliteta-zivota, prva-24-sata, posveta, sucut, oprostaj
 /donacije                 ukupno prikupljeno, isplate i dokazi
 /cjenik, /uvjeti, /privatnost, /kolacici
-/admin/...                prodaja, lijevak, geste, kodovi, partneri, donacije, članci, moderacija
+/admin/...                prodaja, lijevak, geste, kodovi, partneri, donacije, članci, fotografije ljubimaca, moderacija
 /api/stripe/webhook       jedini ulaz za ispunjenje narudžbi
 /api/...                  knjiga sjećanja, svijeće, prijave sadržaja, kartice i OG slike, zakazani poslovi
 ```
@@ -74,6 +75,7 @@ RLS je uključen na svakoj tablici. Kratice: V = vlasnik, S = suradnik, A = admi
 - **candles** — `memorial_id`, `day`, `visitor_hash` (primarni ključ sva tri). Besplatna dnevna svijeća; samo se broji.
 - **gestures** — `memorial_id`, `order_line_id`, `kind` (candle | paw | flower | treat | ball), `display_name`, `message`, `starts_at`, `expires_at`, `status` (active | hidden | refunded).
 - **reports** — `target_type`, `target_id`, `reason`, `details`, `status` (open | actioned | dismissed).
+- **pet_photos** — `pet_name`, `species`, `living`, `sentence`, `email`, `consent_text`, `consented_at`, `storage_path`, `status` (new | approved | rejected | posted | withdrawn), `decided_at`, `post_url`, `posted_at`, `notified_at`, `withdraw_token`, `ip_hash`, `deleted_files_at`. Fotografije sa stranice „Pokaži nam svog ljubimca”. Čita A; A mijenja samo odluku i adresu objave.
 - **rate_limits** — brojači po ključu i vremenskom prozoru.
 
 `ip_hash` i `visitor_hash` su HMAC s dnevno rotiranom soli; IP adrese se ne spremaju.
@@ -124,7 +126,8 @@ RLS je uključen na svakoj tablici. Kratice: V = vlasnik, S = suradnik, A = admi
 
 - **Jedna funkcija za pristup.** Sve stranice memorijal dohvaćaju kroz isti poslužiteljski modul, koji vraća ili podatke za prikaz ili „ne postoji". Nema drugog puta do memorijala.
 - **Javni unosi.** Poruke, svijeće, geste i prijave idu kroz poslužiteljske endpointove: validacija, zaštita od spama, zatim upis. Primatelj obavijesti izvodi se iz `memorials.owner_id`, nikad iz zahtjeva. Anonimna uloga nema pravo upisa ni u jednu od tih tablica.
-- **Fotografije.** Jedna privatna pohrana. Slike se poslužuju kroz rutu koja provjerava pristup: za javne memorijale s predmemorijom, za privatne bez nje i samo uz sesiju. Pri učitavanju se briše EXIF (uključujući GPS lokaciju) i generiraju manje inačice.
+- **Fotografije.** Jedna privatna pohrana. Slike se poslužuju kroz rutu koja provjerava pristup: za javne memorijale s predmemorijom, za privatne bez nje i samo uz sesiju. Pri učitavanju se briše EXIF (uključujući GPS lokaciju) i generiraju manje inačice. Prima se samo datoteka koja po prvim bajtovima jest fotografija; SVG se odbija prije čitanja, jer njegovo crtanje može zauzeti poslužitelj.
+- **Fotografije za objavu.** Slike poslane na `/pokazi-ljubimca` su u zasebnom privatnom spremniku `pet-photos`: upisuje i briše ih samo poslužitelj servisnim ključem, a admin ih gleda kroz RLS, preko potpisanih adresa koje vrijede sat vremena. Ništa se ne objavljuje samo: admin fotografiju odobri, objavi je ručno i upiše adresu objave, a pošiljatelju tada jednom ide e-mail. Odbijena se briše 30 dana nakon odluke, neobjavljena 6 mjeseci nakon slanja, povučena odmah (`purgePetPhotos` u dnevnom poslu). Zapis o dopuštenju ostaje samo uz povučenu fotografiju koja je bila objavljena. Kad se povuče odobrena ili objavljena, na info@ stiže dojava, jer je možda već u planu objava ili na Facebooku.
 - **Indeksiranje.** `is_indexable` vrijedi samo za javni objavljeni memorijal s fotografijom i dovoljno teksta (prijedlog: posveta od barem 80 znakova ili priča od barem 100 riječi). Ostali javni dobivaju `noindex`. „Samo s linkom" i privatni nikad nisu u sitemapu, na Livadi, na obiteljskoj stranici ni u OG slici sa sadržajem.
 - **Besplatni spomen i fotografije.** Besplatni spomen javno prikazuje obje svoje fotografije. Što je vlasnik spremio iznad besplatnog paketa (priča, osobine, video) vidi se tek uz Memorijal; dotad to na spomenu vidi samo vlasnik, u kartici koju može trajno sakriti.
 - **Vidljivost uz Memorijal.** Kupac je bira pri plaćanju (javno, samo s poveznicom, privatno) i odabir putuje s narudžbom, pa plaćeni nejavni spomen ni u jednom trenutku nije na Livadi, u sitemapu ni u slikama za dijeljenje. Besplatna objava je uvijek javna.

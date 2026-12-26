@@ -5,13 +5,15 @@ import { sendDueReceipts } from "@/server/checkout/receipt";
 import { purgePendingFlowers, sendDueAnniversaries } from "@/server/meadow";
 import { sendDueReminders, type ReminderSummary } from "@/server/owner/reminders";
 import { sendUpgradeOffers, type UpgradeOfferSummary } from "@/server/owner/upgrade-offer";
+import { purgePetPhotos, sendDuePetPhotoNotices } from "@/server/pet-photos";
 import { reportDailyRun, type DailyPart } from "./report";
 
 /**
  * Dnevni zakazani posao: godišnji podsjetnici, pokloni kojima je došao zakazani datum i brisanje
  * tragova s livade koji nisu potvrđeni u roku, uz godišnje podsjetnike za tragove na livadi i
  * jednokratnu ponudu Memorijala vlasnicima besplatnih spomena. Na kraju idu potvrde kupnje i dojave koje
- * nisu otišle odmah te usporedba narudžbi na čekanju sa Stripeom.
+ * nisu otišle odmah, obavijesti o objavljenim fotografijama ljubimaca i brisanje fotografija kojima je istekao
+ * rok te usporedba narudžbi na čekanju sa Stripeom.
  * Pozivatelj se predstavlja zaglavljem `Authorization: Bearer <CRON_SECRET>`.
  *
  * Odgovor: 503 dok tajna nije postavljena, 401 za pogrešnu tajnu, 200 sa zbrojem, 500 ako neki
@@ -83,6 +85,15 @@ async function run(request: Request): Promise<Response> {
     errors.push("order-issues");
     console.error("[cron] dojave o plaćanjima nisu poslane", error);
   }
+  let petPhotos: { sent: number; deleted: number; failed: number } | null = null;
+  try {
+    const purgedPhotos = await purgePetPhotos();
+    const notices = await sendDuePetPhotoNotices();
+    petPhotos = { sent: notices.sent, deleted: purgedPhotos.deleted, failed: purgedPhotos.failed + notices.failed };
+  } catch (error) {
+    errors.push("pet-photos");
+    console.error("[cron] fotografije ljubimaca nisu obrađene", error);
+  }
   // Stripe je zadnji: ako ne odgovara, sve ostalo je već obavljeno.
   let stripe: StripeCheckSummary | null = null;
   try {
@@ -95,12 +106,13 @@ async function run(request: Request): Promise<Response> {
     console.error("[cron] narudžbe nisu uspoređene sa Stripeom", error);
   }
 
-  const summary = { reminders, gifts, meadow: { purged, anniversaries }, offers, receipts, orderIssues, stripe };
+  const summary = { reminders, gifts, meadow: { purged, anniversaries }, offers, receipts, orderIssues, petPhotos, stripe };
   // Ove poruke imaju vlastiti razmak između pokušaja, pa ne traže ponovni poziv, ali vlasnik za njih mora znati.
   const failedParts = [...errors];
   if (offers && offers.failed > 0) failedParts.push("offers");
   if (receipts && receipts.failed > 0) failedParts.push("receipts");
   if (orderIssues && orderIssues.failed > 0) failedParts.push("order-issues");
+  if (petPhotos && petPhotos.failed > 0) failedParts.push("pet-photos");
   await reportDailyRun({ startedAt, summary, failedParts });
 
   return json({ ok: errors.length === 0, ...summary, errors }, errors.length === 0 ? 200 : 500);

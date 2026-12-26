@@ -12,6 +12,7 @@ export const admin = {
     { href: "/admin/clanci", label: "Članci" },
     { href: "/admin/newsletter", label: "Newsletter" },
     { href: "/admin/livada", label: "Livada sjećanja" },
+    { href: "/admin/fotografije", label: "Fotografije ljubimaca" },
     { href: "/admin/pitanja", label: "Pitanja čitatelja" },
     { href: "/admin/ispravci", label: "Prijave netočnosti" },
     { href: "/admin/sekcije", label: "Prodajne sekcije" },

@@ -16,7 +16,7 @@ const { default: sitemap } = await import("@/app/sitemap");
 describe("sitemap", () => {
   it("ima prodajne stranice, a nema /popust ni stranica s kodovima", async () => {
     const paths = (await sitemap()).map((entry) => new URL(entry.url).pathname);
-    for (const path of ["/", "/livada", "/cjenik", "/poklon", "/donacije"]) {
+    for (const path of ["/", "/livada", "/cjenik", "/poklon", "/pokazi-ljubimca", "/donacije"]) {
       expect(paths, path).toContain(path);
     }
     expect(paths).not.toContain("/popust");

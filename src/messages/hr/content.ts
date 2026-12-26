@@ -15,6 +15,7 @@ export const content = {
     },
     toolsTitle: "Alati koji pomažu odmah",
     toolsLead: "Bez prijave i bez spremanja podataka.",
+    petPhoto: { text: "Imaš fotografiju ljubimca koju želiš podijeliti?", link: "Pokaži svog ljubimca" },
     clusters: {
       zdravlje: {
         name: "Zdravlje i cijene",

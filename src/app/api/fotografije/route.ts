@@ -8,49 +8,14 @@ import {
   removePhotoFiles,
   variantPath,
 } from "@/server/memorials/photos";
+import { declaresTooLarge, readPhotoForm } from "@/server/public/photo-form";
 import { dailyIpHash, withinRateLimit } from "@/server/public/visitor";
 import { createSessionClient } from "@/server/supabase/session";
-
-/** Obrazac nosi sliku i nekoliko kratkih polja; ovo je prostor za njih i za granice dijelova obrasca. */
-const FORM_OVERHEAD_BYTES = 64 * 1024;
-const MAX_BODY_BYTES = MAX_UPLOAD_BYTES + FORM_OVERHEAD_BYTES;
 
 /** Memorijal ima najviše 50 fotografija, pa je ovo dovoljno i uz ponovljene pokušaje. */
 const UPLOADS_PER_USER_PER_HOUR = 120;
 /** Više računa iza iste adrese (obitelj, mobilna mreža), ali ne neograničen broj anonimnih sesija. */
 const UPLOADS_PER_IP_PER_HOUR = 240;
-
-/**
- * Čita tijelo zahtjeva do zadane granice. Zaglavlje Content-Length može izostati ili lagati, pa se
- * bajtovi broje dok stižu i čitanje se prekida čim prijeđu granicu. Vraća null za preveliko tijelo.
- */
-async function readBody(request: Request, maxBytes: number): Promise<Uint8Array<ArrayBuffer> | null> {
-  const reader = request.body?.getReader();
-  if (!reader) {
-    return new Uint8Array(new ArrayBuffer(0));
-  }
-  const chunks: Uint8Array[] = [];
-  let total = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) {
-      break;
-    }
-    total += value.byteLength;
-    if (total > maxBytes) {
-      await reader.cancel().catch(() => {});
-      return null;
-    }
-    chunks.push(value);
-  }
-  const body = new Uint8Array(new ArrayBuffer(total));
-  let offset = 0;
-  for (const chunk of chunks) {
-    body.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-  return body;
-}
 
 /**
  * Učitavanje fotografije. Sve radi korisnikova sesija: RLS odlučuje smije li uređivati
@@ -65,8 +30,7 @@ export async function POST(request: Request) {
   if (!viewer) {
     return NextResponse.json({ error: "auth" }, { status: 401 });
   }
-  const declared = Number(request.headers.get("content-length") ?? "");
-  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
+  if (declaresTooLarge(request)) {
     return NextResponse.json({ error: "size" }, { status: 413 });
   }
   const allowed =
@@ -76,17 +40,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "rate" }, { status: 429 });
   }
 
-  let form: FormData;
+  let form: FormData | null;
   try {
-    const body = await readBody(request, MAX_BODY_BYTES);
-    if (!body) {
-      return NextResponse.json({ error: "size" }, { status: 413 });
-    }
-    form = await new Response(body, {
-      headers: { "content-type": request.headers.get("content-type") ?? "" },
-    }).formData();
+    form = await readPhotoForm(request);
   } catch {
     return NextResponse.json({ error: "generic" }, { status: 400 });
+  }
+  if (!form) {
+    return NextResponse.json({ error: "size" }, { status: 413 });
   }
   const memorialId = String(form.get("memorialId") ?? "");
   const file = form.get("file");

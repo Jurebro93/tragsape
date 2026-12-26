@@ -65,6 +65,7 @@ export type AttentionNumbers = {
   reports: number;
   corrections: number;
   questions: number;
+  petPhotos: number;
   dedicationsPending: number;
   articlesInReview: number;
   newTrails: number;
@@ -76,6 +77,7 @@ const ATTENTION_KEYS = [
   "reports",
   "corrections",
   "questions",
+  "petPhotos",
   "dedicationsPending",
   "articlesInReview",
   "newTrails",
@@ -86,7 +88,7 @@ export function readAttention(data: Json | undefined): AttentionNumbers {
   return pick(data, ATTENTION_KEYS);
 }
 
-export type AttentionKey = "stripe" | "reports" | "corrections" | "questions" | "dedications" | "articles";
+export type AttentionKey = "stripe" | "reports" | "corrections" | "questions" | "photos" | "dedications" | "articles";
 export type RecentKey = "trails" | "memorials";
 
 /** Samo ono što stvarno čeka odluku, redom važnosti; prazan popis znači da ništa ne čeka. */
@@ -96,6 +98,7 @@ export function attentionItems(numbers: AttentionNumbers): Array<{ key: Attentio
     { key: "reports", count: numbers.reports, href: "/admin/moderacija" },
     { key: "corrections", count: numbers.corrections, href: "/admin/ispravci" },
     { key: "questions", count: numbers.questions, href: "/admin/pitanja" },
+    { key: "photos", count: numbers.petPhotos, href: "/admin/fotografije" },
     { key: "dedications", count: numbers.dedicationsPending, href: "/admin/livada" },
     { key: "articles", count: numbers.articlesInReview, href: "/admin/clanci" },
   ];

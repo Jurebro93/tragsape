@@ -161,7 +161,7 @@ describe("obavijesti admina", () => {
     const data = result.data as Record<string, number>;
     expect(data.corrections).toBeGreaterThanOrEqual(1);
     expect(Object.keys(data).sort()).toEqual(
-      ["articlesInReview", "corrections", "dedicationsPending", "newMemorials", "newTrails", "questions", "reports", "stripeErrors"].sort(),
+      ["articlesInReview", "corrections", "dedicationsPending", "newMemorials", "newTrails", "petPhotos", "questions", "reports", "stripeErrors"].sort(),
     );
   });
 });

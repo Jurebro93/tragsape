@@ -32,6 +32,7 @@ describe("adrese koje nose tajnu", () => {
       "/livada/podsjetnik-odjava?t=tajna",
       "/newsletter/potvrda?t=tajna",
       "/newsletter/odjava?t=tajna",
+      "/pokazi-ljubimca/povuci?kljuc=tajna",
       "/gesta?m=1&k=tajna",
       "/izradi/1/pregled?kod=TRAG-30",
     ]) {
@@ -42,7 +43,7 @@ describe("adrese koje nose tajnu", () => {
   });
 
   it("javne stranice ostaju na uobičajenom pravilu", async () => {
-    for (const url of ["/livada", "/livada/trag/12", "/poklon", "/spomen/medo", "/vodic/clanak", "/gesta?m=1", "/izradi/1/pregled"]) {
+    for (const url of ["/livada", "/livada/trag/12", "/pokazi-ljubimca", "/poklon", "/spomen/medo", "/vodic/clanak", "/gesta?m=1", "/izradi/1/pregled"]) {
       expect(await headerFor(url, "Referrer-Policy"), url).toBe("strict-origin-when-cross-origin");
     }
   });

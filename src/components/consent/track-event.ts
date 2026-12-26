@@ -18,6 +18,8 @@ export const TRACKED_EVENTS = {
   startMemorial: { pixel: "PocetakIzrade", ga: "pocetak_izrade" },
   /** Posjetitelj je ostavio e-mail u obrascu na javnoj stranici (newsletter, pitanje, kod za popust). */
   emailLeft: { pixel: "OstavljenEmail", ga: "ostavljen_email" },
+  /** Posjetitelj je na /pokazi-ljubimca poslao fotografiju ljubimca za objavu. */
+  petPhoto: { pixel: "PoslanaFotografija", ga: "poslana_fotografija" },
 } as const;
 
 export function trackEvent(event: keyof typeof TRACKED_EVENTS, email?: string): void {

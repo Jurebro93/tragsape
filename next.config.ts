@@ -26,6 +26,7 @@ const secretUrls: Array<Pick<HeaderRule, "source" | "has">> = [
   { source: "/livada/podsjetnik-odjava" },
   { source: "/newsletter/potvrda" },
   { source: "/newsletter/odjava" },
+  { source: "/pokazi-ljubimca/povuci" },
   { source: "/gesta", has: [{ type: "query", key: "k" }] },
   { source: "/izradi/:id/pregled", has: [{ type: "query", key: "kod" }] },
 ];

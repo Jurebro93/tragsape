@@ -23,11 +23,21 @@ export type ProcessedPhoto = {
   files: Array<{ variant: PhotoVariant; data: Buffer }>;
 };
 
+/** Početni bajtovi formata koje primamo: JPEG, PNG, GIF, TIFF, WebP te HEIF i AVIF. */
+const PHOTO_SIGNATURE = /^(?:\xff\xd8\xff|\x89PNG|GIF8|II\*\0|MM\0\*|RIFF[^]{4}WEBP|\0[^]{3}ftyp)/;
+
 /**
  * Čita sliku, ispravlja orijentaciju i radi tri inačice u WebP-u. Izlaz ne nosi metapodatke,
  * pa s fotografije nestaju EXIF i GPS lokacija. Baca grešku ako datoteka nije slika.
+ *
+ * `sharp` zna crtati i SVG, a SVG od jednog kilobajta može ga zauzeti dulje od minute, bez mogućnosti prekida.
+ * Zato se datoteka koja ne počinje kao fotografija odbija prije čitanja. (`sharp.block` nije rješenje: Next istom
+ * bibliotekom crta slike za dijeljenje, a one nastaju iz SVG-a.)
  */
 export async function processPhoto(input: Buffer): Promise<ProcessedPhoto> {
+  if (!PHOTO_SIGNATURE.test(input.toString("latin1", 0, 12))) {
+    throw new Error("Datoteka nije fotografija.");
+  }
   const files: ProcessedPhoto["files"] = [];
   let width = 0;
   let height = 0;
@@ -46,6 +56,8 @@ export async function processPhoto(input: Buffer): Promise<ProcessedPhoto> {
   return { width, height, files };
 }
 
-export async function removePhotoFiles(client: SupabaseClient<Database>, storagePath: string): Promise<void> {
-  await client.storage.from(MEDIA_BUCKET).remove(VARIANTS.map((variant) => variantPath(storagePath, variant.name)));
+/** Briše sve tri inačice fotografije. Vraća je li uspjelo; datoteka koje nema nije greška. */
+export async function removePhotoFiles(client: SupabaseClient<Database>, storagePath: string, bucket: string = MEDIA_BUCKET): Promise<boolean> {
+  const { error } = await client.storage.from(bucket).remove(VARIANTS.map((variant) => variantPath(storagePath, variant.name)));
+  return !error;
 }

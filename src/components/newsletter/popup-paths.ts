@@ -7,6 +7,7 @@
  * - Naslovnica, Livada, primjer i cjenik: ondje posjetitelj bira prvi korak (trag, spomen, paket),
  *   pa ga prozor ne smije prekinuti. Prijava na newsletter na tim stranicama ostaje u samoj stranici.
  * - /popust: stranica je sama ta prijava, pa bi se isti obrazac otvorio preko sebe.
+ * - /pokazi-ljubimca: obrazac s fotografijom već nudi newsletter, a povlačenje se ne prekida.
  */
 const EXCLUDED_PREFIXES = [
   "/spomen",
@@ -24,6 +25,7 @@ const EXCLUDED_PREFIXES = [
   "/primjer",
   "/cjenik",
   "/popust",
+  "/pokazi-ljubimca",
 ] as const;
 
 export function newsletterPopupExcluded(path: string): boolean {
