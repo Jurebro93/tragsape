@@ -19,7 +19,7 @@ export const TRACKED_EVENTS = {
   startMemorial: { pixel: "PocetakIzrade", ga: "pocetak_izrade" },
   /** Posjetitelj je ostavio e-mail u obrascu na javnoj stranici (newsletter, pitanje, kod za popust). */
   emailLeft: { pixel: "OstavljenEmail", ga: "ostavljen_email" },
-  /** Posjetitelj je na /pokazi-ljubimca poslao fotografiju ljubimca za objavu. */
+  /** Posjetitelj je na /pokazi-ljubimca/objavi objavio fotografiju ljubimca. */
   petPhoto: { pixel: "PoslanaFotografija", ga: "poslana_fotografija" },
 } as const;
 

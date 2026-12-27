@@ -57,7 +57,7 @@ export const adminPanel = {
         reports: { one: "otvorena prijava spomena", few: "otvorene prijave spomena", other: "otvorenih prijava spomena" },
         corrections: { one: "nova prijava netočnog podatka", few: "nove prijave netočnog podatka", other: "novih prijava netočnog podatka" },
         questions: { one: "novo pitanje čitatelja", few: "nova pitanja čitatelja", other: "novih pitanja čitatelja" },
-        photos: { one: "nova fotografija za objavu", few: "nove fotografije za objavu", other: "novih fotografija za objavu" },
+        photos: { one: "fotografija ljubimca čeka odluku", few: "fotografije ljubimaca čekaju odluku", other: "fotografija ljubimaca čeka odluku" },
         dedications: { one: "posveta čeka odobrenje", few: "posvete čekaju odobrenje", other: "posveta čeka odobrenje" },
         articles: { one: "članak na pregledu", few: "članka na pregledu", other: "članaka na pregledu" },
       },

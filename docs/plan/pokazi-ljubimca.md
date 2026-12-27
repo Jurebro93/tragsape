@@ -1,5 +1,7 @@
 # Stranica „Pokaži nam svog ljubimca” (26. 12. 2026.)
 
+> Dopunjeno odlukom od 27. 12. 2026. (`galerija-ljubimaca.md`): fotografija je na stranici vidljiva odmah nakon slanja, a dopuštenje za društvene mreže je zasebna, neobavezna kvačica. Ondje gdje se razlikuju, vrijedi noviji plan.
+
 Odluka vlasnika 26. 12. 2026. („Može”). Cilj: prave fotografije pravih ljubimaca za Facebook, uz jasno dopuštenje, i nove adrese za kontakt.
 
 ## Tijek

@@ -30,7 +30,7 @@ export function serverPhotoErrors(error: PetPhotoError): PhotoFormErrors {
 
 /** Odgovor koji nije naš (stranica posrednika, prekinuta veza) vrijedi kao neuspjelo slanje. */
 export function readPhotoResponse(body: unknown): PetPhotoResponse {
-  const answer = typeof body === "object" && body !== null ? (body as { status?: unknown; error?: unknown }) : {};
-  if (answer.status === "sent") return { status: "sent" };
+  const answer = typeof body === "object" && body !== null ? (body as { status?: unknown; no?: unknown; error?: unknown }) : {};
+  if (answer.status === "sent") return { status: "sent", no: typeof answer.no === "number" ? answer.no : null };
   return { error: PET_PHOTO_ERRORS.find((key) => key === answer.error) ?? "failed" };
 }

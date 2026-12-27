@@ -20,6 +20,8 @@ describe("sitemap", () => {
       expect(paths, path).toContain(path);
     }
     expect(paths).not.toContain("/popust");
+    // Obrazac, pojedine fotografije i stranice s ključem nisu za tražilice.
+    expect(paths.filter((path) => path.startsWith("/pokazi-ljubimca"))).toEqual(["/pokazi-ljubimca"]);
     expect(paths.some((path) => path.startsWith("/poklon/"))).toBe(false);
   });
 });

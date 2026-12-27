@@ -2,8 +2,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 import type { Client } from "./helpers/supabase";
 
 /**
- * Admin → Fotografije ljubimaca nad lokalnim Supabaseom: tko smije odlučivati, koje su odluke dopuštene i
- * e-mail o objavi koji ide jednom. Akcije rade pravom sesijom i pravom provjerom admina; e-mail se hvata.
+ * Admin → Fotografije → Za društvene mreže nad lokalnim Supabaseom: tko smije odlučivati, koje su odluke dopuštene i
+ * e-mail o objavi koji ide jednom. Galerija je u `pet-gallery-admin.test.ts`. Akcije rade pravom sesijom i pravom provjerom admina; e-mail se hvata.
  */
 
 const mocks = vi.hoisted(() => ({ sendEmail: vi.fn(), refresh: vi.fn(), session: { client: null as unknown } }));
@@ -199,6 +199,6 @@ describe("popis", () => {
     expect([parsePetPhotoStatus(undefined), parsePetPhotoStatus("nesto"), parsePetPhotoStatus("posted")]).toEqual(["new", "new", "posted"]);
     const [item] = attentionItems(readAttention({ petPhotos: 2 }));
     expect(item).toMatchObject({ key: "photos", count: 2 });
-    expect(adminMessages.nav.map((link) => link.href)).toContain(item.href);
+    expect(adminMessages.nav.map((link) => link.href)).toContain(item.href.split("?")[0]);
   });
 });

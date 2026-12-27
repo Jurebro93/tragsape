@@ -36,6 +36,49 @@ export function LogoMark({ size = 26, ...props }: IconProps) {
   );
 }
 
+/** Srce za reakciju „Volim”; `filled` kad je označeno. */
+export function HeartIcon({ filled, ...props }: IconProps & { filled?: boolean }) {
+  return (
+    <Stroke {...props}>
+      <path
+        d="M12 20C7.200 16.300 3.500 13.200 3.500 9.200A4.700 4.700 0 0 1 8.200 4.500C9.800 4.500 11.200 5.300 12 6.600C12.800 5.300 14.200 4.500 15.800 4.500A4.700 4.700 0 0 1 20.500 9.200C20.500 13.200 16.800 16.300 12 20Z"
+        fill={filled ? "currentColor" : "none"}
+      />
+    </Stroke>
+  );
+}
+
+/** Otisak šape za reakciju: obris, a pun kad je označeno. */
+export function PawReactionIcon({ size = 20, filled, ...props }: IconProps & { filled?: boolean }) {
+  return (
+    <svg width={size} height={size} viewBox="-3 -1 70 70" aria-hidden="true" {...props}>
+      <path d={PAW_PATH} fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth={filled ? 2 : 5} strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** Zagrljaj: dvije ruke oko srca. */
+export function HugIcon({ filled, ...props }: IconProps & { filled?: boolean }) {
+  return (
+    <Stroke {...props}>
+      <path
+        d="M12 13.500C9.600 11.600 8.200 10.200 8.200 8.300A2.200 2.200 0 0 1 12 6.900A2.200 2.200 0 0 1 15.800 8.300C15.800 10.200 14.400 11.600 12 13.500Z"
+        fill={filled ? "currentColor" : "none"}
+      />
+      <path d="M4.200 6.500C2.200 12.500 4.600 18.600 10.200 20" />
+      <path d="M19.800 6.500C21.800 12.500 19.400 18.600 13.800 20" />
+    </Stroke>
+  );
+}
+
+export function CommentIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M12 4.500c4.700 0 8.500 3.100 8.500 7s-3.800 7-8.500 7c-1 0-2-.15-2.900-.4L4.800 20l1.100-3.500c-1.500-1.300-2.400-3-2.400-5 0-3.900 3.800-7 8.500-7z" />
+    </Stroke>
+  );
+}
+
 export function PawIcon({ size = 20, ...props }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" {...props}>

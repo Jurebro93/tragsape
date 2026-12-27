@@ -1,12 +1,16 @@
 import { isCorrectionEmail } from "@/lib/corrections";
-import { checkFlowerName, type NameCheck } from "@/lib/meadow";
+import type { NameCheck } from "@/lib/meadow";
+import { checkPublicName, isBlockedText, stripInvisible } from "@/lib/pet-gallery";
 
 /**
  * Stranica „Pokaži nam svog ljubimca”: provjere polja koje dijele obrazac i poslužitelj, stanja
  * fotografije i oblik odgovora rute `/api/pokazi-ljubimca`. Čista logika, bez I/O.
  */
 
-/** nova → odobrena → objavljena, ili odbijena; povučena je kad je vlasnik povuče. */
+/**
+ * Put do društvenih mreža: nova → odobrena → objavljena, ili odbijena; povučena je kad je vlasnik povuče. Vidi li se
+ * fotografija u galeriji, odvojeno je stanje (`gallery_status`).
+ */
 export const PET_PHOTO_STATUSES = ["new", "approved", "rejected", "posted", "withdrawn"] as const;
 export type PetPhotoStatus = (typeof PET_PHOTO_STATUSES)[number];
 
@@ -29,25 +33,29 @@ export const PET_PHOTO_ERRORS = [
   "failed",
 ] as const;
 export type PetPhotoError = (typeof PET_PHOTO_ERRORS)[number];
-export type PetPhotoResponse = { status: "sent" } | { error: PetPhotoError };
+/** `no` je javni broj fotografije; null kad se još ne vidi jer čeka admina. */
+export type PetPhotoResponse = { status: "sent"; no: number | null } | { error: PetPhotoError };
 
-/** Ime ljubimca: ista pravila kao za cvijet na Livadi (1–30 znakova, bez psovki i poveznica). */
+/** Ime ljubimca: 1–30 znakova, bez psovki i poveznica. Ista pravila vrijede za ime uz komentar. */
 export function checkPetName(input: unknown): NameCheck {
-  return checkFlowerName(typeof input === "string" ? input : "");
+  return checkPublicName(input);
 }
 
-export type SentenceCheck = { ok: true; sentence: string } | { ok: false; reason: "empty" | "long" };
+export type SentenceCheck = { ok: true; sentence: string } | { ok: false; reason: "empty" | "long" | "blocked" };
 
 /**
- * Jedna rečenica o ljubimcu. Sadržaj pregledava admin prije objave, pa se ovdje provjerava samo duljina.
+ * Jedna rečenica o ljubimcu. Vidi se čim se pošalje, pa uz duljinu vrijede i pravila za javni tekst (`isBlockedText`).
  * Kontrolni znakovi postaju razmak: nulti znak baza ne prima.
  */
 export function checkSentence(input: unknown): SentenceCheck {
-  const sentence = typeof input === "string" ? input.normalize("NFC").replace(/[\s\p{Cc}]+/gu, " ").trim() : "";
+  const sentence = typeof input === "string" ? stripInvisible(input).normalize("NFC").replace(/[\s\p{Cc}]+/gu, " ").trim() : "";
   if (sentence === "") {
     return { ok: false, reason: "empty" };
   }
-  return [...sentence].length > MAX_SENTENCE_LENGTH ? { ok: false, reason: "long" } : { ok: true, sentence };
+  if ([...sentence].length > MAX_SENTENCE_LENGTH) {
+    return { ok: false, reason: "long" };
+  }
+  return isBlockedText(sentence) ? { ok: false, reason: "blocked" } : { ok: true, sentence };
 }
 
 export type EmailCheck = { ok: true; email: string } | { ok: false };

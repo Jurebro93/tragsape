@@ -1437,6 +1437,124 @@ export type Database = {
         }
         Relationships: []
       }
+      pet_photo_comments: {
+        Row: {
+          author: string
+          body: string
+          created_at: string
+          id: string
+          owner_hidden_at: string | null
+          photo_id: string
+          reviewed_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          author: string
+          body: string
+          created_at?: string
+          id?: string
+          owner_hidden_at?: string | null
+          photo_id: string
+          reviewed_at?: string | null
+          status?: string
+        }
+        Update: {
+          author?: string
+          body?: string
+          created_at?: string
+          id?: string
+          owner_hidden_at?: string | null
+          photo_id?: string
+          reviewed_at?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pet_photo_comments_photo_id_fkey"
+            columns: ["photo_id"]
+            isOneToOne: false
+            referencedRelation: "pet_photos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pet_photo_reactions: {
+        Row: {
+          day: string
+          kind: string
+          photo_id: string
+          visitor_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          day?: string
+          kind: string
+          photo_id: string
+          visitor_hash: string
+        }
+        Update: {
+          day?: string
+          kind?: string
+          photo_id?: string
+          visitor_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pet_photo_reactions_photo_id_fkey"
+            columns: ["photo_id"]
+            isOneToOne: false
+            referencedRelation: "pet_photos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pet_photo_reports: {
+        Row: {
+          closed_at: string | null
+          comment_id: string | null
+          created_at: string
+          id: string
+          photo_id: string
+          reason: string
+          visitor_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          closed_at?: string | null
+          comment_id?: string | null
+          created_at?: string
+          id?: string
+          photo_id: string
+          reason: string
+          visitor_hash: string
+        }
+        Update: {
+          closed_at?: string | null
+          comment_id?: string | null
+          created_at?: string
+          id?: string
+          photo_id?: string
+          reason?: string
+          visitor_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pet_photo_reports_comment_id_fkey"
+            columns: ["comment_id"]
+            isOneToOne: false
+            referencedRelation: "pet_photo_comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pet_photo_reports_photo_id_fkey"
+            columns: ["photo_id"]
+            isOneToOne: false
+            referencedRelation: "pet_photos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pet_photos: {
         Row: {
           consent_text: string
@@ -1445,6 +1563,13 @@ export type Database = {
           decided_at: string | null
           deleted_files_at: string | null
           email: string | null
+          gallery_at: string | null
+          gallery_consent_text: string | null
+          gallery_consented_at: string | null
+          gallery_invited_at: string | null
+          gallery_no: number
+          gallery_reviewed_at: string | null
+          gallery_status: string
           height: number
           id: string
           ip_hash: string | null
@@ -1454,6 +1579,7 @@ export type Database = {
           post_url: string | null
           posted_at: string | null
           sentence: string | null
+          social: boolean
           species: string
           status: string
           storage_path: string
@@ -1468,6 +1594,13 @@ export type Database = {
           decided_at?: string | null
           deleted_files_at?: string | null
           email?: string | null
+          gallery_at?: string | null
+          gallery_consent_text?: string | null
+          gallery_consented_at?: string | null
+          gallery_invited_at?: string | null
+          gallery_no?: never
+          gallery_reviewed_at?: string | null
+          gallery_status?: string
           height: number
           id?: string
           ip_hash?: string | null
@@ -1477,6 +1610,7 @@ export type Database = {
           post_url?: string | null
           posted_at?: string | null
           sentence?: string | null
+          social?: boolean
           species: string
           status?: string
           storage_path: string
@@ -1490,6 +1624,13 @@ export type Database = {
           decided_at?: string | null
           deleted_files_at?: string | null
           email?: string | null
+          gallery_at?: string | null
+          gallery_consent_text?: string | null
+          gallery_consented_at?: string | null
+          gallery_invited_at?: string | null
+          gallery_no?: never
+          gallery_reviewed_at?: string | null
+          gallery_status?: string
           height?: number
           id?: string
           ip_hash?: string | null
@@ -1499,6 +1640,7 @@ export type Database = {
           post_url?: string | null
           posted_at?: string | null
           sentence?: string | null
+          social?: boolean
           species?: string
           status?: string
           storage_path?: string
@@ -2062,6 +2204,13 @@ export type Database = {
     }
     Functions: {
       accept_member_invite: { Args: { p_token: string }; Returns: string }
+      add_pet_photo_comment: {
+        Args: { p_author: string; p_body: string; p_no: number }
+        Returns: {
+          created_at: string
+          id: string
+        }[]
+      }
       admin_attention: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_attribution_report: {
         Args: { p_since?: string }
@@ -2107,6 +2256,14 @@ export type Database = {
       admin_set_memorial_hidden: {
         Args: { p_hidden: boolean; p_id: string }
         Returns: undefined
+      }
+      admin_set_pet_comment: {
+        Args: { p_id: string; p_status: string }
+        Returns: boolean
+      }
+      admin_set_pet_gallery: {
+        Args: { p_id: string; p_status: string }
+        Returns: boolean
       }
       admin_statistics_days: { Args: { p_from: string; p_to: string }; Returns: Json }
       admin_statistics_period: { Args: { p_from: string; p_to: string }; Returns: Json }
@@ -2219,6 +2376,10 @@ export type Database = {
           tier: string
         }[]
       }
+      hide_own_pet_comment: {
+        Args: { p_comment: string; p_token: string }
+        Returns: boolean
+      }
       hide_upgrade_card: { Args: { p_memorial_id: string }; Returns: boolean }
       invite_member: {
         Args: { p_email: string; p_memorial_id: string }
@@ -2301,6 +2462,49 @@ export type Database = {
           timeline_count: number
         }[]
       }
+      pet_gallery: {
+        Args: { p_before?: number; p_limit?: number }
+        Returns: {
+          comments: number
+          gallery_at: string
+          gallery_no: number
+          height: number
+          living: boolean
+          pet_name: string
+          sapa: number
+          sentence: string
+          species: string
+          srce: number
+          width: number
+          zagrljaj: number
+        }[]
+      }
+      pet_gallery_comments: {
+        Args: { p_no: number }
+        Returns: {
+          author: string
+          body: string
+          created_at: string
+          id: string
+        }[]
+      }
+      pet_gallery_photo: {
+        Args: { p_no: number }
+        Returns: {
+          comments: number
+          gallery_at: string
+          gallery_no: number
+          height: number
+          living: boolean
+          pet_name: string
+          sapa: number
+          sentence: string
+          species: string
+          srce: number
+          width: number
+          zagrljaj: number
+        }[]
+      }
       photo_limit_for_tier: { Args: { p_tier: string }; Returns: number }
       photo_upload_check: { Args: { p_memorial_id: string }; Returns: string }
       price_list_csv: { Args: Record<PropertyKey, never>; Returns: string }
@@ -2319,11 +2523,37 @@ export type Database = {
         }[]
       }
       publish_memorial: { Args: { p_id: string }; Returns: string }
+      publish_pet_photo: {
+        Args: {
+          p_consent: string
+          p_daily_max: number
+          p_hold?: boolean
+          p_token: string
+        }
+        Returns: {
+          gallery_no: number
+          gallery_status: string
+          id: string
+        }[]
+      }
       redeem_gift: { Args: { p_code: string }; Returns: string }
       refund_order: { Args: { p_order_id: string }; Returns: Json }
       release_rate_limit: {
         Args: { p_key: string; p_window_seconds: number }
         Returns: undefined
+      }
+      report_pet_photo: {
+        Args: {
+          p_comment?: string
+          p_hide_at: number
+          p_no: number
+          p_reason: string
+          p_visitor: string
+        }
+        Returns: {
+          first_report: string
+          hidden: boolean
+        }[]
       }
       request_share_key: { Args: Record<PropertyKey, never>; Returns: string }
       save_family: {
@@ -2343,6 +2573,14 @@ export type Database = {
       set_memorial_visibility: {
         Args: { p_id: string; p_visibility: string }
         Returns: undefined
+      }
+      set_pet_photo_reaction: {
+        Args: { p_kind: string; p_no: number; p_on: boolean; p_visitor: string }
+        Returns: {
+          sapa: number
+          srce: number
+          zagrljaj: number
+        }[]
       }
       set_photo_order: {
         Args: {

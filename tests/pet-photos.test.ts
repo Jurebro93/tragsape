@@ -89,9 +89,12 @@ describe("tekstovi", () => {
     expect([...MEADOW_SPECIES]).toEqual(["pas", "macka", "kunic", "ptica", "drugo"]);
   });
 
-  it("dopuštenje kaže što smijemo, gdje i u oglasu, i da se može povući", () => {
-    for (const part of ["Fotografija je moja", "Facebook i Instagram", "imenom ljubimca", "rečenicom", "oglasu", "povući"]) {
+  it("svako dopuštenje kaže što smijemo, gdje, i da se može povući", () => {
+    for (const part of ["Fotografija je moja", "javno vidi", "tragsape.com", "imenom ljubimca", "rečenicom", "komentirati", "povući"]) {
       expect(petPhotos.form.consent).toContain(part);
+    }
+    for (const part of ["Facebook i Instagram", "imenom ljubimca", "rečenicom", "oglasu", "povući"]) {
+      expect(petPhotos.form.social).toContain(part);
     }
   });
 

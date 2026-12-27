@@ -1,6 +1,7 @@
 import "server-only";
 import { headers } from "next/headers";
 import { createHmac } from "node:crypto";
+import { isIPv6 } from "node:net";
 import { zagrebDay } from "@/lib/time";
 import { env } from "@/server/env";
 import { createAdminClient } from "@/server/supabase/admin";
@@ -29,14 +30,33 @@ function hmac(value: string): string {
   return createHmac("sha256", env.hashSecret).update(value).digest("hex").slice(0, 40);
 }
 
-/** Sažetak IP adrese koji vrijedi samo za današnji dan, pa se posjetitelja ne može pratiti. */
+/**
+ * Mreža iz koje posjetitelj dolazi. Jedan priključak uz IPv6 dobije cijelu mrežu /64, pa bi s punom adresom jedan
+ * čovjek bio koliko god hoće „različitih” posjetitelja. IPv4 zapisan kao IPv6 (::ffff:a.b.c.d) je i dalje taj IPv4.
+ */
+function visitorNetwork(ip: string): string {
+  if (!isIPv6(ip)) {
+    return ip;
+  }
+  // `URL` adresu svede na jedan zapis: mala slova, bez vodećih nula, a „::” umjesto niza nula.
+  const [head, tail] = new URL(`http://[${ip.split("%")[0]}]/`).hostname.slice(1, -1).split("::");
+  const parts = (side: string | undefined) => (side ? side.split(":") : []);
+  const missing = 8 - parts(head).length - parts(tail).length;
+  const groups = [...parts(head), ...Array<string>(missing).fill("0"), ...parts(tail)];
+  if (groups.slice(0, 6).join(":") === "0:0:0:0:0:ffff") {
+    return groups.slice(6).flatMap((group) => [parseInt(group, 16) >> 8, parseInt(group, 16) & 255]).join(".");
+  }
+  return `${groups.slice(0, 4).join(":")}::/64`;
+}
+
+/** Sažetak IP adrese (uz IPv6 njezine mreže) koji vrijedi samo za današnji dan, pa se posjetitelja ne može pratiti. */
 export function dailyIpHash(request: Request, now: Date = new Date()): string {
-  return hmac(`ip|${zagrebDay(now)}|${clientIp(request)}`);
+  return hmac(`ip|${zagrebDay(now)}|${visitorNetwork(clientIp(request))}`);
 }
 
 /** Sažetak posjetitelja za dnevnu svijeću: isti uređaj i mreža istog dana daju isti sažetak. */
 export function dailyVisitorHash(request: Request, now: Date = new Date()): string {
-  return hmac(`posjetitelj|${zagrebDay(now)}|${clientIp(request)}|${request.headers.get("user-agent") ?? ""}`);
+  return hmac(`posjetitelj|${zagrebDay(now)}|${visitorNetwork(clientIp(request))}|${request.headers.get("user-agent") ?? ""}`);
 }
 
 /** Sažetak e-mail adrese za ključ ograničenja, da se adrese ne spremaju u tablicu brojača. */

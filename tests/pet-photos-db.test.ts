@@ -5,10 +5,12 @@ import type { Client } from "./helpers/supabase";
 
 /**
  * „Pokaži nam svog ljubimca” nad lokalnim Supabaseom: tko smije vidjeti i mijenjati, što ruta propušta,
- * povlačenje, brisanje po rokovima i obavijesti koje se šalju jednom. E-mail se ne šalje, nego hvata.
+ * povlačenje, brisanje po rokovima i obavijesti koje se šalju jednom. E-mail se ne šalje, nego hvata. Prikaz u
+ * galeriji, komentari i prijave su u `pet-gallery-db.test.ts`.
  */
 
 const mocks = vi.hoisted(() => ({ sendEmail: vi.fn(), session: { client: null as unknown } }));
+vi.mock("next/cache", () => ({ revalidateTag: vi.fn(), updateTag: vi.fn(), cacheLife: vi.fn(), cacheTag: vi.fn() }));
 vi.mock("@/server/email/send", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/server/email/send")>()),
   sendEmail: mocks.sendEmail,
@@ -16,7 +18,7 @@ vi.mock("@/server/email/send", async (importOriginal) => ({
 vi.mock("@/server/supabase/session", () => ({ createSessionClient: async () => mocks.session.client as Client }));
 
 import { POST } from "@/app/api/pokazi-ljubimca/route";
-import { zagrebDay } from "@/lib/time";
+import { petGalleryEmail } from "@/messages/hr/pet-gallery-email";
 import { petPhotos as t } from "@/messages/hr/pet-photos";
 import { loadPetPhotos } from "@/server/admin/pet-photos";
 import { MAX_UPLOAD_BYTES } from "@/server/memorials/photos";
@@ -38,7 +40,6 @@ const admin = adminClient();
 const run = crypto.randomUUID().slice(0, 8);
 const DAY = 24 * 60 * 60 * 1000;
 const POST_URL = "https://www.facebook.com/tragsape/posts/1";
-const dailyAlert = `nova-fotografija:${zagrebDay()}`;
 let adminUser: TestUser;
 let user: TestUser;
 let jpeg: Buffer;
@@ -87,7 +88,7 @@ async function filesOf(id: string): Promise<string[]> {
 }
 
 /** Primljena fotografija, i po želji u drugom stanju. */
-async function received(changes: PetPhotoUpdate = {}, input: { living?: boolean } = {}) {
+async function received(changes: PetPhotoUpdate = {}, input: { living?: boolean; social?: boolean } = {}) {
   const email = newEmail();
   await createPetPhoto({
     petName: "Luna",
@@ -95,6 +96,7 @@ async function received(changes: PetPhotoUpdate = {}, input: { living?: boolean 
     living: input.living ?? true,
     sentence: "Voli prozor.",
     email,
+    social: input.social ?? true,
     newsletter: false,
     ipHash: "sazetak",
     photo: { width: 4, height: 3, files: (["full", "medium", "thumb"] as const).map((variant) => ({ variant, data: jpeg })) },
@@ -114,6 +116,9 @@ const posted = () => {
   return { status: "posted", decided_at: now, post_url: POST_URL, posted_at: now };
 };
 
+/** Ono što je o galeriji imala fotografija poslana prije nje: ništa. Za rokove i odluke koje vrijede samo za takve. */
+const NOT_IN_GALLERY = { gallery_status: "none", gallery_at: null, gallery_consent_text: null, gallery_consented_at: null };
+
 const mailTo = (to: string) => mocks.sendEmail.mock.calls.map((call) => call[0]).filter((mail) => mail.to === to);
 
 beforeAll(async () => {
@@ -126,21 +131,19 @@ beforeAll(async () => {
     .toBuffer();
 });
 
-beforeEach(async () => {
+beforeEach(() => {
   mocks.sendEmail.mockReset().mockResolvedValue(true);
   mocks.session.client = adminUser.client;
-  await admin.from("service_notices").delete().eq("key", dailyAlert);
 });
 
 afterAll(async () => {
   const { data } = await admin.from("pet_photos").select("id").like("email", `foto-${run}-%`);
   for (const id of new Set([...receivedIds, ...(data ?? []).map((row) => row.id)])) {
     await admin.storage.from(PET_PHOTO_BUCKET).remove(["full", "medium", "thumb"].map((name) => `${id}/${name}.webp`));
-    await admin.from("service_notices").delete().in("key", [`objavljena-fotografija:${id}`, `povucena-fotografija:${id}`]);
+    await admin.from("service_notices").delete().in("key", ["objavljena-fotografija", "povucena-fotografija", "u-galeriji", "nova-u-galeriji", "poziv-u-galeriju"].map((key) => `${key}:${id}`));
     await admin.from("pet_photos").delete().eq("id", id);
   }
   await admin.from("newsletter_subscribers").delete().like("email", `foto-${run}-%`);
-  await admin.from("service_notices").delete().eq("key", dailyAlert);
   await cleanupUsers();
 });
 
@@ -152,7 +155,7 @@ describe("tko smije vidjeti i mijenjati", () => {
     // Prijavljeni korisnik ima ovlast na stupce zbog admina, ali mu RLS ne da nijedan redak.
     expect((await user.client.from("pet_photos").select("id")).data).toEqual([]);
     for (const client of [anonymous, user.client]) {
-      const { id: _id, withdraw_token: _token, ...copy } = row;
+      const { id: _id, withdraw_token: _token, gallery_no: _no, ...copy } = row;
       expect((await client.from("pet_photos").insert({ ...copy, storage_path: crypto.randomUUID() })).error).not.toBeNull();
       expect((await client.from("pet_photos").update({ status: "rejected", decided_at: row.created_at }).eq("id", row.id).select("id")).data ?? []).toEqual([]);
       expect((await client.from("pet_photos").delete().eq("id", row.id)).error).not.toBeNull();
@@ -209,7 +212,7 @@ describe("tko smije vidjeti i mijenjati", () => {
   it("popis za admina nosi privremene adrese slika i stranicu za povlačenje, a povučena više nema sliku", async () => {
     const row = await received();
     const listed = (await loadPetPhotos("new")).find((photo) => photo.id === row.id)!;
-    expect(listed).toMatchObject({ petName: "Luna", species: "macka", living: true, sentence: "Voli prozor.", email: row.email, status: "new", consentText: t.form.consent });
+    expect(listed).toMatchObject({ petName: "Luna", species: "macka", living: true, sentence: "Voli prozor.", email: row.email, status: "new", consentText: `${t.form.consent}\n${t.form.social}` });
     expect(listed.withdrawPath).toBe(`/pokazi-ljubimca/povuci?kljuc=${row.withdraw_token}`);
     for (const url of Object.values(listed.images!)) {
       expect((await fetch(url)).status).toBe(200);
@@ -220,29 +223,37 @@ describe("tko smije vidjeti i mijenjati", () => {
     expect(await loadPetPhotos("withdrawn")).toEqual([]);
   });
 
-  it("zvono admina broji nove fotografije", async () => {
+  it("zvono admina broji nove fotografije poslane prije galerije, a one koje se odmah vide ne čekaju ništa", async () => {
     const waiting = async () => ((await adminUser.client.rpc("admin_attention")).data as { petPhotos: number }).petPhotos;
     const before = await waiting();
     const row = await received();
+    expect(await waiting()).toBe(before);
+    await admin.from("pet_photos").update(NOT_IN_GALLERY).eq("id", row.id);
     expect(await waiting()).toBe(before + 1);
     await admin.from("pet_photos").update({ status: "approved", decided_at: new Date().toISOString() }).eq("id", row.id);
     expect(await waiting()).toBe(before);
   });
 
-  it("brojač otvaranja prima novu stranicu", async () => {
-    expect((await admin.rpc("count_page_view", { p_page: "/pokazi-ljubimca" })).error).toBeNull();
-    expect((await admin.rpc("count_page_view", { p_page: "/pokazi-ljubimca/povuci" })).error).not.toBeNull();
+  it("brojač otvaranja prima galeriju i obrazac, a stranice s ključem i pojedine fotografije ne", async () => {
+    for (const page of ["/pokazi-ljubimca", "/pokazi-ljubimca/objavi"]) {
+      expect((await admin.rpc("count_page_view", { p_page: page })).error, page).toBeNull();
+    }
+    for (const page of ["/pokazi-ljubimca/povuci", "/pokazi-ljubimca/moja", "/pokazi-ljubimca/7"]) {
+      expect((await admin.rpc("count_page_view", { p_page: page })).error, page).not.toBeNull();
+    }
   });
 });
 
 describe("slanje fotografije", () => {
-  it("sprema fotografiju bez EXIF-a i lokacije, dopuštenje s točnim tekstom, i šalje potvrdu s poveznicom za povlačenje", async () => {
+  it("sprema fotografiju bez EXIF-a i lokacije, dopuštenje s točnim tekstom, odmah je prikaže i šalje potvrdu s vlasnikovom poveznicom", async () => {
     expect((await sharp(jpeg).metadata()).exif?.toString("latin1")).toContain("Tvornica-Mobitela");
     const email = newEmail();
-    expect(await send(submission({ email: ` ${email.toUpperCase()} `, name: " Đuro " }))).toEqual({ status: 200, body: { status: "sent" } });
+    expect(await send(submission({ email: ` ${email.toUpperCase()} `, name: " Đuro " }))).toEqual({ status: 200, body: { status: "sent", no: expect.any(Number) } });
     const rows = await photoOf(email);
     expect(rows).toHaveLength(1);
     const [row] = rows;
+    // Bez kvačice za društvene mreže nema ni tog teksta ni tog dopuštenja.
+    expect(row).toMatchObject({ gallery_status: "visible", gallery_consent_text: t.form.consent, social: false });
     expect(row).toMatchObject({
       pet_name: "Đuro", species: "pas", living: true, sentence: "Spava na kauču.", status: "new",
       consent_text: t.form.consent, storage_path: row.id, width: 640, height: 480, post_url: null, notified_at: null,
@@ -260,18 +271,30 @@ describe("slanje fotografije", () => {
     }
 
     const [mail] = mailTo(email);
-    expect(mail.subject).toBe(t.email.received.subject);
-    expect(mail.text).toContain("uz ime Đuro");
-    expect(mail.text).toContain(`/pokazi-ljubimca/povuci?kljuc=${row.withdraw_token}`);
+    expect(mail.subject).toBe(petGalleryEmail.published.subject.replace("{name}", "Đuro"));
+    expect(mail.text).toContain(`/pokazi-ljubimca/${row.gallery_no}`);
+    expect(mail.text).toContain(`/pokazi-ljubimca/moja?kljuc=${row.withdraw_token}`);
     // Bez kvačice za newsletter nema ni prijave.
     expect((await admin.from("newsletter_subscribers").select("id").eq("email_normalized", email)).data).toEqual([]);
+  });
+
+  it("dopuštenje za društvene mreže je zasebno i sprema se točan tekst obje kvačice", async () => {
+    const email = newEmail();
+    await send(submission({ email, social: "on" }));
+    expect((await photoOf(email))[0]).toMatchObject({
+      social: true,
+      consent_text: `${t.form.consent}\n${t.form.social}`,
+      gallery_consent_text: t.form.consent,
+    });
+    // Samo mreže, bez dopuštenja za stranicu, nije dovoljno.
+    expect(await send(submission({ social: "on", consent: null }))).toEqual({ status: 400, body: { error: "consent" } });
   });
 
   it("robot dobiva odgovor kao uspjeh, a ništa se ne sprema", async () => {
     const robots: Array<Record<string, string | null>> = [{ website: "https://primjer.hr" }, { elapsedMs: "800" }, { elapsedMs: "brzo" }, { elapsedMs: null }];
     for (const changes of robots) {
       const email = newEmail();
-      expect(await send(submission({ ...changes, email }))).toEqual({ status: 200, body: { status: "sent" } });
+      expect(await send(submission({ ...changes, email }))).toEqual({ status: 200, body: { status: "sent", no: null } });
       expect(await photoOf(email)).toEqual([]);
     }
     expect(mocks.sendEmail).not.toHaveBeenCalled();
@@ -286,6 +309,7 @@ describe("slanje fotografije", () => {
       [{ living: "možda" }, "living"],
       [{ sentence: " " }, "sentence"],
       [{ sentence: "a".repeat(201) }, "sentence"],
+      [{ sentence: "Više na www.primjer.hr" }, "sentence"],
       [{ email: "nije-adresa" }, "email"],
       [{ consent: null }, "consent"],
       [{ consent: "ne" }, "consent"],
@@ -400,20 +424,19 @@ describe("slanje fotografije", () => {
     expect(mailTo(email)).toHaveLength(2);
   });
 
-  it("za ljubimca kojeg više nema potvrda je mirnija i ne nudi ništa", async () => {
+  it("potvrda uz ljubimca kojeg više nema ne nudi ništa", async () => {
     const email = newEmail();
     await send(submission({ email, living: "ne" }));
     const [mail] = mailTo(email);
-    expect(mail.text).toContain("Hvala ti što s nama dijeliš ovu uspomenu.");
     expect(mail.text).not.toMatch(/livad|(?<!u)spomen|Memorijal/i);
   });
 
-  it("vlasnik stranice dobiva najviše jednu dojavu dnevno, bez podataka pošiljatelja", async () => {
+  it("vlasnik stranice dobiva dojavu za svaku fotografiju, jer se odmah vidi, bez podataka pošiljatelja", async () => {
     const email = newEmail();
     await send(submission({ email }));
     await send(submission());
     const alerts = mailTo("info@tragsape.com");
-    expect(alerts).toHaveLength(1);
+    expect(alerts).toHaveLength(2);
     expect(alerts[0].text).toContain("/admin/fotografije");
     expect(alerts[0].text).not.toContain(email);
   });
@@ -438,7 +461,7 @@ describe("povlačenje", () => {
     expect(await withdrawPetPhoto(row.withdraw_token)).toEqual({ posted: true });
     expect(await withdrawPetPhoto(row.withdraw_token)).toEqual({ posted: true });
     const { data } = await admin.from("pet_photos").select("*").eq("id", row.id).single();
-    expect(data).toMatchObject({ status: "withdrawn", email: row.email, sentence: null, consent_text: t.form.consent, consented_at: row.consented_at, post_url: POST_URL });
+    expect(data).toMatchObject({ status: "withdrawn", email: row.email, sentence: null, consent_text: row.consent_text, consented_at: row.consented_at, post_url: POST_URL });
     expect(await filesOf(row.id)).toEqual([]);
     const alerts = mailTo("info@tragsape.com");
     expect(alerts).toHaveLength(1);
@@ -455,8 +478,9 @@ describe("povlačenje", () => {
       expect(await withdrawPetPhoto(row.withdraw_token)).toEqual({ posted: false });
     }
     await sendDuePetPhotoNotices();
-    expect(mocks.sendEmail).toHaveBeenCalledTimes(1);
-    const [alert] = mailTo("info@tragsape.com");
+    expect([approved, rejected, fresh].flatMap((row) => mailTo(row.email!))).toEqual([]);
+    const [alert, ...others] = mailTo("info@tragsape.com");
+    expect(others).toEqual([]);
     expect(alert.subject).toBe(t.email.ownerWithdrawnApproved.subject);
     expect(alert.text).toContain("/admin/fotografije?stanje=withdrawn");
     expect(alert.text).not.toContain(approved.email);
@@ -478,7 +502,7 @@ describe("obavijest o objavi", () => {
     expect(mailTo(row.email!)).toHaveLength(1);
     expect(outcomes.filter((outcome) => outcome === "sent").length).toBeLessThanOrEqual(1);
     const [mail] = mailTo(row.email!);
-    expect(mail.subject).toBe("Luna je na našoj stranici");
+    expect(mail.subject).toBe(t.email.posted.subject.replace("{name}", "Luna"));
     expect(mail.html).toContain(`href="${POST_URL}"`);
     expect(mail.text).toContain(`/pokazi-ljubimca/povuci?kljuc=${row.withdraw_token}`);
     expect((await photoOf(row.email!))[0].notified_at).not.toBeNull();
@@ -530,17 +554,17 @@ describe("brisanje po rokovima", () => {
 
   it("odbijena nakon 30 dana i neobjavljena nakon 6 mjeseci nestaju, ostale ostaju", async () => {
     const gone = [
-      await received({ status: "rejected", decided_at: ago(31) }),
-      await received({ created_at: ago(190) }),
-      await received({ status: "approved", decided_at: ago(150), created_at: ago(190) }),
+      await received({ ...NOT_IN_GALLERY, status: "rejected", decided_at: ago(31) }),
+      await received({ ...NOT_IN_GALLERY, created_at: ago(190) }),
+      await received({ ...NOT_IN_GALLERY, status: "approved", decided_at: ago(150), created_at: ago(190) }),
       // Odbijena tek nedavno, ali je kod nas predugo.
-      await received({ status: "rejected", decided_at: ago(5), created_at: ago(190) }),
+      await received({ ...NOT_IN_GALLERY, status: "rejected", decided_at: ago(5), created_at: ago(190) }),
       await withdrawn({ created_at: ago(190) }),
     ];
     const kept = [
-      await received({ status: "rejected", decided_at: ago(29) }),
-      await received({ created_at: ago(170) }),
-      await received({ ...posted(), created_at: ago(400) }),
+      await received({ ...NOT_IN_GALLERY, status: "rejected", decided_at: ago(29) }),
+      await received({ ...NOT_IN_GALLERY, created_at: ago(170) }),
+      await received({ ...NOT_IN_GALLERY, ...posted(), created_at: ago(400) }),
     ];
     // Povučene nemaju datoteke; zapis o dopuštenju ostaje samo uz onu koja je bila objavljena.
     const records = [await withdrawn({ created_at: ago(170) }), await withdrawn({ ...posted(), created_at: ago(400) })];
@@ -560,7 +584,7 @@ describe("brisanje po rokovima", () => {
   it("kad spremnik ne radi, povlačenje ipak vrijedi, a datoteke obriše idući dnevni posao", async () => {
     const silenced = vi.spyOn(console, "error").mockImplementation(() => {});
     const row = await received();
-    const old = await received({ created_at: ago(190) });
+    const old = await received({ ...NOT_IN_GALLERY, created_at: ago(190) });
     const original = globalThis.fetch;
     const failing = vi.spyOn(globalThis, "fetch").mockImplementation((input, init) =>
       init?.method === "DELETE" && String(input).includes("/storage/v1/")

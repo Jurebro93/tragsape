@@ -1,5 +1,7 @@
 "use server";
 
+import { updateTag } from "next/cache";
+import { GALLERY_TAG } from "@/server/pet-gallery";
 import { withdrawPetPhoto } from "@/server/pet-photos";
 
 export type WithdrawState = { status: "idle" | "done" | "posted" | "invalid" | "failed" };
@@ -11,6 +13,7 @@ export async function withdrawPhotoAction(_state: WithdrawState, formData: FormD
     if (!result) {
       return { status: "invalid" };
     }
+    updateTag(GALLERY_TAG);
     return { status: result.posted ? "posted" : "done" };
   } catch (error) {
     console.error(error);

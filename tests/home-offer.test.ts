@@ -21,7 +21,7 @@ describe("skočni prozor za newsletter", () => {
   });
 
   it("ne nudi se na spomenima, izradi, računu, prijavi i plaćanju", () => {
-    for (const path of ["/spomen/medo", "/izradi", "/izradi/abc/pregled", "/moji-ljubimci", "/prijava", "/naplata/uspjeh", "/poklon", "/gesta", "/obitelj/horvat", "/admin/clanci", "/newsletter", "/popust", "/pokazi-ljubimca", "/pokazi-ljubimca/povuci"]) {
+    for (const path of ["/spomen/medo", "/izradi", "/izradi/abc/pregled", "/moji-ljubimci", "/prijava", "/naplata/uspjeh", "/poklon", "/gesta", "/obitelj/horvat", "/admin/clanci", "/newsletter", "/popust", "/pokazi-ljubimca", "/pokazi-ljubimca/12", "/pokazi-ljubimca/objavi", "/pokazi-ljubimca/moja", "/pokazi-ljubimca/povuci"]) {
       expect(newsletterPopupExcluded(path)).toBe(true);
     }
   });

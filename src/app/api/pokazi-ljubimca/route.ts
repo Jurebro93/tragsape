@@ -25,9 +25,9 @@ function answer(body: PetPhotoResponse, status = 200) {
 }
 
 /**
- * Fotografija ljubimca za objavu na našim društvenim mrežama. Bez računa i sesije, pa do obrade slike
+ * Fotografija ljubimca za galeriju na /pokazi-ljubimca, gdje se vidi odmah. Bez računa i sesije, pa do obrade slike
  * (najskuplji korak) dolazi samo zahtjev koji je prošao sve jeftine provjere: veličinu, učestalost,
- * zamku, polja i dopuštenje. Ništa se ne objavljuje samo; odlučuje admin.
+ * zamku, polja i dopuštenje. Na društvene mreže se ništa ne objavljuje samo; odlučuje admin.
  */
 export async function POST(request: Request) {
   const refuse = (error: PetPhotoError, status = 400) => answer({ error }, status);
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
 
   // Robot dobiva odgovor koji izgleda kao uspjeh, a ništa se ne sprema. Vrijeme koje nije broj je prekratko.
   if ((form.get("website") ?? "") !== "" || !(Number(form.get("elapsedMs")) >= MIN_FILL_MS)) {
-    return answer({ status: "sent" });
+    return answer({ status: "sent", no: null });
   }
 
   const file = form.get("file");
@@ -84,21 +84,22 @@ export async function POST(request: Request) {
     return refuse("type", 415);
   }
   try {
-    await createPetPhoto({
+    const { no } = await createPetPhoto({
       petName: name.name,
       species,
       living: living === "da",
       sentence: sentence.sentence,
       email: email.email,
+      social: form.get("social") === "on",
       newsletter: form.get("newsletter") === "on",
       ipHash,
       photo,
     });
+    return answer({ status: "sent", no });
   } catch (error) {
     console.error(error);
     // Kvar je naš, pa pokušaj ne troši ograničenje.
     await Promise.all([releaseRateLimit(ipKey, HOUR), releaseRateLimit(emailKey, DAY)]);
     return refuse("failed", 500);
   }
-  return answer({ status: "sent" });
 }

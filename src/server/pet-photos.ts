@@ -1,27 +1,31 @@
 import "server-only";
 import type { MeadowSpecies } from "@/lib/meadow";
 import { fill } from "@/lib/text";
-import { zagrebDay } from "@/lib/time";
 import { petPhotos as t } from "@/messages/hr/pet-photos";
-import { renderEmail, sendEmail } from "@/server/email/send";
+import { renderEmail } from "@/server/email/send";
 import { alertOwner, sendOnce, type NoticeOutcome } from "@/server/email/service-notice";
 import { env } from "@/server/env";
 import { removePhotoFiles, variantPath, type ProcessedPhoto } from "@/server/memorials/photos";
 import { subscribe } from "@/server/newsletter";
+import { galleryChanged, inviteParagraphs, PET_PHOTO_BUCKET, publishPhoto, sendDueGalleryNotices } from "@/server/pet-gallery";
 import { createAdminClient } from "@/server/supabase/admin";
 
 /**
- * Fotografije sa stranice „Pokaži nam svog ljubimca” (odluka vlasnika 26. 12. 2026.): prijem, povlačenje,
- * obavijesti i brisanje po rokovima. Pošiljatelj nema račun, pa sve ide servisnim ključem; javne uloge
- * nemaju pravo ni na tablicu ni na spremnik. Admin odlučuje kroz RLS (`src/server/admin/pet-photos.ts`).
+ * Fotografije sa stranice „Pokaži nam svog ljubimca” (odluke vlasnika 26. i 27. 12. 2026.): prijem, povlačenje,
+ * obavijesti o objavi na društvenim mrežama i brisanje po rokovima. Pošiljatelj nema račun, pa sve ide servisnim
+ * ključem; javne uloge nemaju pravo ni na tablicu ni na spremnik. Prikaz u galeriji je u `src/server/pet-gallery.ts`, a
+ * admin odlučuje kroz RLS (`src/server/admin/pet-photos.ts`).
  */
 
-export const PET_PHOTO_BUCKET = "pet-photos";
+export { PET_PHOTO_BUCKET };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** Odbijena fotografija briše se ovoliko dana nakon odluke. */
 const REJECTED_DAYS = 30;
-/** Fotografija koja nije objavljena briše se ovoliko mjeseci nakon slanja, i kad je odobrena; povučenoj tada nestaje redak. */
+/**
+ * Fotografija koja nije prikazana u galeriji ni objavljena na mrežama briše se ovoliko mjeseci nakon slanja, i kad je
+ * odobrena; povučenoj tada nestaje redak.
+ */
 const UNPOSTED_MONTHS = 6;
 /** Koliko dana dnevni posao ponavlja obavijest koja nije otišla. */
 const RETRY_DAYS = 14;
@@ -32,8 +36,9 @@ function withdrawFootnote(token: string): string {
 }
 
 /**
- * Sprema fotografiju i dopuštenje, pa šalje potvrdu pošiljatelju i dojavu vlasniku stranice. Redak ide prvi, da
- * u spremniku nikad ne ostane datoteka za koju se ne zna. Baca grešku ako fotografija nije spremljena.
+ * Sprema fotografiju i dopuštenja, pa je prikaže u galeriji; ondje idu i potvrda pošiljatelju i dojava na info@. Redak
+ * ide prvi, da u spremniku nikad ne ostane datoteka za koju se ne zna, a prikaz zadnji, kad su sve datoteke tu. Vraća
+ * javni broj, ili null ako fotografija čeka admina. Baca grešku ako fotografija nije spremljena.
  */
 export async function createPetPhoto(input: {
   petName: string;
@@ -41,10 +46,12 @@ export async function createPetPhoto(input: {
   living: boolean;
   sentence: string;
   email: string;
+  /** Zasebno dopuštenje za Facebook, Instagram i oglas. */
+  social: boolean;
   newsletter: boolean;
   ipHash: string;
   photo: ProcessedPhoto;
-}): Promise<void> {
+}): Promise<{ no: number | null }> {
   const admin = createAdminClient();
   const id = crypto.randomUUID();
   const { data, error } = await admin
@@ -56,7 +63,11 @@ export async function createPetPhoto(input: {
       living: input.living,
       sentence: input.sentence,
       email: input.email,
-      consent_text: t.form.consent,
+      // Sve što je pošiljatelj označio; dopuštenje za stranicu stoji i zasebno, jer bez njega nema prikaza.
+      consent_text: [t.form.consent, ...(input.social ? [t.form.social] : [])].join("\n"),
+      gallery_consent_text: t.form.consent,
+      gallery_consented_at: new Date().toISOString(),
+      social: input.social,
       storage_path: id,
       width: input.photo.width,
       height: input.photo.height,
@@ -67,39 +78,34 @@ export async function createPetPhoto(input: {
   if (error) {
     throw new Error(`Fotografija ljubimca nije upisana: ${error.message}`);
   }
-  for (const file of input.photo.files) {
-    const { error: uploadError } = await admin.storage
-      .from(PET_PHOTO_BUCKET)
-      .upload(variantPath(id, file.variant), file.data, { contentType: "image/webp" });
-    if (!uploadError) continue;
+  let published;
+  try {
+    for (const file of input.photo.files) {
+      const { error: uploadError } = await admin.storage
+        .from(PET_PHOTO_BUCKET)
+        .upload(variantPath(id, file.variant), file.data, { contentType: "image/webp" });
+      if (uploadError) {
+        throw new Error(`Fotografija ljubimca nije spremljena: ${uploadError.message}`);
+      }
+    }
+    published = await publishPhoto(data.withdraw_token);
+  } catch (failure) {
     if (await removePhotoFiles(admin, id, PET_PHOTO_BUCKET)) {
       await admin.from("pet_photos").delete().eq("id", id);
     } else {
       // Spremnik ne odgovara ni za brisanje: redak bez osobnih podataka ostaje da datoteke obriše dnevni posao.
       await admin.rpc("withdraw_pet_photo", { p_token: data.withdraw_token });
     }
-    throw new Error(`Fotografija ljubimca nije spremljena: ${uploadError.message}`);
+    throw failure;
   }
 
-  const mail = t.email.received;
-  const { html, text } = renderEmail({
-    heading: mail.heading,
-    paragraphs: [fill(input.living ? mail.living : mail.gone, { name: input.petName }), mail.next, mail.private],
-    footnote: withdrawFootnote(data.withdraw_token),
-  });
-  await sendEmail({ to: input.email, subject: mail.subject, html, text });
   if (input.newsletter) {
     // Newsletter ima vlastitu potvrdu e-mailom; fotografija je primljena i ako prijava na njega ne uspije.
     await subscribe(input.email, "pokazi-ljubimca", t.form.newsletter).catch((failure) => {
       console.error("[fotografije] prijava na newsletter nije uspjela", failure);
     });
   }
-  const { subject, heading, body, button, footnote } = t.email.ownerNew;
-  await alertOwner(
-    `nova-fotografija:${zagrebDay()}`,
-    { subject, heading, paragraphs: [body], button: { label: button, path: "/admin/fotografije" }, footnote },
-    NOTICE_LIMITS,
-  );
+  return { no: published?.status === "visible" ? published.no : null };
 }
 
 const TOKEN = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -127,7 +133,7 @@ function alertWithdrawn(photo: { id: string; pet_name: string; post_url: string 
           subject: t.email.ownerWithdrawnApproved.subject,
           heading: t.email.ownerWithdrawnApproved.heading,
           paragraphs: [fill(t.email.ownerWithdrawnApproved.body, { name: photo.pet_name })],
-          button: { label: t.email.ownerNew.button, path: "/admin/fotografije?stanje=withdrawn" },
+          button: { label: t.email.ownerWithdrawnApproved.button, path: "/admin/fotografije?stanje=withdrawn" },
           footnote,
         },
     NOTICE_LIMITS,
@@ -135,8 +141,9 @@ function alertWithdrawn(photo: { id: string; pet_name: string; post_url: string 
 }
 
 /**
- * Povlačenje gumbom s poveznice iz e-maila. Vraća je li fotografija već bila objavljena, ili null za nepoznat
- * ključ. Ponovljeno povlačenje je bez greške. Datoteke koje se ne uspiju obrisati odmah briše dnevni posao.
+ * Povlačenje gumbom s poveznice iz e-maila. Iz galerije fotografija i sve ispod nje nestaju zajedno, u bazi. Vraća je
+ * li fotografija već bila objavljena na mrežama, ili null za nepoznat ključ. Ponovljeno povlačenje je bez greške.
+ * Datoteke koje se ne uspiju obrisati odmah briše dnevni posao.
  */
 export async function withdrawPetPhoto(token: string): Promise<{ posted: boolean } | null> {
   if (!TOKEN.test(token)) {
@@ -150,6 +157,7 @@ export async function withdrawPetPhoto(token: string): Promise<{ posted: boolean
   if (!photo) {
     return null;
   }
+  galleryChanged();
   if (!photo.deleted_files_at && !(await deleteWithdrawnFiles(photo))) {
     console.error(`[fotografije] datoteke povučene fotografije još nisu obrisane (${photo.id})`);
   }
@@ -167,7 +175,7 @@ export async function notifyPosted(id: string): Promise<NoticeOutcome> {
   const admin = createAdminClient();
   const { data: photo, error } = await admin
     .from("pet_photos")
-    .select("pet_name, living, email, post_url, withdraw_token")
+    .select("pet_name, living, email, post_url, withdraw_token, gallery_consent_text, gallery_invited_at")
     .eq("id", id)
     .eq("status", "posted")
     .is("notified_at", null)
@@ -181,9 +189,10 @@ export async function notifyPosted(id: string): Promise<NoticeOutcome> {
   }
   const mail = t.email.posted;
   const vars = { name: photo.pet_name };
+  const invite = inviteParagraphs(photo);
   const { html, text } = renderEmail({
     heading: fill(mail.heading, vars),
-    paragraphs: photo.living ? [mail.living, mail.shareLiving] : [mail.gone, mail.shareGone],
+    paragraphs: [...(photo.living ? [mail.living, mail.shareLiving] : [mail.gone, mail.shareGone]), ...invite],
     button: { label: mail.button, url: photo.post_url },
     footnote: withdrawFootnote(photo.withdraw_token),
   });
@@ -193,12 +202,19 @@ export async function notifyPosted(id: string): Promise<NoticeOutcome> {
     NOTICE_LIMITS,
   );
   if (outcome === "sent") {
-    await admin.from("pet_photos").update({ notified_at: new Date().toISOString() }).eq("id", id);
+    const now = new Date().toISOString();
+    await admin
+      .from("pet_photos")
+      .update({ notified_at: now, ...(invite.length > 0 ? { gallery_invited_at: now } : {}) })
+      .eq("id", id);
   }
   return outcome;
 }
 
-/** Dnevni posao: obavijesti o objavi i dojave o povučenim fotografijama koje nisu otišle odmah. */
+/**
+ * Dnevni posao: obavijesti o objavi i dojave o povučenim fotografijama koje nisu otišle odmah, pa poruke galerije. Pozivi
+ * u galeriju idu zadnji: uz obavijest o objavi poziv je već u njoj, pa zaseban e-mail ne treba.
+ */
 export async function sendDuePetPhotoNotices(now: Date = new Date()): Promise<{ sent: number; failed: number }> {
   const admin = createAdminClient();
   const since = new Date(now.getTime() - RETRY_DAYS * DAY_MS).toISOString();
@@ -224,11 +240,13 @@ export async function sendDuePetPhotoNotices(now: Date = new Date()): Promise<{ 
   for (const photo of withdrawn.data) {
     add(await alertWithdrawn(photo));
   }
-  return summary;
+  const gallery = await sendDueGalleryNotices(now);
+  return { sent: summary.sent + gallery.sent, failed: summary.failed + gallery.failed };
 }
 
 /**
- * Brisanje po rokovima: odbijene, neobjavljene i datoteke povučenih koje se nisu dale obrisati odmah. Prvo
+ * Brisanje po rokovima: odbijene, neobjavljene i datoteke povučenih koje se nisu dale obrisati odmah. Fotografija koja
+ * je bila prikazana u galeriji, i kad je poslije sakrivena, ne briše se po rokovima: miče je samo njezin vlasnik. Prvo
  * datoteke, pa redak: dok datoteke postoje, zna se čije su i brisanje se sutra ponavlja. Redak ostaje samo uz
  * objavljenu fotografiju, i kad je povučena, kao zapis o dopuštenju.
  */
@@ -242,8 +260,8 @@ export async function purgePetPhotos(now: Date = new Date()): Promise<{ deleted:
     .select("id, status, storage_path, deleted_files_at")
     .or(
       [
-        `and(status.eq.rejected,decided_at.lt.${rejectedBefore})`,
-        `and(post_url.is.null,created_at.lt.${unposted.toISOString()})`,
+        `and(status.eq.rejected,gallery_at.is.null,decided_at.lt.${rejectedBefore})`,
+        `and(post_url.is.null,created_at.lt.${unposted.toISOString()},or(gallery_at.is.null,status.eq.withdrawn))`,
         "and(status.eq.withdrawn,deleted_files_at.is.null)",
       ].join(","),
     )

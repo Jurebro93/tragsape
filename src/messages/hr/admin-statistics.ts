@@ -185,6 +185,7 @@ export const adminStatistics = {
       "/poklon": "Poklon",
       "/popust": "Popust",
       "/pokazi-ljubimca": "Pokaži nam svog ljubimca",
+      "/pokazi-ljubimca/objavi": "Objavi svog ljubimca",
       "/vodic": "Vodič (svi članci zajedno)",
       "/imenik": "Imenik",
       "/spomen": "Javni spomeni (svi zajedno)",

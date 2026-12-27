@@ -49,6 +49,23 @@ describe("sažetak posjetitelja", () => {
     expect(dailyIpHash(request(visitor), evening)).toBe(hash);
   });
 
+  it("uz IPv6 posjetitelj je mreža /64, a IPv4 ima isti sažetak i kad stigne zapisan kao IPv6", () => {
+    const now = new Date("2026-11-25T11:00:00Z");
+    for (const hash of [dailyIpHash, dailyVisitorHash]) {
+      const of = (ip: string) => hash(request({ "x-forwarded-for": ip }), now);
+      const home = of("2001:db8:1:2::1");
+      for (const ip of ["2001:db8:1:2::3", "2001:DB8:1:2:abcd:1:2:3", "2001:0db8:0001:0002:0000:0000:0000:0009", "2001:db8:1:2::192.0.2.1"]) {
+        expect(of(ip), ip).toBe(home);
+      }
+      for (const ip of ["2001:db8:1:3::1", "2001:db8::1:2:0:0:1", "::1", "fe80::1%eth0"]) {
+        expect(of(ip), ip).not.toBe(home);
+      }
+      expect(of("::ffff:203.0.113.7")).toBe(of("203.0.113.7"));
+      expect(of("::ffff:cb00:7107")).toBe(of("203.0.113.7"));
+      expect(of("::ffff:203.0.113.8")).not.toBe(of("203.0.113.7"));
+    }
+  });
+
   it("mijenja se u ponoć po zagrebačkom vremenu", () => {
     // 22:30 UTC je 23:30 u Zagrebu (zimsko vrijeme), 23:30 UTC je već sutra.
     const before = dailyVisitorHash(request(visitor), new Date("2026-11-25T22:30:00Z"));

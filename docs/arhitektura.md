@@ -40,12 +40,17 @@ Načela:
 /poklon, /poklon/[kod]    kupnja poklona i preuzimanje
 /moji-ljubimci/...        vlasnikov prostor: uređivanje, poruke, privatnost, suradnici, pisma, QR, portret
 /vodic/[slug]             članci
-/pokazi-ljubimca          slanje fotografije ljubimca za objavu na Facebooku i Instagramu; /povuci?kljuc= povlačenje iz e-maila
+/pokazi-ljubimca          galerija ljubimaca: fotografije koje su poslali posjetitelji, najnovije prve
+/pokazi-ljubimca/[broj]   jedna fotografija: reakcije, komentari, dijeljenje, prijava (noindex; u adresi je broj, nikad ime)
+/pokazi-ljubimca/objavi   obrazac; fotografija je u galeriji odmah nakon slanja
+/pokazi-ljubimca/moja     poveznica iz e-maila (?kljuc=): objava u galeriji, skrivanje komentara, povlačenje; /povuci?kljuc= je starija adresa
+/pokazi-ljubimca/slika    slika fotografije (/[broj]/[veličina]), samo dok je vidljiva
 /alati/...                psece-godine, macje-godine, kvaliteta-zivota, prva-24-sata, posveta, sucut, oprostaj
 /donacije                 ukupno prikupljeno, isplate i dokazi
 /cjenik, /uvjeti, /privatnost, /kolacici
-/admin/...                prodaja, lijevak, geste, kodovi, partneri, donacije, članci, fotografije ljubimaca, moderacija
+/admin/...                prodaja, lijevak, geste, kodovi, partneri, donacije, članci, fotografije ljubimaca (na stranici i za društvene mreže), moderacija
 /api/stripe/webhook       jedini ulaz za ispunjenje narudžbi
+/api/pokazi-ljubimca/...  slanje fotografije, popis, reakcija, komentar i prijava u galeriji
 /api/...                  knjiga sjećanja, svijeće, prijave sadržaja, kartice i OG slike, zakazani poslovi
 ```
 
@@ -75,7 +80,10 @@ RLS je uključen na svakoj tablici. Kratice: V = vlasnik, S = suradnik, A = admi
 - **candles** — `memorial_id`, `day`, `visitor_hash` (primarni ključ sva tri). Besplatna dnevna svijeća; samo se broji.
 - **gestures** — `memorial_id`, `order_line_id`, `kind` (candle | paw | flower | treat | ball), `display_name`, `message`, `starts_at`, `expires_at`, `status` (active | hidden | refunded).
 - **reports** — `target_type`, `target_id`, `reason`, `details`, `status` (open | actioned | dismissed).
-- **pet_photos** — `pet_name`, `species`, `living`, `sentence`, `email`, `consent_text`, `consented_at`, `storage_path`, `status` (new | approved | rejected | posted | withdrawn), `decided_at`, `post_url`, `posted_at`, `notified_at`, `withdraw_token`, `ip_hash`, `deleted_files_at`. Fotografije sa stranice „Pokaži nam svog ljubimca”. Čita A; A mijenja samo odluku i adresu objave.
+- **pet_photos** — `pet_name`, `species`, `living`, `sentence`, `email`, `consent_text`, `consented_at`, `storage_path`, `withdraw_token`, `ip_hash`, `deleted_files_at`. Galerija: `gallery_no` (javni broj), `gallery_status` (none | visible | hidden), `gallery_at`, `gallery_consent_text`, `gallery_consented_at`, `gallery_invited_at`, `gallery_reviewed_at`. Društvene mreže: `social` (zasebno dopuštenje), `status` (new | approved | rejected | posted | withdrawn), `decided_at`, `post_url`, `posted_at`, `notified_at`. Čita A; javnost dobiva samo javne stupce, kroz funkcije `pet_gallery`, `pet_gallery_photo` i `pet_gallery_comments`.
+- **pet_photo_comments** — `photo_id`, `author`, `body`, `status` (visible | hidden), `owner_hidden_at` (sakrio ga vlasnik fotografije), `reviewed_at`. Vidljiv odmah; A ga smije vratiti ili obrisati.
+- **pet_photo_reactions** — `photo_id`, `kind` (srce | sapa | zagrljaj), `day`, `visitor_hash` (primarni ključ sva četiri). Samo se broji.
+- **pet_photo_reports** — `photo_id`, `comment_id` (prazno: prijavljena je fotografija), `reason`, `visitor_hash`, `closed_at`. Tri otvorene prijave iz istog dana sakriju sadržaj dok A ne odluči.
 - **rate_limits** — brojači po ključu i vremenskom prozoru.
 
 `ip_hash` i `visitor_hash` su HMAC s dnevno rotiranom soli; IP adrese se ne spremaju.
@@ -127,7 +135,9 @@ RLS je uključen na svakoj tablici. Kratice: V = vlasnik, S = suradnik, A = admi
 - **Jedna funkcija za pristup.** Sve stranice memorijal dohvaćaju kroz isti poslužiteljski modul, koji vraća ili podatke za prikaz ili „ne postoji". Nema drugog puta do memorijala.
 - **Javni unosi.** Poruke, svijeće, geste i prijave idu kroz poslužiteljske endpointove: validacija, zaštita od spama, zatim upis. Primatelj obavijesti izvodi se iz `memorials.owner_id`, nikad iz zahtjeva. Anonimna uloga nema pravo upisa ni u jednu od tih tablica.
 - **Fotografije.** Jedna privatna pohrana. Slike se poslužuju kroz rutu koja provjerava pristup: za javne memorijale s predmemorijom, za privatne bez nje i samo uz sesiju. Pri učitavanju se briše EXIF (uključujući GPS lokaciju) i generiraju manje inačice. Prima se samo datoteka koja po prvim bajtovima jest fotografija; SVG se odbija prije čitanja, jer njegovo crtanje može zauzeti poslužitelj.
-- **Fotografije za objavu.** Slike poslane na `/pokazi-ljubimca` su u zasebnom privatnom spremniku `pet-photos`: upisuje i briše ih samo poslužitelj servisnim ključem, a admin ih gleda kroz RLS, preko potpisanih adresa koje vrijede sat vremena. Ništa se ne objavljuje samo: admin fotografiju odobri, objavi je ručno i upiše adresu objave, a pošiljatelju tada jednom ide e-mail. Odbijena se briše 30 dana nakon odluke, neobjavljena 6 mjeseci nakon slanja, povučena odmah (`purgePetPhotos` u dnevnom poslu). Zapis o dopuštenju ostaje samo uz povučenu fotografiju koja je bila objavljena. Kad se povuče odobrena ili objavljena, na info@ stiže dojava, jer je možda već u planu objava ili na Facebooku.
+- **Galerija ljubimaca.** Slike poslane na `/pokazi-ljubimca/objavi` su u zasebnom privatnom spremniku `pet-photos`: upisuje i briše ih samo poslužitelj servisnim ključem, javnosti ih daje ruta `/pokazi-ljubimca/slika` samo dok je fotografija vidljiva, a admin ih gleda kroz RLS, preko potpisanih adresa koje vrijede sat vremena. Fotografija je vidljiva odmah; preko 100 novih u danu, i kad raniju fotografiju treba pogledati, čeka admina. Javno se čita samo kroz funkcije `security definer`, jer uloga `authenticated` zbog admina ima pravo na stupac `email`. Predmemorija nosi oznaku `galerija`.
+- **Dopuštenja uz fotografiju.** Dopuštenje za stranicu i ono za Facebook, Instagram i oglas su odvojena; baza odbija prikaz bez prvog i odobravanje za mreže bez drugog. Fotografije poslane prije galerije imaju samo drugo: u galeriju idu tek kad ih njihov vlasnik ondje objavi sa stranice `/moja`, a poziv mu ide jednom. Za mreže i dalje vrijedi: admin fotografiju odobri, objavi je ručno i upiše adresu objave, a pošiljatelju tada jednom ide e-mail.
+- **Brisanje fotografija ljubimaca.** Povučena se briše odmah, s komentarima, reakcijama i prijavama. Ona koja nikad nije prikazana u galeriji ni objavljena na mrežama, pa i kad čeka admina, briše se 30 dana nakon odbijanja, a najkasnije 6 mjeseci nakon slanja (`purgePetPhotos` u dnevnom poslu). Jednom prikazana, i kad je poslije sakrivena, ostaje dok je netko ne povuče. Zapis o dopuštenju ostaje samo uz povučenu fotografiju koja je bila objavljena na mrežama. Kad se povuče odobrena ili objavljena, na info@ stiže dojava, jer je možda već u planu objava ili na Facebooku.
 - **Indeksiranje.** `is_indexable` vrijedi samo za javni objavljeni memorijal s fotografijom i dovoljno teksta (prijedlog: posveta od barem 80 znakova ili priča od barem 100 riječi). Ostali javni dobivaju `noindex`. „Samo s linkom" i privatni nikad nisu u sitemapu, na Livadi, na obiteljskoj stranici ni u OG slici sa sadržajem.
 - **Besplatni spomen i fotografije.** Besplatni spomen javno prikazuje obje svoje fotografije. Što je vlasnik spremio iznad besplatnog paketa (priča, osobine, video) vidi se tek uz Memorijal; dotad to na spomenu vidi samo vlasnik, u kartici koju može trajno sakriti.
 - **Vidljivost uz Memorijal.** Kupac je bira pri plaćanju (javno, samo s poveznicom, privatno) i odabir putuje s narudžbom, pa plaćeni nejavni spomen ni u jednom trenutku nije na Livadi, u sitemapu ni u slikama za dijeljenje. Besplatna objava je uvijek javna.

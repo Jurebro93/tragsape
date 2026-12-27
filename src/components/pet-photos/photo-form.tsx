@@ -91,7 +91,7 @@ function Choice({
   );
 }
 
-function CheckRow({ name, error, children }: { name: "consent" | "newsletter"; error?: string | null; children: ReactNode }) {
+function CheckRow({ name, error, children }: { name: "consent" | "social" | "newsletter"; error?: string | null; children: ReactNode }) {
   const id = `ljubimac-${name}`;
   return (
     <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1.5 text-[15px] leading-snug">
@@ -189,6 +189,7 @@ function Fields({ again, onSent }: { again: boolean; onSent: (photo: SentPhoto) 
           living: body.get("living") === "da",
           email,
           newsletter: body.get("newsletter") === "on",
+          no: answer.no,
           url: photo?.url ?? URL.createObjectURL(ready.image),
         });
         return;
@@ -314,6 +315,9 @@ function Fields({ again, onSent }: { again: boolean; onSent: (photo: SentPhoto) 
           {t.consent} <strong className="font-bold">{t.required}</strong>
         </CheckRow>
         {errors.consent ? <ErrorText field="consent">{error("consent")}</ErrorText> : null}
+        <CheckRow name="social">
+          {t.social} <span className="text-plum-soft">{t.optional}</span>
+        </CheckRow>
         <CheckRow name="newsletter">
           {t.newsletter} <span className="text-plum-soft">{t.optional}</span>
         </CheckRow>
@@ -340,7 +344,7 @@ function Fields({ again, onSent }: { again: boolean; onSent: (photo: SentPhoto) 
   );
 }
 
-/** Obrazac i zahvala na istom mjestu; „Pošalji još jednu” otvara prazan obrazac. */
+/** Obrazac i zahvala na istom mjestu; „Objavi još jednu” otvara prazan obrazac. */
 export function PetPhotoForm() {
   const [sent, setSent] = useState<SentPhoto | null>(null);
   const [again, setAgain] = useState(false);

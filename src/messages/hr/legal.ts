@@ -38,7 +38,7 @@ export function splitPlaceholders(text: string): { text: string; placeholder: bo
 const terms = {
   title: "Uvjeti korištenja",
   description: "Uvjeti korištenja servisa Trag šape: besplatni i plaćeni spomeni, plaćanje, sadržaj i prava korisnika.",
-  version: "Nacrt od 26. prosinca 2026. Stupa na snagu: [DATUM STUPANJA NA SNAGU].",
+  version: "Nacrt od 27. prosinca 2026. Stupa na snagu: [DATUM STUPANJA NA SNAGU].",
   sections: [
     {
       heading: "1. Tko stoji iza servisa",
@@ -131,7 +131,7 @@ const terms = {
       heading: "10. Tvoj sadržaj",
       blocks: [
         "Tekstovi i fotografije koje učitaš ostaju tvoji. Daješ nam neisključivo, besplatno pravo da ih pohranimo, obradimo (primjerice smanjimo fotografiju) i prikažemo prema tvojim postavkama: na spomenu, na Livadi sjećanja i na kartici za dijeljenje. To pravo traje dok sadržaj ne obrišeš.",
-        "Fotografiju koju nam pošalješ na stranici „Pokaži nam svog ljubimca” smijemo, uz dopuštenje koje daš pri slanju, objaviti s imenom ljubimca i tvojom rečenicom na svojoj Facebook i Instagram stranici i u oglasu za tu objavu, dok dopuštenje ne povučeš.",
+        "Za fotografije koje objaviš na stranici „Pokaži nam svog ljubimca” vrijedi i odjeljak 12.",
         "Objavljuj samo ono na što imaš pravo: svoje fotografije i tekstove ili one za koje imaš dopuštenje autora.",
         "Nije dopušteno objavljivati:",
         {
@@ -141,11 +141,11 @@ const terms = {
             "osobne podatke drugih ljudi bez njihova pristanka",
             "oglase, neželjene poruke i poveznice kojima je svrha prevara",
             "prikaze okrutnosti prema životinjama",
-            "sadržaj koji nema veze sa sjećanjem na ljubimca",
+            "sadržaj koji nema veze s ljubimcima ni sa sjećanjem na njih",
             "bilo što protivno zakonu",
           ],
         },
-        "Isto vrijedi za poruke u knjizi sjećanja i za poruke uz geste.",
+        "Isto vrijedi za poruke u knjizi sjećanja, poruke uz geste i komentare u galeriji ljubimaca.",
       ],
     },
     {
@@ -156,16 +156,27 @@ const terms = {
       ],
     },
     {
-      heading: "12. Prijava i uklanjanje sadržaja",
+      heading: "12. Galerija ljubimaca",
+      blocks: [
+        "Na stranici „Pokaži nam svog ljubimca” svatko može, bez računa i besplatno, objaviti fotografiju svog ljubimca s imenom i jednom rečenicom. U pravilu je vidljiva odmah nakon slanja. Neke fotografije prvo pregledamo, primjerice kad ih u jednom danu stigne puno.",
+        "Objavi samo svoju fotografiju. Na njoj ne smiju biti djeca, ni ljudi koji to ne žele.",
+        "Slanjem nam dopuštaš da fotografiju, ime ljubimca i tvoju rečenicu javno prikažemo na tragsape.com i da ih posjetitelji mogu komentirati i dijeliti. Na svojoj Facebook i Instagram stranici i u oglasu za tu objavu smijemo je objaviti samo ako to zasebno dopustiš. Fotografiju poslanu prije otvaranja galerije prikazujemo u njoj tek kad njezin vlasnik dopusti i to.",
+        "Dopuštenje možeš povući u svakom trenutku, poveznicom iz e-maila ili porukom na info@tragsape.com. Fotografiju, reakcije i komentare tada brišemo sa svoje stranice, a objavu na društvenoj mreži uklanjamo ručno.",
+        "Komentar može ostaviti svatko, bez računa. Vidljiv je odmah, uz ime koje upišeš, a za njegov sadržaj odgovara tko ga je ostavio. Vlasnik fotografije može sakriti svaki komentar uz nju.",
+      ],
+    },
+    {
+      heading: "13. Prijava i uklanjanje sadržaja",
       blocks: [
         "Svatko može prijaviti spomen, fotografiju, poruku ili gestu koji krše ove uvjete ili nečija prava: poveznicom za prijavu na stranici spomena ili e-mailom na info@tragsape.com.",
+        "Fotografiju i komentar u galeriji ljubimaca možeš prijaviti gumbom „Prijavi” uz njih. Kad isti sadržaj u istom danu prijave tri različita posjetitelja, sam se sakrije dok ga ne pregledamo, osim ako smo ga taj dan već pregledali.",
         "Prijave pregledavamo u roku od [ROK ZA OBRADU PRIJAVE]. Sadržaj koji krši uvjete možemo sakriti ili ukloniti, a kod teških ili ponovljenih kršenja zatvoriti račun.",
         "Kad sakrijemo ili uklonimo sadržaj, vlasniku javljamo što smo učinili i zašto, osim ako nam to zakon brani. Ako misliš da smo pogriješili, odgovori na tu poruku i pogledat ćemo ponovno.",
         "[POSTUPAK PRIJAVE I PRIGOVORA NA ODLUKU: uskladiti s propisima o digitalnim uslugama]",
       ],
     },
     {
-      heading: "13. Privatnost spomena",
+      heading: "14. Privatnost spomena",
       blocks: [
         "Besplatni spomen je uvijek javan.",
         "Na plaćenim paketima biraš: javno, samo s poveznicom ili privatno. Spomen „samo s poveznicom” vidi svatko tko ima poveznicu, pa je dijeli samo s onima kojima vjeruješ.",
@@ -174,7 +185,7 @@ const terms = {
       ],
     },
     {
-      heading: "14. AI pomoćnik i AI portret",
+      heading: "15. AI pomoćnik i AI portret",
       blocks: [
         "AI pomoćnik pomaže ti pronaći riječi za priču. Nikad ne piše u ime ljubimca. Nacrt koji predloži pregledaj i uredi; za objavljeni tekst odgovaraš ti.",
         "AI portret izrađuje se iz fotografije koju odabereš. Uvijek je označen kao AI, a izvorna fotografija ostaje netaknuta.",
@@ -182,7 +193,7 @@ const terms = {
       ],
     },
     {
-      heading: "15. Trajnost i prestanak rada servisa",
+      heading: "16. Trajnost i prestanak rada servisa",
       blocks: [
         "Spomen-stranice radimo da traju i namjeravamo ih održavati dugoročno.",
         "Ne možemo obećati da će servis postojati zauvijek. Zato se obvezujemo: ako ikad odlučimo prestati s radom, javit ćemo ti e-mailom najmanje [ROK NAJAVE PRESTANKA RADA] unaprijed i u tom ti razdoblju omogućiti da preuzmeš sadržaj svojih spomena: tekstove, fotografije i poruke iz knjige sjećanja. [OBLIK IZVOZA, npr. PDF i arhiva fotografija]",
@@ -190,7 +201,7 @@ const terms = {
       ],
     },
     {
-      heading: "16. Dostupnost i odgovornost",
+      heading: "17. Dostupnost i odgovornost",
       blocks: [
         "Trudimo se da servis radi stalno i ispravno, ali ne možemo jamčiti rad bez prekida. Povremeno ga moramo zaustaviti radi održavanja.",
         "Za sadržaj spomena i poruka odgovaraju osobe koje su ga objavile.",
@@ -199,18 +210,18 @@ const terms = {
       ],
     },
     {
-      heading: "17. Izmjene uvjeta",
+      heading: "18. Izmjene uvjeta",
       blocks: [
         "Uvjete možemo mijenjati, primjerice kad dodamo novu mogućnost ili kad se promijene propisi. Datum zadnje izmjene piše na vrhu.",
         "O bitnim izmjenama javljamo e-mailom ili obaviješću na stranici najmanje [ROK NAJAVE IZMJENA] prije nego što počnu vrijediti.",
       ],
     },
     {
-      heading: "18. Mjerodavno pravo i sporovi",
+      heading: "19. Mjerodavno pravo i sporovi",
       blocks: ["Na ove uvjete primjenjuje se [MJERODAVNO PRAVO]. Za sporove je nadležan [NADLEŽNI SUD]."],
     },
     {
-      heading: "19. Kontakt",
+      heading: "20. Kontakt",
       blocks: ["TECHNIKO, obrt za propagandu i usluge, vl. Nikola Kljajić, Put Drage 25, Žaborić, Šibenik, e-mail: info@tragsape.com."],
     },
   ],
@@ -225,7 +236,7 @@ const terms = {
 const privacy = {
   title: "Pravila privatnosti",
   description: "Koje podatke Trag šape obrađuje, zašto, tko ih još vidi i koja su tvoja prava.",
-  version: "Nacrt od 26. prosinca 2026. Stupa na snagu: [DATUM STUPANJA NA SNAGU].",
+  version: "Nacrt od 27. prosinca 2026. Stupa na snagu: [DATUM STUPANJA NA SNAGU].",
   sections: [
     {
       heading: "1. Tko obrađuje tvoje podatke",
@@ -266,7 +277,10 @@ const privacy = {
             "Ponuda Memorijala: vlasniku besplatnog spomena najranije dva dana nakon objave i potvrde adrese šaljemo jedan e-mail o tome što donosi Memorijal, s jednokratnim kodom za popust. Takva poruka stiže samo jednom; bilježimo da je poslana.",
             "Newsletter: e-mail adresa, stranica s koje je prijava poslana, tekst potvrđene privole i vremena prijave, potvrde i odjave. Prijava vrijedi tek kad je potvrdiš gumbom iz e-maila. Nakon potvrde šaljemo ti jedan e-mail s jednokratnim kodom za popust; kod čuvamo uz adresu, kako bi ista adresa imala najviše jedan neiskorišten kod.",
             "Livada sjećanja: ime ljubimca, vrsta i boja cvijeta te e-mail adresa na koju šaljemo poveznicu na cvijet, tekst privole i vrijeme potvrde adrese. Cvijet je vidljiv odmah nakon slanja. Newsletter i godišnji podsjetnik, ako ih uz cvijet uključiš, vrijede tek kad adresu potvrdiš gumbom iz e-maila. Ako napišeš posvetu, prikazujemo je tek kad je pregledamo. Ako uključiš godišnji podsjetnik, jednom godišnje šaljemo poveznicu na cvijet; odjava je u svakom takvom e-mailu.",
-            "Pokaži nam svog ljubimca: fotografija, ime ljubimca, vrsta, je li ljubimac s tobom ili ga više nema, tvoja rečenica, e-mail adresa te tekst i vrijeme dopuštenja. S fotografije uklanjamo metapodatke (EXIF), uključujući lokaciju. Fotografiju prvo pregledamo i, ako je odaberemo, objavljujemo s imenom ljubimca i tvojom rečenicom na svojoj Facebook i Instagram stranici i u oglasu za tu objavu. Dok je ne objavimo, vidimo je samo mi. E-mail adresu ne objavljujemo; na nju šaljemo potvrdu da je fotografija stigla i, ako je objavimo, poveznicu na objavu.",
+            "Pokaži nam svog ljubimca: fotografija, ime ljubimca, vrsta, je li ljubimac s tobom ili ga više nema, tvoja rečenica, e-mail adresa te tekst i vrijeme dopuštenja. S fotografije uklanjamo metapodatke (EXIF), uključujući lokaciju. Fotografija je, s imenom ljubimca i tvojom rečenicom, u pravilu odmah nakon slanja vidljiva svima u galeriji na našoj stranici; neke prvo pregledamo, a dotad ih vidimo samo mi. Na svojoj Facebook i Instagram stranici i u oglasu za tu objavu objavljujemo je samo ako to zasebno dopustiš. E-mail adresu ne objavljujemo; na nju šaljemo poveznicu kojom možeš sakriti komentar ili povući fotografiju i, ako je objavimo na društvenoj mreži, poveznicu na objavu.",
+            "Fotografije ljubimaca poslane prije otvaranja galerije: dopuštenje za njih vrijedi samo za Facebook, Instagram i oglas za tu objavu. U galeriji ih nema dok to ne dopusti vlasnik fotografije. Pitamo ga jednim e-mailom i bilježimo da je poslan; ako ne odgovori, ništa se ne mijenja.",
+            "Komentari u galeriji ljubimaca: ime koje upišeš, tekst komentara i vrijeme. Uz komentar ne spremamo ni IP adresu ni njezin sažetak.",
+            "Reakcije i prijave u galeriji ljubimaca: vrsta reakcije i dan, odnosno razlog i vrijeme prijave, te dnevni sažetak. Za reakciju ga računamo iz IP adrese i oznake preglednika, a za prijavu iz IP adrese. Sprječava da se reakcija ili prijava istog posjetitelja u jednom danu broji više puta.",
             "Pitanja čitatelja: tekst pitanja, e-mail adresa, stranica s koje je poslano, tekst privole i vrijeme. Pitanje ne objavljujemo. Kad o temi objavimo članak, na adresu šaljemo jedan e-mail s poveznicom; pitanje i adresu potom čuvamo samo kao zapis da je odgovoreno.",
             "Prijave netočnog podatka: opis netočnosti, stranica s koje je prijava poslana i vrijeme. Prijavu ne objavljujemo. Ako nakon prijave ostaviš e-mail adresu, na nju šaljemo jedan e-mail s kodom za popust kao zahvalu; adresu i kod čuvamo uz prijavu, kako bi ista adresa dobila isti kod i kako bismo te mogli pitati o prijavi.",
             "Zaštita od zlouporabe: umjesto IP adrese spremamo njezin sažetak izračunat uz tajni dodatak koji se mijenja svaki dan. Iz sažetka se IP adresa ne može vratiti, a isti posjetitelj sljedeći dan ima drugi sažetak.",
@@ -284,10 +298,10 @@ const privacy = {
             "Izvršenje ugovora: vođenje računa, izrada i prikaz spomena, isporuka plaćenih paketa, gesta i poklona te slanje podsjetnika koje uključiš.",
             "Legitimni interes: zaštita od neželjenih poruka i zlouporabe, moderiranje i obrada prijava, sigurnost servisa te razumijevanje gdje ljudi u izradi zapinju, bez praćenja pojedinca.",
             "Zakonska obveza: izdavanje i čuvanje računa te odgovori nadležnim tijelima.",
-            "Privola: samo ondje gdje je izričito zatražimo, primjerice za newsletter, objavu fotografije ljubimca koju nam pošalješ, Google Analytics i Meta Pixel. Možeš je povući u svakom trenutku; za newsletter poveznicom za odjavu u svakom e-mailu, za fotografiju poveznicom iz e-maila koji ti pošaljemo ili porukom na info@tragsape.com, a za Google Analytics i Pixel u „Postavkama kolačića” u podnožju.",
+            "Privola: samo ondje gdje je izričito zatražimo, primjerice za newsletter, objavu fotografije ljubimca u galeriji i, zasebno, na društvenim mrežama, Google Analytics i Meta Pixel. Možeš je povući u svakom trenutku; za newsletter poveznicom za odjavu u svakom e-mailu, za fotografiju poveznicom iz e-maila koji ti pošaljemo ili porukom na info@tragsape.com, a za Google Analytics i Pixel u „Postavkama kolačića” u podnožju.",
           ],
         },
-        "[PRAVNE OSNOVE PO SVRHAMA: potvrditi s pravnikom]",
+        "[PRAVNE OSNOVE PO SVRHAMA, uključujući komentare i reakcije u galeriji ljubimaca: potvrditi s pravnikom]",
       ],
     },
     {
@@ -296,8 +310,10 @@ const privacy = {
         "Javni spomen može vidjeti svatko, a mogu ga pronaći i tražilice. Javni spomeni prikazuju se i na Livadi sjećanja.",
         "Poruke u knjizi sjećanja vide se uz ime koje je autor upisao, nakon odobrenja vlasnika spomena. Uz gestu se vide ime i poruka.",
         "Na Livadi sjećanja vide se ime ljubimca, vrsta, boja cvijeta, broj i datum cvijeta. E-mail adresa se nikad ne prikazuje. Ako želiš da cvijet uklonimo, javi nam se s adrese na koju je stigla poveznica na cvijet.",
-        "Fotografiju ljubimca koju objavimo na Facebooku i Instagramu, zajedno s imenom ljubimca i tvojom rečenicom, može vidjeti svatko. Kad dopuštenje povučeš, fotografiju brišemo kod sebe, a objavu i oglas uklanjamo ručno. Kopije koje su drugi već spremili ne možemo obrisati.",
-        "U spomen i poruke ne upisuj osobne podatke drugih ljudi.",
+        "Galerija na stranici „Pokaži nam svog ljubimca” je javna: fotografiju, ime ljubimca, rečenicu, broj reakcija i komentare može vidjeti i podijeliti svatko, a stranicu s popisom mogu pronaći i tražilice. Komentar se vidi odmah, uz ime koje upišeš. E-mail adresu onoga tko je poslao fotografiju ne prikazujemo.",
+        "Ako zasebno dopustiš i društvene mreže, fotografiju s imenom ljubimca i tvojom rečenicom može vidjeti svatko i na Facebooku i Instagramu.",
+        "Kad dopuštenje povučeš, fotografiju, reakcije i komentare odmah brišemo kod sebe, a objavu i oglas na društvenoj mreži uklanjamo ručno. Kopije koje su drugi već spremili ne možemo obrisati.",
+        "U spomen, poruke i komentare ne upisuj osobne podatke drugih ljudi.",
         "Spomene „samo s poveznicom” i privatne spomene ne prikazujemo na Livadi sjećanja i ne prijavljujemo ih tražilicama.",
       ],
     },
@@ -319,7 +335,7 @@ const privacy = {
         },
         "[POPIS IZVRŠITELJA OBRADE S NAZIVIMA I SJEDIŠTIMA]",
         "[PRIJENOS PODATAKA IZVAN EUROPSKOG GOSPODARSKOG PROSTORA I ZAŠTITNE MJERE]",
-        "Facebook i Instagram, na kojima uz tvoje dopuštenje objavljujemo fotografiju ljubimca, vodi Meta Platforms Ireland Ltd. Ono što objavimo Meta obrađuje i prema vlastitim pravilima.",
+        "Facebook i Instagram, na kojima uz tvoje zasebno dopuštenje objavljujemo fotografiju ljubimca, vodi Meta Platforms Ireland Ltd. Ono što objavimo Meta obrađuje i prema vlastitim pravilima.",
         "Podatke ne dajemo nikome drugome, osim kad nas na to obvezuje zakon.",
       ],
     },
@@ -337,7 +353,10 @@ const privacy = {
           list: [
             "Račun i spomene čuvamo dok ih ne obrišeš.",
             "E-mail adresu za newsletter čuvamo dok se ne odjaviš. Nepotvrđenu prijavu brišemo nakon [ROK BRISANJA NEPOTVRĐENIH PRIJAVA].",
-            "Fotografiju ljubimca koju nam pošalješ za objavu brišemo 30 dana nakon odluke ako je odbijemo, najkasnije 6 mjeseci nakon slanja ako je ne objavimo, a odmah kad dopuštenje povučeš. Objavljenu čuvamo dok dopuštenje ne povučeš; nakon povlačenja ostaje zapis o dopuštenju: ime i vrsta ljubimca, je li ljubimac s tobom, tvoja e-mail adresa, tekst i vrijeme dopuštenja te adresa i vrijeme objave. Taj zapis čuvamo samo dok nam treba kao dokaz da je objava bila dopuštena. Ako fotografija nije bila objavljena, do 6 mjeseci od slanja ostaju samo ime i vrsta ljubimca te tekst i vrijeme dopuštenja, bez e-mail adrese.",
+            "Fotografiju u galeriji ljubimaca, s reakcijama, komentarima i prijavama, čuvamo dok dopuštenje ne povučeš; tada je odmah brišemo. Isto vrijedi za fotografiju koja je bila u galeriji pa smo je sakrili i za onu objavljenu na društvenoj mreži.",
+            "Fotografiju koja nikad nije bila u galeriji ni na društvenoj mreži brišemo najkasnije 6 mjeseci nakon slanja, a ako je odbijemo, 30 dana nakon odluke.",
+            "Kad povučeš fotografiju koja je bila na društvenoj mreži, ostaje zapis o dopuštenju: ime i vrsta ljubimca, je li ljubimac s tobom, tvoja e-mail adresa, tekst i vrijeme dopuštenja te adresa i vrijeme objave. Taj zapis čuvamo samo dok nam treba kao dokaz da je objava bila dopuštena. Ako ondje nije bila, do 6 mjeseci od slanja ostaju samo ime i vrsta ljubimca, je li ljubimac s tobom te tekst i vrijeme dopuštenja, bez e-mail adrese.",
+            "Komentar čuvamo dok je fotografija kod nas, i kad ga njezin vlasnik sakrije. Ako želiš da svoj komentar obrišemo ranije, piši nam na info@tragsape.com i navedi uz koju je fotografiju i pod kojim imenom.",
             "Nakon brisanja podaci se uklanjaju iz servisa, a iz sigurnosnih kopija u roku od [ROK BRISANJA IZ SIGURNOSNIH KOPIJA].",
             "Nacrte započete bez e-mail adrese brišemo nakon [ROK BRISANJA NEDOVRŠENIH NACRTA].",
             "Podatke o narudžbama i račune čuvamo koliko propisi nalažu: [ZAKONSKI ROK ČUVANJA RAČUNA].",
@@ -352,7 +371,7 @@ const privacy = {
         "Imaš pravo na pristup podacima, ispravak, brisanje, ograničenje obrade, prijenos podataka i prigovor na obradu koja se temelji na legitimnom interesu.",
         "Izvoz i brisanje podataka pokrećeš u svom računu. Za sve ostalo, ili ako ti to ne uspije, piši na info@tragsape.com. Odgovaramo u roku od [ROK ZA ODGOVOR NA ZAHTJEV].",
         "Ako smatraš da podatke obrađujemo protivno propisima, možeš podnijeti pritužbu nadzornom tijelu: [NAZIV I KONTAKT NADZORNOG TIJELA].",
-        "Ako je netko o tebi nešto objavio na spomenu ili u poruci, prijavi to poveznicom za prijavu na toj stranici ili na isti e-mail.",
+        "Ako je netko o tebi nešto objavio na spomenu, u poruci ili u galeriji ljubimaca, prijavi to poveznicom za prijavu na toj stranici ili na isti e-mail.",
       ],
     },
     {
@@ -392,7 +411,7 @@ const privacy = {
 const cookies = {
   title: "Kolačići",
   description: "Nužni kolačići za prijavu i nacrt, a uz tvoj pristanak Google Analytics za broj posjeta i Meta Pixel za mjerenje oglasa na javnim stranicama.",
-  version: "Nacrt od 26. prosinca 2026.",
+  version: "Nacrt od 27. prosinca 2026.",
   sections: [
     {
       heading: "1. Ukratko",
@@ -423,11 +442,12 @@ const cookies = {
             "„trag-sape-privola”: tvoj izbor o kolačićima.",
             "„ts-livada-moji-tragovi”: brojevi cvjetova koje iz ovog preglednika ostaviš na Livadi sjećanja, da ih na njoj možeš ponovno naći.",
             "„trag-sape-prva-24-sata”: stavke koje označiš na popisu „Prva 24 sata”.",
+            "„ts-galerija-reakcije”: tvoje reakcije u galeriji ljubimaca, uz broj fotografije, da vidiš što je već označeno i možeš to poništiti.",
             "„ts-newsletter-ponuda”: da se prozor s prijavom na newsletter u istom posjetu ne pokaže ponovno. Nestaje kad zatvoriš karticu.",
             "„trag-sape-kupnja-” i oznaka narudžbe: da se ista kupnja ne izbroji dvaput. Nastaje na stranici zahvale nakon plaćanja i nestaje kad zatvoriš karticu.",
           ],
         },
-        "Prva tri zapisa ostaju dok ih ne obrišeš u postavkama preglednika.",
+        "Prva četiri zapisa ostaju dok ih ne obrišeš u postavkama preglednika.",
       ],
     },
     {
@@ -451,8 +471,8 @@ const cookies = {
     {
       heading: "7. Oglašavanje: Meta Pixel (samo uz pristanak)",
       blocks: [
-        "Ako pristaneš, na javnim informativnim stranicama (naslovnica, cjenik, primjer, Livada sjećanja, Vodič, alati, imenik, „Pokaži nam svog ljubimca” i početna stranica izrade) učitavamo Meta Pixel tvrtke Meta Platforms Ireland Ltd. On Meti šalje da je stranica posjećena, na Livadi sjećanja da je poslan cvijet, na početnoj stranici izrade da je izrada spomena započeta, na stranici „Pokaži nam svog ljubimca” da je fotografija poslana (bez same fotografije i rečenice), a kad u obrazac upišeš e-mail adresu (cvijet na Livadi sjećanja, newsletter, pitanje, kod za popust, fotografija ljubimca), i tu adresu, šifriranu (SHA-256) u tvom pregledniku. Meta je koristi da posjet poveže s oglasima i prikaže ih ljudima kojima su korisni; ime ljubimca nikad ne šaljemo.",
-        "Pixel se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi nakon prvog koraka i uređivanju spomena, na računu, prijavi, plaćanju ni na stranicama cvjetova na Livadi sjećanja. Jedina iznimka je stranica zahvale nakon plaćanja: na njoj Pixel i Google Analytics primaju samo da je kupnja obavljena, s iznosom i oznakom narudžbe, bez podataka o tebi. Meti ne šaljemo imena ljubimaca ni sadržaj spomena. E-mail adresu šaljemo samo šifriranu i samo ako je upišeš u obrazac na jednoj od navedenih javnih stranica, uz pristanak na kolačiće.",
+        "Ako pristaneš, na javnim informativnim stranicama (naslovnica, cjenik, primjer, Livada sjećanja, Vodič, alati, imenik, „Pokaži nam svog ljubimca” i početna stranica izrade) učitavamo Meta Pixel tvrtke Meta Platforms Ireland Ltd. On Meti šalje da je stranica posjećena, na Livadi sjećanja da je poslan cvijet, na početnoj stranici izrade da je izrada spomena započeta, na obrascu stranice „Pokaži nam svog ljubimca” da je fotografija poslana (bez same fotografije i rečenice), a kad u obrazac upišeš e-mail adresu (cvijet na Livadi sjećanja, newsletter, pitanje, kod za popust, fotografija ljubimca), i tu adresu, šifriranu (SHA-256) u tvom pregledniku. Meta je koristi da posjet poveže s oglasima i prikaže ih ljudima kojima su korisni; ime ljubimca nikad ne šaljemo.",
+        "Pixel se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi nakon prvog koraka i uređivanju spomena, na računu, prijavi, plaćanju, na stranicama cvjetova na Livadi sjećanja ni na stranicama pojedinih fotografija u galeriji ljubimaca. Jedina iznimka je stranica zahvale nakon plaćanja: na njoj Pixel i Google Analytics primaju samo da je kupnja obavljena, s iznosom i oznakom narudžbe, bez podataka o tebi. Meti ne šaljemo imena ljubimaca ni sadržaj spomena. E-mail adresu šaljemo samo šifriranu i samo ako je upišeš u obrazac na jednoj od navedenih javnih stranica, uz pristanak na kolačiće.",
         { list: ["_fbp: Metin kolačić koji prepoznaje preglednik između posjeta. Trajanje: 90 dana.", "_fbc: postavlja se samo kad na stranicu dolaziš klikom na Metin oglas. Trajanje: 90 dana."] },
         "Meta podatke obrađuje i prema vlastitim pravilima, a dio ih može prenositi izvan Europske unije. [POTVRDITI S PRAVNIKOM: zajednička odgovornost s Metom i prijenos podataka]",
       ],
@@ -461,7 +481,7 @@ const cookies = {
       heading: "8. Analitika: Google Analytics 4 (samo uz pristanak)",
       blocks: [
         "Ako pristaneš, na istim javnim informativnim stranicama kao i Meta Pixel učitavamo Google Analytics 4 tvrtke Google Ireland Limited. Njime vidimo koliko ljudi dolazi, na koje stranice i odakle te koliko je cvjetova poslano na Livadu sjećanja, koliko je izrada spomena započeto i koliko je fotografija ljubimaca poslano (bez imena ljubimca i e-mail adrese), kako bismo znali koji su tekstovi i alati korisni.",
-        "Google Analytics se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi i uređivanju spomena, na računu, prijavi, plaćanju ni na stranicama cvjetova na Livadi sjećanja; ako s javne stranice prijeđeš na takvu, slanje se zaustavlja. Googleu ne šaljemo e-mail adrese, imena ljubimaca ni sadržaj spomena, a Googleovi signali i personalizacija oglasa su isključeni.",
+        "Google Analytics se nikad ne učitava na stranicama spomena, poveznicama „samo s linkom”, u izradi i uređivanju spomena, na računu, prijavi, plaćanju, na stranicama cvjetova na Livadi sjećanja ni na stranicama pojedinih fotografija u galeriji ljubimaca; ako s javne stranice prijeđeš na takvu, slanje se zaustavlja. Googleu ne šaljemo e-mail adrese, imena ljubimaca ni sadržaj spomena, a Googleovi signali i personalizacija oglasa su isključeni.",
         { list: ["_ga: Googleov kolačić koji razlikuje preglednike između posjeta. Trajanje: 2 godine.", "_ga_<ID>: čuva stanje posjeta za naše mjerenje. Trajanje: 2 godine."] },
         "Google podatke obrađuje i prema vlastitim pravilima, a dio ih može prenositi izvan Europske unije. [POTVRDITI S PRAVNIKOM: uvjeti obrade s Googleom i prijenos podataka]",
         "Posjete ne mjerimo drugim alatima koji koriste kolačiće.",

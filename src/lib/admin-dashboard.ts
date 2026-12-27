@@ -98,7 +98,7 @@ export function attentionItems(numbers: AttentionNumbers): Array<{ key: Attentio
     { key: "reports", count: numbers.reports, href: "/admin/moderacija" },
     { key: "corrections", count: numbers.corrections, href: "/admin/ispravci" },
     { key: "questions", count: numbers.questions, href: "/admin/pitanja" },
-    { key: "photos", count: numbers.petPhotos, href: "/admin/fotografije" },
+    { key: "photos", count: numbers.petPhotos, href: "/admin/fotografije?prikaz=waiting" },
     { key: "dedications", count: numbers.dedicationsPending, href: "/admin/livada" },
     { key: "articles", count: numbers.articlesInReview, href: "/admin/clanci" },
   ];

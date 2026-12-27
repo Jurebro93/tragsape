@@ -7,7 +7,7 @@
  * - Naslovnica, Livada, primjer i cjenik: ondje posjetitelj bira prvi korak (trag, spomen, paket),
  *   pa ga prozor ne smije prekinuti. Prijava na newsletter na tim stranicama ostaje u samoj stranici.
  * - /popust: stranica je sama ta prijava, pa bi se isti obrazac otvorio preko sebe.
- * - /pokazi-ljubimca: obrazac s fotografijom već nudi newsletter, a povlačenje se ne prekida.
+ * - /pokazi-ljubimca: obrazac s fotografijom već nudi newsletter, a pisanje komentara i povlačenje se ne prekidaju.
  */
 const EXCLUDED_PREFIXES = [
   "/spomen",

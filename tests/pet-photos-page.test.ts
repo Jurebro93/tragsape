@@ -2,20 +2,28 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-/** Stranica „Pokaži nam svog ljubimca”: obrazac, zahvala i povlačenje (bez baze i bez preglednika). */
+/** Stranica „Pokaži nam svog ljubimca”: galerija, obrazac, zahvala i povlačenje (bez baze i bez preglednika). */
 
-const mocks = vi.hoisted(() => ({ withdrawPetPhoto: vi.fn() }));
+const mocks = vi.hoisted(() => ({ withdrawPetPhoto: vi.fn(), updateTag: vi.fn(), listGallery: vi.fn() }));
+vi.mock("next/cache", () => ({ updateTag: mocks.updateTag }));
+vi.mock("next/navigation", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/navigation")>()),
+  useRouter: () => ({ replace: vi.fn() }),
+}));
 vi.mock("@/server/pet-photos", () => ({ withdrawPetPhoto: mocks.withdrawPetPhoto }));
+vi.mock("@/server/pet-gallery", () => ({ GALLERY_TAG: "galerija", listGallery: mocks.listGallery }));
 
 import { metadata as withdrawMetadata } from "@/app/pokazi-ljubimca/povuci/page";
 import { withdrawPhotoAction } from "@/app/pokazi-ljubimca/povuci/actions";
-import PetPhotoPage, { metadata } from "@/app/pokazi-ljubimca/page";
+import PublishPetPage from "@/app/pokazi-ljubimca/objavi/page";
+import PetGalleryPage, { metadata } from "@/app/pokazi-ljubimca/page";
 import { downscalePhoto } from "@/components/downscale-photo";
 import { checkPhotoForm, PHOTO_FORM_FIELDS, readPhotoResponse, serverPhotoErrors } from "@/components/pet-photos/form-logic";
 import { PetPhotoForm } from "@/components/pet-photos/photo-form";
 import { PhotoSent } from "@/components/pet-photos/photo-sent";
 import { WithdrawForm } from "@/components/pet-photos/withdraw-form";
 import { PET_PHOTO_ERRORS } from "@/lib/pet-photos";
+import { petGallery } from "@/messages/hr/pet-gallery";
 import { petPhotos } from "@/messages/hr/pet-photos";
 
 const VALID = { name: "Đuro", species: "pas", living: "da", sentence: "Krade čarape.", email: "ana@primjer.hr", consent: "on" };
@@ -32,12 +40,14 @@ describe("provjera obrasca", () => {
     expect(checkPhotoForm(data(VALID), true)).toEqual({});
   });
 
-  it("svako neispravno polje javlja svoju grešku; newsletter nije obavezan", () => {
+  it("svako neispravno polje javlja svoju grešku; društvene mreže i newsletter nisu obavezni", () => {
     const wrong = { name: "Medo1", species: "zmaj", living: "možda", sentence: " \n ", email: "ana@", consent: "" };
     for (const [key, value] of Object.entries(wrong)) {
       expect(checkPhotoForm(data({ ...VALID, [key]: value }), true), key).toEqual({ [key]: key });
     }
     expect(checkPhotoForm(data(VALID), false)).toEqual({ photo: "photo" });
+    // Rečenica se vidi odmah, pa u njoj ne može stajati poveznica.
+    expect(checkPhotoForm(data({ ...VALID, sentence: "Više na www.primjer.hr" }), true)).toEqual({ sentence: "sentence" });
   });
 
   it("svaka greška poslužitelja ima mjesto: uz polje ili uz gumb", () => {
@@ -53,7 +63,8 @@ describe("provjera obrasca", () => {
   });
 
   it("odgovor koji nije naš vrijedi kao neuspjelo slanje, a ne kao uspjeh", () => {
-    expect(readPhotoResponse({ status: "sent" })).toEqual({ status: "sent" });
+    expect(readPhotoResponse({ status: "sent", no: 7 })).toEqual({ status: "sent", no: 7 });
+    expect(readPhotoResponse({ status: "sent", no: null })).toEqual({ status: "sent", no: null });
     expect(readPhotoResponse({ error: "type" })).toEqual({ error: "type" });
     for (const body of [null, undefined, "", "<html>", {}, { error: "nepoznato" }]) {
       expect(readPhotoResponse(body)).toEqual({ error: "failed" });
@@ -75,11 +86,11 @@ describe("obrazac", () => {
     expect(html.match(/type="radio"[^>]*name="living"/g)).toHaveLength(2);
   });
 
-  it("prikazuje točno one tekstove dopuštenja i newslettera koji se spremaju", () => {
-    expect(html).toContain(petPhotos.form.consent);
-    expect(html).toContain(petPhotos.form.newsletter);
-    expect(html).toMatch(/name="consent"/);
-    expect(html).toMatch(/name="newsletter"/);
+  it("prikazuje točno one tekstove dopuštenja i newslettera koji se spremaju, svaki uz svoju kvačicu", () => {
+    for (const name of ["consent", "social", "newsletter"] as const) {
+      expect(html).toContain(petPhotos.form[name]);
+      expect(html.match(new RegExp(`name="${name}"`, "g"))).toHaveLength(1);
+    }
   });
 
   it("dodir na fotoaparat ili sličicu prolazi do polja za datoteku ispod njih", () => {
@@ -95,19 +106,38 @@ describe("obrazac", () => {
 });
 
 describe("stranica", () => {
-  const html = renderToStaticMarkup(createElement(PetPhotoPage));
-  const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+  const photo = {
+    no: 7, petName: "Žućo", species: "pas", living: true, sentence: "Čuva kauč.", width: 1200, height: 900,
+    publishedAt: "2026-12-27T10:00:00Z", reactions: { srce: 2, sapa: 0, zagrljaj: 0 }, comments: 1,
+  };
+  const mainOf = (html: string) => html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+  const gallery = async (photos: unknown[]) => {
+    mocks.listGallery.mockResolvedValue(photos);
+    return mainOf(renderToStaticMarkup(await PetGalleryPage()));
+  };
 
-  it("gumb vodi na obrazac, a Jacky nema oznaku izmišljenog primjera", () => {
-    expect(main).toContain('href="#posalji"');
-    expect(main).toContain('id="posalji"');
+  it("galerija zahvaljuje, vodi na obrazac i prikazuje fotografije; u adresi je broj, nikad ime", async () => {
+    const main = await gallery([photo]);
+    expect(main).toContain('href="/pokazi-ljubimca/objavi"');
+    expect(main).toContain(petGallery.list.thanks);
+    expect(main).toContain("Žućo");
+    expect(main).toContain("Čuva kauč.");
+    expect(main).toContain('href="/pokazi-ljubimca/7"');
+    expect(main).toContain("/pokazi-ljubimca/slika/7/");
+    expect(main).not.toMatch(/(?:href|src)="[^"]*(?:Žućo|%C5%BDu%C4%87o)/i);
+  });
+
+  it("Jacky je u galeriji i dok je prazna, bez oznake izmišljenog primjera", async () => {
+    const main = await gallery([]);
     expect(main).toContain("Jacky");
     expect(main).not.toMatch(/izmišljen|>primjer/i);
   });
 
-  it("nema cijena ni prodaje, a opis stane u rezultat tražilice", () => {
-    expect(main).not.toMatch(/€|popust|cijen|memorijal|spomen/i);
-    expect(main.match(/<h1/g)).toHaveLength(1);
+  it("nema cijena ni prodaje, a opis stane u rezultat tražilice", async () => {
+    for (const main of [await gallery([photo]), mainOf(renderToStaticMarkup(createElement(PublishPetPage)))]) {
+      expect(main).not.toMatch(/€|popust|cijen|memorijal|spomen/i);
+      expect(main.match(/<h1/g)).toHaveLength(1);
+    }
     expect((metadata.description ?? "").length).toBeLessThanOrEqual(160);
     expect(metadata.alternates?.canonical).toBe("/pokazi-ljubimca");
   });
@@ -115,12 +145,20 @@ describe("stranica", () => {
 
 describe("zahvala", () => {
   const sent = { name: "Đuro", email: "ana@primjer.hr", newsletter: false, url: "blob:x" };
-  const render = (living: boolean) => renderToStaticMarkup(createElement(PhotoSent, { photo: { ...sent, living }, onAgain: () => undefined }));
+  const render = (living: boolean, no: number | null = 7) =>
+    renderToStaticMarkup(createElement(PhotoSent, { photo: { ...sent, living, no }, onAgain: () => undefined }));
+
+  it("vodi na objavljenu fotografiju; onu koja čeka pregled ne predstavlja kao objavljenu", () => {
+    expect(render(true)).toContain('href="/pokazi-ljubimca/7"');
+    const waiting = render(true, null);
+    expect(waiting).toContain(petPhotos.sent.waitingTitle);
+    expect(waiting).not.toContain(petPhotos.sent.title);
+    expect(waiting).not.toMatch(/href="\/pokazi-ljubimca\/\d/);
+  });
 
   it("uz živog ljubimca ne spominje ni Livadu ni spomen", () => {
     const html = render(true);
     expect(html).toContain(petPhotos.sent.again);
-    expect(html).toContain('href="/vodic"');
     expect(html).not.toMatch(/livad|cvijet|spomen/i);
   });
 
@@ -135,7 +173,10 @@ describe("povlačenje", () => {
   const render = (token: string) => renderToStaticMarkup(createElement(WithdrawForm, { token, action: async (state) => state }));
   const run = (kljuc: string) => withdrawPhotoAction({ status: "idle" }, data({ kljuc }));
 
-  beforeEach(() => mocks.withdrawPetPhoto.mockReset());
+  beforeEach(() => {
+    mocks.withdrawPetPhoto.mockReset();
+    mocks.updateTag.mockClear();
+  });
 
   it("traži klik na gumb i ne indeksira se; bez ključa odmah kaže da poveznica nije ispravna", () => {
     expect(render("kljuc")).toContain(petPhotos.withdraw.button);
@@ -150,6 +191,7 @@ describe("povlačenje", () => {
     expect(await run("a")).toEqual({ status: "done" });
     mocks.withdrawPetPhoto.mockResolvedValueOnce({ posted: true });
     expect(await run("a")).toEqual({ status: "posted" });
+    expect(mocks.updateTag.mock.calls).toEqual([["galerija"], ["galerija"]]);
     mocks.withdrawPetPhoto.mockResolvedValueOnce(null);
     expect(await run("a")).toEqual({ status: "invalid" });
     const log = vi.spyOn(console, "error").mockImplementation(() => undefined);

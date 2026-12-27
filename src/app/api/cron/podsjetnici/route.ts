@@ -12,8 +12,8 @@ import { reportDailyRun, type DailyPart } from "./report";
  * Dnevni zakazani posao: godišnji podsjetnici, pokloni kojima je došao zakazani datum i brisanje
  * tragova s livade koji nisu potvrđeni u roku, uz godišnje podsjetnike za tragove na livadi i
  * jednokratnu ponudu Memorijala vlasnicima besplatnih spomena. Na kraju idu potvrde kupnje i dojave koje
- * nisu otišle odmah, obavijesti o objavljenim fotografijama ljubimaca i brisanje fotografija kojima je istekao
- * rok te usporedba narudžbi na čekanju sa Stripeom.
+ * nisu otišle odmah, obavijesti o objavljenim fotografijama ljubimaca, jednokratni pozivi u galeriju, brisanje
+ * fotografija kojima je istekao rok te usporedba narudžbi na čekanju sa Stripeom.
  * Pozivatelj se predstavlja zaglavljem `Authorization: Bearer <CRON_SECRET>`.
  *
  * Odgovor: 503 dok tajna nije postavljena, 401 za pogrešnu tajnu, 200 sa zbrojem, 500 ako neki
