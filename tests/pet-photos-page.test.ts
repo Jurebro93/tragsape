@@ -133,9 +133,9 @@ describe("stranica", () => {
     expect(main).not.toMatch(/izmišljen|>primjer/i);
   });
 
-  it("nema cijena ni prodaje, a opis stane u rezultat tražilice", async () => {
+  it("iznad ponude za ljubimce kojih više nema nema cijena ni prodaje, a opis stane u rezultat tražilice", async () => {
     for (const main of [await gallery([photo]), mainOf(renderToStaticMarkup(createElement(PublishPetPage)))]) {
-      expect(main).not.toMatch(/€|popust|cijen|memorijal|spomen/i);
+      expect(main.split('aria-labelledby="ponuda-spomena"')[0]).not.toMatch(/€|popust|cijen|memorijal|spomen/i);
       expect(main.match(/<h1/g)).toHaveLength(1);
     }
     expect((metadata.description ?? "").length).toBeLessThanOrEqual(160);
