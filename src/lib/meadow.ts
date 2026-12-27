@@ -354,7 +354,7 @@ const BLOCKED = ["kurac", "kurc", "pička", "picka", "pičk", "jebe", "jeb", "sr
  */
 const HARMLESS = /uporn|otporn|potporn|naporn|oporn|sporn|hljeb|žljeb|žlijeb|epičk|olimpičk|shitzu/g;
 
-function hasBlockedWord(text: string): boolean {
+export function hasBlockedWord(text: string): boolean {
   const lower = text.toLowerCase().replace(HARMLESS, " ");
   return BLOCKED.some((word) => lower.includes(word));
 }
