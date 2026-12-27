@@ -6,9 +6,11 @@ import { readAttribution } from "@/lib/attribution";
 import { emailSchema } from "@/lib/validation";
 import { zagrebDay } from "@/lib/time";
 import { checkout } from "@/messages/hr/checkout";
+import { common } from "@/messages/hr/common";
 import { gift as messages } from "@/messages/hr/gift";
-import { getViewer } from "@/server/auth";
+import { ensureViewer, getViewer } from "@/server/auth";
 import { createCheckout } from "@/server/checkout/create";
+import { newSessionAllowed } from "@/server/public/new-session";
 import { actionIpHash, withinRateLimit } from "@/server/public/visitor";
 import { createSessionClient } from "@/server/supabase/session";
 
@@ -37,9 +39,29 @@ export async function startGiftCheckoutAction(_previous: GiftState, formData: Fo
   if (promoCode && !(await withinRateLimit(`kod:${await actionIpHash()}`, 3600, 60))) {
     return { error: checkout.errors.tooManyCodes };
   }
-  const viewer = await getViewer();
+  // Bez računa (odluka vlasnika 27. 12. 2026.): kupac upiše svoju adresu, a narudžba pripada anonimnoj sesiji,
+  // da mu stranica zahvale pokaže što je kupio. Adresa služi samo za ovu narudžbu, pa se ne potvrđuje.
+  let viewer = await getViewer();
+  let buyerEmail: string | null = null;
+  if (!viewer || viewer.isAnonymous) {
+    const buyer = emailSchema.safeParse(String(formData.get("buyer_email") ?? "").trim().toLowerCase());
+    if (!buyer.success) {
+      return { error: messages.form.invalidBuyerEmail };
+    }
+    buyerEmail = buyer.data;
+    if (!(await newSessionAllowed())) {
+      return { error: messages.form.tooMany };
+    }
+    try {
+      viewer = await ensureViewer();
+    } catch (failure) {
+      console.error("[poklon] anonimna sesija nije otvorena", failure);
+      return { error: common.errors.generic };
+    }
+  }
   const result = await createCheckout({
     viewer,
+    email: buyerEmail,
     items: [
       {
         kind: "gift",

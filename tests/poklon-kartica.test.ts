@@ -36,6 +36,24 @@ describe("poklon-kartica u e-mailu", () => {
   });
 });
 
+describe("poklon bez prijave", () => {
+  const page = readFileSync("src/app/poklon/page.tsx", "utf8");
+  const form = readFileSync("src/components/gift/gift-form.tsx", "utf8");
+  const action = readFileSync("src/app/poklon/actions.ts", "utf8");
+
+  it("obrazac se vidi odmah, a adresu kupca pita samo onoga tko nema račun", () => {
+    expect(page).not.toContain("EmailCodeForm");
+    expect(page).toContain("askEmail={!viewer || viewer.isAnonymous}");
+    expect(form).toContain('name="buyer_email"');
+  });
+
+  it("adresa prijavljenog kupca nikad ne dolazi iz obrasca, a nove sesije imaju ograničenje", () => {
+    expect(action).toMatch(/if \(!viewer \|\| viewer\.isAnonymous\) \{\s+const buyer = emailSchema/);
+    expect(action.indexOf("newSessionAllowed()")).toBeGreaterThan(0);
+    expect(action.indexOf("newSessionAllowed()")).toBeLessThan(action.indexOf("await ensureViewer()"));
+  });
+});
+
 describe("ponuda uz galeriju", () => {
   it("vodi na besplatni spomen, kod za popust i poklon, bez iznosa", () => {
     expect(petGallery.offers.items.map((item) => item.href)).toEqual(["/izradi", "/popust", "/poklon"]);

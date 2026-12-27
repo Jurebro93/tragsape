@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { EmailCodeForm } from "@/components/auth/email-code-form";
 import { GiftCard } from "@/components/gift/gift-card";
 import { GiftForm } from "@/components/gift/gift-form";
 import { PageBeacon } from "@/components/page-beacon";
@@ -23,23 +22,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/poklon" },
 };
 
-/** Obrazac ovisi o prijavi i cijenama, pa se učitava nakon statičnog dijela stranice. */
+/** Obrazac ovisi o sesiji i cijenama, pa se učitava nakon statičnog dijela stranice. */
 async function Purchase() {
   const viewer = await getViewer();
   if (!isCheckoutConfigured()) {
     return <p className="rounded-3xl bg-butter px-5 py-4 font-medium">{gift.form.notConfigured}</p>;
-  }
-  if (!viewer || viewer.isAnonymous) {
-    return (
-      <Card className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1.5">
-          <h2 className="text-2xl font-extrabold">{gift.signIn.title}</h2>
-          <p className="text-plum-soft">{gift.signIn.body}</p>
-        </div>
-        <GiftMessageCarry waiting />
-        <EmailCodeForm next="/poklon" />
-      </Card>
-    );
   }
   const supabase = await createSessionClient();
   const { data } = await supabase
@@ -56,6 +43,7 @@ async function Purchase() {
       <GiftMessageCarry />
       <GiftForm
         today={zagrebDay()}
+        askEmail={!viewer || viewer.isAnonymous}
         prices={
           memorial !== undefined
             ? {

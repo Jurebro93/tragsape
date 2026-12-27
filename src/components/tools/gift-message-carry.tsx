@@ -1,30 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef } from "react";
 import { hasHandoff, takeHandoff } from "@/lib/tools/handoff";
 import { gift } from "@/messages/hr/gift";
 
-const note = "rounded-3xl bg-mint px-5 py-4 text-[15px] font-semibold leading-relaxed";
-
-function subscribe() {
-  return () => undefined;
-}
-
 /**
  * Poruka sućuti koju je posjetitelj odabrao u alatu stiže ovamo samo kroz memoriju preglednika
- * (`src/lib/tools/handoff.ts`), nikad kroz adresu. Uz obrazac za poklon upisuje se u prazno polje
- * osobne poruke i odmah zaboravlja; prije prijave samo se kaže da čeka.
+ * (`src/lib/tools/handoff.ts`), nikad kroz adresu. Upisuje se u prazno polje osobne poruke i odmah
+ * zaboravlja.
  */
-export function GiftMessageCarry({ waiting = false }: { waiting?: boolean }) {
+export function GiftMessageCarry() {
   const filled = useRef<HTMLParagraphElement>(null);
-  const pending = useSyncExternalStore(
-    subscribe,
-    () => waiting && hasHandoff("giftMessage"),
-    () => false,
-  );
 
   useEffect(() => {
-    if (waiting || !hasHandoff("giftMessage")) {
+    if (!hasHandoff("giftMessage")) {
       return;
     }
     const field = document.querySelector('form textarea[name="message"]');
@@ -38,13 +27,10 @@ export function GiftMessageCarry({ waiting = false }: { waiting?: boolean }) {
       field.dispatchEvent(new Event("input", { bubbles: true }));
       filled.current?.removeAttribute("hidden");
     }
-  }, [waiting]);
+  }, []);
 
-  if (waiting) {
-    return pending ? <p className={note}>{gift.carried.waiting}</p> : null;
-  }
   return (
-    <p ref={filled} hidden role="status" className={note}>
+    <p ref={filled} hidden role="status" className="rounded-3xl bg-mint px-5 py-4 text-[15px] font-semibold leading-relaxed">
       {gift.carried.filled}
     </p>
   );

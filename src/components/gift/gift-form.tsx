@@ -16,10 +16,11 @@ import { gift } from "@/messages/hr/gift";
 
 const text = gift.form;
 
-/** Obrazac za kupnju poklona. Prikazuje se tek prijavljenom kupcu. */
+/** Obrazac za kupnju poklona, i bez računa: tada kupac upisuje i svoju adresu (`askEmail`). */
 export function GiftForm({
   prices,
   today,
+  askEmail,
 }: {
   prices: {
     memorial: number;
@@ -27,6 +28,7 @@ export function GiftForm({
     base?: { memorial: number; memorialPortrait: number | null };
   } | null;
   today: string;
+  askEmail: boolean;
 }) {
   const [state, action, pending] = useActionState(startGiftCheckoutAction, { error: null });
   const [product, setProduct] = useState<"memorial" | "memorial_portrait">("memorial");
@@ -103,6 +105,11 @@ export function GiftForm({
         <Field label={text.buyerName} htmlFor="buyer_name" hint={text.buyerNameHint}>
           <Input id="buyer_name" name="buyer_name" required maxLength={80} autoComplete="name" />
         </Field>
+        {askEmail ? (
+          <Field label={text.buyerEmail} htmlFor="buyer_email" hint={text.buyerEmailHint}>
+            <Input id="buyer_email" name="buyer_email" type="email" inputMode="email" autoComplete="email" required maxLength={254} />
+          </Field>
+        ) : null}
         <Field label={text.message} htmlFor="message" optional>
           <Textarea id="message" name="message" maxLength={1000} placeholder={text.messagePlaceholder} />
         </Field>

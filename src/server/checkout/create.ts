@@ -289,18 +289,19 @@ async function resolveCart(
 ): Promise<{ ok: true; cart: ResolvedCart } | CheckoutFailure> {
   const t = checkout.errors;
 
-  // Nadogradnju i poklon kupuje samo korisnik s potvrđenim e-mailom; gestu može bilo tko.
-  // Paket za vlastiti nacrt smije kupiti i anonimni vlasnik koji je upisao e-mail (odluka vlasnika
-  // 14. 12. 2026.); adresu potvrđuje nakon plaćanja. Vlasništvo se uvijek čita iz baze.
+  // Nadogradnju kupuje samo korisnik s potvrđenim e-mailom; gestu može bilo tko. Paket za vlastiti nacrt
+  // (odluka vlasnika 14. 12. 2026.) i poklon (27. 12. 2026.) smije kupiti i anonimni kupac koji je upisao
+  // e-mail. Vlasništvo se uvijek čita iz baze.
   const member = viewer && !viewer.isAnonymous ? viewer : null;
   const owner = member ?? (allowAnonymousOwner && viewer ? viewer : null);
-  if (items.some((item) => item.kind !== "gesture" && item.kind !== "memorial") && !member) {
+  if (items.some((item) => item.kind === "upgrade") && !member) {
     return fail("not_allowed", t.signInRequired);
   }
-  if (items.some((item) => item.kind === "memorial") && !owner) {
+  if (items.some((item) => item.kind === "memorial" || item.kind === "gift") && !owner) {
     return fail("not_allowed", t.signInRequired);
   }
-  if (items.some((item) => item.kind === "gift") && !member?.email) {
+  // Bez adrese kupac poklona ne bi dobio ni potvrdu ni kod koji može proslijediti primatelju.
+  if (items.some((item) => item.kind === "gift") && member && !member.email) {
     return fail("not_allowed", t.signInRequired);
   }
 

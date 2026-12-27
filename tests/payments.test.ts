@@ -528,7 +528,7 @@ describe("stvaranje narudžbe", () => {
     expect(await ordersOfUser(owner.id)).toBe(before);
   });
 
-  it("anonimni vlasnik nacrta s upisanim e-mailom kupuje paket za svoj spomen, ali ne i tuđi, nadogradnju ni poklon", async () => {
+  it("anonimni vlasnik nacrta s upisanim e-mailom kupuje paket za svoj spomen, ali ne i tuđi ni nadogradnju", async () => {
     // Odluka vlasnika 14. 12. 2026.: e-mail se upisuje uz plaćanje i potvrđuje poslije.
     const memorialId = await createMemorial(owner.id);
     const foreign = await createMemorial(stranger.id);
@@ -547,10 +547,28 @@ describe("stvaranje narudžbe", () => {
     sessionCreate.mockClear();
     expect(await startCheckout(anonymous, [memorialItem(foreign)], { email })).toMatchObject({ ok: false, error: "not_allowed" });
     expect(await startCheckout(anonymous, [{ kind: "upgrade", memorialId }], { email })).toMatchObject({ ok: false, error: "not_allowed" });
-    expect(
-      await startCheckout(anonymous, [{ kind: "gift", productKey: "memorial", recipientEmail: "netko@example.com" }], { email }),
-    ).toMatchObject({ ok: false, error: "not_allowed" });
     expect(sessionCreate).not.toHaveBeenCalled();
+  });
+
+  it("poklon se kupuje bez računa, uz upisanu adresu kupca; bez nje ne", async () => {
+    // Odluka vlasnika 27. 12. 2026.: prijava prije poklona je maknuta.
+    const buyer = await createUser("kupac-poklona");
+    const anonymous: Viewer = { id: buyer.id, email: null, isAnonymous: true };
+    const item = { kind: "gift" as const, productKey: "memorial" as const, recipientEmail: "primatelj.bez.racuna@example.com", buyerName: "Marko" };
+
+    expect(await startCheckout(anonymous, [item])).toMatchObject({ ok: false, error: "not_allowed" });
+    expect(await startCheckout(null, [item], { email: "marko@example.com" })).toMatchObject({ ok: false, error: "not_allowed" });
+    expect(sessionCreate).not.toHaveBeenCalled();
+
+    expect(await startCheckout(anonymous, [item], { email: " Marko@Example.com " })).toMatchObject({ ok: true });
+    const params = sessionCreate.mock.calls[0][0] as Stripe.Checkout.SessionCreateParams;
+    expect(params.customer_email).toBe("marko@example.com");
+    expect(params.line_items?.[0]?.price_data?.unit_amount).toBe(prices.memorial);
+    const orderId = params.metadata?.order_id as string;
+    orderIds.add(orderId);
+    expect(await getOrder(orderId)).toMatchObject({ user_id: buyer.id, email: "marko@example.com", status: "pending", total_cents: prices.memorial });
+    // Dok nije plaćeno, primatelj ne dobiva ništa.
+    expect(vi.mocked(sendEmail).mock.calls.filter(([input]) => input.to === item.recipientEmail)).toHaveLength(0);
   });
 
   it("odbija kupnju za tuđi memorijal", async () => {

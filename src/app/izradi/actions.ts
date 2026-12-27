@@ -15,7 +15,7 @@ import { ensureViewer, getViewer } from "@/server/auth";
 import { MEADOW_TAG } from "@/server/meadow";
 import { memorialTags } from "@/server/memorials/access";
 import { removePhotoFiles } from "@/server/memorials/photos";
-import { actionIpHash, withinRateLimit } from "@/server/public/visitor";
+import { newSessionAllowed } from "@/server/public/new-session";
 import { attachPublishEmail } from "@/server/publish-email";
 import { createSessionClient } from "@/server/supabase/session";
 
@@ -88,20 +88,13 @@ async function refreshIfPublished(id: string) {
   }
 }
 
-/**
- * Koliko novih anonimnih sesija smije otvoriti jedna adresa na sat. Supabase broji anonimne prijave po
- * adresi, a sve dolaze s adrese poslužitelja, pa bi jedan posjetitelj inače potrošio kvotu svima.
- * Blago je jer iza iste adrese zna biti cijela mobilna mreža; tko već ima sesiju, ne broji se.
- */
-const NEW_SESSIONS_PER_HOUR = 20;
-
 /** Prvi korak za novog posjetitelja: otvara anonimnu sesiju i nacrt, pa sprema osnovne podatke. */
 export async function startDraftAction(_previous: BasicsState, formData: FormData): Promise<BasicsState> {
   const basics = readBasics(formData);
   if ("errors" in basics && basics.errors) {
     return { errors: basics.errors };
   }
-  if (!(await getViewer()) && !(await withinRateLimit(`nacrt-ip:${await actionIpHash()}`, 3600, NEW_SESSIONS_PER_HOUR))) {
+  if (!(await newSessionAllowed())) {
     return { errors: { form: wizard.pet.tooManyStarts } };
   }
   try {

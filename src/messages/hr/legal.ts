@@ -270,7 +270,7 @@ const privacy = {
             "Geste: ime za prikaz i poruka te e-mail adresa kupca.",
             "Besplatna svijeća: ne bilježimo tko ju je upalio, samo dnevni sažetak izračunat iz IP adrese i oznake preglednika, koji sprječava da se ista svijeća broji više puta.",
             "Narudžbe: e-mail adresa, što je kupljeno, iznos, vrijeme kupnje, vrijeme pristanka na početak isporuke i oznaka plaćanja koju dodjeljuje Stripe.",
-            "Poklon: ime kupca, ime i e-mail adresa primatelja te osobna poruka.",
+            "Poklon: ime i e-mail adresa kupca, ime i e-mail adresa primatelja te osobna poruka.",
             "Suradnici: e-mail adresa osobe koju pozoveš da uređuje spomen s tobom.",
             "Prijave sadržaja: razlog i opis prijave te, ako je ostaviš, e-mail adresa.",
             "Podsjetnici: datumi iz spomena (rođendan, dan udomljenja, godišnjica) i tvoj izbor podsjetnika.",

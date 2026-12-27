@@ -25,10 +25,6 @@ export const gift = {
     exampleLabel: "Ovako poklon izgleda u e-mailu.",
     previewTitle: "Ovako će izgledati",
   },
-  signIn: {
-    title: "Prvo tvoj e-mail",
-    body: "Na njega stiže potvrda kupnje. Poslat ćemo ti kod za prijavu.",
-  },
   /** Cijena odmah na stranici, prije prijave; iznosi dolaze s poslužitelja. */
   price: {
     label: "Memorijal na poklon",
@@ -37,7 +33,6 @@ export const gift = {
   /** Poruka koja stiže iz alata za sućut (samo u memoriji preglednika, nikad u adresi). */
   carried: {
     filled: "Poruka iz alata za sućut upisana je u polje „Osobna poruka”. Možeš je promijeniti.",
-    waiting: "Poruka iz alata za sućut čeka. Ako se prijaviš kodom na ovoj stranici, bit će upisana u osobnu poruku.",
   },
   form: {
     package: "Paket",
@@ -49,6 +44,9 @@ export const gift = {
     recipientName: "Ime primatelja",
     buyerName: "Tvoje ime",
     buyerNameHint: "Tako ćemo te predstaviti u e-mailu.",
+    /** Samo kupcu bez računa. */
+    buyerEmail: "Tvoj e-mail",
+    buyerEmailHint: "Na njega stiže potvrda kupnje. Račun nije potreban.",
     message: "Osobna poruka",
     messagePlaceholder: "npr. Mislim na tebe. Kad poželiš, ovdje možeš sačuvati sjećanja.",
     sendOn: "Kada poslati?",
@@ -64,6 +62,8 @@ export const gift = {
     oneOff: "Jednokratno, bez pretplate.",
     notConfigured: "Plaćanje još nije uključeno, pa poklon trenutačno nije moguće kupiti.",
     invalidEmail: "Provjeri e-mail primatelja.",
+    invalidBuyerEmail: "Provjeri svoj e-mail.",
+    tooMany: "Previše pokušaja u kratkom vremenu. Pokušaj ponovno za sat vremena; upisano ostaje ovdje.",
     invalidDate: "Odaberi datum od danas nadalje.",
   },
   redeem: {
