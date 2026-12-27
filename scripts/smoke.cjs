@@ -91,18 +91,23 @@ async function main() {
   watch(owner, "vlasnik");
   await owner.goto(`${base}/izradi`, { waitUntil: "networkidle" });
   await owner.fill("#name", "Žućo Đurđević");
-  await owner.selectOption("#species", "pas");
-  // Pasmina, spol i datumi stoje sklopljeni ispod imena i vrste.
-  expect(!(await owner.locator("#breed").isVisible()), "neobavezna polja nisu sklopljena");
-  await owner.click("summary:has-text('Pasmina, spol i datumi')");
+  await owner.check('input[name="species"][value="pas"]');
+  // Početak traži samo ime i vrstu; pasmina, spol i datumi dodaju se iz drugog koraka.
+  expect((await owner.locator("#breed").count()) === 0, "početak izrade traži neobavezna polja");
+  await owner.click('main button[type="submit"]');
+  await owner.waitForURL(/\/izradi\/[0-9a-f-]{36}\/prica/, { timeout: 60000 });
+  ok("nacrt bez računa");
+
+  await owner.click('a:has-text("Pasmina, spol i datumi")');
+  await owner.waitForURL(/\/ljubimac/, { timeout: 60000 });
   await owner.fill("#breed", "mješanac");
   await owner.fill('input[name="birth_year"]', "2011");
   await owner.fill('input[name="death_day"]', "2");
   await owner.selectOption('select[name="death_month"]', "10");
   await owner.fill('input[name="death_year"]', "2026");
-  await owner.click('button[type="submit"]');
-  await owner.waitForURL(/\/izradi\/[0-9a-f-]{36}\/prica/, { timeout: 60000 });
-  ok("nacrt bez računa");
+  await owner.click('button:has-text("Spremi i nastavi")');
+  await owner.waitForURL(/\/prica/, { timeout: 60000 });
+  ok("pasmina i datumi iz drugog koraka");
 
   await owner.setInputFiles("#photo-input", photos);
   await owner.waitForFunction(() => document.querySelectorAll("ul li img").length === 2, null, { timeout: 60000 });

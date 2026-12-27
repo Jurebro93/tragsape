@@ -18,15 +18,46 @@ function cleanPath(pathname: string): string {
   return pathname.replace(/\/+$/, "") || "/";
 }
 
-/** Miče dio iza # iz adrese i pamti ga za obrazac. Zove se prije svakog slanja mjerenju. */
-export function stashPrivateHash(): void {
+/**
+ * Nextov router pamti adresu na koju je otišao, zajedno s dijelom iza #, i pri prvoj sljedećoj promjeni
+ * (npr. osvježavanju nakon brisanja nacrta) vratio bi je u preglednik. Njegov `replaceState` prati samo
+ * zapise bez vlastite oznake `__NA`; aktivan je tek nakon prvog učitavanja, zato se javlja malo poslije.
+ */
+function tellRouter(path: string): void {
+  setTimeout(() => {
+    if (typeof window === "undefined" || !Object.hasOwn(window.history, "replaceState")) {
+      return;
+    }
+    const { pathname, search, hash } = window.location;
+    if (cleanPath(pathname) !== path || hash !== "") {
+      return;
+    }
+    const state = { ...(window.history.state as Record<string, unknown> | null) };
+    delete state.__NA;
+    window.history.replaceState(state, "", `${pathname}${search}`);
+  }, 0);
+}
+
+/** Miče privatni dio iza # iz adrese i vraća ga; null kad ga nema. */
+function cutPrivateHash(): { path: string; hash: string } | null {
   const { pathname, search, hash } = window.location;
   const path = cleanPath(pathname);
   if (hash.length <= 1 || !PRIVATE_HASH_PATHS.get(path)?.(hash)) {
-    return;
+    return null;
   }
-  stashed = { path, hash };
   window.history.replaceState(window.history.state, "", `${pathname}${search}`);
+  tellRouter(path);
+  return { path, hash };
+}
+
+/** Miče dio iza # iz adrese i pamti ga za obrazac. Zove se prije svakog slanja mjerenju. */
+export function stashPrivateHash(): void {
+  stashed = cutPrivateHash() ?? stashed;
+}
+
+/** Zadnja provjera prije slanja događaja: ime je obrazac već preuzeo, pa se ovdje samo miče iz adrese. */
+export function dropPrivateHash(): void {
+  cutPrivateHash();
 }
 
 /** Dio iza # namijenjen ovoj stranici, jednom; prazan niz kad ga nema. Nakon čitanja se zaboravlja. */

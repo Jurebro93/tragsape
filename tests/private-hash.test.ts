@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { stashPrivateHash, takePrivateHash, trackedPageLocation } from "@/components/consent/private-hash";
+import { dropPrivateHash, stashPrivateHash, takePrivateHash, trackedPageLocation } from "@/components/consent/private-hash";
 import { readDraftPrefill } from "@/lib/draft-prefill";
 import { memorialStartHref, parseClaimHash } from "@/lib/meadow";
 
@@ -49,6 +49,35 @@ describe("ime ljubimca iza znaka # ne ide mjerenju", () => {
     stashPrivateHash();
     expect(readDraftPrefill(takePrivateHash())).toEqual({ name: "Žućo", species: "pas", source: "livada" });
     expect(takePrivateHash()).toBe("");
+  });
+
+  it("događaj prije slanja makne ime iz adrese, a ono se ne vrati u obrazac za sljedećeg ljubimca", () => {
+    const { location } = fakeWindow("https://tragsape.test/izradi#ime=Luna");
+    dropPrivateHash();
+    expect(location.href).toBe("https://tragsape.test/izradi");
+    expect(takePrivateHash()).toBe("");
+    const track = readFileSync("src/components/consent/track-event.ts", "utf8");
+    expect(track.indexOf("dropPrivateHash();")).toBeGreaterThan(0);
+    expect(track.indexOf("dropPrivateHash();")).toBeLessThan(track.indexOf('window.fbq?.("init"'));
+  });
+
+  it("i router sazna za čistu adresu, da staru ne vrati pri osvježavanju", () => {
+    vi.useFakeTimers();
+    const { location, replaced } = fakeWindow("https://tragsape.test/izradi?utm_source=fb#ime=Luna");
+    const states: unknown[] = [];
+    const history = window.history as unknown as { state: unknown; replaceState: (state: unknown, title: string, url: string) => void };
+    history.state = { __NA: true, tree: 1 };
+    const original = history.replaceState;
+    history.replaceState = (state, title, url) => {
+      states.push(state);
+      original(state, title, url);
+    };
+    expect(takePrivateHash()).toBe("#ime=Luna");
+    vi.runAllTimers();
+    vi.useRealTimers();
+    expect(states).toEqual([{ __NA: true, tree: 1 }, { tree: 1 }]);
+    expect(replaced.at(-1)).toBe("/izradi?utm_source=fb");
+    expect(location.hash).toBe("");
   });
 
   it("obrazac prije mjerenja: adresa je već čista kad mjerenje stigne", () => {

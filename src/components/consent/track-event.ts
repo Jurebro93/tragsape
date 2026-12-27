@@ -1,6 +1,7 @@
 "use client";
 
 import { readConsent } from "@/components/consent/consent-store";
+import { dropPrivateHash } from "@/components/consent/private-hash";
 import { trackingAllowedPath, validPixelId } from "@/lib/consent";
 
 const PIXEL_ID = validPixelId(process.env.NEXT_PUBLIC_META_PIXEL_ID);
@@ -26,6 +27,7 @@ export function trackEvent(event: keyof typeof TRACKED_EVENTS, email?: string): 
   if (readConsent() !== "granted" || !trackingAllowedPath(window.location.pathname)) {
     return;
   }
+  dropPrivateHash();
   const names = TRACKED_EVENTS[event];
   const em = email?.trim().toLowerCase();
   if (PIXEL_ID && em && em.includes("@")) {
