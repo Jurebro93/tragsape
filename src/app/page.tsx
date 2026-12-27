@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { AttributedLink } from "@/components/attributed-link";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { ExampleGrid } from "@/components/examples/example-card";
-import { FREE_EXAMPLE_HREF } from "@/components/examples/free-example";
 import { PetArt } from "@/components/examples/pet-art";
 import {
   ArrowRightIcon,
@@ -17,17 +15,16 @@ import {
   TreatIcon,
 } from "@/components/icons";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { HomeStart } from "@/components/start/home-start";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, Chip, Eyebrow } from "@/components/ui/card";
-import { EXAMPLE_PETS, examplePet } from "@/lib/examples";
+import { EXAMPLE_PETS } from "@/lib/examples";
 import { formatEuro } from "@/lib/format";
-import { fill, plural } from "@/lib/text";
+import { fill } from "@/lib/text";
 import { common } from "@/messages/hr/common";
-import { livada } from "@/messages/hr/livada";
 import { marketing } from "@/messages/hr/marketing";
 import { getProducts, getSettings } from "@/server/catalog";
 import { NewsletterCard } from "@/components/newsletter/newsletter-form";
-import { TrailBackdrop } from "@/components/trail-backdrop";
 import { DirectoryTiles } from "@/components/directory/directory-tiles";
 import { SOCIAL_PROFILES } from "@/lib/social";
 import { PageBeacon } from "@/components/page-beacon";
@@ -50,82 +47,6 @@ const gestureKinds = [
 const stepIcons = [PenIcon, CameraIcon, ShareIcon] as const;
 
 const sectionTitle = "font-display text-3xl font-extrabold leading-tight sm:text-4xl";
-
-/**
- * Umanjeni spomen izmišljenog ljubimca: pokazuje što posjetitelj dobiva, bez ijedne rečenice opisa.
- * Stoji uz poziv na besplatni spomen, pa i primjer otvara kao besplatni.
- */
-function MemorialPreview() {
-  const pet = examplePet("medo");
-  return (
-    <AttributedLink
-      href={FREE_EXAMPLE_HREF}
-      aria-label={fill(t.hero.previewAria, { name: pet.name })}
-      className="relative mx-auto block w-full max-w-[21rem] pb-6 pt-2 text-plum no-underline"
-    >
-      <div className="absolute -right-2 top-0 size-28 rounded-full bg-sun sm:-right-6 sm:size-36" />
-      <div className="relative flex flex-col items-center gap-2.5 rounded-[2rem] bg-white px-5 pb-6 pt-6 text-center shadow-[0_18px_40px_-18px_rgba(51,36,43,0.45)]">
-        <span className="absolute left-4 top-4 rounded-full bg-plum px-3 py-0.5 text-[13px] font-bold uppercase tracking-wide text-white">
-          {t.hero.previewLabel}
-        </span>
-        <span className="mt-6 size-36 overflow-hidden rounded-full shadow-[0_0_0_6px_var(--color-sun)]">
-          <PetArt pet="medo" decorative priority />
-        </span>
-        <span className="mt-1 font-display text-4xl font-extrabold leading-none">{pet.name}</span>
-        <Chip tone="teal" className="px-3 py-1 text-sm">
-          {pet.kind}
-        </Chip>
-        <span className="text-[15px]">{pet.years}</span>
-        <p className="font-display text-lg font-extrabold leading-snug">„{pet.dedication}”</p>
-        <span className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-full bg-terracotta px-5 text-[15px] font-bold text-white">
-          <CandleIcon size={18} />
-          {t.hero.previewCandle}
-        </span>
-        <span className="text-sm text-plum-soft">{plural(pet.candles, livada.card.candles)}</span>
-      </div>
-      <div className="relative -mt-3 ml-auto mr-1 w-[80%] rounded-3xl rounded-tr-md bg-mint px-4 py-3 text-left shadow-[0_10px_24px_-14px_rgba(51,36,43,0.5)]">
-        <p className="text-[15px] leading-snug">{t.hero.previewQuote}</p>
-        <p className="mt-1 text-[13px] font-bold text-teal-deep">{t.hero.previewQuoteAuthor}</p>
-      </div>
-    </AttributedLink>
-  );
-}
-
-/**
- * Što je besplatno, a što se plaća, već u prvom zaslonu. Cijena Memorijala i bazna cijena dolaze iz
- * baze; bez cijene se plaćeni redak ne prikazuje.
- */
-function HeroOffer({ memorialPrice, memorialBase }: { memorialPrice: string | null; memorialBase: string | null }) {
-  const o = t.hero.offer;
-  return (
-    <dl aria-label={o.label} className="flex w-full max-w-md flex-col rounded-3xl bg-white px-4 py-1 text-[15px] leading-snug">
-      <div className="flex flex-col gap-0.5 py-3">
-        <dt className="flex items-baseline justify-between gap-3 font-bold">
-          <span>{o.free.name}</span>
-          <span className="font-display text-lg font-extrabold">{o.free.price}</span>
-        </dt>
-        <dd className="text-plum-soft">{o.free.body}</dd>
-      </div>
-      {memorialPrice ? (
-        <div className="flex flex-col gap-0.5 border-t border-line py-3">
-          <dt className="flex items-baseline justify-between gap-3 font-bold">
-            <span>{o.memorial.name}</span>
-            <span className="text-right">
-              <span className="font-display text-lg font-extrabold">{memorialPrice}</span>{" "}
-              <span className="text-[13px] font-normal text-plum-soft">{o.memorial.priceNote}</span>
-            </span>
-          </dt>
-          <dd className="text-plum-soft">
-            {o.memorial.body}
-            {memorialBase ? (
-              <span className="block text-[13px]">{fill(common.price.base, { amount: memorialBase })}</span>
-            ) : null}
-          </dd>
-        </div>
-      ) : null}
-    </dl>
-  );
-}
 
 /** Cijena uz poklon i geste: iznos i bazna cijena dolaze iz baze, nikad iz teksta. */
 function OtherPrice({ label, price, note, base }: { label: string; price: string; note?: string; base: string | null }) {
@@ -184,37 +105,8 @@ export default async function HomePage() {
         }}
       />
       <main className="w-full flex-1">
-        <section aria-labelledby="hero-title" className="relative overflow-hidden rounded-b-[40px] bg-butter">
-          <TrailBackdrop />
-          <div className="relative mx-auto grid w-full max-w-5xl items-center gap-8 px-5 pb-10 pt-6 md:grid-cols-[1.1fr_0.9fr] md:gap-10 md:pb-16 md:pt-10">
-            {/* Na niskom zaslonu (mali mobiteli) razmaci su manji, da gumbi ne ostanu ispod obavijesti o kolačićima. */}
-            <div className="flex min-w-0 flex-col items-start gap-5 max-md:[@media(max-height:600px)]:-mt-4 max-md:[@media(max-height:600px)]:gap-3">
-              <Eyebrow>{t.hero.eyebrow}</Eyebrow>
-              <h1 id="hero-title" className="font-display text-[2.4rem] font-extrabold leading-[1.02] min-[390px]:text-[2.6rem] sm:text-6xl">
-                {t.hero.title}
-              </h1>
-              <p className="max-w-md text-lg leading-relaxed sm:text-xl max-md:[@media(max-height:600px)]:text-base max-md:[@media(max-height:600px)]:leading-snug">{t.hero.promise}</p>
-              {/* Oba gumba stoje prije tablice paketa, da na mobitelu stanu u prvi zaslon. */}
-              <div className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap max-md:[@media(max-height:600px)]:gap-2">
-                <ButtonLink href="/izradi" carry className="w-full sm:w-auto sm:px-4 sm:whitespace-nowrap">
-                  {t.hero.primaryCta}
-                </ButtonLink>
-                <ButtonLink href="/livada#trag" carry variant="light" className="w-full sm:w-auto sm:px-4 sm:whitespace-nowrap">
-                  <FlowerIcon size={20} />
-                  {t.hero.meadowCta}
-                </ButtonLink>
-              </div>
-              <p className="text-[15px] leading-snug text-plum-soft">{t.hero.meadowNote}</p>
-              <HeroOffer memorialPrice={memorialPrice} memorialBase={memorialBase} />
-              <div className="flex max-w-md flex-col items-start">
-                <p className="text-wrap text-[15px] leading-snug text-plum-soft">{t.hero.note}</p>
-                <AttributedLink href={FREE_EXAMPLE_HREF} className="inline-flex min-h-11 items-center font-bold text-teal-deep underline underline-offset-4">
-                  {t.hero.secondaryCta}
-                </AttributedLink>
-              </div>
-            </div>
-            <MemorialPreview />
-          </div>
+        <section aria-labelledby="hero-title" className="rounded-b-[40px] bg-butter">
+          <HomeStart />
         </section>
 
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-5 pb-16 pt-12 sm:gap-20 sm:pt-16">

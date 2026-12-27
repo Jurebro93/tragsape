@@ -20,6 +20,7 @@ export const common = {
     example: "Primjer",
     guide: "Vodič",
     directory: "Imenik",
+    petPhoto: "Pokaži ljubimca",
     tools: "Alati",
     home: "Početna",
     menu: "Izbornik",

@@ -25,13 +25,8 @@ export const wizard = {
   },
   pet: {
     heading: "Kako se zvao tvoj ljubimac?",
-    intro:
-      "Spomen je stranica za ljubimca kojeg više nema. Objaviti ga možeš besplatno, i to tek kad ti želiš. Za početak upiši ime i vrstu.",
-    emailNote: "E-mail upisuješ tek pri objavi.",
-    example: "Pogledaj primjer",
+    intro: "Spomen je stranica za ljubimca kojeg više nema. Objaviti ga možeš besplatno, a e-mail upisuješ tek pri objavi.",
     optional: "(neobavezno)",
-    more: "Pasmina, spol i datumi (neobavezno)",
-    moreHint: "Možeš ih upisati sada ili kasnije, i nakon objave.",
     name: "Ime",
     namePlaceholder: "npr. Medo",
     species: "Vrsta",
@@ -137,7 +132,7 @@ export const wizard = {
     saveError: "Spremanje nije uspjelo. Provjeri vezu i pokušaj ponovno.",
     next: "Na pregled",
     back: "Natrag na ljubimca",
-    basicsLink: "Dodaj ili promijeni pasminu, spol i datume",
+    basicsLink: "Pasmina, spol i datumi (neobavezno)",
   },
   review: {
     heading: "Pregled",

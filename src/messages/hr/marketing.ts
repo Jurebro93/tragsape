@@ -5,32 +5,6 @@
  */
 export const marketing = {
   home: {
-    hero: {
-      eyebrow: "Za ljubimca kojeg više nema",
-      title: "Mjesto gdje ostaje uspomena",
-      promise: "Besplatni spomen je stranica s fotografijom, tvojom posvetom i porukama obitelji i prijatelja.",
-      /** Dva paketa u prvom zaslonu; cijena Memorijala dolazi s poslužitelja. */
-      offer: {
-        label: "Što je besplatno, a što se plaća",
-        free: { name: "Besplatni spomen", price: "0 €", body: "Do 2 fotografije, posveta, poruke i svijeće. Vide ga svi." },
-        memorial: {
-          name: "Memorijal",
-          priceNote: "jednokratno",
-          body: "Kad to nije dovoljno: do 50 fotografija, životna priča i pisma. Ti biraš tko ga vidi.",
-        },
-      },
-      primaryCta: "Izradi besplatni spomen",
-      secondaryCta: "Pogledaj primjer",
-      meadowCta: "Ostavi cvijet na Livadi sjećanja",
-      meadowNote: "Za cvijet su dovoljni ime, vrsta i tvoj e-mail. Besplatno je.",
-      note: "Ne treba ti ni lozinka ni kartica, samo e-mail. Plaćaš jedino ako želiš više od besplatnog spomena.",
-      previewLabel: "Primjer spomena",
-      /** Ime poveznice za čitač zaslona; ista kartica vodi na primjer spomena. */
-      previewAria: "Primjer spomena: {name}",
-      previewCandle: "Zapali svijeću",
-      previewQuote: "Ulica je tiša bez njega.",
-      previewQuoteAuthor: "Ivana, susjeda",
-    },
     species: {
       title: "Za psa, mačku, kunića, papigu i svakog drugog ljubimca",
       note: "Ljubimci na slikama su izmišljeni primjeri.",

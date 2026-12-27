@@ -6,6 +6,7 @@ import { readAttribution } from "@/lib/attribution";
 import type { ActionState } from "@/components/owner/types";
 import { latestDay } from "@/lib/format";
 import { PAID_PHOTO_LIMIT } from "@/lib/memorial";
+import { chosenSpecies } from "@/lib/species";
 import { parseDateParts, parseStoryPatch, petBasicsSchema, type StoryErrors } from "@/lib/validation";
 import { common } from "@/messages/hr/common";
 import { validation } from "@/messages/hr/validation";
@@ -25,7 +26,7 @@ export type BasicsState = {
 function readBasics(formData: FormData) {
   const parsed = petBasicsSchema.safeParse({
     name: formData.get("name") ?? "",
-    species: formData.get("species") ?? "",
+    species: chosenSpecies(String(formData.get("species") ?? ""), String(formData.get("species_other") ?? "")),
     breed: formData.get("breed") ?? "",
     sex: formData.get("sex") ?? "",
   });

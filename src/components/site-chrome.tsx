@@ -25,10 +25,11 @@ const mainLinks = [
   { href: "/vodic", label: common.nav.guide },
   { href: "/imenik", label: common.nav.directory },
   { href: "/alati", label: common.nav.tools },
+  { href: "/pokazi-ljubimca", label: common.nav.petPhoto },
   { href: "/cjenik", label: common.nav.pricing },
 ] as const;
 
-/** Izbornik s gumbom: u zaglavlju stranice samo na mobitelu, na spomen-stranici uvijek. */
+/** Izbornik s gumbom: u zaglavlju stranice na mobitelu i tabletu (do 1024 px sve poveznice ne stanu), na spomen-stranici uvijek. */
 export function SiteMenu({ className }: { className?: string }) {
   const links = [
     { href: "/", label: common.nav.home },
@@ -90,7 +91,7 @@ export function SiteHeader({ tone = "vanilla" }: { tone?: "vanilla" | "butter" }
             <Link
               key={link.href}
               href={link.href}
-              className="hidden rounded-full px-1.5 py-3 text-plum no-underline hover:bg-white/70 md:inline-block lg:px-2.5"
+              className="hidden rounded-full px-1.5 py-3 text-plum no-underline hover:bg-white/70 lg:inline-block lg:px-2.5"
             >
               {link.label}
             </Link>
@@ -108,7 +109,7 @@ export function SiteHeader({ tone = "vanilla" }: { tone?: "vanilla" | "butter" }
             </span>
             <span className="sr-only min-[360px]:not-sr-only">{common.nav.create}</span>
           </AttributedLink>
-          <SiteMenu className="md:hidden" />
+          <SiteMenu className="lg:hidden" />
         </nav>
       </div>
     </header>

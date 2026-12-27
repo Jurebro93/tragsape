@@ -100,7 +100,6 @@ describe("naslovnica: poklon, geste i besplatni spomen", () => {
   const home = marketing.home;
 
   it("besplatni spomen svugdje obećava do 2 fotografije", () => {
-    expect(home.hero.offer.free.body).toContain("Do 2 fotografije");
     expect(home.plans.free.tiles[0]).toBe("Do 2 fotografije");
     expect(marketing.pricing.tiers.free.features).toContain("Do 2 fotografije");
   });

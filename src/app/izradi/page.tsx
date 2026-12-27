@@ -3,13 +3,11 @@ import type { Route } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { deleteDraftAction, startDraftAction } from "@/app/izradi/actions";
-import { AttributedLink } from "@/components/attributed-link";
-import { FREE_EXAMPLE_HREF } from "@/components/examples/free-example";
 import { ArrowRightIcon } from "@/components/icons";
 import { ConfirmDelete } from "@/components/owner/confirm-delete";
+import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { StartForm } from "@/components/start/start-form";
 import { Card } from "@/components/ui/card";
-import { WizardFrame } from "@/components/wizard/frame";
-import { PetBasicsForm } from "@/components/wizard/pet-basics-form";
 import { isRemovableDraft } from "@/lib/memorial";
 import { fill } from "@/lib/text";
 import { wizard } from "@/messages/hr/wizard";
@@ -30,7 +28,7 @@ async function ExistingDrafts() {
     return null;
   }
   return (
-    <Card className="flex flex-col gap-2 bg-butter">
+    <Card className="flex flex-col gap-2">
       <h2 className="text-xl font-extrabold">{wizard.drafts.title}</h2>
       <ul className="flex flex-col">
         {drafts.map((draft) => (
@@ -61,25 +59,20 @@ async function ExistingDrafts() {
 
 export default function CreatePage() {
   return (
-    <WizardFrame step={1} heading={wizard.pet.heading}>
-      <PageBeacon page="/izradi" />
-      <div className="-mt-2 flex flex-col gap-1.5 text-plum-soft">
-        <p className="leading-snug sm:leading-normal">{wizard.pet.intro}</p>
-        <p className="text-sm sm:text-[15px]">
-          {wizard.pet.emailNote}{" "}
-          {/* Površina za dodir je viša od retka (44 px), a redak zbog nje ne raste. */}
-          <AttributedLink
-            href={FREE_EXAMPLE_HREF}
-            className="relative whitespace-nowrap font-semibold underline underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-3"
-          >
-            {wizard.pet.example}
-          </AttributedLink>
-        </p>
-      </div>
-      <Suspense fallback={null}>
-        <ExistingDrafts />
-      </Suspense>
-      <PetBasicsForm action={startDraftAction} withAttribution trackStart compact prefillFromHash />
-    </WizardFrame>
+    <>
+      <SiteHeader tone="butter" />
+      <main className="w-full flex-1 rounded-b-[40px] bg-butter">
+        <PageBeacon page="/izradi" />
+        <StartForm
+          action={startDraftAction}
+          drafts={
+            <Suspense fallback={null}>
+              <ExistingDrafts />
+            </Suspense>
+          }
+        />
+      </main>
+      <SiteFooter />
+    </>
   );
 }

@@ -107,7 +107,7 @@ describe("ime ljubimca iza znaka # ne ide mjerenju", () => {
     expect(pixel.indexOf("stashPrivateHash();")).toBeGreaterThan(0);
     expect(pixel.indexOf("stashPrivateHash();")).toBeLessThan(pixel.indexOf("loadPixel(PIXEL_ID)"));
 
-    const form = readFileSync("src/components/wizard/pet-basics-form.tsx", "utf8");
+    const form = readFileSync("src/components/start/start-form.tsx", "utf8");
     expect(form).not.toContain("location.hash");
     expect(form).toContain("readDraftPrefill(takePrivateHash())");
   });

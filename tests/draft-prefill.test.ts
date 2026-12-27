@@ -52,7 +52,7 @@ describe("ime i vrsta iza znaka # na /izradi", () => {
 });
 
 describe("prvi korak izrade", () => {
-  const form = readFileSync("src/components/wizard/pet-basics-form.tsx", "utf8");
+  const form = readFileSync("src/components/start/start-form.tsx", "utf8");
   const page = readFileSync("src/app/izradi/page.tsx", "utf8");
 
   it("ime ljubimca ne čita se iz upita adrese", () => {

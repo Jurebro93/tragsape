@@ -5,6 +5,7 @@ import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { goToReviewAction, saveStoryAction, type SaveStoryResult } from "@/app/izradi/actions";
+import { ArrowRightIcon } from "@/components/icons";
 import { PhotoUploader } from "@/components/wizard/photo-uploader";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -177,6 +178,15 @@ export function StoryForm({
         </Field>
       </Card>
 
+      {/* Početak izrade traži samo ime i vrstu, pa ostalo o ljubimcu stoji ovdje, prije plaćenog dijela. */}
+      <Link
+        href={`/izradi/${memorialId}/ljubimac` as Route}
+        className="flex min-h-16 items-center justify-between gap-3 rounded-3xl bg-white px-5 font-bold text-plum no-underline hover:underline"
+      >
+        {text.basicsLink}
+        <ArrowRightIcon size={18} className="shrink-0 text-teal" />
+      </Link>
+
       <Card className="flex flex-col gap-5">
         <div className="flex flex-col gap-1.5">
           <h2 className="text-2xl font-extrabold">{text.more.title}</h2>
@@ -256,12 +266,6 @@ export function StoryForm({
         </Field>
       </Card>
 
-      <Link
-        href={`/izradi/${memorialId}/ljubimac` as Route}
-        className="min-h-11 content-center self-start text-[15px] font-semibold"
-      >
-        {text.basicsLink}
-      </Link>
       <p className="min-h-6 text-sm text-plum-soft" aria-live="polite">
         {status === "saving" ? text.saving : status === "saved" ? text.saved : null}
         {status === "error" ? <span className="font-medium text-danger">{error ?? text.saveError}</span> : null}

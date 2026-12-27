@@ -5,6 +5,8 @@ import { EXAMPLE_PETS } from "@/lib/examples";
 import { presentForTier } from "@/lib/memorial";
 import { THEMES } from "@/lib/themes";
 import { marketing } from "@/messages/hr/marketing";
+import { start } from "@/messages/hr/start";
+import { wizard } from "@/messages/hr/wizard";
 
 /**
  * Naslovnica, primjer i skočni prozor: gdje se prijava na newsletter ne nudi i što je na primjeru
@@ -98,18 +100,16 @@ describe("oznake „dio Memorijala” na primjeru", () => {
 
 describe("tekstovi naslovnice", () => {
   it("ne nose iznos Memorijala: cijena dolazi samo s poslužitelja", () => {
-    const hero = JSON.stringify(marketing.home.hero.offer.memorial);
-    expect(hero).not.toMatch(/\d+\s*€/);
+    expect(JSON.stringify(marketing.home.plans.memorial)).not.toMatch(/\d+\s*€/);
     expect(JSON.stringify(marketing.example)).not.toMatch(/\d+\s*€/);
     expect(marketing.home.plans.more.repeat).toContain("{pct}");
   });
 
   it("odmah kažu za koga je, da treba e-mail i da besplatni spomen vide svi", () => {
-    const { hero, plans } = marketing.home;
-    expect(hero.eyebrow).toBe("Za ljubimca kojeg više nema");
-    expect(hero.meadowNote).toContain("e-mail");
-    expect(hero.note).toContain("e-mail");
-    expect(hero.offer.free.body).toContain("Vide ga svi.");
+    const { plans } = marketing.home;
+    expect(start.home.intro).toContain("za ljubimca kojeg više nema");
+    expect(start.home.note).toMatch(/^Besplatno/);
+    for (const text of [wizard.pet.intro, start.named.intro, start.known.intro]) expect(text).toMatch(/e-mail upisuješ tek pri objavi/i);
     expect(plans.free.note).toContain("Uvijek javan");
     expect(marketing.pricing.tiers.free.note).toBe(plans.free.note);
   });
@@ -121,8 +121,6 @@ describe("tekstovi naslovnice", () => {
     for (const items of [marketing.home.plans.memorial.tiles, marketing.pricing.tiers.memorial.features]) {
       expect(items).toContain("Do 50 fotografija");
     }
-    expect(marketing.home.hero.offer.free.body).toContain("Do 2 fotografije");
-    expect(marketing.home.hero.offer.memorial.body).toContain("do 50 fotografija");
   });
 
   it("broj izgleda stranice na cjeniku prati stvarne teme", () => {

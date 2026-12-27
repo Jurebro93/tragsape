@@ -31,8 +31,8 @@ Načela:
 ## 2. Rute
 
 ```
-/                         naslovnica
-/izradi                   izrada u tri koraka (ljubimac → priča i fotografije → pregled)
+/                         naslovnica; prvo pitanje izrade (ime ide na /izradi iza znaka #)
+/izradi                   izrada u tri koraka (ime i vrsta → fotografija, posveta i ostalo → pregled)
 /spomen/[slug]            javna stranica memorijala
 /s/[kljuc]                memorijal „samo s linkom" (neizvediv ključ)
 /livada                   Livada sjećanja: cvjetovi i javni spomeni, filtri ?vrsta=&pasmina=; u 21:00 sat svijeća; #trag otvara obrazac za cvijet

@@ -14,7 +14,7 @@ import { wizard } from "@/messages/hr/wizard";
  */
 
 describe("prvi korak izrade", () => {
-  const screen = `${wizard.pet.heading} ${wizard.pet.intro} ${wizard.pet.emailNote}`;
+  const screen = `${wizard.pet.heading} ${wizard.pet.intro}`;
   const page = `${wizard.meta.title} ${wizard.meta.description}`;
 
   it("i zaslon i opis stranice kažu: spomen, ljubimac kojeg više nema, besplatno, e-mail tek pri objavi", () => {
