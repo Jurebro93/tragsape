@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { BackLink } from "@/components/pet-gallery/back-link";
 import { Comments } from "@/components/pet-gallery/comments";
 import { dayText, photoRatio, photoSrcSet, shareProps, variantSize } from "@/components/pet-gallery/gallery-logic";
+import { MemorialOffers } from "@/components/pet-gallery/memorial-offers";
 import { PetDetails } from "@/components/pet-gallery/photo-card";
 import { Reactions } from "@/components/pet-gallery/reactions";
 import { ReportButton } from "@/components/pet-gallery/report-dialog";
@@ -108,6 +109,7 @@ async function Content({ params }: Pick<PageProps<"/pokazi-ljubimca/[broj]">, "p
         </div>
         <Comments no={photo.no} initial={comments} />
         <NextStep photo={photo} />
+        {photo.living ? null : <MemorialOffers stacked />}
       </div>
     </div>
   );

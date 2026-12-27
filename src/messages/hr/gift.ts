@@ -9,9 +9,21 @@ export const gift = {
     title: "Kako to ide",
     steps: [
       "Odabereš paket i napišeš osobnu poruku.",
-      "Primatelj dobiva e-mail s tvojom porukom i poveznicom, odmah ili na datum koji odabereš.",
+      "Primatelj e-mailom dobiva poklon-karticu s tvojom porukom, odmah ili na datum koji odabereš.",
       "Stranicu izrađuje sam, kad mu bude vrijeme. Poklon ne istječe.",
     ],
+  },
+  /** Poklon-kartica: u e-mailu primatelju, uz obrazac i na stranici poklona. */
+  card: {
+    label: "Poklon",
+    tiers: { memorial: "Memorijal", portrait: "Memorijal + Portret" },
+    what: "Spomen-stranica za ljubimca, na Tragu šape",
+    to: "Za:",
+    from: "Od:",
+    toPlaceholder: "ime primatelja",
+    fromPlaceholder: "tvoje ime",
+    exampleLabel: "Ovako poklon izgleda u e-mailu.",
+    previewTitle: "Ovako će izgledati",
   },
   signIn: {
     title: "Prvo tvoj e-mail",
@@ -63,7 +75,6 @@ export const gift = {
       portrait:
         "Poklon je Memorijal + Portret: sve iz Memorijala, tri AI portreta iz fotografije i spomen-list za ispis.",
     },
-    messageLabel: "Poruka uz poklon",
     noRush: "Nema roka. Poklon te čeka koliko god treba.",
     signIn: {
       title: "Preuzmi poklon",

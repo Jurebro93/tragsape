@@ -128,9 +128,12 @@ describe("popis", () => {
     expect(main).toContain('id="posalji"');
   });
 
-  it("nema cijena ni prodaje, a opis stane u rezultat tražilice", async () => {
+  it("ponuda za ljubimce kojih više nema stoji tek ispod fotografija i bez iznosa, a opis stane u rezultat tražilice", async () => {
     const main = await render([PHOTO]);
-    expect(main).not.toMatch(/€|popust|cijen|memorijal|spomen/i);
+    const [gallery, offers] = main.split('aria-labelledby="ponuda-spomena"');
+    expect(gallery).not.toMatch(/€|popust|cijen|memorijal|spomen(?!-)/i);
+    expect(offers).toContain("Za ljubimca kojeg više nema");
+    expect(main).not.toContain("€");
     expect(main.match(/<h1/g)).toHaveLength(1);
     expect((metadata.description ?? "").length).toBeLessThanOrEqual(160);
     expect(metadata.alternates?.canonical).toBe("/pokazi-ljubimca");

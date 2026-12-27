@@ -4,7 +4,8 @@ import { buildOrderNotice } from "@/lib/order-notice";
 import { fill } from "@/lib/text";
 import { zagrebDayStart } from "@/lib/time";
 import { checkout } from "@/messages/hr/checkout";
-import { renderEmail, sendEmail, type EmailInput } from "@/server/email/send";
+import { gift as giftTexts } from "@/messages/hr/gift";
+import { escapeHtml, renderEmail, sendEmail, type EmailInput } from "@/server/email/send";
 import { env } from "@/server/env";
 import { MEADOW_TAG } from "@/server/meadow";
 import { createAdminClient } from "@/server/supabase/admin";
@@ -100,7 +101,22 @@ function singleLine(value: string): string {
   return value.replace(/\s+/g, " ").trim();
 }
 
-function giftEmail(gift: FulfilledGift): EmailInput {
+/** Poklon-kartica u e-mailu: isti izgled kao `GiftCard`, u tablici da je prikažu i stariji klijenti. Radi i bez slika. */
+function giftCardHtml(card: { tier: FulfilledGift["tier"]; recipient: string | null; buyer: string | null; message: string[] }): string {
+  const c = giftTexts.card;
+  const line = (label: string, value: string | null) =>
+    value ? `<p style="margin:0;font-size:16px;line-height:1.5"><span style="color:#6B5560">${escapeHtml(label)}</span> <strong>${escapeHtml(value)}</strong></p>` : "";
+  const message = card.message.length > 0 ? `<p style="margin:12px 0;font-size:18px;line-height:1.4">„${card.message.map(escapeHtml).join("<br>")}”</p>` : "";
+  return (
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 24px;border-collapse:separate;border:2px solid #F3E7D2;border-radius:24px;overflow:hidden;background:#FFFFFF">` +
+    `<tr><td style="background:#FFE7A8"><img src="${escapeHtml(`${env.siteUrl}/brand/poklon-kartica.png`)}" width="416" alt="" style="display:block;width:100%;height:auto;border:0"></td></tr>` +
+    `<tr><td style="padding:18px 22px 22px;color:#33242B"><p style="margin:0;font-size:14px;font-weight:bold;color:#A83A18">${escapeHtml(c.label)}</p>` +
+    `<p style="margin:0;font-size:28px;line-height:1.2;font-weight:bold">${escapeHtml(c.tiers[card.tier])}</p>` +
+    `<p style="margin:0 0 12px;font-size:14px;line-height:1.5;color:#6B5560">${escapeHtml(c.what)}</p>${message}${line(c.to, card.recipient)}${line(c.from, card.buyer)}</td></tr></table>`
+  );
+}
+
+export function giftEmail(gift: FulfilledGift): EmailInput {
   const t = checkout.giftEmail;
   const buyer = gift.buyerName ? singleLine(gift.buyerName) : null;
   const recipient = gift.recipientName ? singleLine(gift.recipientName) : null;
@@ -114,9 +130,11 @@ function giftEmail(gift: FulfilledGift): EmailInput {
     paragraphs: [
       recipient ? fill(t.greetingWithName, { name: recipient }) : t.greeting,
       buyer ? fill(t.introWithBuyer, { buyer }) : t.intro,
-      t.tiers[gift.tier],
-      ...(message.length > 0 ? [t.messageLabel, ...message] : []),
     ],
+    insert: {
+      html: giftCardHtml({ tier: gift.tier, recipient, buyer, message }),
+      text: [t.tiers[gift.tier], ...(message.length > 0 ? [t.messageLabel, ...message] : [])],
+    },
     button: { label: t.cta, url: `${env.siteUrl}/poklon/${gift.code}` },
     footnote: t.noRush,
   });

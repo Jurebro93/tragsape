@@ -1,7 +1,7 @@
 /**
  * Galerija ljubimaca na /pokazi-ljubimca: popis, stranica jedne fotografije, reakcije, komentari, prijava i
  * poveznica vlasnika fotografije. Vrh galerije, obrazac i povlačenje su u `pet-photos.ts`, e-mailovi u
- * `pet-gallery-email.ts`. Dijelovi: list, photo, missing, reactions, comments, report, own.
+ * `pet-gallery-email.ts`. Dijelovi: list, offers, photo, missing, reactions, comments, report, own.
  */
 export const petGallery = {
   list: {
@@ -17,6 +17,16 @@ export const petGallery = {
       title: "Ovdje ima mjesta i za tvog ljubimca",
       body: "Trebaju ti samo fotografija i jedna rečenica.",
     },
+  },
+  /** Ispod galerije i uz fotografiju ljubimca kojeg više nema. Bez iznosa. */
+  offers: {
+    title: "Za ljubimca kojeg više nema",
+    lead: "Uspomena može imati svoju stranicu. Biraš što ti odgovara.",
+    items: [
+      { href: "/izradi", title: "Besplatni spomen", body: "Stranica s fotografijom, posvetom i porukama bliskih ljudi.", action: "Izradi spomen" },
+      { href: "/popust", title: "30 % popusta na Memorijal", body: "Za priču i do 50 fotografija. Kod stiže na e-mail uz prijavu na newsletter.", action: "Zatraži kod" },
+      { href: "/poklon", title: "Memorijal na poklon", body: "Osoba koju odabereš e-mailom dobiva poklon-karticu s tvojom porukom.", action: "Pokloni" },
+    ],
   },
   species: { pas: "Pas", macka: "Mačka", kunic: "Kunić", ptica: "Ptica", drugo: "Ljubimac" },
   photo: {

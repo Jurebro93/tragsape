@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EmailCodeForm } from "@/components/auth/email-code-form";
+import { GiftCard } from "@/components/gift/gift-card";
 import { GiftForm } from "@/components/gift/gift-form";
 import { PageBeacon } from "@/components/page-beacon";
 import { PageShell } from "@/components/site-chrome";
@@ -97,6 +98,10 @@ export default function GiftPage() {
           <h1 className="text-4xl font-extrabold">{gift.title}</h1>
           <p className="text-lg">{gift.intro}</p>
         </div>
+        <figure className="flex flex-col gap-2">
+          <GiftCard tier="memorial" preview />
+          <figcaption className="px-1 text-[15px] text-plum-soft">{gift.card.exampleLabel}</figcaption>
+        </figure>
         <GiftPrice />
         <Card className="flex flex-col gap-3">
           <h2 className="text-2xl font-extrabold">{gift.how.title}</h2>

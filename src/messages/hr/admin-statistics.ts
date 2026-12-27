@@ -144,6 +144,7 @@ export const adminStatistics = {
       guide: "Vodič",
       tools: "Alati",
       meadow: "Livada sjećanja",
+      gallery: "Galerija ljubimaca",
       other: "Drugi izvor",
       unknown: "Izravno ili nepoznato",
     },

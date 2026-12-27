@@ -305,7 +305,7 @@ export function daySeries(counts: DayCounts, window: StatWindow, metric: ChartMe
 
 export type Origin = { iz: string | null; source: string | null; medium: string | null; campaign: string | null };
 
-export const CHANNELS = ["facebook", "instagram", "google", "email", "guide", "tools", "meadow", "other", "unknown"] as const;
+export const CHANNELS = ["facebook", "instagram", "google", "email", "guide", "tools", "meadow", "gallery", "other", "unknown"] as const;
 export type Channel = (typeof CHANNELS)[number];
 
 const FACEBOOK = /^(fb|facebook|meta|an|msg|messenger)$/;
@@ -321,7 +321,7 @@ export function isPaidOrigin(origin: Origin): boolean {
 /**
  * Odakle je posjetitelj došao na stranicu. Vanjski izvor (`utm_source`) ima prednost pred mjestom na
  * stranici s kojeg je krenuo u izradu (`iz`): tko s Facebooka otvori članak pa krene u izradu, došao je s
- * Facebooka. `iz` pišu samo naše poveznice: „livada”, „alat-…” ili adresa članka.
+ * Facebooka. `iz` pišu samo naše poveznice: „livada”, „galerija”, „alat-…” ili adresa članka.
  */
 export function channelOf(origin: Origin): { channel: Channel; detail: string | null } {
   const source = (origin.source ?? "").toLowerCase().replace(/[ ._-]*(ads?|com|hr)$/, "").replace(/^(www|l|lm|m)\./, "");
@@ -335,6 +335,7 @@ export function channelOf(origin: Origin): { channel: Channel; detail: string | 
   const place = origin.iz ?? "";
   if (place === "livada" || source === "livada") return { channel: "meadow", detail: null };
   if (place.startsWith("alat-")) return { channel: "tools", detail: null };
+  if (place === "galerija") return { channel: "gallery", detail: null };
   if (place !== "") return { channel: "guide", detail: null };
   return { channel: "unknown", detail: null };
 }

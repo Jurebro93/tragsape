@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AttributedLink } from "@/components/attributed-link";
 import { PageBeacon } from "@/components/page-beacon";
 import { GalleryGrid } from "@/components/pet-gallery/gallery-grid";
+import { MemorialOffers } from "@/components/pet-gallery/memorial-offers";
 import { OldFormLink } from "@/components/pet-gallery/old-form-link";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { buttonClass } from "@/components/ui/button";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pokazi-ljubimca" },
 };
 
-/** Galerija ljubimaca koje su objavili posjetitelji. Bez cijena i prodaje. */
+/** Galerija ljubimaca koje su objavili posjetitelji; ispod nje ponuda za one kojih više nema, bez cijena. */
 export default async function PetGalleryPage() {
   const photos = await listGallery(null);
   return (
@@ -43,6 +44,9 @@ export default async function PetGalleryPage() {
         <div className="mx-auto flex max-w-3xl flex-col gap-6 px-5 pb-16 pt-8 lg:max-w-5xl">
           <h2 className="text-2xl font-extrabold leading-tight">{petGallery.list.thanks}</h2>
           <GalleryGrid initial={photos} />
+          <div className="pt-6">
+            <MemorialOffers />
+          </div>
         </div>
       </main>
       <SiteFooter />

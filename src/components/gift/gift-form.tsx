@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { keepValues } from "@/lib/keep-values";
 import { startGiftCheckoutAction } from "@/app/poklon/actions";
+import { GiftCard } from "@/components/gift/gift-card";
 import { Button } from "@/components/ui/button";
 import { AttributionFields } from "@/components/wizard/attribution-fields";
 import { Card } from "@/components/ui/card";
@@ -30,6 +31,13 @@ export function GiftForm({
   const [state, action, pending] = useActionState(startGiftCheckoutAction, { error: null });
   const [product, setProduct] = useState<"memorial" | "memorial_portrait">("memorial");
   const [later, setLater] = useState(false);
+  const [card, setCard] = useState({ recipient: "", buyer: "", message: "" });
+  /** Kartica prati polja; ona ostaju nekontrolirana, jer u poruku upisuje i alat za sućut. */
+  const showOnCard = (form: HTMLFormElement) => {
+    const data = new FormData(form);
+    const read = (name: string) => String(data.get(name) ?? "");
+    setCard({ recipient: read("recipient_name"), buyer: read("buyer_name"), message: read("message") });
+  };
   const options: Array<{ key: "memorial" | "memorial_portrait"; name: string; body: string; price?: number; base?: number }> = [
     { key: "memorial", name: text.memorial, body: text.memorialBody, price: prices?.memorial, base: prices?.base?.memorial },
   ];
@@ -44,7 +52,7 @@ export function GiftForm({
     });
   }
   return (
-    <form action={action} onSubmit={keepValues(action)} className="flex flex-col gap-5">
+    <form action={action} onSubmit={keepValues(action)} onInput={(event) => showOnCard(event.currentTarget)} className="flex flex-col gap-5">
       <AttributionFields />
       <Card className="flex flex-col gap-3">
         <fieldset className="flex flex-col gap-2.5">
@@ -99,6 +107,11 @@ export function GiftForm({
           <Textarea id="message" name="message" maxLength={1000} placeholder={text.messagePlaceholder} />
         </Field>
       </Card>
+
+      <div className="flex flex-col gap-2">
+        <h2 className="px-1 text-xl font-extrabold">{gift.card.previewTitle}</h2>
+        <GiftCard tier={product === "memorial_portrait" ? "portrait" : "memorial"} {...card} preview />
+      </div>
 
       <Card className="flex flex-col gap-3">
         <fieldset className="flex flex-col gap-2">

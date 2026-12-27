@@ -34,6 +34,8 @@ export function GiftMessageCarry({ waiting = false }: { waiting?: boolean }) {
     const message = takeHandoff("giftMessage");
     if (field.value.trim() === "") {
       field.value = message;
+      // Kartica uz obrazac prati polja kroz događaj „input”.
+      field.dispatchEvent(new Event("input", { bubbles: true }));
       filled.current?.removeAttribute("hidden");
     }
   }, [waiting]);

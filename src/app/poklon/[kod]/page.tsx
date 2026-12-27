@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EmailCodeForm } from "@/components/auth/email-code-form";
+import { GiftCard } from "@/components/gift/gift-card";
 import { ApplyEntitlementButton, RedeemButton } from "@/components/gift/redeem-forms";
 import { PageShell } from "@/components/site-chrome";
 import { ButtonLink } from "@/components/ui/button";
@@ -35,19 +36,16 @@ async function Redeem({ params }: Pick<PageProps<"/poklon/[kod]">, "params">) {
   const tier = preview.tier === "portrait" ? "portrait" : "memorial";
 
   const summary = (
-    <Card className="flex flex-col gap-3">
-      <p className="text-lg font-medium">
-        {preview.buyer_name ? fill(text.fromBuyer, { buyer: preview.buyer_name }) : text.fromSomeone}
-      </p>
-      <p>{text.tiers[tier]}</p>
-      {preview.message ? (
-        <div className="flex flex-col gap-1.5 rounded-2xl bg-butter p-4">
-          <span className="text-sm font-bold">{text.messageLabel}</span>
-          <p className="whitespace-pre-line [overflow-wrap:anywhere]">{preview.message}</p>
-        </div>
-      ) : null}
-      <p className="text-sm text-plum-soft">{text.noRush}</p>
-    </Card>
+    <>
+      <GiftCard tier={tier} buyer={preview.buyer_name} message={preview.message} />
+      <Card className="flex flex-col gap-3">
+        <p className="text-lg font-medium">
+          {preview.buyer_name ? fill(text.fromBuyer, { buyer: preview.buyer_name }) : text.fromSomeone}
+        </p>
+        <p>{text.tiers[tier]}</p>
+        <p className="text-sm text-plum-soft">{text.noRush}</p>
+      </Card>
+    </>
   );
 
   if (preview.redeemed && !preview.redeemed_by_me) {

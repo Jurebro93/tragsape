@@ -58,7 +58,7 @@ export async function sendEmail(input: EmailInput): Promise<boolean> {
   }
 }
 
-function escapeHtml(value: string): string {
+export function escapeHtml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -70,6 +70,8 @@ function escapeHtml(value: string): string {
 export function renderEmail(input: {
   heading: string;
   paragraphs: string[];
+  /** Vlastiti blok između teksta i gumba; `html` slaže pozivatelj i sam ga čisti (`escapeHtml`). */
+  insert?: { html: string; text: string[] };
   button?: { label: string; url: string };
   footnote?: string;
 }): { html: string; text: string } {
@@ -82,11 +84,12 @@ export function renderEmail(input: {
   const footnote = input.footnote
     ? `<p style="margin:0;font-size:14px;line-height:1.5;color:#6B5560">${escapeHtml(input.footnote)}</p>`
     : "";
-  const html = `<!doctype html><html lang="hr"><body style="margin:0;padding:24px;background:#FFFAF0;font-family:Arial,Helvetica,sans-serif;color:#33242B"><div style="max-width:480px;margin:0 auto;background:#FFFFFF;border-radius:24px;padding:32px"><p style="margin:0 0 8px;font-size:14px;font-weight:bold;color:#A83A18">Trag šape</p><h1 style="margin:0 0 16px;font-size:24px;line-height:1.2">${escapeHtml(input.heading)}</h1>${paragraphs}${button}${footnote}</div></body></html>`;
+  const html = `<!doctype html><html lang="hr"><body style="margin:0;padding:24px;background:#FFFAF0;font-family:Arial,Helvetica,sans-serif;color:#33242B"><div style="max-width:480px;margin:0 auto;background:#FFFFFF;border-radius:24px;padding:32px"><p style="margin:0 0 8px;font-size:14px;font-weight:bold;color:#A83A18">Trag šape</p><h1 style="margin:0 0 16px;font-size:24px;line-height:1.2">${escapeHtml(input.heading)}</h1>${paragraphs}${input.insert?.html ?? ""}${button}${footnote}</div></body></html>`;
   const text = [
     input.heading,
     "",
     ...input.paragraphs,
+    ...(input.insert?.text ?? []),
     input.button ? `${input.button.label}: ${input.button.url}` : "",
     input.footnote ?? "",
   ]
