@@ -1,14 +1,17 @@
 import { headers } from "next/headers";
 import { Suspense } from "react";
 import { resolveStripeIssueAction } from "@/app/admin/sustav/actions";
+import { CopyKey } from "@/app/admin/sustav/copy-key";
 import { SecretsForm } from "@/app/admin/sustav/secrets-form";
 import { TestEmailForm } from "@/app/admin/sustav/test-email-form";
 import { ActionButton } from "@/components/admin/action-form";
 import { EmptyState, RowLink, Section } from "@/components/admin/ui";
+import { buttonClass } from "@/components/ui/button";
 import { Card, Chip } from "@/components/ui/card";
 import { formatMoment, issueReasons } from "@/lib/order-notice";
 import { fill } from "@/lib/text";
 import { adminPanel } from "@/messages/hr/admin-panel";
+import { loadCodeAccess, type CodeAccess } from "@/server/admin/code-access";
 import {
   RESOLUTION_NOTE_MAX,
   STRIPE_ISSUE_LIMIT,
@@ -96,15 +99,38 @@ function StripeIssues({ open, resolved }: { open: StripeIssue[]; resolved: Strip
   );
 }
 
+/** Koraci za ključ kojim poslužitelj preuzima kod; nestaju čim ključ radi. */
+function CodeAccessSteps({ access }: { access: CodeAccess }) {
+  if (access.state === "kljuc" || !access.publicKey) {
+    return null;
+  }
+  return (
+    <Card id="kod" className="flex flex-col gap-3">
+      <h2 className="text-2xl font-extrabold">{t.code.title}</h2>
+      <ol className="flex list-decimal flex-col gap-1.5 pl-5">
+        {t.code.steps.map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
+      <CopyKey value={access.publicKey} />
+      <a href={t.code.githubUrl} target="_blank" rel="noreferrer" className={buttonClass("primary", "md", "self-start")}>
+        {t.code.openGithub}
+      </a>
+      <p className="text-sm text-plum-soft">{t.code.safe}</p>
+    </Card>
+  );
+}
+
 async function Status() {
   await requireAdmin("/admin/sustav");
   const supabase = await createSessionClient();
-  const [{ data: products, error: productsError }, { data: settings }, issues, dailyRun, storage] = await Promise.all([
+  const [{ data: products, error: productsError }, { data: settings }, issues, dailyRun, storage, codeAccess] = await Promise.all([
     supabase.from("products").select("key, active, offered_on").order("key"),
     supabase.from("settings").select("donation_per_memorial_cents, active_shelter_id").maybeSingle(),
     loadStripeIssues(supabase),
     loadDailyRun(supabase),
     supabase.rpc("admin_storage_usage"),
+    loadCodeAccess(),
   ]);
   const usage = storage.data as { bytes?: number; files?: number } | null;
   const usedBytes = Number(usage?.bytes ?? 0);
@@ -209,6 +235,7 @@ async function Status() {
         ? "Azil je odabran i prikazuje se javno."
         : "Azil još nije odabran: iznosi se bilježe, a javna stranica kaže da će azil biti objavljen.",
     },
+    { name: t.code.name, ok: codeAccess.state === "kljuc", detail: t.code.states[codeAccess.state] },
     {
       name: "Prostor za fotografije",
       ok: !storage.error && usedBytes < STORAGE_WARN_BYTES,
@@ -240,6 +267,7 @@ async function Status() {
           ))}
         </ul>
       </Card>
+      <CodeAccessSteps access={codeAccess} />
       <StripeIssues open={issues.open} resolved={issues.resolved} />
       <Card className="flex flex-col gap-3">
         <h2 className="text-2xl font-extrabold">Stripe ključevi</h2>

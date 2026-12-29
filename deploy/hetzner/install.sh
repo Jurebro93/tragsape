@@ -1,7 +1,8 @@
 #!/bin/bash
 # Prvo postavljanje Hetzner poslužitelja za Trag šape (Ubuntu 24.04). Pokreće ga cloud-init
 # jednom, kao root, iz klona repozitorija. Prije toga cloud-init upisuje /etc/tragsape/env
-# (postavke i tajne aplikacije), /etc/tragsape/branch i /etc/tragsape/postavke-token.
+# (postavke i tajne aplikacije), /etc/tragsape/branch i /etc/tragsape/postavke-token, a dok je
+# repozitorij privatan i /etc/tragsape/deploy-key (vidi README, „Privatan repozitorij").
 set -euxo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 NODE_VERSION=22.22.0
@@ -14,7 +15,7 @@ if [ ! -f /swapfile ]; then
 fi
 
 apt-get update
-apt-get install -y git curl ufw python3 debian-keyring debian-archive-keyring apt-transport-https gnupg unattended-upgrades
+apt-get install -y git openssh-client curl ufw python3 debian-keyring debian-archive-keyring apt-transport-https gnupg unattended-upgrades
 
 # Node.js, točna inačica kao na Renderu, s provjerom potpisa datoteke (SHA-256).
 cd /tmp

@@ -8,9 +8,35 @@ exec 9>/run/tragsape-deploy.lock
 flock -n 9 || exit 0
 
 BASE=/srv/tragsape
-REPO=https://github.com/Jurebro93/tragsape.git
 BRANCH=$(cat /etc/tragsape/branch)
 FORCE=${1:-}
+
+# Repozitorij se preuzima ključem koji nastane ovdje i nikad ne napušta poslužitelj; na GitHub (Settings → Deploy
+# keys, samo čitanje) ide njegov javni dio, koji se vidi u adminu na Stanju sustava. Dok ključ nije dodan, a
+# repozitorij je javan, preuzima se kao i prije, bez prijave. Ključ je u vlasništvu korisnika app, koji klonira.
+REPO_SSH=git@github.com:Jurebro93/tragsape.git
+REPO_PUBLIC=https://github.com/Jurebro93/tragsape.git
+KEY=/etc/tragsape/deploy-key
+KNOWN_HOSTS=/etc/tragsape/github-known-hosts
+# Službeni ključ GitHuba (docs.github.com, „GitHub's SSH key fingerprints", pristup 29. 12. 2026.).
+GITHUB_HOST_KEY="github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl"
+export GIT_TERMINAL_PROMPT=0
+export GIT_SSH_COMMAND="ssh -i $KEY -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$KNOWN_HOSTS"
+
+ensure_deploy_key() {
+  if [ ! -s "$KEY" ]; then
+    rm -f "$KEY" "$KEY.pub"
+    ssh-keygen -q -t ed25519 -N '' -C tragsape-posluzitelj -f "$KEY" > /dev/null || return 1
+  fi
+  [ -s "$KEY.pub" ] || ssh-keygen -y -f "$KEY" > "$KEY.pub" || return 1
+  chown app:app "$KEY" && chmod 600 "$KEY" && chmod 644 "$KEY.pub" || return 1
+  [ "$(cat "$KNOWN_HOSTS" 2>/dev/null || true)" = "$GITHUB_HOST_KEY" ] && return 0
+  echo "$GITHUB_HOST_KEY" > "$KNOWN_HOSTS" && chmod 644 "$KNOWN_HOSTS"
+}
+
+remote_head() {
+  git ls-remote "$1" "refs/heads/$BRANCH" 2>/dev/null | cut -f1 || true
+}
 
 # Nakon uspješnog deploya poslužitelj preuzima i nove inačice vlastitih skripti i servisa iz repozitorija,
 # pa promjena u deploy/hetzner/ ne traži novi poslužitelj. Caddyfile se ne dira (ima adresu i token poslužitelja).
@@ -61,8 +87,18 @@ notify_failure() {
         http://127.0.0.1:3000/api/cron/deploy" > /dev/null 2>&1 < /dev/null || true
 }
 
-NEW=$(git ls-remote "$REPO" "refs/heads/$BRANCH" | cut -f1)
-[ -n "$NEW" ] || { echo "grana $BRANCH nije pronađena"; exit 1; }
+REPO=$REPO_SSH ACCESS=kljuc NEW=""
+if ensure_deploy_key; then NEW=$(remote_head "$REPO"); fi
+if [ -z "$NEW" ]; then
+  REPO=$REPO_PUBLIC ACCESS=javno
+  NEW=$(remote_head "$REPO")
+fi
+[ -n "$NEW" ] || ACCESS=nema
+# Stanje čita admin (Stanje sustava): „kljuc" znači da repozitorij smije biti privatan.
+if [ "$(cat /etc/tragsape/kod-pristup 2>/dev/null || true)" != "$ACCESS" ]; then
+  echo "$ACCESS" > /etc/tragsape/kod-pristup && chmod 644 /etc/tragsape/kod-pristup || true
+fi
+[ -n "$NEW" ] || { echo "grana $BRANCH nije pronađena: ključ nije dodan na GitHub, repozitorij je privatan ili GitHub ne odgovara"; exit 1; }
 CUR=$(cat "$BASE/current/.release" 2>/dev/null || true)
 if [ "$FORCE" != "--force" ]; then
   [ "$NEW" = "$CUR" ] && exit 0
@@ -75,7 +111,7 @@ ensure_actions_key /etc/tragsape/env || echo "UPOZORENJE: ključ poslužiteljski
 # Koji je commit u mapi, piše u njezinoj datoteci .release.
 DIR="$BASE/releases/$NEW-$(date +%s)"
 if ! sudo -u app -H bash -c "set -euo pipefail
-  export PATH=/opt/node/bin:\$PATH
+  export PATH=/opt/node/bin:\$PATH GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='$GIT_SSH_COMMAND'
   git clone -q --depth 1 --branch '$BRANCH' '$REPO' '$DIR'
   cd '$DIR'
   set -a; . /etc/tragsape/env; set +a

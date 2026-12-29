@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -19,12 +19,17 @@ function tool(name: string, body: string): void {
   chmodSync(path, 0o755);
 }
 
-type Options = { commit?: string; force?: boolean; build?: "ok" | "fail"; lint?: "ok" | "fail" };
+type Options = { commit?: string; force?: boolean; build?: "ok" | "fail"; lint?: "ok" | "fail"; access?: "kljuc" | "javno" | "nema" };
 
 function deploy(options: Options = {}): { ok: boolean; output: string } {
   const failing = [options.build === "fail" ? "build" : "", options.lint === "fail" ? "lint" : ""].filter(Boolean);
   tool("npm", [...failing.map((step) => `[ "$2" = ${step} ] && exit 1`), "exit 0"].join("\n"));
-  tool("git", `if [ "$1" = ls-remote ]; then printf '${options.commit ?? COMMIT}\\trefs/heads/x\\n'; else mkdir -p "\${@: -1}"; fi`);
+  // GitHub: s dodanim ključem (kljuc), javan bez ključa (javno) ili nedostupan (nema).
+  const reachable = { kljuc: "*", javno: "https://*", nema: "nigdje" }[options.access ?? "javno"];
+  tool("git", [
+    `echo "$* | $GIT_SSH_COMMAND | $GIT_TERMINAL_PROMPT" >> "${root}/git"`,
+    `if [ "$1" = ls-remote ]; then case "$2" in ${reachable}) printf '${options.commit ?? COMMIT}\\trefs/heads/x\\n' ;; *) echo odbijeno >&2; exit 128 ;; esac; else mkdir -p "\${@: -1}"; fi`,
+  ].join("\n"));
   try {
     const output = execFileSync("bash", [join(root, "deploy.sh"), ...(options.force ? ["--force"] : [])], {
       env: { ...process.env, PATH: `${join(root, "bin")}:${process.env.PATH}` },
@@ -56,7 +61,8 @@ beforeEach(() => {
   writeFileSync(join(root, "etc/env"), "HASH_SECRET=tajna");
   // sudo -u app -H <naredba>
   tool("sudo", 'shift 3; exec "$@"');
-  for (const name of ["systemctl", "curl", "npx"]) tool(name, "exit 0");
+  for (const name of ["systemctl", "curl", "npx", "chown"]) tool(name, "exit 0");
+  tool("ssh-keygen", 'while [ $# -gt 0 ]; do [ "$1" = -f ] && file="$2"; shift; done; echo "tajni $RANDOM$RANDOM" > "$file"; echo "ssh-ed25519 AAAA javni" > "$file.pub"');
   // Verzija koja upravo radi, u mapi imenovanoj po starom (samo commit).
   mkdirSync(join(root, "srv/releases", COMMIT));
   writeFileSync(join(root, "srv/releases", COMMIT, ".release"), `${COMMIT}\n`);
@@ -96,6 +102,52 @@ describe("deploy.sh", () => {
     const saved = envFile();
     deploy({ commit: OTHER, force: true });
     expect(envFile()).toBe(saved);
+  });
+
+  describe("preuzimanje koda", () => {
+    const etc = (name: string) => readFileSync(join(root, "etc", name), "utf8").trim();
+    const gitCalls = () => readFileSync(join(root, "git"), "utf8").trim().split("\n");
+
+    it("dok ključ nije dodan na GitHub, javni repozitorij preuzima se kao i prije", () => {
+      expect(deploy({ commit: OTHER, access: "javno" }).ok).toBe(true);
+      expect(etc("kod-pristup")).toBe("javno");
+      expect(gitCalls().at(-1)).toContain("--branch x https://github.com/");
+    });
+
+    it("s dodanim ključem i provjera i klon idu ključem, uz stalni ključ GitHubova poslužitelja", () => {
+      expect(deploy({ commit: OTHER, access: "kljuc" }).ok).toBe(true);
+      expect(etc("kod-pristup")).toBe("kljuc");
+      expect(gitCalls()).toHaveLength(2);
+      for (const call of gitCalls()) {
+        expect(call).toContain("git@github.com:");
+        expect(call).toContain(`ssh -i ${join(root, "etc/deploy-key")} `);
+        expect(call).toContain("StrictHostKeyChecking=yes");
+        expect(call.endsWith("| 0")).toBe(true);
+      }
+      expect(etc("github-known-hosts")).toMatch(/^github\.com ssh-ed25519 \S+$/);
+    });
+
+    it("ključ nastaje jednom, čitljiv je samo vlasniku i ne ispisuje se", () => {
+      const { output } = deploy({ commit: OTHER });
+      const key = etc("deploy-key");
+      expect(statSync(join(root, "etc/deploy-key")).mode & 0o777).toBe(0o600);
+      expect(output).not.toContain(key);
+      deploy({ commit: OTHER, force: true });
+      expect(etc("deploy-key")).toBe(key);
+    });
+
+    it("kad se kod ne može preuzeti, stara verzija ostaje i stanje je zapisano", () => {
+      const before = current();
+      const result = deploy({ commit: OTHER, access: "nema" });
+      expect(result.ok).toBe(false);
+      expect(result.output).toContain("ključ nije dodan");
+      expect(etc("kod-pristup")).toBe("nema");
+      expect(current()).toBe(before);
+      expect(existsSync(join(root, "srv/failed"))).toBe(false);
+      // Čim ključ proradi, isti commit se izgradi.
+      expect(deploy({ commit: OTHER, access: "kljuc" }).ok).toBe(true);
+      expect(readFileSync(join(current(), ".release"), "utf8").trim()).toBe(OTHER);
+    });
   });
 
   describe("dojava o neuspjelom deployu", () => {

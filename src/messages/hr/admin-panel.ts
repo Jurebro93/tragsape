@@ -737,6 +737,28 @@ export const adminPanel = {
         footnote: "Ova obavijest stiže najviše jednom dnevno.",
       },
     },
+    code: {
+      name: "Preuzimanje koda",
+      title: "Preuzimanje koda s GitHuba",
+      states: {
+        kljuc: "Poslužitelj preuzima kod svojim ključem. Repozitorij na GitHubu smije biti privatan.",
+        javno: "Poslužitelj preuzima kod bez ključa, što radi samo dok je repozitorij javan. Prvo dodaj ključ na GitHub, pa tek onda zatvori repozitorij.",
+        nema: "Poslužitelj ne može preuzeti kod, pa nove verzije ne izlaze. Stranica i dalje radi. Provjeri je li ključ dodan na GitHub.",
+        nepoznato: "Stanje još nije zapisano. Osvježi stranicu za nekoliko minuta.",
+      },
+      steps: [
+        "Kopiraj ključ ispod.",
+        "Otvori GitHub gumbom ispod. U Title upiši tragsape server, a ključ zalijepi u Key.",
+        "Allow write access ostavi prazno i klikni Add key.",
+        "Pričekaj tri minute i osvježi ovu stranicu. Kad ovdje piše da poslužitelj preuzima kod svojim ključem, repozitorij možeš zatvoriti.",
+      ],
+      safe: "Ovo je javni dio ključa i nije tajna. Tajni dio ostaje na poslužitelju.",
+      copy: "Kopiraj ključ",
+      copied: "Kopirano.",
+      notCopied: "Kopiranje nije uspjelo. Označi ključ i kopiraj ga ručno.",
+      openGithub: "Otvori GitHub",
+      githubUrl: "https://github.com/Jurebro93/tragsape/settings/keys/new",
+    },
     deploy: {
       subject: "Nova verzija nije objavljena",
       heading: "Nova verzija nije objavljena",
