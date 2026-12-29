@@ -125,6 +125,7 @@ export function SiteFooter() {
     { href: "/imenik/veterinari", label: common.footer.directory },
     { href: "/pokazi-ljubimca", label: common.footer.petPhoto },
     { href: "/cjenik", label: common.nav.pricing },
+    { href: "/o-nama", label: common.footer.about },
     { href: "/donacije", label: common.footer.donations },
     { href: "/uvjeti", label: common.footer.terms },
     { href: "/privatnost", label: common.footer.privacy },

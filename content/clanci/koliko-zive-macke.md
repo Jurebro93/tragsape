@@ -2,176 +2,197 @@
 slug: koliko-zive-macke
 cluster: zdravlje
 animals: macka
-title: "Koliko žive mačke"
-excerpt: "Koliko mačke žive prema prvim tablicama života za mačke iz britanskih veterinarskih ambulanti: prosjek, koliko godina u prosjeku ostaje mački određene dobi, razlike po spolu, kastraciji i pasmini te što se zna o mačkama koje izlaze van."
-seo_title: "Koliko žive mačke: prosjek, dob i pasmine"
-seo_description: "Koliko žive mačke prema istraživanju na 7936 mačaka: prosječni vijek, koliko ostaje mački od 7, 10 ili 15 godina, spol, kastracija, pasmine i životne faze."
+title: "Koliko žive mačke: životni vijek po dobi i pasminama"
+excerpt: "Mačka u prosjeku živi oko 12 godina, a maine coon oko dvije godine kraće. Tablice iz više istraživanja, s veličinom uzorka: koliko još ostaje mački određene dobi, koliko žive pojedine pasmine, žive li kućne mačke dulje i što se zna za Hrvatsku."
+seo_title: "Koliko žive mačke? Prosjek, maine coon i druge pasmine"
+seo_description: "Mačka u prosjeku živi oko 12 godina, maine coon oko 10. Tablica po pasminama iz tri istraživanja i koliko još ostaje mački od 7, 10 ili 15 godina."
 needs_vet_review: false
 sources:
-  - claim: "Tablice života iz zapisa 7936 mačaka uginulih 2019. u ambulantama programa VetCompass u UK; očekivani vijek pri rođenju 11,74 godine; ženke 12,51, mužjaci 11,18; mješanci 11,89, čistokrvne 10,41; vrijednosti za 11 pasmina; čimbenici kraćeg života; eutanazija 83,7 %; ograničenja podataka"
+  - claim: "Tablice života iz zapisa 7936 mačaka uginulih od 2019. (VetCompass, UK); očekivani vijek pri rođenju 11,74 godine, ženke 12,51, mužjaci 11,18; čistokrvne 10,41; preostali vijek po dobi; vrijednosti i broj uginulih za 11 pasmina (maine coon 9,71; 95 % CI 8,42–11,00; 69 mačaka); utjecaj kastracije i mase; eutanazija 83,7 %; ograničenja podataka"
     title: "Life tables of annual life expectancy and risk factors for mortality in cats in the UK (Kendy Tzu-yun Teng, Dave C. Brodbelt, David B. Church, Dan G. O’Neill; Journal of Feline Medicine and Surgery 26(5), objavljeno 7. 5. 2024.)"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11156239/"
     publisher: "Journal of Feline Medicine and Surgery (SAGE), PubMed Central"
-    accessed_on: 2026-11-27
-  - claim: "Sedam životnih faza mačke: mače (prva četiri mjeseca), starije mače (4–12 mjeseci), mlada mačka (1–2 godine), odrasla (nakon 2 godine), zrela (od 7 godina, veći rizik nekih bolesti i češći pregledi), starija i vrlo stara; neke mačke žive više od 20 godina"
+    accessed_on: 2026-12-29
+  - claim: "4009 uginulih mačaka iz 90 ambulanti u Engleskoj (rujan 2009. – prosinac 2012.); medijan 14,0 godina; medijan po pasminama s brojem mačaka, među njima maine coon 11,0 (srednja polovica 4,0–15,5; 14 mačaka), birmanska 16,1 (12), ragdoll 10,1 (21), bengalska 7,3 (15)"
+    title: "Longevity and mortality of cats attending primary care veterinary practices in England (Dan G. O’Neill i sur., Journal of Feline Medicine and Surgery 17(2), 2015.)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10816413/"
+    publisher: "Journal of Feline Medicine and Surgery (SAGE), PubMed Central"
+    accessed_on: 2026-12-29
+  - claim: "49.450 životno osiguranih mačaka mlađih od 13 godina u Švedskoj, 1999.–2006.; udio mačaka koje dožive 5, 7,5, 10 i 12,5 godina po pasmini; maine coon 2003.–2006.: 90, 84, 74 i 54 %; 243 uginula maine coona 1999.–2006.; najčešći uzrok smrti kod maine coona novotvorine"
+    title: "Mortality of Life-Insured Swedish Cats during 1999–2006: Age, Breed, Sex, and Diagnosis (A. Egenvall i sur., Journal of Veterinary Internal Medicine 23(6), 2009.)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7167180/"
+    publisher: "Journal of Veterinary Internal Medicine, PubMed Central"
+    accessed_on: 2026-12-29
+  - claim: "Ponovna obrada podataka o 7708 mačaka iz istog britanskog skupa (2019.): medijan životnog vijeka 12,92 godine, srednja polovica mačaka 7,44–16,48 godina"
+    title: "Life expectancy of cats in Britain: moggies and mollies live longer (Fernando Mata, PeerJ 13, e18869, objavljeno 30. 1. 2025.)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787799/"
+    publisher: "PeerJ, PubMed Central"
+    accessed_on: 2026-12-29
+  - claim: "Obdukcije 3108 mačaka u sveučilišnoj klinici u Kaliforniji (1989.–2019.): medijan dobi pri uginuću 9,43 godine za mačke koje žive samo u kući (1023), 9,82 za one koje i izlaze (1071) i 7,25 za one koje žive samo vani (190); među mačkama starijima od godinu dana razlika nije statistički značajna"
+    title: "Longevity and mortality in cats: A single institution necropsy study of 3108 cases (1989–2019) (Michael S. Kent i sur., PLOS ONE 17(12), objavljeno 29. 12. 2022.)"
+    url: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0278199"
+    publisher: "PLOS ONE"
+    accessed_on: 2026-12-29
+  - claim: "92 mačke eutanazirane 2022. u dvjema klinikama Veterinarskog fakulteta u Zagrebu: prosječna dob 96,7 mjeseci, raspon od 2 do 240 mjeseci"
+    title: "Eutanazija – viša sila ili nužni zahvat? Retrospektivna analiza eutanazija pasa i mačaka (E. Lulić, A. Musulin, M. Brkljačić, Veterinar 63, 2025.)"
+    url: "https://hrcak.srce.hr/file/478637"
+    publisher: "Veterinar, časopis studenata veterinarske medicine, Veterinarski fakultet Sveučilišta u Zagrebu (Hrčak)"
+    accessed_on: 2026-12-29
+  - claim: "Hipertrofična kardiomiopatija najčešća je bolest srčanog mišića mačaka; sklone pasmine: maine coon, ragdoll, sfinga, britanska kratkodlaka, chartreux i perzijska; mnoge mačke s tom dijagnozom žive normalno ili gotovo normalno dugo (ažurirano u ožujku 2024.)"
+    title: "Cardiomyopathy"
+    url: "https://www.vet.cornell.edu/departments/cornell-feline-health-center/health-information/feline-health-topics/cardiomyopathy"
+    publisher: "Cornell Feline Health Center, Cornell University College of Veterinary Medicine"
+    accessed_on: 2026-12-29
+  - claim: "Životne faze mačke: zrela od sedme godine, kad raste rizik nekih bolesti i preporučuju se češći pregledi; neke mačke žive više od 20 godina"
     title: "Cat care by life stage"
     url: "https://icatcare.org/cat-advice/cat-life-stages"
     publisher: "International Cat Care (iCatCare)"
-    accessed_on: 2026-11-27
-  - claim: "Promjene vezane uz starenje kod mnogih mačaka počinju između 7. i 10. godine, a kod većine do 12.; starost sama nije bolest; promjene se ne smiju pripisati starosti bez razgovora s veterinarom; bolesti češće u starijih mačaka"
+    accessed_on: 2026-12-29
+  - claim: "Promjene vezane uz starenje kod mnogih mačaka počinju između 7. i 10. godine, a kod većine do 12.; starost sama nije bolest; promjene se ne smiju pripisati starosti bez razgovora s veterinarom"
     title: "The Special Needs of the Senior Cat"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/special-needs-senior-cat"
     publisher: "Cornell Feline Health Center, Cornell University College of Veterinary Medicine"
-    accessed_on: 2026-11-27
-  - claim: "Zahvaljujući boljoj prehrani, životu u kući i napretku veterine mačke žive dulje i smatraju se starijima s 12 do 14 godina; pregledi svakih šest mjeseci za stare mačke (Richard Goldstein, DVM)"
+    accessed_on: 2026-12-29
+  - claim: "Mačke se danas smatraju starijima s 12 do 14 godina; za zdrave starije mačke jedan opsežan pregled godišnje i jedan manji između, za vrlo stare pregledi svakih šest mjeseci (Richard Goldstein, DVM)"
     title: "Loving Care for Older Cats"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/loving-care-older-cats"
     publisher: "Cornell Feline Health Center, Cornell University College of Veterinary Medicine"
-    accessed_on: 2026-11-27
-  - claim: "Creme Puff, rođena 3. 8. 1967., živjela je do 6. 8. 2005., ukupno 38 godina i 3 dana, s vlasnikom Jakeom Perryjem u Austinu u Teksasu; nositeljica rekorda za najstariju mačku ikad"
+    accessed_on: 2026-12-29
+  - claim: "Creme Puff, rođena 3. 8. 1967., živjela je do 6. 8. 2005., ukupno 38 godina i 3 dana, u Austinu u Teksasu; najstarija mačka ikad"
     title: "Oldest cat ever"
     url: "https://www.guinnessworldrecords.com/world-records/oldest-cat-ever"
     publisher: "Guinness World Records"
-    accessed_on: 2026-11-27
+    accessed_on: 2026-12-29
 ---
-Mačka u prosjeku doživi oko dvanaest godina: prema prvim tablicama života za mačke iz britanskih veterinarskih ambulanti, očekivani vijek pri rođenju je 11,74 godine [1]. Neke žive i više od 20 godina [2].
+Mačka u prosjeku živi oko 12 godina, a svaka četvrta doživi 16 i pol ili više [1][4]. Maine coon živi nešto kraće: očekivani vijek mu je 9,7 godina, iako ih u švedskim podacima više od polovice doživi 12 i pol [1][3].
 
-Brojke su iz Ujedinjene Kraljevine, jer za Hrvatsku usporedivih objavljenih podataka nema. One opisuju skupinu mačaka, a ne tvoju mačku; o njoj ti više može reći veterinar koji ju je pregledao.
+Brojke su iz britanskih, švedskih i američkih istraživanja, jer usporedivo hrvatsko istraživanje životnog vijeka nismo našli. Opisuju skupinu mačaka, a ne tvoju mačku.
 
 ## Ukratko
 
-- Očekivani vijek mačke pri rođenju je 11,74 godine; ženke 12,51, a mužjaci 11,18 [1].
-- Mačka od 10 godina u prosjeku ima pred sobom još oko pet i pol godina, a mačka od 15 oko 2,7 godina [1].
-- Kastrirane mačke i mačke bez pasmine u prosjeku žive dulje [1].
-- Među pasminama najdulje žive burmanska i birmanska mačka (oko 14,4 godine), a najkraće sfinga (6,68) [1].
-- Promjene vezane uz starenje kod mnogih mačaka počinju između 7. i 10. godine [3].
+- **Sve mačke:** očekivani vijek pri rođenju je 11,74 godine; ženke 12,51, mužjaci 11,18 [1].
+- **Maine coon:** 9,71 godina, oko dvije manje od mačaka bez pasmine (11,89) [1].
+- **Najdulje** žive burmanska i birmanska mačka (oko 14,4 godine), a **najkraće** sfinga (6,7) i bengalska (8,5) [1].
+- **Mačka od 10 godina** u prosjeku ima pred sobom još oko pet i pol godina, a mačka od 15 još 2,7 [1].
 
-> [!BROJKE] Mačke u brojkama
-> - **11,74 godine** očekivani vijek mačke pri rođenju [1]
-> - **1,07 godina** dulje u prosjeku žive kastrirane mačke [1]
-> - **83,7 %** mačaka u istraživanju uginulo je eutanazijom [1]
-> - **više od 20 godina** dožive neke mačke [2]
+## Koliko živi maine coon
 
-## Odakle su brojke
+U prosjeku oko 10 do 12 godina, kako mi čitamo tri istraživanja zajedno. Svako mjeri drukčije, a uzorci su mali, pa je raspon velik.
 
-Istraživači Royal Veterinary Collegea izradili su prve tablice života za mačke u UK iz zapisa 7936 mačaka koje su uginule 2019. u ambulantama uključenima u program VetCompass [1]. Rad je objavljen 2024. u časopisu Journal of Feline Medicine and Surgery [1].
+| Istraživanje | Rezultat za maine coona | Uzorak |
+|---|---|---|
+| UK, uginule od 2019. [1] | očekivani vijek pri rođenju 9,71 godina (vjerojatni raspon 8,42 do 11,00) | 69 mačaka |
+| Engleska, 2009.–2012. [2] | polovica doživjela 11 godina, četvrtina 15,5 ili više | 14 mačaka |
+| Švedska, osigurane mačke, 2003.–2006. [3] | 5 godina doživi 90 %, 10 godina 74 %, a 12,5 godina 54 % (vjerojatni raspon 44 do 65 %) | 243 uginule u cijelom razdoblju 1999.–2006. |
 
-Tablica života pokazuje koliko u prosjeku još ostaje mački koja je doživjela određenu dob. Zato je korisnija od samog prosjeka: mačka koja je prebrodila prve godine ima veće izglede doživjeti visoku dob.
+Maine coon od 15 godina zato je rjeđi, ali nije iznimka, a najstariji u britanskom uzorku imao je 21,6 godina [1]. Prosjek snižavaju mačke koje uginu mlade: u engleskom uzorku četvrtina nije doživjela više od četiri godine [2].
 
-## Koliko ostaje mački određene dobi
+Cornell ubraja maine coona u pasmine sklone hipertrofičnoj kardiomiopatiji, bolesti srčanog mišića, ali navodi i da mnoge mačke s tom dijagnozom žive gotovo normalno dugo [7]. Kako se otkriva i kojim se mačkama radi genetski test, piše u tekstu o [kardiomiopatiji kod mačke](/vodic/kardiomiopatija-kod-macke).
 
-U tablici je očekivani preostali vijek mačke na početku navedene godine života [1].
+## Životni vijek mačaka po pasminama
 
-| Dob mačke | Očekivano još godina (prosjek) |
-|---|---|
-| novorođena | 11,74 |
-| 1 godina | 11,19 |
-| 3 godine | 10,16 |
-| 5 godina | 8,81 |
-| 7 godina | 7,46 |
-| 10 godina | 5,46 |
-| 12 godina | 4,24 |
-| 15 godina | 2,72 |
-| 17 godina | 1,90 |
-| 20 i više | 1,32 |
+Prvi stupac je prosjek od rođenja, drugi dob koju je doživjela polovica mačaka, a treći udio osiguranih mačaka koje dožive 12,5 godina. U zagradi je broj uginulih mačaka u uzorku.
 
-Vjerojatnost da mačka ugine u nekoj godini ne prelazi 5 % sve do devete godine, a nakon toga raste iz godine u godinu [1].
+| Pasmina | UK 2019., očekivani vijek [1] | Engleska 2009.–2012., medijan [2] | Švedska, doživi 12,5 g. [3] |
+|---|---|---|---|
+| burmanska | 14,42 (45) | 14,3 (31) | – |
+| birmanska (sveta birmanska) | 14,39 (38) | 16,1 (12) | 68 % |
+| bez pasmine | 11,89 (7117) | 14,0 (3621) | 62 % |
+| sijamska | 11,69 (88) | 14,2 (31) | 42 % |
+| perzijska | 10,93 (80) | 14,1 (70) | 52 % |
+| ragdoll | 10,31 (69) | 10,1 (21) | – |
+| norveška šumska | 9,95 (15) | – | 62 % |
+| **maine coon** | **9,71 (69)** | **11,0 (14)** | **54 %** |
+| ruska plava i druge ruske | 9,65 (19) | – | – |
+| britanska | 9,58 (194) | 11,8 (69) | 54 % |
+| bengalska | 8,51 (73) | 7,3 (15) | – |
+| sfinga | 6,68 (18) | – | – |
 
-Dob u ljudskim godinama možeš izračunati alatom [mačje godine](/alati/macje-godine).
+Crtica znači da podatka nema. Kod britanske mačke prvi stupac obuhvaća plavu i dugodlaku, a druga dva kratkodlaku; švedski podaci za sijamsku i perzijsku vrijede za skupinu srodnih pasmina [1][2][3].
+
+Kod pasmina s manje od dvadesetak mačaka brojka je gruba: za sfingu je vjerojatni raspon od 4,5 do 8,8 godina [1]. Birmanska je pri vrhu u sva tri istraživanja, a bengalska pri dnu u oba britanska. Čistokrvne mačke zajedno imaju očekivani vijek 10,41 godinu, oko godinu i pol manje od mačaka bez pasmine [1].
+
+## Koliko još ostaje mački tvoje dobi
+
+Ovo je korisnije od prosjeka, jer mačka koja je preživjela prve godine u prosjeku živi dulje od 12 godina. Drugi stupac je iz britanske tablice života [1], a treći je naš zbroj dobi i očekivanih godina.
+
+| Dob mačke | U prosjeku još | U prosjeku doživi |
+|---|---|---|
+| 1 godina | 11,2 godine | 12,2 |
+| 3 godine | 10,2 godine | 13,2 |
+| 5 godina | 8,8 godina | 13,8 |
+| 7 godina | 7,5 godina | 14,5 |
+| 10 godina | 5,5 godina | 15,5 |
+| 12 godina | 4,2 godine | 16,2 |
+| 15 godina | 2,7 godina | 17,7 |
+| 17 godina | 1,9 godina | 18,9 |
+| 20 godina | 1,3 godine | 21,3 |
 
 > [!ALAT] macje-godine
 
-## Ženke, kastrirane mačke i mješanci žive dulje
+## Žive li kućne mačke dulje od onih koje izlaze?
 
-Ženke imaju očekivani vijek pri rođenju 12,51 godinu, a mužjaci 11,18 [1]. Razlika se s godinama smanjuje i kod mačaka od 15 godina više nije značajna [1]. Autori navode stanja kojima su mužjaci skloniji i koja mogu dovesti do ranije smrti: začepljenje mokraćnog sustava, ozljede iz tučnjava i prometnih nesreća te infekcije virusom mačje leukemije i mačje imunodeficijencije [1].
+Najkraće žive mačke koje su stalno vani; između mačaka koje su samo u kući i onih koje izlaze i vraćaju se razlika nije nađena. To pokazuje kalifornijsko istraživanje na obduciranim mačkama [5].
 
-Nekastrirane mačke imale su 4,29 puta veće izglede da uginu prije treće godine od kastriranih [1]. Među mačkama koje su doživjele devet mjeseci, kastrirane su u prosjeku živjele 1,07 godina dulje [1].
-
-Mačke bez pasmine imaju očekivani vijek pri rođenju 11,89 godina, a čistokrvne 10,41 [1]. Životni vijek kraći je i što više težina mačke odstupa od srednje vrijednosti za njezin spol i pasminu, bilo naviše ili naniže [1].
-
-## Koliko žive pojedine pasmine
-
-Istraživanje je obuhvatilo 11 pasmina s najmanje 15 uginulih mačaka, uz mačke bez pasmine [1].
-
-| Pasmina | Očekivani vijek pri rođenju, godine | Broj uginulih mačaka u uzorku |
+| Gdje mačka živi | Polovica doživi | Broj mačaka |
 |---|---|---|
-| burmanska mačka | 14,42 | 45 |
-| birmanska (sveta birmanska) mačka | 14,39 | 38 |
-| mačke bez pasmine | 11,89 | 7117 |
-| sijamska mačka | 11,69 | 88 |
-| perzijska mačka | 10,93 | 80 |
-| ragdoll | 10,31 | 69 |
-| norveška šumska mačka | 9,95 | 15 |
-| maine coon | 9,71 | 69 |
-| ruske mačke (ruska plava i neodređene) | 9,65 | 19 |
-| britanske mačke (britanska plava i dugodlaka) | 9,58 | 194 |
-| bengalska mačka | 8,51 | 73 |
-| sfinga (sphynx) | 6,68 | 18 |
+| samo u kući | 9,43 godine | 1023 |
+| u kući i vani | 9,82 godine | 1071 |
+| samo vani | 7,25 godina | 190 |
 
-Uzorci po pasmini su mali, pa su te vrijednosti manje pouzdane od prosjeka svih mačaka [1]. Samo 10,3 % mačaka u istraživanju bilo je čistokrvno [1].
+Kad se izuzmu mačke mlađe od godinu dana, razlika više nije statistički značajna [5]. Brojke su niže od britanskih, a riječ je o obduciranim mačkama iz jedne sveučilišne klinike, pa gledaj omjer, a ne samu dob.
 
-## Kućna mačka ili mačka koja izlazi
+## Što još skraćuje ili produljuje život
 
-Brojčanu usporedbu životnog vijeka kućnih mačaka i mačaka koje izlaze nismo našli u izvorima koje smo pregledali. Autori britanskog istraživanja pišu da koliko često mačke izlaze utječe na životni vijek i da se to jako razlikuje među zemljama [1].
+- **Kastracija:** među mačkama starijima od devet mjeseci kastrirane u prosjeku žive 1,07 godina dulje. Nekastrirane imaju 4,29 puta veće izglede da uginu prije treće godine [1]. Cijene zahvata su u tekstu [koliko košta sterilizacija mačke](/vodic/koliko-kosta-sterilizacija-macke-i-kastracija-macka).
+- **Težina:** svakih 100 grama više ili manje od uobičajene mase za spol i pasminu povezano je s 0,02 godine kraćim životom [1]. Za cijeli kilogram to je oko dva i pol mjeseca.
+- **Spol:** ženke pri rođenju imaju 1,33 godine prednosti, ali se ona do petnaeste godine izgubi [1].
 
-Za čistokrvne mačke u SAD-u, koje se uglavnom drže u kući, autori pretpostavljaju da im to smanjuje smrtnost od nesreća, tučnjava i infekcija [1]. Veterinari Cornella navode život u kući, uz bolju prehranu i napredak veterine, kao jedan od razloga zašto mačke danas žive dulje [4].
+To su povezanosti u velikoj skupini, a ne dokaz da će isto vrijediti za svaku mačku.
+
+## Što se zna za Hrvatsku
+
+Najbliži podatak dolazi s Veterinarskog fakulteta u Zagrebu. Ondje su u dvjema klinikama 2022. eutanazirane 92 mačke prosječne dobi 96,7 mjeseci, dakle oko 8 godina, a najstarija je imala 20 [6].
+
+To nije životni vijek hrvatskih mačaka. Ubrojeni su samo eutanazirani pacijenti dviju klinika, a mačke koje su uginule kod kuće ili u drugoj ambulanti nisu.
 
 ## Kada je mačka stara
 
-International Cat Care dijeli život mačke na sedam faza: mače, starije mače, mlada mačka, odrasla, zrela, starija i vrlo stara mačka [2].
+Od sedme godine International Cat Care mačku smatra zrelom i savjetuje češće preglede [8]. Prema Cornellu, promjene starenja kod većine počnu do dvanaeste godine, a starijom se mačka danas smatra s 12 do 14 [9][10]. U Cornellovu tekstu veterinar Richard Goldstein za zdrave starije mačke preporučuje jedan opsežan pregled godišnje i manji između, a za vrlo stare preglede svakih šest mjeseci [10].
 
-| Faza | Dob |
-|---|---|
-| mače | prva četiri mjeseca |
-| starije mače | 4 do 12 mjeseci |
-| mlada mačka | 1 do 2 godine |
-| odrasla | nakon 2 godine |
-| zrela | od 7 godina |
-| starija i vrlo stara | iCatCare na toj stranici ne navodi točnu dob |
-
-Od sedme godine raste rizik nekih bolesti, pa iCatCare savjetuje češće preglede i možda promjenu prehrane [2]. Prema Cornellu, mačke se danas smatraju starijima s 12 do 14 godina [4].
-
-Promjene vezane uz starenje kod mnogih mačaka počinju između 7. i 10. godine, a kod većine do 12. [3]. Sa starošću su češće bolesti bubrega, zuba i zglobova, pojačan rad štitnjače, visok krvni tlak i šećerna bolest [3].
-
-Starost sama nije bolest [3]. Cornell Feline Health Center upozorava da nijednu promjenu u ponašanju ili izgledu starije mačke ne treba otpisati kao „samo starost”, nego o njoj razgovarati s veterinarom [3]. Richard Goldstein, DVM, s Cornella, smatra da su pregledi svakih šest mjeseci za stare mačke dobra mjera [4].
-
-Kako prepoznati da se kraj približava, opisano je u tekstu [znakovi da mačka umire](/vodic/znakovi-da-macka-umire). Isti podaci za pse su u tekstu [koliko žive psi po pasminama](/vodic/koliko-zive-psi-po-pasminama).
-
-## Zašto su brojke vjerojatno niže od stvarnih
-
-Većina mačaka u istraživanju, 83,7 %, uginula je eutanazijom [1]. Autori pišu da to daje kraći očekivani vijek nego što bi bio da su sve mačke uginule same [1].
-
-Podaci obuhvaćaju samo mačke koje su išle veterinaru, pa nedostaju mačke uginule na ulici, u skloništu ili nakon okota kod kuće prije prvog pregleda [1]. Ranije istraživanje istog programa, na mačkama uginulima od 2009. do 2012., dalo je medijan od 14,0 godina, ali autori novijeg rada upozoravaju da je ono moglo biti pristrano [1].
+Starost sama nije bolest [9]. Kad starija mačka mršavi, više pije, manje skače ili se drukčije ponaša, to nije „samo starost”, nego razlog za veterinara [9]. Među čestim bolestima starijih mačaka je [kronična bolest bubrega](/vodic/kronicna-bolest-bubrega-kod-macke) [9].
 
 > [!CINJENICA] Najstarija mačka ikad
-> Prema Guinnessovoj knjizi rekorda, najstarija mačka ikad bila je Creme Puff iz Austina u Teksasu. Rođena je 3. kolovoza 1967. i živjela je do 6. kolovoza 2005., ukupno 38 godina i 3 dana [5].
+> Creme Puff iz Austina u Teksasu živjela je 38 godina i 3 dana, od 3. kolovoza 1967. do 6. kolovoza 2005. [11].
+
+## Zašto se brojke razlikuju
+
+Prosjek ovisi o tome koga se broji. U britanskom istraživanju iz 2024. 83,7 % mačaka uginulo je eutanazijom, što skraćuje izmjereni vijek, a nedostaju mačke koje nikad nisu bile kod veterinara [1].
+
+Starije englesko istraživanje dalo je medijan od 14 godina, no većina njegovih ambulanti pripadala je istoj skupini, pa je uzorak mogao biti pristran [1]. Švedski podaci obuhvaćaju samo životno osigurane mačke mlađe od 13 godina [3].
 
 ## Česta pitanja
 
 ### Koliko prosječno živi mačka?
 
-Prema tablicama života iz britanskih ambulanti, očekivani vijek mačke pri rođenju je 11,74 godine [1]. Neke mačke žive i više od 20 godina [2].
+Oko 12 godina. U britanskim podacima očekivani vijek pri rođenju je 11,74 godine, a polovica mačaka doživi gotovo 13 [1][4].
 
-### Koliko još može živjeti mačka od sedam godina?
+### Koliko godina živi maine coon?
 
-U prosjeku još oko sedam i pol godina, prema britanskim podacima [1]. To je prosjek skupine; zdravlje pojedine mačke procjenjuje veterinar.
+Prema našem čitanju triju istraživanja, u prosjeku oko 10 do 12 godina. Očekivani vijek pri rođenju je 9,71 godina, a među osiguranim mačkama u Švedskoj 54 % doživjelo je 12,5 godina [1][3].
 
-### Žive li ženke dulje od mužjaka?
+### Može li mačka doživjeti 20 godina?
 
-Da, u prosjeku za 1,33 godine pri rođenju [1]. Razlika nestaje oko petnaeste godine [1].
+Može, ali rijetko. Od 7936 mačaka u britanskom istraživanju dvadesetu godinu dočekale su 332, oko 4 % [1].
 
-### Utječe li kastracija na životni vijek?
+### Koliko još može živjeti mačka od 15 godina?
 
-U britanskim podacima kastrirane mačke žive u prosjeku 1,07 godina dulje, a nekastrirane imaju 4,29 puta veće izglede da uginu prije treće godine [1].
+U prosjeku još oko 2,7 godina, dakle do blizu osamnaeste [1]. Koliko je to realno za tvoju mačku, može procijeniti veterinar koji ju je pregledao.
 
 ### Koja pasmina mačaka živi najdulje?
 
-Od 11 pasmina u istraživanju najdulje žive burmanska (14,42 godine) i birmanska mačka (14,39), a najkraće sfinga (6,68) [1]. Uzorci su mali, pa su to grube procjene [1].
-
-### Kada se mačka smatra starom?
-
-International Cat Care govori o zreloj dobi od sedme godine [2], a Cornell o starijoj mački s 12 do 14 godina [4].
+Burmanska (14,42 godine) i birmanska (14,39) u istraživanju na 11 pasmina [1]. Najkraće je živjela sfinga, 6,68 godina, ali na uzorku od samo 18 mačaka [1].
 
 ## Sljedeći korak
 
-Ako tvoja mačka ima sedam ili više godina, a dugo nije bila na pregledu, dogovori pregled u najbližoj veterinarskoj ambulanti. Ako je mačka već vrlo stara ili teško bolesna, tekst [kako odlučiti o uspavljivanju](/vodic/kako-odluciti-o-uspavljivanju) vodi kroz pitanja koja pomažu.
+Izračunaj [koliko tvoja mačka ima ljudskih godina](/alati/macje-godine), a ako ima sedam ili više i dugo nije bila na pregledu, dogovori ga u najbližoj veterinarskoj ambulanti. Ako je već vrlo stara ili bolesna, pročitaj [koji znakovi govore da se kraj približava](/vodic/znakovi-da-macka-umire); isti podaci za pse su u tekstu [koliko žive psi po pasminama](/vodic/koliko-zive-psi-po-pasminama).

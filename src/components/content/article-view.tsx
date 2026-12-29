@@ -238,6 +238,9 @@ export function ArticleView({
       <Related articles={related} />
       <More article={article} />
       <Sources sources={article.sources} />
+      <Link href="/o-nama#clanci" className="inline-flex min-h-11 items-center self-start text-sm font-bold underline underline-offset-4 hover:text-teal-deep">
+        {t.howMade}
+      </Link>
       <ShareSheet path={`/vodic/${article.slug}`} title={article.title} text={fill(share.texts.article, { title: article.title })} variant="secondary" className="self-start" />
       <CorrectionReport percent={CORRECTION_DISCOUNT_PCT} subject={article.title} />
     </article>

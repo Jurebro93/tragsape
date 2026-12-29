@@ -165,6 +165,7 @@ export const content = {
     reviewed: "Stručni pregled: {name}, {date}",
     sources: "Izvori",
     accessed: "pristupljeno {date}",
+    howMade: "Tko stoji iza članaka i kako nastaju",
     sourceClaim: "Odnosi se na: {claim}",
     related: "Iz iste teme",
     toc: "U ovom članku",

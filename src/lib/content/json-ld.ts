@@ -38,7 +38,8 @@ export function articleJsonLd(article: ArticleFields, siteUrl: string) {
     inLanguage: "hr",
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url, ...review },
-    author: organization,
+    // Autor vodi na stranicu koja kaže tko stoji iza članaka i kako nastaju.
+    author: { ...organization, url: `${siteUrl}/o-nama` },
     publisher: organization,
   };
 }

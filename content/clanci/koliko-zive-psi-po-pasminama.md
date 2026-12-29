@@ -2,167 +2,184 @@
 slug: koliko-zive-psi-po-pasminama
 cluster: zdravlje
 animals: pas
-title: "Koliko žive psi po pasminama"
-excerpt: "Tablica životnog vijeka za dvadesetak čestih pasmina iz dva velika britanska istraživanja, uz objašnjenje zašto veliki psi i psi kratke njuške u prosjeku žive kraće i zašto se brojke iz dvaju istraživanja razlikuju."
-seo_title: "Koliko žive psi po pasminama: tablica iz istraživanja"
-seo_description: "Životni vijek pasa po pasminama iz istraživanja na više od pola milijuna pasa u UK: tablica, razlike po veličini, psi kratke njuške i što brojke ne govore."
+title: "Koliko žive psi: životni vijek po pasminama i veličini"
+excerpt: "Tablica životnog vijeka za četrdesetak poznatih pasmina s brojem pasa u uzorku, očekivani vijek prema masi psa, koliko još ostaje psu od 8, 10 ili 12 godina i što se zna za Hrvatsku i naše autohtone pasmine."
+seo_title: "Koliko žive psi? Životni vijek pasa po pasminama"
+seo_description: "Pas u prosjeku živi 11 do 13 godina, mali dulje od velikih. Tablica za 40 pasmina s veličinom uzorka i koliko još ostaje psu od 8, 10 ili 12 godina."
 needs_vet_review: false
 sources:
-  - claim: "Podaci o 584.734 psa u UK (284.734 uginula) iz 18 izvora; medijan 12,5 godina, čistokrvni 12,7, mješanci 12,0; ženke 12,7, mužjaci 12,4; male pasmine 12,7, srednje 12,5, velike 11,9; kratka njuška 11,2, srednja 12,8, duga 12,1; 95 % uginulo do 18,3 godine; rezultati vrijede samo za UK"
+  - claim: "Podaci o 584.734 psa u UK (284.734 uginula) iz 18 izvora; medijan 12,5 godina, čistokrvni 12,7, mješanci 12,0; ženke 12,7, mužjaci 12,4; male pasmine 12,7, srednje 12,5, velike 11,9; kratka njuška 11,2, srednja 12,8, duga 12,1; 95 % uginulo do 18,3 godine; 47,1 % pasmina dulji medijan od mješanaca, 25,8 % kraći; rezultati vrijede samo za UK"
     title: "Longevity of companion dog breeds: those at risk from early death (Kirsten M. McMillan i sur., Scientific Reports 14, 531, objavljeno 1. 2. 2024.)"
-    url: "https://www.nature.com/articles/s41598-023-50458-w"
-    publisher: "Scientific Reports (Nature Portfolio)"
-    accessed_on: 2026-11-27
-  - claim: "Medijan preživljenja za 155 pasmina i za mješance, s brojem pasa i brojem uginuća po pasmini (dopunska tablica S3 istog istraživanja)"
-    title: "Supplementary Table 3: Kaplan-Meier survival estimates for 155 recognised purebreds versus the crossbred group (McMillan i sur., 2024.)"
-    url: "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-023-50458-w/MediaObjects/41598_2023_50458_MOESM8_ESM.docx"
-    publisher: "Scientific Reports (Nature Portfolio)"
-    accessed_on: 2026-11-27
-  - claim: "Tablice života za 30.563 psa uginula od 1. 1. 2016. do 31. 7. 2020. u UK (VetCompass, Royal Veterinary College); očekivani vijek pri rođenju 11,23 godine; ženke 11,41, mužjaci 11,07; vrijednosti za 18 pasmina i mješance; kratkonose pasmine najkraće; rast popularnosti francuskog buldoga i eutanazija mogu podcijeniti vijek"
-    title: "Life tables of annual life expectancy and mortality for companion dogs in the United Kingdom (Kendy Tzu-yun Teng, Dave C. Brodbelt, Camilla Pegram, David B. Church, Dan G. O’Neill; Scientific Reports 12, 6415, objavljeno 28. 4. 2022.)"
-    url: "https://www.nature.com/articles/s41598-022-10341-6"
-    publisher: "Scientific Reports (Nature Portfolio)"
-    accessed_on: 2026-11-27
-  - claim: "Tablice života (VetCompass, 30.563 psa): očekivani vijek pri rođenju kastriranih ženki 11,98, kastriranih mužjaka 11,49, nekastriranih ženki 10,50 i nekastriranih mužjaka 10,58 godina; prednost ženki ovisi o kastraciji, a dobitak od nje veći je kod ženki; kastracija može biti i pokazatelj bolje skrbi vlasnika, pa te tablice treba čitati oprezno"
-    title: "Teng, K. T. i sur. (2022.): Life tables of annual life expectancy and mortality for companion dogs in the United Kingdom (puni tekst)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10834484/"
+    publisher: "Scientific Reports (Nature Portfolio), PubMed Central"
+    accessed_on: 2026-12-29
+  - claim: "Medijan preživljenja za 155 pasmina i za mješance, s ukupnim brojem pasa i brojem uginuća po pasmini (dopunska tablica S3 istog istraživanja)"
+    title: "Supplementary Table 3: Kaplan-Meier survival estimates for 155 recognised purebreds versus the crossbred group (McMillan i sur., 2024.; Word dokument)"
+    url: "https://pmc-oa-opendata.s3.amazonaws.com/PMC10834484.1/41598_2023_50458_MOESM8_ESM.docx"
+    publisher: "Scientific Reports (Nature Portfolio), otvorena zbirka PubMed Centrala"
+    accessed_on: 2026-12-29
+  - claim: "Tablice života za 30.563 psa uginula od 1. 1. 2016. do 31. 7. 2020. u UK (VetCompass); očekivani vijek pri rođenju 11,23 godine i preostali vijek po dobi; vrijednosti i broj pasa za 18 pasmina i mješance; razlika po spolu i kastraciji; popularnost francuskog buldoga i eutanazija mogu podcijeniti vijek"
+    title: "Life tables of annual life expectancy and mortality for companion dogs in the United Kingdom (Kendy Tzu-yun Teng i sur., Scientific Reports 12, 6415, objavljeno 28. 4. 2022.)"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9050668/"
-    publisher: "Scientific Reports (PubMed Central); autori s Royal Veterinary College"
-    accessed_on: 2026-11-27
+    publisher: "Scientific Reports (Nature Portfolio), PubMed Central; autori s Royal Veterinary College"
+    accessed_on: 2026-12-29
+  - claim: "Zapisi više od 13 milijuna pasa iz više od 1000 ambulanti Banfield u SAD-u, 2013.–2019.; očekivani vijek pri rođenju po masi čistokrvnih pasa: do 5,5 kg 13,36, od 5,5 do 11 kg 13,53, od 11 do 26 kg 12,70, od 26 do 45 kg 11,51, 45 kg i više 9,51 godina; mješanci 12,71; pretili psi 11,71, psi idealne kondicije 13,18; istraživanje je financirao Royal Canin"
+    title: "Life expectancy tables for dogs and cats derived from clinical data (Mathieu Montoya i sur., Frontiers in Veterinary Science 10, 2023.)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9989186/"
+    publisher: "Frontiers in Veterinary Science, PubMed Central"
+    accessed_on: 2026-12-29
+  - claim: "287 pasa eutanaziranih 2022. u dvjema klinikama Veterinarskog fakulteta u Zagrebu: prosječna dob 126,2 mjeseca, raspon od 1 do 228 mjeseci; najčešći razlozi eutanazije pasa i mačaka novotvorine i traume"
+    title: "Eutanazija – viša sila ili nužni zahvat? Retrospektivna analiza eutanazija pasa i mačaka (E. Lulić, A. Musulin, M. Brkljačić, Veterinar 63, 2025.)"
+    url: "https://hrcak.srce.hr/file/478637"
+    publisher: "Veterinar, časopis studenata veterinarske medicine, Veterinarski fakultet Sveučilišta u Zagrebu (Hrčak)"
+    accessed_on: 2026-12-29
+  - claim: "Hrvatske autohtone pasmine: hrvatski ovčar, tornjak, dalmatinski pas, istarski kratkodlaki gonič, istarski oštrodlaki gonič, posavski gonič i mali međimurski pas (međi)"
+    title: "Hrvatske autohtone pasmine"
+    url: "https://www.hks.hr/hr/hr-autohtone-pasmine"
+    publisher: "Hrvatski kinološki savez"
+    accessed_on: 2026-12-29
 ---
-Psi u Ujedinjenoj Kraljevini u prosjeku dožive dvanaestak godina, ali razlika među pasminama je velika: medijan je 5,4 godine kod kavkaskog ovčara, a 15,4 kod lancashire heelera [1]. Sve brojke u ovom tekstu potječu iz dva objavljena britanska istraživanja, jer za Hrvatsku usporedivih podataka nema.
+Pas u prosjeku živi 11 do 13 godina, mali psi dulje od velikih [1][3]. Među poznatim pasminama jack russell i jorkširski terijer dožive oko 13, labrador 13, njemački ovčar 11, a engleski i francuski buldog manje od 10 godina [2].
 
-Brojka za pasminu govori o skupini pasa, ne o tvom psu. Koliko je zdrav tvoj pas, može procijeniti samo veterinar koji ga je pregledao.
+Pasminske brojke u ovom tekstu dolaze iz Ujedinjene Kraljevine, jer usporedivo hrvatsko istraživanje nismo našli. Autori većeg istraživanja pišu da njihovi rezultati vrijede samo za britanske pse, pa ih uzmi kao orijentir [1].
 
 ## Ukratko
 
-- Medijan životnog vijeka svih pasa u velikom britanskom istraživanju iz 2024. je 12,5 godina, a 95 % pasa ugine do 18,3 godine [1].
-- Male pasmine žive dulje (medijan 12,7 godina) od velikih (11,9) [1].
-- Psi kratke njuške žive najkraće: medijan 11,2 godine, naspram 12,8 kod pasa srednje duge njuške [1].
-- Među čestim pasminama najdulje žive jack russell terijer i jorkširski terijer, a najkraće francuski i engleski buldog [2][3].
-- Ženke u oba istraživanja žive nešto dulje od mužjaka [1][3].
+- **Svi psi:** polovica doživi 12,5 godina, a 95 % ugine do 18,3 godine [1].
+- **Po masi:** pas do 11 kg oko 13,4 godine, a pas od 45 kg i više 9,5 [4].
+- **Najdulje** žive lancashire heeler (15,4) i tibetanski španijel (15,2), **najkraće** kavkaski ovčar (5,4, ali na samo 52 psa) i kanarska doga (7,7) [1][2].
+- **Pas od 10 godina** u prosjeku ima pred sobom još 3,3 godine, a pas od 12 još 2,2 [3].
 
-> [!BROJKE] Psi u brojkama
-> - **584.734** psa obuhvaćena su najvećim britanskim istraživanjem [1]
-> - **12,5 godina** medijan životnog vijeka svih pasa [1]
-> - **18,3 godine** dob do koje ugine 95 % pasa [1]
-> - **5,4 do 15,4 godine** raspon medijana od pasmine do pasmine [1]
+## Životni vijek pasa po pasminama
 
-## Odakle su brojke
+Medijan je dob koju je doživjela polovica pasa te pasmine [2]. Zadnji stupac je očekivani vijek pri rođenju iz drugog, manjeg istraživanja, koje obuhvaća samo 18 pasmina [3]. U zagradi je broj pasa.
 
-Brojke su iz dva istraživanja, oba iz Ujedinjene Kraljevine, i ne moraju vrijediti za pse u Hrvatskoj. Autori većeg istraživanja izričito pišu da su njihovi rezultati reprezentativni samo za britansku populaciju pasa [1].
-
-**McMillan i suradnici, 2024.** Obuhvaćena su 584.734 psa, od kojih je 284.734 uginulo, iz 18 izvora: udruga za udomljavanje, matičnih knjiga pasmina, osiguravatelja, veterinarskih mreža i sveučilišnih arhiva [1]. Za svaku od 155 pasmina dan je medijan, dob do koje je uginula polovica pasa [1][2].
-
-**Teng i suradnici, 2022.** Istraživanje Royal Veterinary Collegea koristilo je zapise veterinarskih ambulanti iz programa VetCompass za 30.563 psa uginula između 2016. i 2020. godine [3]. Iz njih su izrađene tablice života i očekivani životni vijek pri rođenju za 18 čestih pasmina [3].
-
-## Koliko žive najčešće pasmine
-
-U tablici je medijan iz istraživanja iz 2024. [1][2] i očekivani životni vijek pri rođenju iz istraživanja iz 2022. [3]. Pasmine su poredane po drugom stupcu, od najdulje do najkraće.
-
-| Pasmina | Medijan, godine (McMillan 2024.) | Očekivani vijek pri rođenju, godine (Teng 2022.) |
+| Pasmina | Medijan, godine (broj pasa) [2] | Očekivani vijek pri rođenju (broj pasa) [3] |
 |---|---|---|
-| jack russell terijer | 13,3 | 12,72 |
-| jorkširski terijer | 13,3 | 12,54 |
-| border koli | 13,1 | 12,10 |
-| engleski springer španijel | 13,5 | 11,92 |
-| mješanci | 12,0 | 11,82 |
-| labrador retriver | 13,1 | 11,77 |
-| stafordski bul terijer | 12,0 | 11,33 |
-| engleski koker španijel | 13,3 | 11,31 |
-| shih tzu | 12,8 | 11,05 |
-| kavalir king Charles španijel | 11,8 | 10,45 |
-| njemački ovčar | 11,3 | 10,16 |
-| bokser | 11,3 | 10,04 |
-| bigl | 12,5 | 9,85 |
-| sibirski haski | 11,9 | 9,53 |
-| čivava | 11,8 | 7,91 |
-| američki buldog | nema podatka | 7,79 |
-| mops | 11,6 | 7,65 |
-| engleski buldog | 9,8 | 7,39 |
-| francuski buldog | 9,8 | 4,53 |
+| havanski bišon | 14,5 (381) | – |
+| patuljasti jazavčar | 14,0 (7342) | – |
+| pudl | 14,0 (6427) | – |
+| lhasa apso | 14,0 (7216) | – |
+| engleski springer španijel | 13,5 (17.905) | 11,92 (790) |
+| mađarska vižla | 13,5 (2965) | – |
+| njemački kratkodlaki ptičar | 13,4 (3313) | – |
+| zapadnoškotski bijeli terijer (westie) | 13,4 (11.932) | – |
+| jack russell terijer | 13,3 (19.166) | 12,72 (1620) |
+| jorkširski terijer | 13,3 (14.579) | 12,54 (1042) |
+| engleski koker španijel | 13,3 (26.303) | 11,31 (1073) |
+| patuljasti šnaucer | 13,3 (7693) | – |
+| zlatni retriver | 13,2 (11.506) | – |
+| dalmatinski pas | 13,2 (3126) | – |
+| jazavčar | 13,2 (2305) | – |
+| labrador retriver | 13,1 (43.428) | 11,77 (2500) |
+| border koli | 13,1 (12.917) | 12,10 (942) |
+| maltezer | 13,1 (2021) | – |
+| shih tzu | 12,8 (12.007) | 11,05 (638) |
+| bigl | 12,5 (4678) | 9,85 (172) |
+| kovrčavi bišon (bichon frise) | 12,5 (5902) | – |
+| američki stafordski terijer | 12,5 (142) | – |
+| pomeranac | 12,2 (2941) | – |
+| **mješanci** | **12,0 (111.053)** | **11,82 (6511)** |
+| belgijski ovčar malinoa | 12,0 (606) | – |
+| stafordski bul terijer | 12,0 (36.216) | 11,33 (2364) |
+| sibirski haski | 11,9 (4453) | 9,53 (154) |
+| kavalir king Charles španijel | 11,8 (13.782) | 10,45 (867) |
+| čivava | 11,8 (10.788) | 7,91 (458) |
+| mops | 11,6 (10.026) | 7,65 (197) |
+| akita | 11,4 (3828) | – |
+| njemački ovčar | 11,3 (19.908) | 10,16 (1110) |
+| bokser | 11,3 (11.294) | 10,04 (836) |
+| doberman | 11,2 (3531) | – |
+| njemačka doga | 10,6 (1986) | – |
+| rotvajler | 10,6 (6275) | – |
+| bernski planinski pas | 10,1 (1116) | – |
+| engleski buldog | 9,8 (11.065) | 7,39 (478) |
+| francuski buldog | 9,8 (11.821) | 4,53 (232) |
+| bernardinac | 9,3 (1129) | – |
+| cane corso | 8,1 (202) | – |
 
-Istraživanje iz 2022. ne navodi vrstu koker španijela i haskija; u tablici su uz engleskog koker španijela i sibirskog haskija iz istraživanja iz 2024. [2][3]. Za bigla, haskija, mopsa te engleskog, francuskog i američkog buldoga uzorak u istraživanju iz 2022. bio je malen, pa su te vrijednosti manje pouzdane [3].
+Crtica znači da pasmina nije bila u tom istraživanju. Za koker španijela, springer španijela i haskija ono ne navodi točnu vrstu, a za bigla, haskija, mopsa i oba buldoga autori sami upozoravaju na malen uzorak [3].
 
-## Zašto se dva istraživanja razlikuju
+Tvoje pasmine nema na popisu? U [izvornoj tablici](https://pmc-oa-opendata.s3.amazonaws.com/PMC10834484.1/41598_2023_50458_MOESM8_ESM.docx) ih je 155, na engleskom [2].
 
-Ne mjere isto. Medijan iz 2024. računa i pse koji su još živi, dok očekivani vijek iz 2022. polazi samo od pasa koji su u tom razdoblju uginuli [1][3].
+## Zašto stupci daju različite brojke
 
-Na brojke utječe i moda. Broj registriranih francuskih buldoga u UK narastao je s 2771 u 2011. na 39.266 u 2020., pa je među uginulima razmjerno mnogo mladih pasa; autori pišu da to može podcijeniti očekivani vijek pasmine koja naglo postaje popularna [3]. Na isti problem upozoravaju i autori istraživanja iz 2024. [1].
+Medijan računa i pse koji su još živi, a očekivani vijek samo one koji su u tom razdoblju uginuli [1][3]. Zato je zadnji stupac niži, osobito za pasmine koje su naglo postale popularne, jer među njihovim uginulim psima ima više mladih.
 
-Kod čivave je očekivani vijek pri rođenju nizak, ali raspon je širok: rizik smrti u prvim godinama veći je nego kod pasa općenito, a u starijoj dobi manji [3]. Zato čivava koja preživi rane godine često doživi visoku dob.
+Najbolji primjer je francuski buldog: broj registriranih u UK narastao je s 2771 u 2011. na 39.266 u 2020. [3]. Medijan od 9,8 godina zato je vjerojatno bolja procjena od 4,53, ali i on je među najnižima.
 
-## Pasmine koje žive najdulje i najkraće
+Kod čivave je raspon neobično širok. Više ih ugine mlado, a one koje dožive 14 godina nadalje imaju manji rizik smrti od prosječnog psa [3].
 
-Istraživanje iz 2024. izdvaja pasmine s najmanjim i najvećim rizikom rane smrti u usporedbi s mješancima [1]. Poredane su po tom riziku, pa redoslijed ne prati uvijek medijan.
+## Koliko godina živi pas prema veličini
 
-| Najmanji rizik rane smrti | Medijan, godine | Najveći rizik rane smrti | Medijan, godine |
-|---|---|---|---|
-| lancashire heeler | 15,4 | kavkaski ovčar | 5,4 |
-| tibetanski španijel | 15,2 | kanarska doga (presa canario) | 7,7 |
-| šiba inu | 14,6 | cane corso | 8,1 |
-| papiljon | 14,5 | engleski mastif | 9,0 |
-| lakeland terijer | 14,2 | bernardinac | 9,3 |
-| šiperke | 14,2 | bladhaund (pas svetog Huberta) | 9,3 |
-| border terijer | 14,2 | majmunski pinč (affenpinscher) | 9,3 |
-| talijanski hrtić | 14,0 | napuljski mastif | 9,3 |
-| patuljasti jazavčar | 14,0 | engleski buldog | 9,8 |
-| | | francuski buldog | 9,8 |
+Ako imaš mješanca ili pasminu koje nema u tablici, kreni od mase odraslog psa. Podaci su iz SAD-a, za čistokrvne pse iz više od tisuću ambulanti [4].
 
-Neke su skupine male. Kavkaskih ovčara bilo je samo 52, od kojih su uginula 22, pa je ta brojka gruba procjena [2].
+| Masa odraslog psa | Očekivani vijek pri rođenju |
+|---|---|
+| do 5,5 kg | 13,4 godine |
+| 5,5 do 11 kg | 13,5 godina |
+| 11 do 26 kg | 12,7 godina |
+| 26 do 45 kg | 11,5 godina |
+| 45 kg i više | 9,5 godina |
+| mješanci svih veličina | 12,7 godina |
 
-## Veći pas, kraći život
+U britanskim podacima razlika je blaža: medijan je 12,7 godina za male, 12,5 za srednje i 11,9 za velike pasmine [1].
 
-Veličina se u podacima jasno vidi. Medijan je 12,7 godina za male, 12,5 za srednje i 11,9 za velike pasmine [1]. Razlika postoji i kod mužjaka i kod ženki [1].
+Važan je i oblik njuške. Psi kratke njuške imaju medijan 11,2 godine, psi srednje duge 12,8, a psi duge 12,1 [1].
 
-Velike i divovske pasmine često su pri dnu popisa. Medijan je 10,6 godina za njemačku dogu i rotvajlera, 10,1 za bernskog planinskog psa i 9,9 za irskog vučjaka [2]. Istraživanje ne utvrđuje uzrok, jer ne bilježi od čega su psi uginuli [1].
+## Koliko još ostaje psu tvoje dobi
+
+Drugi stupac je iz britanske tablice života za sve pse zajedno [3], a treći je naš zbroj dobi i očekivanih godina. Za velikog psa očekuj manje, za malog više.
+
+| Dob psa | U prosjeku još | U prosjeku doživi |
+|---|---|---|
+| 1 godina | 10,4 godine | 11,4 |
+| 3 godine | 8,7 godina | 11,7 |
+| 5 godina | 7,0 godina | 12,0 |
+| 8 godina | 4,6 godina | 12,6 |
+| 10 godina | 3,3 godine | 13,3 |
+| 12 godina | 2,2 godine | 14,2 |
+| 14 godina | 1,5 godina | 15,5 |
+| 16 godina | 1,0 godina | 17,0 |
 
 > [!ALAT] psece-godine
 
-## Kratka njuška, kraći život
+## Što se zna za Hrvatsku
 
-Psi kratke, plosnate njuške (brahicefalični psi) imaju medijan 11,2 godine, psi srednje duge njuške 12,8, a psi duge njuške 12,1 [1]. Najkraće žive srednje veliki psi kratke njuške, s medijanom 9,4 godine, a u toj je skupini samo jedna pasmina [1].
+Od [sedam autohtonih pasmina](https://www.hks.hr/hr/hr-autohtone-pasmine) koje navodi Hrvatski kinološki savez u britanskoj je tablici samo dalmatinski pas, s medijanom 13,2 godine [2][6]. Za hrvatskog ovčara, tornjaka, međija, posavskog i istarske goniče takav podatak nismo našli.
 
-Četiri pasmine kratke njuške imale su najkraći očekivani vijek od svih 18 pasmina u istraživanju iz 2022.: francuski buldog, engleski buldog, mops i američki buldog [3]. Autori navode da su te pasmine sklone teškim bolestima koje se javljaju rano, poput sindroma opstrukcije dišnih putova kod kratkonosih pasa, bolesti kralježnice i teških porođaja [3].
+Na Veterinarskom fakultetu u Zagrebu 2022. je u dvjema klinikama eutanazirano 287 pasa prosječne dobi 126,2 mjeseca, oko 10 i pol godina, a najstariji je imao 19 [5]. To nije životni vijek hrvatskih pasa, jer su ubrojeni samo eutanazirani pacijenti dviju klinika.
 
-## Što brojke ne govore
+## Na što možeš utjecati
 
-Oko 95 % pasa ugine do 18,3 godine, i kod čistokrvnih i kod mješanaca [1]. Polovica pasa svake pasmine doživi više od medijana, a polovica manje.
+- **Težina:** pretili psi u američkim podacima imaju očekivani vijek 11,7 godina, a psi idealne kondicije 13,2 [4]. Istraživanje je financirao proizvođač hrane Royal Canin [4]. Kako procijeniti kondiciju, piše u tekstu o [pretilosti kod psa](/vodic/pretilost-kod-psa-kako-smrsavjeti).
+- **Izbor pasmine:** autori povezuju kratak vijek buldoga i mopsa s ranim teškim bolestima, poput opstrukcije dišnih putova i bolesti kralježnice [3].
 
-Mješanci nisu uvijek dugovječniji. U istraživanju iz 2024. gotovo polovica pasmina (47,1 %) imala je dulji medijan od mješanaca, a četvrtina kraći [1].
-
-Brojke ne razdvajaju prirodnu smrt od eutanazije. Autori istraživanja iz 2022. upozoravaju da česta eutanazija može dati kraći očekivani vijek nego što bi bio bez nje [3]. Kastrirani psi u tom istraživanju imali su dulji očekivani vijek od nekastriranih, a ženke 11,41 godinu naspram 11,07 kod mužjaka [3].
-
-> [!CINJENICA] Prednost ženki vezana je uz kastraciju
-> Nekastrirane ženke imale su očekivani vijek pri rođenju 10,50 godina, a nekastrirani mužjaci 10,58, dakle gotovo isto. Razlika se vidi tek kod kastriranih: 11,98 godina kod ženki i 11,49 kod mužjaka. Autori upozoravaju da kastracija može biti i znak bolje skrbi vlasnika, pa te brojke treba čitati oprezno [4].
-
-Na koje promjene kod starijeg psa treba pripaziti i kada odmah zvati veterinara, opisano je u tekstu [znakovi da pas umire](/vodic/znakovi-da-pas-umire). Ako razmišljaš i o mački, isti podaci za mačke su u tekstu [koliko žive mačke](/vodic/koliko-zive-macke).
+> [!CINJENICA] Prednost ženki vidi se tek nakon kastracije
+> Nekastrirane ženke i mužjaci imaju gotovo isti očekivani vijek (10,50 i 10,58 godina). Kastrirane ženke dosežu 11,98, a kastrirani mužjaci 11,49. Autori upozoravaju da kastracija može biti i znak bolje skrbi vlasnika [3].
 
 ## Česta pitanja
 
 ### Koliko prosječno živi pas?
 
-U najvećem britanskom istraživanju medijan je 12,5 godina [1]. Istraživanje Royal Veterinary Collegea na psima uginulima od 2016. do 2020. daje očekivani vijek pri rođenju od 11,23 godine [3].
+Između 11 i 13 godina. Medijan je 12,5 godina u najvećem britanskom istraživanju [1], a očekivani vijek pri rođenju 11,23 godine u istraživanju Royal Veterinary Collegea [3].
 
-### Koja pasmina živi najdulje?
+### Koja pasmina psa živi najdulje?
 
-Među 155 pasmina najdulji medijan imaju lancashire heeler (15,4 godine) i tibetanski španijel (15,2) [1][2]. Među čestim pasminama najdulje žive jack russell terijer i jorkširski terijer [2][3].
-
-### Žive li mali psi dulje od velikih?
-
-U prosjeku da: medijan je 12,7 godina za male i 11,9 za velike pasmine [1]. Razlika među pasminama iste veličine može biti veća od te.
-
-### Zašto francuski buldog živi tako kratko?
-
-Pasmine kratke njuške sklone su ranim teškim bolestima dišnih putova i kralježnice [3]. Vrlo nizak očekivani vijek od 4,53 godine dijelom je i posljedica nagle popularnosti, zbog koje je među uginulima mnogo mladih pasa [3].
-
-### Vrijede li ove brojke za pse u Hrvatskoj?
-
-Ne nužno. Oba istraživanja su iz Ujedinjene Kraljevine, a autori većeg pišu da rezultati vrijede samo za britansku populaciju [1]. Za Hrvatsku usporedivih objavljenih podataka nismo našli.
+Lancashire heeler, s medijanom 15,4 godine, pa tibetanski španijel (15,2) i bolognese (14,9) [2]. Među češćim pasminama pri vrhu su patuljasti jazavčar i pudl, oba s 14 godina [2].
 
 ### Žive li mješanci dulje od čistokrvnih pasa?
 
-Ne uvijek. Medijan mješanaca bio je 12,0 godina, a 47,1 % pasmina imalo je dulji [1].
+Ne nužno. Medijan mješanaca je 12,0 godina; 47,1 % pasmina ima dulji, a 25,8 % kraći [1].
+
+### Žive li mali psi dulje od velikih?
+
+Da. Psi do 11 kg imaju očekivani vijek od oko 13,4 godine, a psi od 45 kg i više 9,5 [4].
+
+### Može li pas doživjeti 20 godina?
+
+Može, ali iznimno. Od 30.563 psa u britanskoj tablici života dvadesetu su dočekala 23 [3].
 
 ## Sljedeći korak
 
-Ako želiš znati koliko tvoj pas ima godina u ljudskoj mjeri, upiši njegovu dob u alat [pseće godine](/alati/psece-godine). Kad dođe vrijeme teških odluka, tekst [kako odlučiti o uspavljivanju](/vodic/kako-odluciti-o-uspavljivanju) vodi kroz pitanja koja pomažu.
+Upiši dob svog psa u alat [pseće godine](/alati/psece-godine), a zašto se ne množi sa sedam objašnjava tekst [pasje godine u ljudskima](/vodic/pasje-godine-u-ljudskima-tablica-po-velicini). Ako je tvoj pas već star, pročitaj [koji znakovi govore da se kraj približava](/vodic/znakovi-da-pas-umire); isti podaci za mačke su u tekstu [koliko žive mačke](/vodic/koliko-zive-macke).

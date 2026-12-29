@@ -19,8 +19,8 @@ describe("strukturirani podaci članka", () => {
     const data = articleJsonLd(article, SITE);
     expect(data.image).toBe(`${SITE}/vodic/zatvor-kod-psa-i-macke/opengraph-image`);
     expect(existsSync(new URL("../src/app/vodic/[slug]/opengraph-image.tsx", import.meta.url))).toBe(true);
-    expect(data.author).toEqual({ "@type": "Organization", name: "Trag šape", url: SITE, logo: `${SITE}/brand/trag-sape-profilna.png` });
-    expect(data.publisher).toEqual(data.author);
+    expect(data.author).toEqual({ "@type": "Organization", name: "Trag šape", url: `${SITE}/o-nama`, logo: `${SITE}/brand/trag-sape-profilna.png` });
+    expect(data.publisher).toEqual({ ...data.author, url: SITE });
     expect(existsSync(new URL(`../public${data.author.logo.slice(SITE.length)}`, import.meta.url))).toBe(true);
     expect(data.datePublished).toBe(article.publishedAt);
     expect(data.dateModified).toBe(article.updatedAt);

@@ -2,193 +2,237 @@
 slug: putovnica-za-ljubimca-cijena-i-sto-treba
 cluster: zdravlje
 animals: pas, macka
-title: "Putovnica za ljubimca: cijena i što treba"
-excerpt: "Za put sa psom, mačkom ili pitomom vreticom unutar EU trebaju čip, cijepljenje protiv bjesnoće najmanje 21 dan prije puta i europska putovnica. Tko je izdaje, koliko stoji u objavljenim cjenicima, koja pravila vrijede od 22. travnja 2026. i koje zemlje traže više."
-seo_title: "Putovnica za ljubimca: cijena i uvjeti za put po EU"
-seo_description: "Za put po EU trebaju čip, cijepljenje protiv bjesnoće 21 dan prije puta i putovnica. Tko je izdaje, cijene iz tri cjenika i zemlje s dodatnim uvjetima."
+title: "Putovnica za psa i mačku: cijena i što treba za put u EU"
+excerpt: "Putovnica za psa ili mačku stoji od 12,57 do 13 € u osam objavljenih cjenika, a s čipom i cijepljenjem protiv bjesnoće oko 60 €. Kojim redom to obaviti, koliko se čeka prije puta u EU, što treba za povratak iz BiH, Srbije i Crne Gore te što traže vlak, trajekt i avion."
+seo_title: "Putovnica za psa i mačku: cijena i što treba za EU"
+seo_description: "Putovnica za psa stoji oko 13 €, s čipom i cijepljenjem oko 60 €. Što treba za put u EU, zašto se čeka 21 dan i što vrijedi za BiH i Srbiju."
 needs_vet_review: false
 sources:
-  - claim: "Uvjeti za putovanje unutar EU: mikročip, cijepljenje protiv bjesnoće, putovnica; putovnica se izdaje samo vlasnicima s boravištem u EU, kod ovlaštenog veterinara, i valjana je dok se ažurira; cijepljenje nakon čipiranja, sa najmanje 12 tjedana, čekanje 21 dan; Finska, Irska, Malta, Norveška i Sjeverna Irska traže tretman protiv trakavice 24–120 sati prije puta; popisi zemalja za mlade životinje"
+  - claim: "Za put unutar EU-a: čip, zatim cijepljenje protiv bjesnoće (sa najmanje 12 tjedana, čekanje 21 dan) i putovnica, za vlasnike s boravištem u EU-u; tretman protiv trakavice za pet zemalja; pravila za mlade životinje; povratak kroz točke ulaska, tri mjeseca od vađenja krvi ako titracija nije obavljena prije izlaska iz EU-a; priznaju se putovnice Švicarske, Norveške i još nekih zemalja"
     title: "Putovanje s kućnim ljubimcima i drugim životinjama u EU-u"
     url: "https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_hr.htm"
     publisher: "Your Europe, Europska unija"
-    accessed_on: 2026-11-27
-  - claim: "Članak 245. stavak 2.: ovlaštena osoba smije putovati najkasnije pet dana nakon vlasnika; članak 246. stavak 1.: najviše pet pasa, mačaka ili pitomih vretica; članak 247.: označavanje, mjere protiv bolesti i identifikacijski dokument; članak 277.: Uredba 576/2013 primjenjivala se do 21. 4. 2026."
+    accessed_on: 2026-12-29
+  - claim: "Članak 245. stavak 2.: ovlaštena osoba putuje najkasnije pet dana nakon vlasnika; članak 246.: najviše pet pasa, mačaka ili pitomih vretica, uz iznimku za natjecanja i izložbe; članak 247.: označavanje, mjere protiv bolesti i identifikacijski dokument"
     title: "Uredba (EU) 2016/429 o prenosivim bolestima životinja (Zakon o zdravlju životinja)"
     url: "https://publications.europa.eu/resource/celex/32016R0429"
     publisher: "Ured za publikacije Europske unije"
-    accessed_on: 2026-11-27
-  - claim: "Primjena od 22. 4. 2026.: članak 4. pisano odobrenje ovlaštenoj osobi; članak 8.: cjelokupni primarni ciklus cijepljenja najmanje 21 dan prije premještanja ili docjepljivanje u roku i tretman pasa protiv E. multilocularis 24–120 sati prije ulaska; članak 9.: mlade životinje; članak 11.: putovnica izdana u državi uobičajenog boravišta vlasnika; članak 20.: povratak iz treće zemlje"
+    accessed_on: 2026-12-29
+  - claim: "Primjena od 22. 4. 2026.: članak 4. pisano odobrenje ovlaštenoj osobi; članak 7. čip bez ISO norme traži vlastiti čitač; članak 8. cijepljenje najmanje 21 dan prije puta ili docjepljivanje u roku te tretman protiv trakavice 24 do 120 sati prije ulaska; članak 9. mlade životinje; članak 11. putovnica; članci 14., 17. i 20. povratak iz treće zemlje i test titracije prije odlaska"
     title: "Delegirana uredba Komisije (EU) 2026/131 o zahtjevima zdravlja životinja za nekomercijalno premještanje kućnih ljubimaca"
     url: "https://publications.europa.eu/resource/celex/32026R0131"
     publisher: "Ured za publikacije Europske unije (Službeni list EU, L 2026/131)"
-    accessed_on: 2026-11-27
-  - claim: "Novi članci 71., 71.a i Prilog V. Delegirane uredbe 2019/2035, primjena od 22. 4. 2026.: putovnicu izdaje službeni ili ovlašteni veterinar nakon provjere čipa, upisa podataka i potpisa vlasnika; putovnice po obrascu iz Uredbe 577/2013 izdane prije 22. 4. 2026. i dalje vrijede; sadržaj putovnice"
+    accessed_on: 2026-12-29
+  - claim: "Novi članci 71. i 71.a Delegirane uredbe 2019/2035: putovnicu izdaje službeni ili ovlašteni veterinar nakon provjere čipa, upisa podataka i potpisa vlasnika; putovnice po obrascu iz Uredbe 577/2013 izdane prije 22. 4. 2026. i dalje vrijede"
     title: "Delegirana uredba Komisije (EU) 2026/132 o pravilima o sljedivosti držanih pasa, mačaka i pitomih vretica"
     url: "https://publications.europa.eu/resource/celex/32026R0132"
     publisher: "Ured za publikacije Europske unije (Službeni list EU, L 2026/132)"
-    accessed_on: 2026-11-27
-  - claim: "Prilog III. točka 2.: cijepljenje obavlja ovlašteni veterinar, ljubimac ima najmanje 12 tjedana, cijepljenje nije ranije od ugradnje čipa, valjanost počinje najranije 21 dan nakon primarnog cijepljenja, zakašnjelo docjepljivanje smatra se primarnim"
-    title: "Uredba (EU) br. 576/2013 o nekomercijalnom premještanju kućnih ljubimaca"
-    url: "https://publications.europa.eu/resource/celex/32013R0576"
+    accessed_on: 2026-12-29
+  - claim: "Članak 6.: putovnica po starom predlošku iz Uredbe 577/2013 smatra se usklađenom ako je izdana prije 1. 1. 2028.; primjena od 22. 4. 2026."
+    title: "Provedbena uredba Komisije (EU) 2026/705 o utvrđivanju predloška identifikacijskih dokumenata i predloška deklaracija za nekomercijalna premještanja kućnih ljubimaca"
+    url: "https://publications.europa.eu/resource/celex/32026R0705"
+    publisher: "Ured za publikacije Europske unije (Službeni list EU, L 2026/705)"
+    accessed_on: 2026-12-29
+  - claim: "Popisi zemalja iz kojih se ljubimac vraća bez testa titracije: Prilog I. (među ostalima Švicarska), Prilog II. (među ostalima Bosna i Hercegovina, Sjeverna Makedonija, Ujedinjena Kraljevina, SAD); Turske, Albanije i Kosova na popisima nema"
+    title: "Provedbena uredba Komisije (EU) 2026/636 o popisima trećih zemalja za nekomercijalna premještanja kućnih ljubimaca"
+    url: "https://publications.europa.eu/resource/celex/32026R0636"
+    publisher: "Ured za publikacije Europske unije (Službeni list EU, L 2026/636)"
+    accessed_on: 2026-12-29
+  - claim: "Uredba od 11. 6. 2026., objavljena 12. 6. 2026.: Crna Gora i Srbija dodane su na popis iz Priloga II. Uredbe 2026/636; stupa na snagu sedmog dana od objave"
+    title: "Provedbena uredba Komisije (EU) 2026/1228 radi uvrštavanja Crne Gore i Srbije na popis"
+    url: "https://publications.europa.eu/resource/celex/32026R1228"
+    publisher: "Ured za publikacije Europske unije (Službeni list EU, L 2026/1228)"
+    accessed_on: 2026-12-29
+  - claim: "Prilog XXI. točka 1.: uzorak za test titracije uzima se najmanje 30 dana nakon primarnog cijepljenja; rezultat najmanje 0,5 IU/ml; test se ne ponavlja ako se životinja redovito docjepljuje u roku"
+    title: "Delegirana uredba Komisije (EU) 2020/692 o pravilima za ulazak u Uniju pošiljaka životinja"
+    url: "https://publications.europa.eu/resource/celex/32020R0692"
     publisher: "Ured za publikacije Europske unije"
-    accessed_on: 2026-11-27
-  - claim: "Prilog XIX. Provedbene uredbe 2021/620, primjena od 22. 4. 2026.: status slobodno od infestacije trakavicom Echinococcus multilocularis imaju Malta, Finska, Irska i Sjeverna Irska"
-    title: "Provedbena uredba Komisije (EU) 2026/766 o statusu slobodno od bolesti za Echinococcus multilocularis"
-    url: "https://publications.europa.eu/resource/celex/32026R0766"
-    publisher: "Ured za publikacije Europske unije (Službeni list EU, L 2026/766)"
-    accessed_on: 2026-11-27
-  - claim: "Članak 66. stavci 2., 4. i 5.: mačke i pitome vretice obvezno se čipiraju prije premještanja u drugu državu; identifikacijski dokument izdaje ovlašteni veterinar; članak 95.; članak 107. stavak 1. točka 73. i stavak 7.: fizička osoba kažnjava se s 130,00 do 660,00 eura"
+    accessed_on: 2026-12-29
+  - claim: "Članak 66. stavci 1., 2., 4., 5. i 6.: čip psa, čip mačke prije puta u drugu državu, putovnica se izdaje pri označavanju, izdaje je ovlašteni veterinar, promjena vlasništva u 7 dana; članak 107. stavak 1. točka 73. i stavak 7.: premještanje bez uvjeta kažnjava se s 130,00 do 660,00 eura"
     title: "Zakon o zdravlju životinja (NN 152/2022)"
     url: "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_12_152_2373.html"
     publisher: "Narodne novine"
-    accessed_on: 2026-11-27
-  - claim: "Članak 7. (pročišćeni tekst NN 1/23, 107/25): obvezno cijepljenje pasa protiv bjesnoće, docjepljivanje do datuma valjanosti, zakašnjelo cijepljenje smatra se primovakcinacijom, upis u Lysacan i putovnicu, cijepljenje mačaka preporučeno, troškove snosi držatelj; članak 9. stavak 1.: tretman pasa protiv trakavice pri cijepljenju"
+    accessed_on: 2026-12-29
+  - claim: "Članak 7. (pročišćeni tekst NN 1/23, 107/25): obvezno cijepljenje pasa protiv bjesnoće, zakašnjelo cijepljenje smatra se primovakcinacijom, za mačke preporuka, troškove snosi držatelj; članak 9. stavak 1.: tretman pasa protiv trakavice pri cijepljenju"
     title: "Naredba o provedbi i financiranju mjera sprječavanja, kontrole i nadziranja bolesti životinja na području Republike Hrvatske"
     url: "https://www.zakon.hr/c/podzakonski-propis/671194/naredba-o-provedbi-i-financiranju-mjera-sprjecavanja%2C-kontrole-i-nadziranja-bolesti-zivotinja-na-podrucju-republike-hrvatske--"
     publisher: "Zakon.hr"
-    accessed_on: 2026-11-27
-  - claim: "Cjenik usluga (MPC, sidrena cijena od 10. 9. 2026.): putovnica za kućne ljubimce 12,57 €, cijepljenje bjesnoće i dehelmintizacija 31,25 €, cijepljenje mačke protiv bjesnoće 19,91 €, mikročipiranje psa 12,15 €, HVI – bjesnoća – titar 110 €"
+    accessed_on: 2026-12-29
+  - claim: "Odluka ministra od 20. 2. 2025., na snazi od 1. 3. 2025.; troškove plaća subjekt; točka 20. Priloga, cijena bez PDV-a po životinji: putovnica 10,06 €; cijepljenje protiv bjesnoće, dehelmintizacija i upis u registar i putovnicu 25,00 €; označavanje mikročipom 12,90 €"
+    title: "Odluka o visini i opsegu naknada za troškove provedbe propisanih mjera iz područja veterinarstva, evidencija i dokumentacije (20. 2. 2025.)"
+    url: "https://veterinarstvo.mps.hr/UserDocsImages/AHL/Odluka%20o%20visini%20i%20opsegu%20naknade%20za%20tro%C5%A1kove%20provedbe%20propisanih%20mjera%20iz%20podru%C4%8Dja%20veterinarstva%2020.02.2025.pdf"
+    publisher: "Ministarstvo poljoprivrede, šumarstva i ribarstva"
+    accessed_on: 2026-12-29
+  - claim: "Cjenik usluga (MPC, bazna cijena od 10. 9. 2026., stranica bez datuma objave): putovnica 12,57 €, cijepljenje bjesnoće i dehelmintizacija 31,25 €, mikročipiranje psa 12,15 €; mikročipiranje mačke 12,13 €, cijepljenje mačke – bjesnoća 19,91 €; HVI – bjesnoća – titar 110,00 €"
     title: "Cjenik"
     url: "https://vetos.hr/cjenik/"
     publisher: "Veterinarska stanica Osijek"
-    accessed_on: 2026-11-27
-  - claim: "Cjenik usluga ambulante objavljen 27. 11. 2026. (sidrena cijena od 10. 9. 2026.): putovnica za kućne ljubimce 12,58 €, cijepljenje protiv bjesnoće 31,25 €, Microchip – označavanje psa 16,13 €"
-    title: "Cjenici proizvoda i usluga"
-    url: "https://vs-zelina.hr/cjenici/"
-    publisher: "Veterinarska stanica Sveti Ivan Zelina"
-    accessed_on: 2026-11-27
+    accessed_on: 2026-12-29
+  - claim: "Stranica bez datuma, cijene s PDV-om: cijepljenje pasa protiv bjesnoće 31,25 €, označavanje mikročipom 16,12 €, izdavanje putovnice 12,57 €"
+    title: "Kućni ljubimci"
+    url: "https://www.vsklc.hr/hidden-blog/16-kucni-ljubimci.html"
+    publisher: "Veterinarska stanica Karlovac"
+    accessed_on: 2026-12-29
+  - claim: "Cjenik klinika od 17. 11. 2026.: izdavanje putovnice 12,58 €, cijepljenje protiv bjesnoće i dehelmintizacija 31,25 €, obilježavanje životinje mikročipom 16,12 €"
+    title: "Cjenik klinika i zavoda (CSV)"
+    url: "https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv"
+    publisher: "Veterinarski fakultet Sveučilišta u Zagrebu"
+    accessed_on: 2026-12-29
   - claim: "Cjenik ažuriran 17. 11. 2026., cijene s PDV-om: EU putovnica za psa ili mačku 12,58 €, cijepljenje psa protiv bjesnoće 31,25 €, dehelmintizacija 8,50 €, čipiranje psa i upis u registar 16,13 €"
     title: "Cjenik veterinarskih usluga u Zagrebu"
     url: "https://www.veterinabranimir.hr/cjenik/"
     publisher: "Veterina Branimir"
-    accessed_on: 2026-11-27
-  - claim: "Odjeljak „Kućni ljubimci – nekomercijalno i komercijalno premještanje” na dan pristupa u izborniku i dalje upućuje na Uredbu 576/2013; kontakt Uprave: uprava.veterinarstva@mps.hr"
-    title: "Kućni ljubimci – nekomercijalno i komercijalno premještanje"
-    url: "https://veterinarstvo.mps.hr/hr/naslovna/kucni-ljubimci-nekomercijalno-i-komercijalno-premjestanje/"
-    publisher: "Ministarstvo poljoprivrede, šumarstva i ribarstva – Uprava za veterinarstvo i sigurnost hrane"
-    accessed_on: 2026-11-27
-  - claim: "Odluka ministra poljoprivrede, šumarstva i ribarstva od 20. 2. 2025., na snazi od 1. 3. 2025.; troškove plaća subjekt (točka II.); točka 20. Priloga, stupac „Cijena bez PDV-a”, po životinji: putovnica za kućnog ljubimca 10,06 €; cijepljenje protiv bjesnoće, dehelmintizacija i upis u registar i putovnicu 25,00 €; označavanje mikročipom 12,90 €"
-    title: "Odluka o visini i opsegu naknada za troškove provedbe propisanih mjera iz područja veterinarstva, evidencija i dokumentacije (20. 2. 2025.)"
-    url: "https://veterinarstvo.mps.hr/UserDocsImages/AHL/Odluka%20o%20visini%20i%20opsegu%20naknade%20za%20tro%C5%A1kove%20provedbe%20propisanih%20mjera%20iz%20podru%C4%8Dja%20veterinarstva%2020.02.2025.pdf"
-    publisher: "Ministarstvo poljoprivrede, šumarstva i ribarstva"
-    accessed_on: 2026-11-27
-  - claim: "Utvrđuje predložak putovnice (Prilog I.) i primjenjuje se od 22. 4. 2026.; Provedbena uredba 577/2013 stavlja se izvan snage od 22. 4. 2026.; putovnica po starom predlošku iz Priloga III. Uredbi 577/2013 smatra se usklađenom ako je izdana prije 1. 1. 2028. (članak 6.); uvodna izjava 1.: Uredba 576/2013 stavljena je izvan snage 21. 4. 2021., ali se primjenjivala do 21. 4. 2026."
-    title: "Provedbena uredba Komisije (EU) 2026/705 o utvrđivanju predloška identifikacijskih dokumenata i predloška deklaracija za nekomercijalna premještanja kućnih ljubimaca"
-    url: "https://publications.europa.eu/resource/celex/32026R0705"
-    publisher: "Ured za publikacije Europske unije (Službeni list EU, L 2026/705)"
-    accessed_on: 2026-11-27
+    accessed_on: 2026-12-29
+  - claim: "Cjenik usluga ambulante objavljen 24. 12. 2026.: putovnica za kućne ljubimce 12,58 €, cijepljenje protiv bjesnoće 31,25 €, označavanje psa 16,13 €, čip i bjesnoća zajedno 47,38 €"
+    title: "Cjenici proizvoda i usluga"
+    url: "https://vs-zelina.hr/cjenici/"
+    publisher: "Veterinarska stanica Sveti Ivan Zelina"
+    accessed_on: 2026-12-29
+  - claim: "Cjenik usluga ambulante za male životinje objavljen 19. 12. 2026., provjeren 29. 12. 2026.: putovnica 12,58 €, cijepljenje protiv bjesnoće, dehelmintizacija i upis 31,25 €, označavanje mikročipom 16,13 €, titar antitijela na bjesnoću – HVI 167,00 €"
+    title: "Cjenik i arhiva"
+    url: "https://vs-djakovo.hr/cjenik-i-arhiva/"
+    publisher: "Veterinarska stanica Đakovo"
+    accessed_on: 2026-12-29
+  - claim: "Cjenik objavljen 29. 12. 2026., s PDV-om: izdavanje putovnice 13,00 €, cijepljenje protiv bjesnoće 32,00 €, mikročipiranje 16,00 €, Laboklin titar bjesnoće 85,00 €, s potvrdom za putovanje 155,00 €"
+    title: "Cjenik"
+    url: "https://veterina-ivana-pilic.hr/cjenik/"
+    publisher: "Veterina Ivana Pilić, Split"
+    accessed_on: 2026-12-29
+  - claim: "Zadnja izmjena cjenika 8. 12. 2026., s PDV-om: putovnica za kućnog ljubimca 12,57 €, vakcinacija pasa protiv bjesnoće 31,25 €, označavanje pasa mikročipom 28,70 €"
+    title: "Cjenik"
+    url: "https://vsi.hr/cjenik"
+    publisher: "Veterinarska stanica Ivanec"
+    accessed_on: 2026-12-29
+  - claim: "Cjenik usluga ambulante u Koprivnici objavljen 29. 12. 2026.: titar protutijela na bjesnoću – HVI 70,00 €, Laboklin titar s certifikatom 179,00 €"
+    title: "Cjenik"
+    url: "https://veterinarska-koprivnica.hr/index.php/cjenik/"
+    publisher: "Veterinarska ambulanta Otto, Koprivnica"
+    accessed_on: 2026-12-29
+  - claim: "Psi viši od 30 cm moraju imati putovnicu s podacima o vlasniku, čipu i cijepljenjima; bez putovnice se ne prevoze; brnjica i kratak povodac; karta uz putovnicu, s 50 % popusta na cijenu 2. razreda; psi do 30 cm u krilu putuju besplatno"
+    title: "Prijevoz kućnih ljubimaca"
+    url: "https://www.hzpp.hr/hr/prije-putovanja/prijevoz-kucnih-ljubimaca"
+    publisher: "HŽ Putnički prijevoz"
+    accessed_on: 2026-12-29
+  - claim: "Kabina: torba s ljubimcem do 8 kg i do 118 cm zbroja dimenzija, najmanje 12 tjedana (15 za Njemačku); 32 € + PDV domaći, 50 € letovi unutar Europe; prtljažni prostor 100 ili 200 € unutar Europe; rezervacija unaprijed, ne preko interneta"
+    title: "Animals"
+    url: "https://www.croatiaairlines.com/Baggage/Animals"
+    publisher: "Croatia Airlines"
+    accessed_on: 2026-12-29
+  - claim: "Psi na brodu nose brnjicu i povodac; ljubimci iznad 8 kg na trajektima su na otvorenoj palubi; na međunarodnim linijama vlasnik mora imati uvjerenje o obveznom cijepljenju i ostale isprave"
+    title: "Česta pitanja"
+    url: "https://www.jadrolinija.hr/hr/cesta-pitanja"
+    publisher: "Jadrolinija"
+    accessed_on: 2026-12-29
 ---
-Za put sa psom, mačkom ili pitomom vreticom u drugu državu EU trebaju tri stvari: čip, cijepljenje protiv bjesnoće najmanje 21 dan prije puta i europska putovnica za kućne ljubimce [1][3]. Putovnicu izdaje ovlašteni veterinar [4][7], a naknadu za nju određuje ministar: 10,06 € bez PDV-a [13]. U tri cjenika koja smo pročitali 27. studenoga 2026. stoji 12,57 ili 12,58 € s PDV-om [9][10][11].
+Putovnica za psa ili mačku stoji od 12,57 do 13 € u osam hrvatskih cjenika koje smo otvorili 29. prosinca 2026. [12][13][14][15][16][17][18][19]. Za put u drugu državu EU-a uz nju trebaju čip i cijepljenje protiv bjesnoće, od kojeg mora proći najmanje 21 dan [1][3].
 
 ## Ukratko
 
-- Redoslijed je važan: najprije čip, zatim cijepljenje protiv bjesnoće, i to sa najmanje 12 tjedana [1][5].
-- Nakon prvog cijepljenja čeka se najmanje 21 dan; ako docjepljuješ na vrijeme, čekanja nema [1][3][8].
-- Putovnicu izdaje službeni ili ovlašteni veterinar, i to samo vlasniku s boravištem u EU [1][4].
-- Naknade bez PDV-a određuje ministar: putovnica 10,06 €, cijepljenje protiv bjesnoće 25,00 €, čip 12,90 € [13]. U cjenicima: 12,57 do 12,58 €, 31,25 € i 12,15 do 16,13 € [9][10][11].
-- Finska, Irska, Malta, Sjeverna Irska i Norveška za pse traže i tretman protiv trakavice 1 do 5 dana prije ulaska [1][6].
+- **Cijena:** sama putovnica oko 13 €; čip, cijepljenje protiv bjesnoće i putovnica zajedno od 55,97 do 61 € u sedam od osam cjenika.
+- **Redoslijed:** najprije čip, zatim cijepljenje. Cijepljenje prije čipa ne vrijedi za put [1].
+- **Rok:** nakon prvog cijepljenja čeka se najmanje 21 dan; ako docjepljuješ na vrijeme, čekanja nema [1][3].
+- **Tko je izdaje:** ovlašteni veterinar [9]. Pas čipiran u Hrvatskoj dobiva je već pri čipiranju [9], pa prvo potraži imaš li je doma.
+- **Posebno za pse:** Finska, Irska, Malta, Norveška i Sjeverna Irska traže i tretman protiv trakavice, 1 do 5 dana prije ulaska [1][3].
 
-> [!BROJKE] Putovanje u brojkama
-> - **12 tjedana** najmanja dob pri cijepljenju protiv bjesnoće [1]
-> - **21 dan** čekanja nakon prvog cijepljenja [1][3]
-> - **10,06 €** bez PDV-a naknada za putovnicu prema Odluci ministra [13]
-> - **5** pasa, mačaka ili vretica najviše uz jednu osobu [2]
+## Koliko stoji putovnica za psa, s čipom i cijepljenjem?
 
-## Što treba za put sa psom ili mačkom po EU?
+| Ambulanta i datum cjenika | Putovnica | Bjesnoća (pas) | Čip | Ukupno |
+| --- | --- | --- | --- | --- |
+| [VS Osijek](https://vetos.hr/cjenik/), bez datuma objave [12] | 12,57 € | 31,25 € | 12,15 € | 55,97 € |
+| [VS Karlovac](https://www.vsklc.hr/hidden-blog/16-kucni-ljubimci.html), bez datuma [13] | 12,57 € | 31,25 € | 16,12 € | 59,94 € |
+| [Veterinarski fakultet, Zagreb](https://www.vef.unizg.hr/wp-content/uploads/2026/11/Cjenik-VEF.csv), 17. 11. 2026. [14] | 12,58 € | 31,25 € | 16,12 € | 59,95 € |
+| [Veterina Branimir, Zagreb](https://www.veterinabranimir.hr/cjenik/), 17. 11. 2026. [15] | 12,58 € | 31,25 € | 16,13 € | 59,96 € |
+| [VS Sveti Ivan Zelina](https://vs-zelina.hr/cjenici/), 24. 12. 2026. [16] | 12,58 € | 31,25 € | 16,13 € | 59,96 € |
+| [VS Đakovo](https://vs-djakovo.hr/cjenik-i-arhiva/), 19. 12. 2026. [17] | 12,58 € | 31,25 € | 16,13 € | 59,96 € |
+| [Ivana Pilić, Split](https://veterina-ivana-pilic.hr/cjenik/), 29. 12. 2026. [18] | 13,00 € | 32,00 € | 16,00 € | 61,00 € |
+| [VS Ivanec](https://vsi.hr/cjenik), 8. 12. 2026. [19] | 12,57 € | 31,25 € | 28,70 € | 72,52 € |
 
-Čip, valjano cijepljenje protiv bjesnoće i putovnica. Uredba (EU) 2016/429 kaže da se pas, mačka ili pitoma vretica ne premještaju u drugu državu članicu ako nisu označeni, ako ne ispunjavaju propisane mjere protiv bolesti i ako ih ne prati ispravno ispunjen identifikacijski dokument [2].
+Stupac „Ukupno” naš je zbroj. Cijene su slične jer naknade određuje ministar: 10,06 € za putovnicu, 25,00 € za cijepljenje protiv bjesnoće s dehelmintizacijom i upisom te 12,90 € za čip, sve bez PDV-a [11].
 
-Za mačke i vretice to je i hrvatska obveza: čipiranje im je inače dobrovoljno, ali obvezno prije premještanja u drugu državu [7]. O samom čipiranju piše članak [Čipiranje psa i mačke: cijena i postupak](/vodic/cipiranje-psa-i-macke-cijena-i-postupak).
+Ivanec odskače samo ako se putovnica ondje plaća povrh čipa. Cjenik to ne piše [19]; ako je već u cijeni čipa, ukupno je 59,95 €, kao i drugdje. Gdje gradovi plaćaju čip, piše u članku [Čipiranje psa i mačke](/vodic/cipiranje-psa-i-macke-cijena-i-postupak).
 
-Pravila vrijede za nekomercijalna putovanja, bez prodaje ili promjene vlasnika [1]. Uz jednu osobu smije putovati najviše pet pasa, mačaka ili vretica, osim za natjecanja i izložbe uz dokaz o prijavi [2].
+**Što može doći povrh toga:** pas se pri cijepljenju protiv bjesnoće mora tretirati i protiv trakavice [10]. U Osijeku, Đakovu i na Veterinarskom fakultetu to je u cijeni cijepljenja [12][14][17], a kod Branimira je dehelmintizacija zasebna stavka od 8,50 € [15].
 
-> [!SAVJET] Kreni na vrijeme
-> Ako ljubimac još nema ništa, redom idu čip, cijepljenje protiv bjesnoće i najmanje 21 dan čekanja [1][5].
+**Mačka** u Osijeku za čip, cijepljenje protiv bjesnoće i putovnicu plaća ukupno 44,61 € (12,13 + 19,91 + 12,57 €) [12]. Ostala cjepiva nisu uvjet za put po EU-u; opisana su u članku [Cijepljenje mačke](/vodic/cijepljenje-macke-cijena-i-raspored).
 
-## Koja pravila vrijede od 22. travnja 2026.?
+## Što treba za putovanje sa psom ili mačkom u EU, korak po korak?
 
-Nova europska pravila, s istim osnovnim uvjetima. Uredba (EU) br. 576/2013, koju još navode mnoge stranice, stavljena je izvan snage još 2021., ali se za putovanja s ljubimcima primjenjivala do 21. travnja 2026. [2][14]. Od 22. travnja 2026. vrijede Delegirane uredbe (EU) 2026/131 i 2026/132 [3][4], a novi obrazac putovnice propisuje Provedbena uredba (EU) 2026/705 [14].
+1. **Čip.** Mačka koja živi samo u Hrvatskoj ne mora ga imati, ali za put je obvezan [9].
+2. **Cijepljenje protiv bjesnoće**, tek nakon čipa i s navršenih najmanje 12 tjedana [1].
+3. **Upis u putovnicu.** Veterinar provjeri čip, upiše podatke, a ti je potpišeš [4].
+4. **Najmanje 21 dan čekanja** nakon prvog cijepljenja [1][3]. Štene ili mače zato u većinu zemalja može najranije s 15 tjedana.
+5. **Provjera datuma.** Cijepljenje mora vrijediti cijelo vrijeme puta. Zakasniš li s docjepljivanjem, računa se kao prvo i 21 dan teče ispočetka [1][10].
 
-Za vlasnika se malo što mijenja. Čip, cijepljenje, 21 dan i putovnica ostaju [3]. Putovnice izdane prije 22. travnja 2026. po dotadašnjem obrascu i dalje vrijede, pa ne trebaš novu [4]. Putovnica po starom obrascu izdana do kraja 2027. smatra se usklađenom s novim [14].
+> [!SAVJET] Najkraći mogući rok
+> Čip, cijepljenje i putovnica mogu stati u jedan posjet, ako se tim redom i obave. Ljubimac cijepljen 1. lipnja može na put najranije 22. lipnja.
 
-U izborniku stranica Uprave za veterinarstvo o putovanju s ljubimcima na dan pristupa i dalje stoji Uredba 576/2013 [12]. Ako nešto nije jasno, Upravi možeš pisati na adresu navedenu na toj stranici [12].
+Uz jednu osobu smije najviše pet životinja, osim za natjecanja i izložbe [2]. Ako ljubimac putuje s nekim drugim, ta osoba treba tvoje pisano odobrenje [3] i smije krenuti najkasnije pet dana nakon tebe [2]. Za put bez propisanih uvjeta kazna je od 130 do 660 € [9].
 
-## Kako izgleda cijepljenje protiv bjesnoće i zašto 21 dan?
+## Koje zemlje traže više?
 
-Cijepljenje obavlja ovlašteni veterinar, nakon čipiranja [1][5]. Ljubimac mora imati najmanje 12 tjedana [1]. Cijepljenje koje je obavljeno prije ugradnje čipa ne vrijedi za put [1][5].
+| Kamo ideš | Što dodatno vrijedi |
+| --- | --- |
+| Finska, Irska, Malta, Norveška, Sjeverna Irska | psu tretman protiv trakavice 24 do 120 sati prije ulaska, upisan u putovnicu [1][3] |
+| Austrija, Italija, Njemačka, Mađarska, Francuska i drugi | ne primaju mlade životinje bez potpune zaštite od bjesnoće [1] |
+| Slovenija, Češka, Slovačka, Rumunjska i drugi | mlađe od 12 tjedana primaju necijepljene, uz izjavu vlasnika ili u pratnji cijepljene majke [1] |
 
-Nakon prvog, primarnog cijepljenja treba pričekati najmanje 21 dan [1]. Nova uredba to piše ovako: životinja je primila cjelokupan primarni ciklus „najmanje 21 dan prije datuma premještanja”, ili je docijepljena u roku valjanosti [3].
+## Što treba za povratak iz BiH, Srbije i Crne Gore?
 
-Ako docjepljivanje zakasni, novo cijepljenje smatra se ponovno prvim i opet se čeka 21 dan [1][8]. Za pse je cijepljenje u Hrvatskoj ionako obvezno, a veterinar ga upisuje u bazu Lysacan i u putovnicu [8]. Za mačke Naredba cijepljenje samo preporučuje, ali bez njega mačka ne može putovati [8][1].
+Putovnica i cijepljenje protiv bjesnoće koje vrijedi i na dan povratka [3]. Test titracije, krvna pretraga koja pokazuje je li cjepivo djelovalo, za te zemlje **nije potreban**. Bosna i Hercegovina i Sjeverna Makedonija bile su na europskom popisu od početka [6], a Crna Gora i Srbija dodane su u lipnju 2026. [7]. To vrijedi ako na putu ne boraviš u zemlji izvan popisa [3].
 
-## Tko izdaje putovnicu i što u njoj piše?
+Turske, Albanije i Kosova na popisu nema [6][7]. Za povratak odande treba i test titracije, i to napravljen **prije** odlaska iz EU-a [3]:
 
-Službeni ili ovlašteni veterinar [4]. Hrvatski zakon kaže da identifikacijski dokument izdaje ovlašteni veterinar [7]. U praksi je to ambulanta koja ljubimca čipira i cijepi.
+- krv se vadi najmanje 30 dana nakon prvog cijepljenja, a rezultat mora biti najmanje 0,5 IU/ml [8];
+- uz redovito docjepljivanje test se ne ponavlja [8];
+- ako test nije obavljen prije odlaska, od vađenja krvi do povratka čekaju se tri mjeseca [1];
+- test označen s „HVI” stoji 70 € u Koprivnici [20], 110 € u Osijeku [12] i 167 € u Đakovu [17], a laboratorij Laboklin s potvrdom 155 € u Splitu [18] i 179 € u Koprivnici [20].
 
-Prema novom pravilu, veterinar putovnicu izdaje tek nakon što provjeri čip, upiše podatke i ti je potpišeš [4]. Putovnica se izdaje u državi u kojoj vlasnik ima uobičajeno boravište [3]. Your Europe dodaje da je dobivaju samo vlasnici s boravištem u EU [1].
+U EU se izvana u načelu ulazi samo na određenim graničnim prijelazima [1]. Što za ulazak traži odredišna zemlja, provjeri kod njezine veterinarske službe, jer to europska pravila ne uređuju.
 
-U putovnici su broj čipa i mjesto ugradnje, ime, datum rođenja i opis ljubimca, tvoji podaci, podaci veterinara te cijepljenja i tretmani [4]. Valjana je dok se u nju redovito upisuju cijepljenja [1].
+## Što traže vlak, trajekt i avion?
+
+| Prijevoz | Pravilo za ljubimca |
+| --- | --- |
+| [HŽ](https://www.hzpp.hr/hr/prije-putovanja/prijevoz-kucnih-ljubimaca) | pas viši od 30 cm mora imati putovnicu, brnjicu i kartu (50 % cijene 2. razreda), i na domaćem putu; manji u krilu besplatno [21] |
+| [Jadrolinija](https://www.jadrolinija.hr/hr/cesta-pitanja) | psu brnjica i povodac; na domaćim trajektima ljubimac teži od 8 kg ostaje na otvorenoj palubi; na međunarodnim linijama dokaz o obveznom cijepljenju i ostale isprave [23] |
+| [Croatia Airlines](https://www.croatiaairlines.com/Baggage/Animals), kabina | torba s ljubimcem do 8 kg; 50 € za let unutar Europe, 32 € + PDV za domaći [22] |
+| Croatia Airlines, prtljažni prostor | 100 ili 200 € unutar Europe, ovisno o veličini transportera [22] |
+
+Mjesto u avionu rezervira se unaprijed preko poslovnice ili kontaktnog centra, ne preko interneta [22].
+
+## Vrijedi li stara putovnica nakon promjene pravila?
+
+Da. Od 22. travnja 2026. vrijede nove europske uredbe, ali putovnice izdane prije toga po dotadašnjem obrascu ostaju valjane [4]. Stari obrazac priznaje se i ako je putovnica izdana do kraja 2027. [5].
 
 > [!CINJENICA] Jeste li znali?
-> Putovnice izdane prije 22. travnja 2026. po dotadašnjem obrascu i dalje vrijede, pa zbog novih pravila ne trebaš novu [4].
-
-## Koliko stoji putovnica i sve što uz nju ide?
-
-Naknadu određuje ministar. Prema [Odluci o visini i opsegu naknada](https://veterinarstvo.mps.hr/UserDocsImages/AHL/Odluka%20o%20visini%20i%20opsegu%20naknade%20za%20tro%C5%A1kove%20provedbe%20propisanih%20mjera%20iz%20podru%C4%8Dja%20veterinarstva%2020.02.2025.pdf) od 20. veljače 2025., na snazi od 1. ožujka 2025., putovnica stoji 10,06 € po životinji, bez PDV-a [13]. U tri pročitana cjenika s PDV-om to je 12,57 ili 12,58 €. Troškove cijepljenja protiv bjesnoće snosi vlasnik [8].
-
-| Usluga | Odluka ministra, bez PDV-a [13] | VS Osijek | VS Sveti Ivan Zelina | Veterina Branimir, Zagreb |
-| --- | --- | --- | --- | --- |
-| Putovnica za kućne ljubimce | 10,06 € | 12,57 € | 12,58 € | 12,58 € |
-| Cijepljenje psa protiv bjesnoće | 25,00 € (s dehelmintizacijom i upisom) | 31,25 € (s dehelmintizacijom) | 31,25 € | 31,25 € |
-| Cijepljenje mačke protiv bjesnoće | stavka ne navodi vrstu | 19,91 € | nije navedeno | nije navedeno |
-| Čipiranje psa | 12,90 € | 12,15 € | 16,13 € | 16,13 € |
-| Datum | 20. 2. 2025. | sidrena cijena 10. 9. 2026. [9] | objavljen 27. 11. 2026. [10] | ažuriran 17. 11. 2026. [11] |
-
-Za psa koji još nema ništa, čip, cijepljenje i putovnica prema Odluci zajedno stoje 47,96 € bez PDV-a [13], a u tim cjenicima oko 56 do 60 €. Naredba traži da se pas pri cijepljenju protiv bjesnoće tretira i protiv trakavice [8]; u Zagrebu je to zasebna stavka od 8,50 € [11].
-
-Osječki cjenik ima i stavku „HVI – bjesnoća – titar” od 110 € [9]. Taj test ne treba za put unutar EU, ali treba za neke povratke iz zemalja izvan EU [3].
-
-## Koje zemlje traže nešto više?
-
-Za pse: Finska, Irska, Malta, Norveška i Sjeverna Irska. U te zemlje pas mora primiti tretman protiv trakavice Echinococcus multilocularis između 24 i 120 sati prije ulaska, upisan u putovnicu [1][3]. EU popis zemalja slobodnih od te trakavice od 22. travnja 2026. čine Malta, Finska, Irska i Sjeverna Irska [6].
-
-Za mlade životinje vrijede različita pravila. Your Europe navodi da Hrvatska, Slovenija i još nekoliko zemalja primaju necijepljene mlađe od 12 tjedana, uz potpisanu izjavu vlasnika ili u pratnji cijepljene majke [1]. Austrija, Italija, Njemačka i niz drugih zemalja to ne dopuštaju [1].
-
-## Što ako ljubimac putuje s nekim drugim ili izvan EU?
-
-S drugom osobom smije, uz tvoje pisano odobrenje [3]. Ta osoba smije putovati najkasnije pet dana nakon tebe [2].
-
-Ako s ljubimcem ideš izvan EU i vraćaš se, prije odlaska treba valjano cijepljenje i, za većinu zemalja, test titracije protutijela [3]. Pravila odredišne zemlje izvan EU ova uredba ne uređuje, pa ih provjeri kod njezinih službi.
-
-Za premještanje u drugu državu EU ili iz nje bez propisanih uvjeta fizičkoj osobi prijeti kazna od 130 do 660 eura [7].
+> Putovnica nema rok trajanja: valjana je dok se u nju redovito upisuju podaci o zdravlju, prije svega cijepljenje protiv bjesnoće [1].
 
 ## Česta pitanja
 
-### Koliko stoji putovnica za psa ili mačku?
+### Koliko košta putovnica za psa?
 
-Ministar je naknadu odredio na 10,06 € bez PDV-a [13]. U tri cjenika koja smo pročitali 27. studenoga 2026. stoji 12,57 € ili 12,58 € [9][10][11]; cijepljenje i čip plaćaju se zasebno.
+Od 12,57 do 13 € u osam cjenika otvorenih 29. prosinca 2026. [12][18]. Čip i cijepljenje protiv bjesnoće plaćaju se zasebno, pa sve troje najčešće stoji oko 60 €.
 
-### Koliko dana prije puta ljubimac mora biti cijepljen?
+### Koliko prije puta pas mora biti cijepljen protiv bjesnoće?
 
-Najmanje 21 dan nakon prvog cijepljenja protiv bjesnoće [1][3]. Ako je docijepljen prije isteka prethodnog cijepljenja, čekanja nema [3][8].
+Najmanje 21 dan nakon prvog cijepljenja [1][3]. Ako je docijepljen prije isteka prethodnog cijepljenja, može putovati odmah [3].
 
-### Tko izdaje putovnicu za ljubimca?
+### Treba li psu putovnica za put unutar Hrvatske?
 
-Službeni ili ovlašteni veterinar, nakon provjere čipa i tvog potpisa [4][7].
+Europska pravila traže je samo za put u drugu državu [2], ali HŽ psa višeg od 30 cm bez putovnice ne prima u vlak [21]. Pas je ionako dobiva pri čipiranju, koje je obvezno [9].
 
-### Vrijedi li stara putovnica nakon promjene pravila?
+### Može li mačka u EU bez cijepljenja protiv bjesnoće?
 
-Da. Putovnice izdane prije 22. travnja 2026. po dotadašnjem obrascu i dalje vrijede [4], a stari obrazac smatra se usklađenim ako je putovnica izdana prije 1. siječnja 2028. [14].
+U pravilu ne. U Hrvatskoj je to cijepljenje mački samo preporučeno [10], ali za put u drugu državu EU-a obvezno je kao i za psa [1].
 
-### Treba li putovnica za put unutar Hrvatske?
+### Tko izdaje putovnicu i mogu li je dobiti ako živim izvan EU-a?
 
-Europska pravila odnose se na premještanje u drugu državu [2]. Za psa ipak vrijedi da mora biti čipiran i cijepljen protiv bjesnoće, a pri čipiranju ionako dobiva putovnicu [7][8].
+Izdaje je ovlašteni veterinar, i to vlasniku s boravištem u EU-u [1][9]. Tko živi izvan EU-a, ljubimca dovodi s certifikatom o zdravlju životinja svoje zemlje, izdanim najviše 10 dana prije dolaska. Iznimka su, među ostalima, Švicarska i Norveška, čije putovnice za ljubimce vrijede i za ulazak u EU [1].
 
-### Što s putovnicom kad ljubimac promijeni vlasnika?
+### Što s putovnicom kad pas promijeni vlasnika?
 
-Promjena se prijavljuje u roku od sedam dana radi izmjene podataka u putovnici i Upisniku [7]. Isti rok vrijedi za uginuće, o čemu pišu članci [Odjava psa nakon uginuća: rok i postupak](/vodic/odjava-psa-nakon-uginuca-rok-i-postupak) i [Što s čipom i putovnicom nakon smrti ljubimca](/vodic/odjava-psa-nakon-uginuca-rok-i-postupak).
+Promjena se prijavljuje u roku od sedam dana i upisuje u putovnicu i Upisnik [9]. Isti rok vrijedi nakon uginuća, o čemu piše članak [Odjava psa nakon uginuća](/vodic/odjava-psa-nakon-uginuca-rok-i-postupak).
 
 ## Sljedeći korak
 
-Ako ljubimac još nema čip, kreni od njega, jer cijepljenje prije čipa ne vrijedi za put. Kako čipiranje izgleda i koliko stoji, piše u članku [Čipiranje psa i mačke: cijena i postupak](/vodic/cipiranje-psa-i-macke-cijena-i-postupak).
+Otvori putovnicu i usporedi tri datuma: čipiranje, zadnje cijepljenje protiv bjesnoće i dan do kojeg ono vrijedi. Ako nešto nedostaje ili istječe prije povratka, u [imeniku veterinara](/imenik/veterinari) pronađi ambulantu i dogovori termin barem mjesec dana prije puta.

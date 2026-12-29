@@ -19,7 +19,7 @@ export function parseConsent(value: string | null): Consent | null {
  * obrazac: stranica pojedine fotografije nosi ime ljubimca, a `/moja` i `/povuci` ključ.
  */
 // Stranica zahvale nakon plaćanja (odluka vlasnika 15. 12. 2026.) prima samo događaj kupnje, bez podataka o kupcu.
-const ALLOWED_EXACT = new Set(["/", "/cjenik", "/primjer", "/livada", "/donacije", "/izradi", "/alati", "/vodic", "/imenik", "/naplata/uspjeh", "/popust", "/pokazi-ljubimca", "/pokazi-ljubimca/objavi"]);
+const ALLOWED_EXACT = new Set(["/", "/cjenik", "/primjer", "/livada", "/donacije", "/o-nama", "/izradi", "/alati", "/vodic", "/imenik", "/naplata/uspjeh", "/popust", "/pokazi-ljubimca", "/pokazi-ljubimca/objavi"]);
 const ALLOWED_PREFIXES = ["/vodic/", "/alati/", "/imenik/"];
 
 export function trackingAllowedPath(path: string): boolean {

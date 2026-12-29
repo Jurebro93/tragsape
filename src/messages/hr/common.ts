@@ -27,6 +27,7 @@ export const common = {
   },
   footer: {
     line: "Besplatan spomen za svakog ljubimca.",
+    about: "O nama",
     donations: "Donacije",
     terms: "Uvjeti korištenja",
     privacy: "Privatnost",
